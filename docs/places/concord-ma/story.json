@@ -6,10 +6,10 @@
   "todayLabel": false,
   "halfKm": 5.4,
   "maxElevScale": 0.68,
-  "duration": 109.1,
+  "duration": 133.6,
   "fps": 30,
   "railAppearT": 1,
-  "liveOverlayStart": 98.7,
+  "liveOverlayStart": 123.6,
   "fadeOutSec": 1.8,
   "waterStyle": "concord_flood",
   "railTicks": [
@@ -28,39 +28,39 @@
       "fadeDur": 0.0
     },
     {
-      "t": 16.1,
+      "t": 21.2,
       "file": "layers/historical/usgs_1894.webp",
-      "fadeDur": 2.0
+      "fadeDur": 2.2
     },
     {
-      "t": 27.9,
+      "t": 38.0,
       "file": "layers/historical/usgs_1918.webp",
-      "fadeDur": 2.0
-    },
-    {
-      "t": 39.7,
-      "file": "layers/historical/usgs_1943.webp",
-      "fadeDur": 2.0
+      "fadeDur": 2.2
     },
     {
       "t": 51.5,
-      "file": "layers/historical/usgs_1958.webp",
-      "fadeDur": 2.0
-    },
-    {
-      "t": 63.3,
-      "file": "layers/historical/usgs_1970.webp",
-      "fadeDur": 2.0
-    },
-    {
-      "t": 75.1,
-      "file": "layers/historical/usgs_1979.webp",
-      "fadeDur": 2.0
-    },
-    {
-      "t": 98.7,
-      "file": "layers/historical/usgs_modern_topo.webp",
+      "file": "layers/historical/usgs_1943.webp",
       "fadeDur": 2.2
+    },
+    {
+      "t": 65.4,
+      "file": "layers/historical/usgs_1958.webp",
+      "fadeDur": 2.2
+    },
+    {
+      "t": 79.2,
+      "file": "layers/historical/usgs_1970.webp",
+      "fadeDur": 2.2
+    },
+    {
+      "t": 97.9,
+      "file": "layers/historical/usgs_1979.webp",
+      "fadeDur": 2.2
+    },
+    {
+      "t": 123.6,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 2.4
     }
   ],
   "timings": {
@@ -660,111 +660,111 @@
       1845
     ],
     [
-      12.81,
+      15.69,
       1845
     ],
     [
-      13.09,
+      16.03,
       1868
     ],
     [
-      17.73,
+      21.71,
       1868
     ],
     [
-      18.0,
+      22.04,
       1886
     ],
     [
-      22.64,
+      27.72,
       1886
     ],
     [
-      24.54,
+      30.05,
       1894
     ],
     [
-      31.91,
+      39.08,
       1894
     ],
     [
-      32.18,
+      39.4,
       1911
     ],
     [
-      36.82,
+      45.09,
       1911
     ],
     [
-      38.73,
+      47.43,
       1918
     ],
     [
-      47.19,
+      57.79,
       1918
     ],
     [
-      49.09,
+      60.11,
       1940
     ],
     [
-      56.73,
+      69.47,
       1940
     ],
     [
-      57.55,
+      70.47,
       1943
     ],
     [
-      60.27,
+      73.8,
       1943
     ],
     [
-      62.19,
+      76.15,
       1958
     ],
     [
-      68.18,
+      83.49,
       1958
     ],
     [
-      68.73,
+      84.17,
       1965
     ],
     [
-      73.37,
+      89.85,
       1965
     ],
     [
-      75.28,
+      92.18,
       1967
     ],
     [
-      82.64,
+      101.2,
       1967
     ],
     [
-      83.46,
+      102.2,
       1970
     ],
     [
-      85.91,
+      105.2,
       1970
     ],
     [
-      87.83,
+      107.56,
       1979
     ],
     [
-      96.29,
+      117.91,
       1979
     ],
     [
-      98.74,
+      120.92,
       2026
     ],
     [
-      109.1,
+      133.6,
       2026
     ]
   ],
@@ -774,10 +774,10 @@
       "caption": "Thoreau builds his cabin at Walden Pond.",
       "xKm": 2.15,
       "zKm": 1.92,
-      "panelYawDeg": 21.0,
+      "panelYawDeg": 31.0,
       "isAreaWide": false,
-      "tStart": 9.85,
-      "tEnd": 13.25,
+      "tStart": 12.75,
+      "tEnd": 16.15,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -786,10 +786,10 @@
       "caption": "Louisa May Alcott writes Little Women at Orchard House.",
       "xKm": 2.38,
       "zKm": 0.03,
-      "panelYawDeg": 43.0,
+      "panelYawDeg": 30.5,
       "isAreaWide": false,
-      "tStart": 21.65,
-      "tEnd": 25.05,
+      "tStart": 31.75,
+      "tEnd": 35.15,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -798,10 +798,10 @@
       "caption": "Concord Museum opens.",
       "xKm": 1.77,
       "zKm": 0.16,
-      "panelYawDeg": 19.0,
+      "panelYawDeg": 68.5,
       "isAreaWide": false,
-      "tStart": 33.45,
-      "tEnd": 36.85,
+      "tStart": 43.35,
+      "tEnd": 46.75,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -810,10 +810,10 @@
       "caption": "West Concord Union Station opens.",
       "xKm": -2.53,
       "zKm": 0.34,
-      "panelYawDeg": 41.0,
+      "panelYawDeg": 18.5,
       "isAreaWide": false,
-      "tStart": 45.25,
-      "tEnd": 48.65,
+      "tStart": 59.15,
+      "tEnd": 62.55,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -822,10 +822,10 @@
       "caption": "Emerson Hospital opens.",
       "xKm": 0.56,
       "zKm": 0.62,
-      "panelYawDeg": 17.0,
+      "panelYawDeg": 56.5,
       "isAreaWide": false,
-      "tStart": 57.05,
-      "tEnd": 60.45,
+      "tStart": 70.75,
+      "tEnd": 74.15,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -834,10 +834,10 @@
       "caption": "Concord Bookshop opens.",
       "xKm": 1.06,
       "zKm": -0.06,
-      "panelYawDeg": 39.0,
+      "panelYawDeg": 36.9,
       "isAreaWide": false,
-      "tStart": 68.85,
-      "tEnd": 72.25,
+      "tStart": 89.75,
+      "tEnd": 93.15,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -846,10 +846,10 @@
       "caption": "Estabrook Woods established.",
       "xKm": 1.25,
       "zKm": -3.45,
-      "panelYawDeg": 15.0,
+      "panelYawDeg": -13.1,
       "isAreaWide": false,
-      "tStart": 80.65,
-      "tEnd": 84.05,
+      "tStart": 105.55,
+      "tEnd": 108.95,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -858,10 +858,10 @@
       "caption": "Concord Cheese Shop opens.",
       "xKm": 1.23,
       "zKm": -0.07,
-      "panelYawDeg": 37.0,
+      "panelYawDeg": 24.9,
       "isAreaWide": false,
-      "tStart": 92.45,
-      "tEnd": 95.85,
+      "tStart": 117.15,
+      "tEnd": 120.55,
       "highlightWords": [],
       "accentKind": 0
     }
@@ -1091,292 +1091,369 @@
     },
     {
       "t": 4.2,
-      "elevDeg": 48.0,
+      "elevDeg": 52.0,
       "azimDeg": 0.0,
-      "dist": 14.8,
+      "dist": 15.6,
       "lxKm": 0.0,
       "ly": 0.06,
-      "lzKm": -0.432,
+      "lzKm": -0.324,
       "fov": 32.4,
       "hold": false
     },
     {
-      "t": 9.7,
-      "elevDeg": 26.0,
+      "t": 8.0,
+      "elevDeg": 48.0,
       "azimDeg": 14.0,
-      "dist": 4.9,
-      "lxKm": 2.15,
-      "ly": 0.24,
-      "lzKm": 1.92,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 13.3,
-      "elevDeg": 25.5,
-      "azimDeg": 28.0,
-      "dist": 4.8,
-      "lxKm": 2.15,
-      "ly": 0.24,
-      "lzKm": 1.92,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 16.9,
-      "elevDeg": 78.0,
-      "azimDeg": 40.0,
-      "dist": 13.4,
-      "lxKm": -1.728,
-      "ly": 0.04,
-      "lzKm": -1.404,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 21.5,
-      "elevDeg": 26.0,
-      "azimDeg": 50.0,
-      "dist": 4.9,
-      "lxKm": 2.38,
-      "ly": 0.24,
-      "lzKm": 0.03,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 25.1,
-      "elevDeg": 25.5,
-      "azimDeg": 36.0,
-      "dist": 4.8,
-      "lxKm": 2.38,
-      "ly": 0.24,
-      "lzKm": 0.03,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 28.7,
-      "elevDeg": 54.0,
-      "azimDeg": 22.0,
-      "dist": 14.6,
-      "lxKm": 1.836,
-      "ly": 0.04,
-      "lzKm": -1.188,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 33.3,
-      "elevDeg": 26.0,
-      "azimDeg": 12.0,
-      "dist": 4.9,
-      "lxKm": 1.77,
-      "ly": 0.24,
-      "lzKm": 0.16,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 36.9,
-      "elevDeg": 25.5,
-      "azimDeg": 26.0,
-      "dist": 4.8,
-      "lxKm": 1.77,
-      "ly": 0.24,
-      "lzKm": 0.16,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 40.5,
-      "elevDeg": 78.0,
-      "azimDeg": 38.0,
-      "dist": 13.4,
-      "lxKm": 1.512,
-      "ly": 0.04,
-      "lzKm": 1.62,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 45.1,
-      "elevDeg": 26.0,
-      "azimDeg": 48.0,
-      "dist": 4.9,
-      "lxKm": -2.53,
-      "ly": 0.24,
-      "lzKm": 0.34,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 48.7,
-      "elevDeg": 25.5,
-      "azimDeg": 34.0,
-      "dist": 4.8,
-      "lxKm": -2.53,
-      "ly": 0.24,
-      "lzKm": 0.34,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 52.3,
-      "elevDeg": 54.0,
-      "azimDeg": 20.0,
-      "dist": 14.6,
-      "lxKm": -1.62,
-      "ly": 0.04,
-      "lzKm": 1.512,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 56.9,
-      "elevDeg": 26.0,
-      "azimDeg": 10.0,
-      "dist": 4.9,
-      "lxKm": 0.56,
-      "ly": 0.24,
-      "lzKm": 0.62,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 60.5,
-      "elevDeg": 25.5,
-      "azimDeg": 24.0,
-      "dist": 4.8,
-      "lxKm": 0.56,
-      "ly": 0.24,
-      "lzKm": 0.62,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 64.1,
-      "elevDeg": 78.0,
-      "azimDeg": 36.0,
-      "dist": 13.4,
-      "lxKm": 0.27,
-      "ly": 0.04,
-      "lzKm": -1.89,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 68.7,
-      "elevDeg": 26.0,
-      "azimDeg": 46.0,
-      "dist": 4.9,
-      "lxKm": 1.06,
-      "ly": 0.24,
-      "lzKm": -0.06,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 72.3,
-      "elevDeg": 25.5,
-      "azimDeg": 32.0,
-      "dist": 4.8,
-      "lxKm": 1.06,
-      "ly": 0.24,
-      "lzKm": -0.06,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 75.9,
-      "elevDeg": 54.0,
-      "azimDeg": 18.0,
-      "dist": 14.6,
-      "lxKm": -1.836,
-      "ly": 0.04,
-      "lzKm": 0.27,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 80.5,
-      "elevDeg": 26.0,
-      "azimDeg": 8.0,
-      "dist": 4.9,
-      "lxKm": 1.25,
-      "ly": 0.24,
-      "lzKm": -3.45,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 84.1,
-      "elevDeg": 25.5,
-      "azimDeg": 22.0,
-      "dist": 4.8,
-      "lxKm": 1.25,
-      "ly": 0.24,
-      "lzKm": -3.45,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 87.7,
-      "elevDeg": 78.0,
-      "azimDeg": 34.0,
-      "dist": 13.4,
-      "lxKm": 1.728,
-      "ly": 0.04,
-      "lzKm": 0.432,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 92.3,
-      "elevDeg": 26.0,
-      "azimDeg": 44.0,
-      "dist": 4.9,
-      "lxKm": 1.23,
-      "ly": 0.24,
-      "lzKm": -0.07,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 95.9,
-      "elevDeg": 25.5,
-      "azimDeg": 30.0,
-      "dist": 4.8,
-      "lxKm": 1.23,
-      "ly": 0.24,
-      "lzKm": -0.07,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 100.1,
-      "elevDeg": 52.0,
-      "azimDeg": 10.5,
       "dist": 13.8,
-      "lxKm": 0.0,
-      "ly": 0.08,
-      "lzKm": 0.432,
+      "lxKm": 0.864,
+      "ly": 0.07,
+      "lzKm": -0.972,
       "fov": 32.2,
       "hold": false
     },
     {
-      "t": 104.5,
-      "elevDeg": 70.0,
-      "azimDeg": 0.0,
-      "dist": 19.5,
-      "lxKm": 0.0,
-      "ly": 0.03,
-      "lzKm": 0.0,
-      "fov": 33.0,
+      "t": 12.6,
+      "elevDeg": 26.0,
+      "azimDeg": 24.0,
+      "dist": 4.9,
+      "lxKm": 2.15,
+      "ly": 0.24,
+      "lzKm": 1.92,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 16.2,
+      "elevDeg": 25.5,
+      "azimDeg": 38.0,
+      "dist": 4.8,
+      "lxKm": 2.15,
+      "ly": 0.24,
+      "lzKm": 1.92,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 19.8,
+      "elevDeg": 89.4,
+      "azimDeg": 9.5,
+      "dist": 17.6,
+      "lxKm": -0.983,
+      "ly": 0.0,
+      "lzKm": -0.756,
+      "fov": 32.8,
       "hold": false
     },
     {
-      "t": 109.1,
+      "t": 24.6,
+      "elevDeg": 89.4,
+      "azimDeg": 9.5,
+      "dist": 17.6,
+      "lxKm": 0.832,
+      "ly": 0.0,
+      "lzKm": -0.529,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 28.2,
+      "elevDeg": 48.0,
+      "azimDeg": 27.5,
+      "dist": 10.2,
+      "lxKm": 1.606,
+      "ly": 0.12,
+      "lzKm": -0.25,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 31.6,
+      "elevDeg": 26.0,
+      "azimDeg": 37.5,
+      "dist": 4.9,
+      "lxKm": 2.38,
+      "ly": 0.24,
+      "lzKm": 0.03,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 35.2,
+      "elevDeg": 25.5,
+      "azimDeg": 23.5,
+      "dist": 4.8,
+      "lxKm": 2.38,
+      "ly": 0.24,
+      "lzKm": 0.03,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 39.0,
+      "elevDeg": 24.0,
+      "azimDeg": 45.5,
+      "dist": 6.4,
+      "lxKm": 2.658,
+      "ly": 0.18,
+      "lzKm": -0.148,
+      "fov": 31.4,
+      "hold": false
+    },
+    {
+      "t": 43.2,
+      "elevDeg": 26.0,
+      "azimDeg": 61.5,
+      "dist": 4.9,
+      "lxKm": 1.77,
+      "ly": 0.24,
+      "lzKm": 0.16,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 46.8,
+      "elevDeg": 25.5,
+      "azimDeg": 75.5,
+      "dist": 4.8,
+      "lxKm": 1.77,
+      "ly": 0.24,
+      "lzKm": 0.16,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 50.2,
+      "elevDeg": 54.0,
+      "azimDeg": 63.5,
+      "dist": 14.8,
+      "lxKm": 0.972,
+      "ly": 0.06,
+      "lzKm": 1.188,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 54.8,
+      "elevDeg": 50.0,
+      "azimDeg": 35.5,
+      "dist": 14.2,
+      "lxKm": -1.188,
+      "ly": 0.06,
+      "lzKm": 0.864,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 59.0,
+      "elevDeg": 26.0,
+      "azimDeg": 25.5,
+      "dist": 4.9,
+      "lxKm": -2.53,
+      "ly": 0.24,
+      "lzKm": 0.34,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 62.6,
+      "elevDeg": 25.5,
+      "azimDeg": 11.5,
+      "dist": 4.8,
+      "lxKm": -2.53,
+      "ly": 0.24,
+      "lzKm": 0.34,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 66.4,
+      "elevDeg": 24.0,
+      "azimDeg": 33.5,
+      "dist": 6.4,
+      "lxKm": -1.568,
+      "ly": 0.18,
+      "lzKm": 0.82,
+      "fov": 31.4,
+      "hold": false
+    },
+    {
+      "t": 70.6,
+      "elevDeg": 26.0,
+      "azimDeg": 49.5,
+      "dist": 4.9,
+      "lxKm": 0.56,
+      "ly": 0.24,
+      "lzKm": 0.62,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 74.2,
+      "elevDeg": 25.5,
+      "azimDeg": 63.5,
+      "dist": 4.8,
+      "lxKm": 0.56,
+      "ly": 0.24,
+      "lzKm": 0.62,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 77.8,
+      "elevDeg": 89.4,
+      "azimDeg": 15.9,
+      "dist": 17.6,
+      "lxKm": -0.605,
+      "ly": 0.0,
+      "lzKm": -0.832,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 82.6,
+      "elevDeg": 89.4,
+      "azimDeg": 15.9,
+      "dist": 17.6,
+      "lxKm": 0.832,
+      "ly": 0.0,
+      "lzKm": 0.378,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 86.2,
+      "elevDeg": 48.0,
+      "azimDeg": 33.9,
+      "dist": 10.2,
+      "lxKm": 0.946,
+      "ly": 0.12,
+      "lzKm": 0.159,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 89.6,
+      "elevDeg": 26.0,
+      "azimDeg": 43.9,
+      "dist": 4.9,
+      "lxKm": 1.06,
+      "ly": 0.24,
+      "lzKm": -0.06,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 93.2,
+      "elevDeg": 25.5,
+      "azimDeg": 29.9,
+      "dist": 4.8,
+      "lxKm": 1.06,
+      "ly": 0.24,
+      "lzKm": -0.06,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 96.6,
+      "elevDeg": 54.0,
+      "azimDeg": 17.9,
+      "dist": 14.8,
+      "lxKm": 1.188,
+      "ly": 0.06,
+      "lzKm": 0.648,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 101.2,
+      "elevDeg": 50.0,
+      "azimDeg": -10.1,
+      "dist": 14.2,
+      "lxKm": -0.972,
+      "ly": 0.06,
+      "lzKm": -0.756,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 105.4,
+      "elevDeg": 26.0,
+      "azimDeg": -20.1,
+      "dist": 4.9,
+      "lxKm": 1.25,
+      "ly": 0.24,
+      "lzKm": -3.45,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 109.0,
+      "elevDeg": 25.5,
+      "azimDeg": -6.1,
+      "dist": 4.8,
+      "lxKm": 1.25,
+      "ly": 0.24,
+      "lzKm": -3.45,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 112.8,
+      "elevDeg": 24.0,
+      "azimDeg": 15.9,
+      "dist": 6.4,
+      "lxKm": 0.754,
+      "ly": 0.18,
+      "lzKm": -1.323,
+      "fov": 31.4,
+      "hold": false
+    },
+    {
+      "t": 117.0,
+      "elevDeg": 26.0,
+      "azimDeg": 31.9,
+      "dist": 4.9,
+      "lxKm": 1.23,
+      "ly": 0.24,
+      "lzKm": -0.07,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 120.6,
+      "elevDeg": 25.5,
+      "azimDeg": 17.9,
+      "dist": 4.8,
+      "lxKm": 1.23,
+      "ly": 0.24,
+      "lzKm": -0.07,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 124.4,
+      "elevDeg": 52.0,
+      "azimDeg": 7.2,
+      "dist": 14.6,
+      "lxKm": -0.54,
+      "ly": 0.06,
+      "lzKm": 0.54,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 128.8,
+      "elevDeg": 58.0,
+      "azimDeg": 0.0,
+      "dist": 16.4,
+      "lxKm": 0.0,
+      "ly": 0.05,
+      "lzKm": 0.0,
+      "fov": 32.6,
+      "hold": false
+    },
+    {
+      "t": 133.6,
       "elevDeg": 89.4,
       "azimDeg": 0.0,
       "dist": 28.8,

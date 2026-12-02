@@ -185,7 +185,7 @@ export function mountEditor(ctx) {
   };
 
   // --- Continuous C1 Monotone Hermite Flight-Path Sampler (100% identical to viewer.html!) ---
-  function evalHermite(pts, key, t, dampHold = 0.25) {
+  function evalHermite(pts, key, t, dampHold = 0.25, monotone = true) {
     const n = pts.length;
     if (t <= pts[0].t) return pts[0][key];
     if (t >= pts[n - 1].t) return pts[n - 1][key];
@@ -198,7 +198,7 @@ export function mountEditor(ctx) {
       const a = pts[idx - 1], b = pts[idx], c = pts[idx + 1];
       const d1 = (b[key] - a[key]) / Math.max(1e-6, b.t - a.t);
       const d2 = (c[key] - b[key]) / Math.max(1e-6, c.t - b.t);
-      if (d1 * d2 <= 0) return 0;
+      if (monotone && d1 * d2 <= 0) return 0;
       const m = 0.5 * (d1 + d2);
       return b.hold ? m * dampHold : m;
     };
@@ -212,15 +212,28 @@ export function mountEditor(ctx) {
     const fp = story.flightPath;
     if (fp && fp.length >= 2) {
       const pts = fp.map(w => ({ ...w, lxW: (w.lxKm || 0) * ctx.KM_TO_WORLD, lzW: (w.lzKm || 0) * ctx.KM_TO_WORLD, ly: w.ly || 0, fov: w.fov || 32.0, azimDeg: w.azimDeg || 0 }));
-      return {
-        elev: Math.min(89.5, evalHermite(pts, 'elevDeg', t, 0.2)),
-        azim: evalHermite(pts, 'azimDeg', t, 0.85),
-        dist: evalHermite(pts, 'dist', t, 0.2),
-        lx:   evalHermite(pts, 'lxW', t, 0.15),
-        ly:   evalHermite(pts, 'ly', t, 0.2),
-        lz:   evalHermite(pts, 'lzW', t, 0.15),
-        fov:  evalHermite(pts, 'fov', t, 0.3),
-      };
+      const raw = tt => ({
+        elev: Math.min(89.5, evalHermite(pts, 'elevDeg', tt, 0.15, true)),
+        azim: evalHermite(pts, 'azimDeg', tt, 0.90, false),
+        dist: evalHermite(pts, 'dist', tt, 0.15, true),
+        lx:   evalHermite(pts, 'lxW', tt, 0.12, false),
+        ly:   evalHermite(pts, 'ly', tt, 0.15, true),
+        lz:   evalHermite(pts, 'lzW', tt, 0.12, false),
+        fov:  evalHermite(pts, 'fov', tt, 0.25, true),
+      });
+      const tEnd = pts[pts.length - 1].t;
+      const edgeFade = smoothstep(0.0, 1.8, t) * smoothstep(tEnd, tEnd - 1.8, t);
+      const span = 0.75 * edgeFade;
+      if (span < 0.02) return raw(t);
+      const offs = [-1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0];
+      const wts  = [0.06,  0.12,  0.19, 0.26, 0.19, 0.12, 0.06];
+      const acc = { elev: 0, azim: 0, dist: 0, lx: 0, ly: 0, lz: 0, fov: 0 };
+      for (let k = 0; k < offs.length; k++) {
+        const s = raw(clamp(t + offs[k] * span, 0, tEnd)), w = wts[k];
+        acc.elev += s.elev * w; acc.azim += s.azim * w; acc.dist += s.dist * w;
+        acc.lx += s.lx * w; acc.ly += s.ly * w; acc.lz += s.lz * w; acc.fov += s.fov * w;
+      }
+      return acc;
     }
     const shots = story.camShots || [];
     const sh = shots.find(s => t >= s.t0 && t < s.t1) || shots[shots.length - 1];
