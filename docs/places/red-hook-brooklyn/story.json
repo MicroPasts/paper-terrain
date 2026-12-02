@@ -3,13 +3,13 @@
   "lat": 40.676,
   "lon": -74.019,
   "halfKm": 1.6,
-  "duration": 73.4,
+  "duration": 97.3,
   "maxElevScale": 0.68,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
-  "captionHardCutOut": true,
+  "captionHardCutOut": false,
   "todayLabel": false,
-  "liveOverlayStart": 64.23,
+  "liveOverlayStart": 86.9,
   "fadeOutSec": 1.8,
   "timelineYears": [
     1947,
@@ -25,24 +25,24 @@
       "fadeDur": 0.0
     },
     {
-      "t": 18.55,
+      "t": 16.1,
       "file": "layers/historical/usgs_1955.webp",
-      "fadeDur": 1.4
+      "fadeDur": 2.0
     },
     {
-      "t": 38.33,
+      "t": 39.7,
       "file": "layers/historical/usgs_1967.webp",
-      "fadeDur": 1.4
+      "fadeDur": 2.0
     },
     {
-      "t": 46.28,
+      "t": 63.3,
       "file": "layers/historical/usgs_1982.webp",
-      "fadeDur": 1.4
+      "fadeDur": 2.0
     },
     {
-      "t": 64.23,
+      "t": 86.9,
       "file": "layers/historical/usgs_modern_topo.webp",
-      "fadeDur": 1.8
+      "fadeDur": 2.2
     }
   ],
   "yearKeys": [
@@ -51,23 +51,23 @@
       1947
     ],
     [
-      18.55,
+      24.59,
       1955
     ],
     [
-      38.33,
+      50.81,
       1967
     ],
     [
-      46.28,
+      61.35,
       1982
     ],
     [
-      64.23,
+      85.14,
       2026
     ],
     [
-      73.4,
+      97.3,
       2026
     ]
   ],
@@ -77,10 +77,10 @@
       "caption": "Fort Defiance fires on British ships.",
       "xKm": 0.13,
       "zKm": -0.2,
-      "panelYawDeg": 16.0,
+      "panelYawDeg": 21.0,
       "isAreaWide": false,
-      "tStart": 7.8,
-      "tEnd": 11.6,
+      "tStart": 9.85,
+      "tEnd": 13.25,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -89,10 +89,10 @@
       "caption": "Atlantic Basin opens.",
       "xKm": 0.8,
       "zKm": -0.5,
-      "panelYawDeg": -12.3,
+      "panelYawDeg": 43.0,
       "isAreaWide": false,
-      "tStart": 15.85,
-      "tEnd": 19.4,
+      "tStart": 21.65,
+      "tEnd": 25.05,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -101,10 +101,10 @@
       "caption": "Erie Basin opens.",
       "xKm": 0.72,
       "zKm": 0.83,
-      "panelYawDeg": 18.3,
+      "panelYawDeg": 19.0,
       "isAreaWide": false,
-      "tStart": 23.2,
-      "tEnd": 26.6,
+      "tStart": 33.45,
+      "tEnd": 36.85,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -113,10 +113,10 @@
       "caption": "Red Hook Grain Terminal opens.",
       "xKm": 1.22,
       "zKm": 0.87,
-      "panelYawDeg": -10.0,
+      "panelYawDeg": 41.0,
       "isAreaWide": false,
-      "tStart": 31.2,
-      "tEnd": 35.0,
+      "tStart": 45.25,
+      "tEnd": 48.65,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -125,10 +125,10 @@
       "caption": "Red Hook Houses opens.",
       "xKm": 0.91,
       "zKm": 0.17,
-      "panelYawDeg": 13.7,
+      "panelYawDeg": 17.0,
       "isAreaWide": false,
-      "tStart": 42.85,
-      "tEnd": 46.4,
+      "tStart": 57.05,
+      "tEnd": 60.45,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -137,10 +137,10 @@
       "caption": "Valentino Pier opens.",
       "xKm": 0.07,
       "zKm": -0.24,
-      "panelYawDeg": -16.3,
+      "panelYawDeg": 39.0,
       "isAreaWide": false,
-      "tStart": 50.4,
-      "tEnd": 53.8,
+      "tStart": 68.85,
+      "tEnd": 72.25,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -149,10 +149,10 @@
       "caption": "Hurricane Sandy floods Red Hook.",
       "xKm": 0.38,
       "zKm": 0.09,
-      "panelYawDeg": 16.0,
+      "panelYawDeg": 15.0,
       "isAreaWide": false,
-      "tStart": 58.4,
-      "tEnd": 62.2,
+      "tStart": 80.65,
+      "tEnd": 84.05,
       "highlightWords": [],
       "accentKind": 0
     }
@@ -746,6 +746,283 @@
         "fov": 33.5
       },
       "preset": "outro"
+    }
+  ],
+  "flightPath": [
+    {
+      "t": 0.0,
+      "elevDeg": 89.4,
+      "azimDeg": 0.0,
+      "dist": 26.8,
+      "lxKm": 0.0,
+      "ly": 0.0,
+      "lzKm": 0.0,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 4.2,
+      "elevDeg": 48.0,
+      "azimDeg": 0.0,
+      "dist": 14.8,
+      "lxKm": 0.0,
+      "ly": 0.06,
+      "lzKm": -0.128,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 9.7,
+      "elevDeg": 26.0,
+      "azimDeg": 14.0,
+      "dist": 4.9,
+      "lxKm": 0.13,
+      "ly": 0.24,
+      "lzKm": -0.2,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 13.3,
+      "elevDeg": 25.5,
+      "azimDeg": 28.0,
+      "dist": 4.8,
+      "lxKm": 0.13,
+      "ly": 0.24,
+      "lzKm": -0.2,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 16.9,
+      "elevDeg": 78.0,
+      "azimDeg": 40.0,
+      "dist": 13.4,
+      "lxKm": -0.512,
+      "ly": 0.04,
+      "lzKm": -0.416,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 21.5,
+      "elevDeg": 26.0,
+      "azimDeg": 50.0,
+      "dist": 4.9,
+      "lxKm": 0.8,
+      "ly": 0.24,
+      "lzKm": -0.5,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 25.1,
+      "elevDeg": 25.5,
+      "azimDeg": 36.0,
+      "dist": 4.8,
+      "lxKm": 0.8,
+      "ly": 0.24,
+      "lzKm": -0.5,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 28.7,
+      "elevDeg": 54.0,
+      "azimDeg": 22.0,
+      "dist": 14.6,
+      "lxKm": 0.544,
+      "ly": 0.04,
+      "lzKm": -0.352,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 33.3,
+      "elevDeg": 26.0,
+      "azimDeg": 12.0,
+      "dist": 4.9,
+      "lxKm": 0.72,
+      "ly": 0.24,
+      "lzKm": 0.83,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 36.9,
+      "elevDeg": 25.5,
+      "azimDeg": 26.0,
+      "dist": 4.8,
+      "lxKm": 0.72,
+      "ly": 0.24,
+      "lzKm": 0.83,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 40.5,
+      "elevDeg": 78.0,
+      "azimDeg": 38.0,
+      "dist": 13.4,
+      "lxKm": 0.448,
+      "ly": 0.04,
+      "lzKm": 0.48,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 45.1,
+      "elevDeg": 26.0,
+      "azimDeg": 48.0,
+      "dist": 4.9,
+      "lxKm": 1.22,
+      "ly": 0.24,
+      "lzKm": 0.87,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 48.7,
+      "elevDeg": 25.5,
+      "azimDeg": 34.0,
+      "dist": 4.8,
+      "lxKm": 1.22,
+      "ly": 0.24,
+      "lzKm": 0.87,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 52.3,
+      "elevDeg": 54.0,
+      "azimDeg": 20.0,
+      "dist": 14.6,
+      "lxKm": -0.48,
+      "ly": 0.04,
+      "lzKm": 0.448,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 56.9,
+      "elevDeg": 26.0,
+      "azimDeg": 10.0,
+      "dist": 4.9,
+      "lxKm": 0.91,
+      "ly": 0.24,
+      "lzKm": 0.17,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 60.5,
+      "elevDeg": 25.5,
+      "azimDeg": 24.0,
+      "dist": 4.8,
+      "lxKm": 0.91,
+      "ly": 0.24,
+      "lzKm": 0.17,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 64.1,
+      "elevDeg": 78.0,
+      "azimDeg": 36.0,
+      "dist": 13.4,
+      "lxKm": 0.08,
+      "ly": 0.04,
+      "lzKm": -0.56,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 68.7,
+      "elevDeg": 26.0,
+      "azimDeg": 46.0,
+      "dist": 4.9,
+      "lxKm": 0.07,
+      "ly": 0.24,
+      "lzKm": -0.24,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 72.3,
+      "elevDeg": 25.5,
+      "azimDeg": 32.0,
+      "dist": 4.8,
+      "lxKm": 0.07,
+      "ly": 0.24,
+      "lzKm": -0.24,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 75.9,
+      "elevDeg": 54.0,
+      "azimDeg": 18.0,
+      "dist": 14.6,
+      "lxKm": -0.544,
+      "ly": 0.04,
+      "lzKm": 0.08,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 80.5,
+      "elevDeg": 26.0,
+      "azimDeg": 8.0,
+      "dist": 4.9,
+      "lxKm": 0.38,
+      "ly": 0.24,
+      "lzKm": 0.09,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 84.1,
+      "elevDeg": 25.5,
+      "azimDeg": 22.0,
+      "dist": 4.8,
+      "lxKm": 0.38,
+      "ly": 0.24,
+      "lzKm": 0.09,
+      "fov": 31.0,
+      "hold": true
+    },
+    {
+      "t": 88.3,
+      "elevDeg": 52.0,
+      "azimDeg": 7.7,
+      "dist": 13.8,
+      "lxKm": 0.0,
+      "ly": 0.08,
+      "lzKm": 0.128,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 92.7,
+      "elevDeg": 70.0,
+      "azimDeg": 0.0,
+      "dist": 19.5,
+      "lxKm": 0.0,
+      "ly": 0.03,
+      "lzKm": 0.0,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 97.3,
+      "elevDeg": 89.4,
+      "azimDeg": 0.0,
+      "dist": 28.8,
+      "lxKm": 0.0,
+      "ly": 0.0,
+      "lzKm": 0.0,
+      "fov": 33.5,
+      "hold": true
     }
   ]
 }

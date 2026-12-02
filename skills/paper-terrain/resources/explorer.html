@@ -634,6 +634,7 @@ async function init() {
     try {
       const { mountEditor } = await import('./editor.js');
       mountEditor({
+        THREE, scene, elevAtKm,
         getStory: () => story, setStory: s => { story = s; },
         places, cam, tgt, camera, KM_TO_WORLD, mapTexByFile, xfadeUniforms, holoGroup, renderHoloPanel,
         clearPlacePin, renderHorizonTimeline,
