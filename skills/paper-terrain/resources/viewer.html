@@ -541,7 +541,10 @@ async function init() {
     renderFrame,
     getTotalFrames: () => Math.round((story.duration || TOTAL_SEC) * FPS),
     getSfxCues: () => ({
-      duration: TOTAL_SEC, riverStart: -1, pondStart: -1, majorRoadStart: -1, minorRoadStart: -1, titleT: -1,
+      duration: TOTAL_SEC,
+      lat: story.lat ?? meta.lat ?? 42.4604,
+      lon: story.lon ?? meta.lon ?? -71.3489,
+      riverStart: -1, pondStart: -1, majorRoadStart: -1, minorRoadStart: -1, titleT: -1,
       waterCues: [], placeCues: [],
       eventCues: historicalEvents.map(ev => ({ year: ev.year, caption: ev.caption, tStart: ev.tStart, isAreaWide: false })),
     }),

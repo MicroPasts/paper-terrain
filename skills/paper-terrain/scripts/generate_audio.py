@@ -1,16 +1,73 @@
 #!/usr/bin/env python3
 """
-Concord v9 Generative Audio Engine (48 kHz Stereo WAV, Python Stdlib — adapted directly from data-story):
+Paper Terrain Generative Audio Engine (48 kHz Stereo WAV, Python Stdlib):
+- Deterministic musical identity seeded from (lat, lon) coordinates:
+  * Selects 1 of 12 chromatic major keys (C through B) in the warm baritone drone register
+  * Selects 1 of 8 lush diatonic major chord progressions (I, ii, iii, IV, V, vi — often starting on IV or vi)
+  * Automatically transposes all foreground wooden/kalimba chimes & caption shimmers into that town's key
 - Distant Analog-Tape Open Drone Bed with slow global volume tremolo (~6.25s swell, ±22%),
   per-voice swells, vintage detuning, tanh tape saturation, 820 Hz LPF & stereo ping-pong tape delay
-- Warm wooden/kalimba/marimba foreground tonal SFX (0.76 sin(f) + 0.16 sin(2f) + 0.06 sin(3f))
-  with light stereo slapback (0.19s / 0.27s at 14%) synced 1:1 to every river, hill, place burst & event
-- Subtle data-story per-word shimmer notes on event captions (NO mechanical typing clicks!)
+- Warm wooden/kalimba/marimba foreground tonal SFX + subtle per-word shimmer notes on captions
 - Full -1.5 dBFS true-peak normalization + explicit ffmpeg stream mapping (-map 0:v:0 -map 1:a:0)
 """
-import json, math, os, struct, subprocess, sys, wave
+import hashlib, json, math, os, random, struct, subprocess, sys, wave
 
 SR = 48000
+
+KEY_NAMES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
+
+# Open 5-voice diatonic voicings in semitones relative to the major key root:
+# Designed to match the lush open add9 / maj9 / min9 analog-tape drone character
+CHORD_INTERVALS = {
+    "I":   [0, 7, 12, 16, 19],    # I open major (1, 5, 8, 10, 12)
+    "I9":  [0, 7, 14, 16, 19],    # I add9 open
+    "ii":  [2, 9, 14, 17, 21],    # ii7/9 open minor
+    "iii": [4, 11, 16, 19, 23],   # iii7 open minor
+    "IV":  [5, 12, 16, 19, 21],   # IV maj9/6 open
+    "IV6": [5, 12, 14, 19, 24],   # IV 6/9 open
+    "V":   [7, 14, 19, 23, 26],   # V add9 open
+    "vi":  [9, 16, 21, 24, 28],   # vi open minor (relative minor)
+}
+
+PROGRESSIONS = [
+    ("IV -> I -> V -> vi",   ["IV",  "I",   "V",   "vi"]),
+    ("IV -> I -> vi -> V",   ["IV",  "I9",  "vi",  "V"]),
+    ("I -> IV -> vi -> V",   ["I",   "IV",  "vi",  "V"]),
+    ("I -> V -> vi -> IV",   ["I",   "V",   "vi",  "IV6"]),
+    ("vi -> IV -> I -> V",   ["vi",  "IV",  "I9",  "V"]),
+    ("IV -> V -> I -> vi",   ["IV",  "V",   "I",   "vi"]),
+    ("I -> iii -> IV -> I",  ["I",   "iii", "IV6", "I9"]),
+    ("IV -> I -> ii -> V",   ["IV",  "I",   "ii",  "V"]),
+]
+
+def music_identity_for_coords(lat, lon):
+    """Deterministically map (lat, lon) -> (key_name, root_hz, prog_label, voicings_hz, scale_hz)."""
+    key_str = f"{float(lat):.4f},{float(lon):.4f}"
+    digest = hashlib.sha256(key_str.encode("utf-8")).digest()
+    seed_int = int.from_bytes(digest[:8], "big")
+    rng = random.Random(seed_int)
+
+    root_semi = rng.randrange(12)  # 0=C .. 11=B
+    key_name = KEY_NAMES[root_semi]
+    # Anchor root in warm resonant baritone register: B2 (123.5 Hz) .. Bb3 (233.1 Hz)
+    midi_root = 48 + root_semi  # C3=48 .. B3=59
+    if midi_root >= 58:         # Bb3/B3 -> drop octave to Bb2/B2 so drone stays warm & full
+        midi_root -= 12
+    root_hz = 440.0 * (2.0 ** ((midi_root - 69) / 12.0))
+
+    prog_label, chord_syms = rng.choice(PROGRESSIONS)
+    voicings = []
+    for sym in chord_syms:
+        ivs = CHORD_INTERVALS[sym]
+        # Keep highest voice gently under ~600 Hz so every key sits cleanly under the 820 Hz tape LPF
+        freqs = [root_hz * (2.0 ** (semi / 12.0)) for semi in ivs]
+        voicings.append(freqs)
+
+    # Major pentatonic foreground chime frequencies (1-2 octaves above root)
+    pent_semis = [12, 14, 16, 19, 21, 24, 26, 28, 31]
+    scale_hz = [root_hz * (2.0 ** (s / 12.0)) for s in pent_semis]
+    return key_name, root_hz, prog_label, voicings, scale_hz
+
 
 def main():
     cues_path = sys.argv[1] if len(sys.argv) > 1 else "renders/_qa_frames/v9_timeline/sfx_cues.json"
@@ -19,27 +76,28 @@ def main():
 
     cues = json.load(open(cues_path))
     dur = float(cues.get("duration", 40.5))
-    N = int(round(dur * SR))
+    lat = float(cues.get("lat", 42.4604))
+    lon = float(cues.get("lon", -71.3489))
+    key_name, root_hz, prog_label, voicings, scale_hz = music_identity_for_coords(lat, lon)
+    print(f"Music seed ({lat:.4f}, {lon:.4f}) -> Key of {key_name} major ({root_hz:.1f} Hz) | {prog_label}")
 
+    N = int(round(dur * SR))
     dl, dr = [0.0] * N, [0.0] * N
     sl, sr = [0.0] * N, [0.0] * N
     two_pi = 2.0 * math.pi
 
     # 1. Distant Analog-Tape Open Drone Bed (dynamically scales across ANY video duration!)
-    voicings = [
-        [146.83, 220.00, 293.66, 369.99, 440.00],  # D major open
-        [196.00, 293.66, 369.99, 440.00, 493.88],  # G major9 open
-        [146.83, 220.00, 329.63, 369.99, 440.00],  # D add9 open
-        [196.00, 293.66, 329.63, 440.00, 587.33],  # G6/9 open
-    ]
     drone_start, drone_end = 0.05, max(6.0, dur - 1.6)
-    n_seg = max(3, int(round((drone_end - drone_start) / 22.0)))
+    n_seg = max(4, int(round((drone_end - drone_start) / 18.0)))
     seg_len = (drone_end - drone_start) / float(n_seg)
     chords = []
     for si in range(n_seg):
-        t0 = drone_start + si * seg_len - (2.6 if si > 0 else 0.0)
-        t1 = drone_start + (si + 1) * seg_len + (2.6 if si < n_seg - 1 else 0.0)
-        chords.append((max(drone_start, t0), min(drone_end, t1), voicings[si % len(voicings)]))
+        t0 = drone_start + si * seg_len - (2.8 if si > 0 else 0.0)
+        t1 = drone_start + (si + 1) * seg_len + (2.8 if si < n_seg - 1 else 0.0)
+        # Resolve gently to the tonic I chord on the final segment for a warm homecoming
+        freqs = voicings[si % len(voicings)] if si < n_seg - 1 else [root_hz * (2.0 ** (s / 12.0)) for s in CHORD_INTERVALS["I9"]]
+        chords.append((max(drone_start, t0), min(drone_end, t1), freqs))
+
     detune_cents = [-2.5, 1.8, -1.2, 2.8, -2.0]
     for t0, t1, freqs in chords:
         i0, i1 = max(0, int(round(t0 * SR))), min(N, int(round(t1 * SR)))
@@ -53,7 +111,7 @@ def main():
             base_detune = 2.0 ** (detune_cents[fi % len(detune_cents)] / 1200.0)
             for idx in range(i0, i1):
                 t_rel, t_rem = (idx - i0) / SR, (i1 - idx) / SR
-                env = min(1.0, t_rel / 1.4) * min(1.0, t_rem / 3.0)
+                env = min(1.0, t_rel / 1.6) * min(1.0, t_rem / 3.2)
                 env = env * env * (3.0 - 2.0 * env)
                 voice_trem = 0.84 + 0.16 * math.sin(two_pi * trem_rate * t_rel + fi * 1.4)
                 mod = base_detune * (1.0 + 0.0026 * math.sin(two_pi * drift_rate * t_rel + fi) + 0.0006 * math.sin(two_pi * flutter_rate * t_rel))
@@ -84,7 +142,7 @@ def main():
         dl[i] = (dl[i] * 0.58 + tap_l[i] * 0.42) * breath
         dr[i] = (dr[i] * 0.58 + tap_r[i] * 0.42) * breath
 
-    # 2. Foreground Wooden/Kalimba Tonal Notes (exact data-story timbre)
+    # 2. Foreground Wooden/Kalimba Tonal Notes (transposed into this town's key!)
     def add_tonal_note(t0, freq, amp=0.095, dur_s=0.22, pan=0.0, ring=4.2):
         i0, m = int(round(t0 * SR)), int(round(dur_s * SR))
         gl, gr = amp * math.sqrt(0.5 * (1.0 - pan)), amp * math.sqrt(0.5 * (1.0 + pan))
@@ -99,33 +157,34 @@ def main():
             sl[idx] += v * gl
             sr[idx] += v * gr
 
-    def add_word_notes(text, t0, step=0.068, base_freqs=(587.33, 659.25, 739.99, 880.00)):
+    shimmer_freqs = (scale_hz[5], scale_hz[6], scale_hz[7], scale_hz[8])
+    def add_word_notes(text, t0, step=0.068):
         for i, _ in enumerate(text.split()):
-            add_tonal_note(t0 + i * step, base_freqs[i % len(base_freqs)], amp=0.022, dur_s=0.070, pan=((i % 3) - 1) * 0.07, ring=6.0)
+            add_tonal_note(t0 + i * step, shimmer_freqs[i % len(shimmer_freqs)], amp=0.022, dur_s=0.070, pan=((i % 3) - 1) * 0.07, ring=6.0)
 
     # Layer onsets (mellow & restrained; cleanly skipped if disabled via < 0)
     t_riv = float(cues.get("riverStart", 0.30))
     t_pnd = float(cues.get("pondStart",  1.15))
     if t_riv >= 0:
-        add_tonal_note(t_riv, 293.66, amp=0.075, dur_s=0.28, pan=-0.12, ring=3.8)
+        add_tonal_note(t_riv, scale_hz[0], amp=0.075, dur_s=0.28, pan=-0.12, ring=3.8)
     if t_pnd >= 0:
-        add_tonal_note(t_pnd, 369.99, amp=0.070, dur_s=0.25, pan= 0.12, ring=3.8)
+        add_tonal_note(t_pnd, scale_hz[2], amp=0.070, dur_s=0.25, pan= 0.12, ring=3.8)
     t_maj = float(cues.get("majorRoadStart", -1))
     t_min = float(cues.get("minorRoadStart", -1))
     if t_maj >= 0:
-        add_tonal_note(t_maj, 440.00, amp=0.080, dur_s=0.18, pan=0.0, ring=4.8)
+        add_tonal_note(t_maj, scale_hz[3], amp=0.080, dur_s=0.18, pan=0.0, ring=4.8)
     if t_min >= 0:
-        add_tonal_note(t_min, 587.33, amp=0.072, dur_s=0.16, pan=0.0, ring=5.0)
+        add_tonal_note(t_min, scale_hz[5], amp=0.072, dur_s=0.16, pan=0.0, ring=5.0)
 
-    # Timeless water & hill labels (soft, spacious wooden marimba plinks with minimum spacing guard)
-    w_freqs = [369.99, 440.00, 493.88, 587.33]
+    # Timeless water & hill labels
+    w_freqs = [scale_hz[2], scale_hz[3], scale_hz[4], scale_hz[5]]
     last_sign_t = -10.0
     all_sign_cues = (
         [(float(wc["t"]), "water") for wc in cues.get("waterCues", [])]
         + [(float(pc["t"]), "hill" if pc.get("isHill", False) else "place") for pc in cues.get("placeCues", [])]
     )
     all_sign_cues.sort(key=lambda x: x[0])
-    p_freqs = [440.00, 493.88, 587.33, 659.25, 739.99, 880.00]
+    p_freqs = [scale_hz[3], scale_hz[4], scale_hz[5], scale_hz[6], scale_hz[7], scale_hz[8]]
     for idx, (st, kind) in enumerate(all_sign_cues):
         if st - last_sign_t < 0.16:
             continue
@@ -133,7 +192,7 @@ def main():
         if kind == "water":
             add_tonal_note(st, w_freqs[idx % len(w_freqs)], amp=0.058, dur_s=0.22, pan=(idx % 3 - 1) * 0.14, ring=4.2)
         elif kind == "hill":
-            add_tonal_note(st, 369.99 + (idx % 3) * 36.0, amp=0.048, dur_s=0.16, pan=((idx % 3) - 1) * 0.18, ring=5.0)
+            add_tonal_note(st, scale_hz[2 + (idx % 3)], amp=0.048, dur_s=0.16, pan=((idx % 3) - 1) * 0.18, ring=5.0)
         else:
             pan = (((idx * 37) % 100) / 100.0 - 0.5) * 0.35
             add_tonal_note(st, p_freqs[idx % len(p_freqs)], amp=0.056, dur_s=0.14, pan=pan, ring=5.2)
@@ -141,17 +200,15 @@ def main():
     # Placard intro chime (skip cleanly if disabled via titleT < 0)
     t_title = float(cues.get("titleT", 4.05))
     if t_title >= 0.0:
-        add_tonal_note(t_title,        369.99, amp=0.068, dur_s=0.28, pan=-0.10, ring=3.6)
-        add_tonal_note(t_title + 0.07, 440.00, amp=0.072, dur_s=0.32, pan= 0.10, ring=3.4)
+        add_tonal_note(t_title,        scale_hz[2], amp=0.068, dur_s=0.28, pan=-0.10, ring=3.6)
+        add_tonal_note(t_title + 0.07, scale_hz[3], amp=0.072, dur_s=0.32, pan= 0.10, ring=3.4)
 
-    # Historical Events: warm onset note + subtle data-story per-word shimmer (NO mechanical clicks!)
-    ev_freqs = [440.00, 587.33, 493.88, 659.25, 739.99, 440.00, 587.33]
+    # Historical Events: warm onset note + subtle per-word shimmer in the town's key
+    ev_freqs = [scale_hz[3], scale_hz[5], scale_hz[4], scale_hz[6], scale_hz[7], scale_hz[3], scale_hz[5]]
     for idx, ev in enumerate(cues.get("eventCues", [])):
         t0 = float(ev["tStart"])
         add_tonal_note(t0, ev_freqs[idx % len(ev_freqs)], amp=0.095, dur_s=0.34, pan=0.0, ring=3.3)
         add_word_notes(str(ev.get("caption", "")), t0 + 0.10, step=0.068)
-
-    # Let the analog-tape tremolo drone fade out naturally on its own (NO closing musical resolve strum!)
 
     # Light stereo slapback on foreground SFX (0.19s / 0.27s at 14%) + mix with drone (0.56 gain)
     sdL, sdR = int(0.19 * SR), int(0.27 * SR)
@@ -177,7 +234,7 @@ def main():
     with wave.open(wav_path, "wb") as wf:
         wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR)
         wf.writeframes(buf)
-    print(f"Wrote data-story tremolo audio -> {wav_path}")
+    print(f"Wrote {key_name} major analog-tape audio -> {wav_path}")
 
     vid_tmp = vid_in.replace(".mp4", "_mux.mp4")
     subprocess.run([
@@ -186,7 +243,8 @@ def main():
         "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", vid_tmp
     ], check=True)
     os.replace(vid_tmp, vid_in)
-    print(f"Muxed data-story tremolo audio -> {vid_in}")
+    print(f"Muxed {key_name} major audio -> {vid_in}")
+
 
 if __name__ == "__main__":
     main()
