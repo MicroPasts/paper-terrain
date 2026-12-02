@@ -6,7 +6,7 @@
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const clamp01 = x => clamp(x, 0, 1);
 const lerp = (a, b, t) => a + (b - a) * t;
-const smoothstep = (e0, e1, x) => { const t = clamp01((x - e0) / Math.max(1e-9, e1 - e0)); return t * t * (3 - 2 * t); };
+const smoothstep = (e0, e1, x) => { const d = e1 - e0; const t = clamp01(Math.abs(d) < 1e-9 ? (x >= e0 ? 1 : 0) : (x - e0) / d); return t * t * (3 - 2 * t); };
 const easeInOut = t => { const u = clamp01(t); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3) / 2; };
 const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
 const easeInPow = t => Math.pow(clamp01(t), 2.1);
@@ -376,6 +376,7 @@ export function mountEditor(ctx) {
         tip.style.left = `${clamp(x, tw * 0.5 + 10, dock.clientWidth - tw * 0.5 - 10)}px`;
       };
       btn.onmouseleave = () => tip.classList.remove('show');
+      btn.onmousedown = e => e.stopPropagation();
       btn.onclick = e => { e.stopPropagation(); setPlaying(false); syncCameraToTime(Math.min(ev.tEnd - 0.6, ev.tStart + 0.85), true); };
       rail.appendChild(btn);
     }
