@@ -44,9 +44,14 @@ const EDITOR_CSS = `
 
   .studio-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
   .studio-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.12); margin: 0 3px; }
-  .save-dot-wrap { display: inline-flex; align-items: center; gap: 5px; font-family: 'GSM', monospace; font-size: 10.5px; color: #8A857E; padding: 0 4px; }
+  button:disabled { opacity: 0.28; cursor: default; pointer-events: none; }
+  .save-btn { border: 1px solid rgba(255,255,255,0.12); color: #8A857E; padding: 4px 9px; font-size: 11px; gap: 5px; }
+  .save-btn.dirty { background: #F5F2EC; border-color: #F5F2EC; color: #121212; }
+  .save-btn.dirty:hover { background: #FFF; color: #000; }
   .save-dot { width: 6px; height: 6px; border-radius: 50%; background: #63B37E; }
-  .save-dot-wrap.saving .save-dot { background: #E8965A; }
+  .save-btn.dirty .save-dot { display: none; }
+  .revert-btn { color: #D68470; border-color: transparent; padding: 4px 8px; font-size: 11px; display: none; }
+  .revert-btn.show { display: inline-flex; }
 
   /* Compact Floating Shot Inspector Popover above the selected dot */
   .shot-pop { position: absolute; bottom: calc(100% + 12px); width: 256px; padding: 12px 14px; display: none; flex-direction: column; gap: 10px; z-index: 45; box-shadow: 0 14px 36px rgba(0,0,0,0.52); }
@@ -182,8 +187,9 @@ export function mountEditor(ctx) {
       <span class="studio-sep"></span>
       <button id="addShotBtn" class="icon-btn" title="Add shot"><svg class="ico" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
       <button id="eventsPopBtn" class="bare" title="Check/edit events in video">Events</button>
-      <button id="undoBtn" class="icon-btn" title="Undo (Cmd+Z)"><svg class="ico" viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg></button>
-      <span id="saveBadge" class="save-dot-wrap" title="Auto-saved to story.json"><span class="save-dot"></span><span id="saveText">Saved</span></span>
+      <button id="undoBtn" class="icon-btn" title="Undo (Cmd+Z)" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg></button>
+      <button id="revertBtn" class="revert-btn" title="Discard unsaved edits and revert to disk">Revert</button>
+      <button id="saveBtn" class="save-btn" title="Save to story.json (Cmd+S)" disabled><span class="save-dot"></span><span id="saveText">Saved</span></button>
       <button id="renderBtn" class="render-btn" title="Render MP4 video">Render</button>
     </div>
   `;
@@ -232,6 +238,7 @@ export function mountEditor(ctx) {
     }
   }
   document.getElementById('rpGoBtn').onclick = async () => {
+    if (isDirty()) await saveStoryNow();
     const r = await fetch(`./api/render${ctx.pq}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aspect: renderAspect, res: renderRes }) });
     if (r.ok) {
       document.getElementById('rpDlLink').style.display = 'none';
@@ -240,7 +247,8 @@ export function mountEditor(ctx) {
       pollTimer = setInterval(pollRenderStatus, 750);
     }
   };
-  let playing = false, curT = 0, selectedIdx = 1, popoverOpen = false, saveTimer = null;
+  let playing = false, curT = 0, selectedIdx = 1, popoverOpen = false;
+  let savedSnapshot = JSON.stringify(ctx.getStory());
   const undoStack = [];
 
   const setPlaying = flag => {
@@ -252,21 +260,46 @@ export function mountEditor(ctx) {
   };
   setPlaying(false);
 
+  const isDirty = () => JSON.stringify(ctx.getStory()) !== savedSnapshot;
+  function syncDirtyUI() {
+    const dirty = isDirty();
+    const undoBtn = document.getElementById('undoBtn');
+    const revBtn = document.getElementById('revertBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const saveTxt = document.getElementById('saveText');
+    undoBtn.disabled = undoStack.length === 0;
+    undoBtn.title = undoStack.length ? `Undo (${undoStack.length}) · Cmd+Z` : 'Nothing to undo';
+    revBtn.classList.toggle('show', dirty);
+    saveBtn.classList.toggle('dirty', dirty);
+    saveBtn.disabled = !dirty;
+    saveTxt.textContent = dirty ? 'Save' : 'Saved';
+  }
   const pushUndo = () => { undoStack.push(JSON.stringify(ctx.getStory())); if (undoStack.length > 40) undoStack.shift(); };
-  function scheduleSave() {
-    const badge = document.getElementById('saveBadge'), txt = document.getElementById('saveText');
-    txt.textContent = 'Saving…'; badge.classList.add('saving');
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(async () => {
-      const r = await fetch(`./api/story${ctx.pq}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ctx.getStory()) });
-      if (r.ok) { txt.textContent = 'Saved'; badge.classList.remove('saving'); }
-    }, 180);
+  function scheduleSave() { syncDirtyUI(); }
+
+  async function saveStoryNow() {
+    const saveTxt = document.getElementById('saveText');
+    saveTxt.textContent = 'Saving…';
+    const payload = JSON.stringify(ctx.getStory());
+    const r = await fetch(`./api/story${ctx.pq}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload });
+    if (r.ok) { savedSnapshot = payload; syncDirtyUI(); }
+  }
+  function doRevert() {
+    if (!isDirty()) return;
+    ctx.setStory(JSON.parse(savedSnapshot));
+    undoStack.length = 0;
+    selectedIdx = Math.min(selectedIdx, ctx.getStory().camShots.length - 1);
+    renderRail(); renderEvPop(); syncCameraToTime(curT, true); syncDirtyUI();
   }
   function doUndo() {
     if (!undoStack.length) return;
     ctx.setStory(JSON.parse(undoStack.pop()));
-    renderRail(); renderEvPop(); syncCameraToTime(curT, true); scheduleSave();
+    selectedIdx = Math.min(selectedIdx, ctx.getStory().camShots.length - 1);
+    renderRail(); renderEvPop(); syncCameraToTime(curT, true); syncDirtyUI();
   }
+  document.getElementById('saveBtn').onclick = saveStoryNow;
+  document.getElementById('revertBtn').onclick = doRevert;
+  syncDirtyUI();
 
   const getTravel = sh => Math.hypot((sh.b.lxKm || 0) - (sh.a.lxKm || 0), (sh.b.lzKm || 0) - (sh.a.lzKm || 0));
   const getHeading = sh => {
@@ -516,6 +549,7 @@ export function mountEditor(ctx) {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (isDirty()) saveStoryNow(); }
     if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
     if (e.key === 'Escape') { popoverOpen = false; shotPop.classList.remove('open'); evPop.classList.remove('open'); renderPop.classList.remove('open'); }
   });

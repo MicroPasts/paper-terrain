@@ -2,7 +2,7 @@
 
 Sculpted 3D architectural museum-plaster terrain paired with unbroken historical-to-modern USGS topographic map crossfades — built with **zero `npm install`, zero `pip install`, and zero API keys**.
 
-| Westport, MA (`1918`) | Red Hook, Brooklyn (`1947`) |
+| Westport, MA (`1888`) | Red Hook, Brooklyn (`1947`) |
 | :---: | :---: |
 | ![Westport, MA](./docs/previews/westport.jpg) | ![Red Hook, Brooklyn](./docs/previews/red_hook.jpg) |
 | **Chelsea, NYC (`1947`)** | **Concord, MA (`1886`)** |
