@@ -301,31 +301,32 @@
         "ly": 0.06,
         "lzKm": 0.0,
         "fov": 32.5
-      }
+      },
+      "preset": "intro"
     },
     {
       "t0": 3.0,
       "t1": 7.0,
       "ease": false,
-      "oscElev": 0.6,
-      "preset": "river_glide",
+      "oscElev": 0.8,
+      "preset": "wide_sweep",
       "a": {
-        "elevDeg": 28.0,
-        "azimDeg": 4.0,
-        "dist": 7.2,
-        "lxKm": -0.19,
-        "ly": 0.15,
-        "lzKm": 0.19,
-        "fov": 31.5
+        "elevDeg": 50.0,
+        "azimDeg": 10.0,
+        "dist": 14.2,
+        "lxKm": -0.1,
+        "ly": 0.05,
+        "lzKm": 0.15,
+        "fov": 32.5
       },
       "b": {
-        "elevDeg": 28.0,
-        "azimDeg": 6.0,
-        "dist": 7.2,
-        "lxKm": 0.13,
-        "ly": 0.15,
+        "elevDeg": 50.0,
+        "azimDeg": 14.0,
+        "dist": 14.2,
+        "lxKm": 0.1,
+        "ly": 0.05,
         "lzKm": -0.15,
-        "fov": 31.5
+        "fov": 32.5
       }
     },
     {
@@ -333,23 +334,23 @@
       "t1": 10.8,
       "ease": false,
       "oscElev": 0.0,
-      "preset": "closeup_pan",
+      "preset": "caption_orbit",
       "a": {
-        "elevDeg": 24.0,
-        "azimDeg": 17,
-        "dist": 4.2,
-        "lxKm": 0.46,
+        "elevDeg": 26.0,
+        "azimDeg": 7.0,
+        "dist": 4.6,
+        "lxKm": 0.52,
         "ly": 0.24,
-        "lzKm": -0.51,
+        "lzKm": -0.54,
         "fov": 31.0
       },
       "b": {
-        "elevDeg": 24.0,
-        "azimDeg": 11,
-        "dist": 4.1,
-        "lxKm": 0.58,
+        "elevDeg": 26.0,
+        "azimDeg": 21.0,
+        "dist": 4.5,
+        "lxKm": 0.52,
         "ly": 0.24,
-        "lzKm": -0.57,
+        "lzKm": -0.54,
         "fov": 31.0
       }
     },
@@ -358,62 +359,12 @@
       "t1": 14.2,
       "ease": false,
       "oscElev": 0.0,
-      "preset": "low_skim",
-      "a": {
-        "elevDeg": 19.5,
-        "azimDeg": 8.0,
-        "dist": 5.8,
-        "lxKm": 0.52,
-        "ly": 0.14,
-        "lzKm": -0.54,
-        "fov": 31.2
-      },
-      "b": {
-        "elevDeg": 20.0,
-        "azimDeg": 10.0,
-        "dist": 5.8,
-        "lxKm": 0.65,
-        "ly": 0.14,
-        "lzKm": -0.67,
-        "fov": 31.2
-      }
-    },
-    {
-      "t0": 14.2,
-      "t1": 18.0,
-      "ease": false,
-      "oscElev": 0.0,
-      "preset": "closeup_pan",
-      "a": {
-        "elevDeg": 24.0,
-        "azimDeg": -11,
-        "dist": 4.2,
-        "lxKm": 0.01,
-        "ly": 0.24,
-        "lzKm": -0.38,
-        "fov": 31.0
-      },
-      "b": {
-        "elevDeg": 24.0,
-        "azimDeg": -17,
-        "dist": 4.1,
-        "lxKm": 0.13,
-        "ly": 0.24,
-        "lzKm": -0.44,
-        "fov": 31.0
-      }
-    },
-    {
-      "t0": 18.0,
-      "t1": 22.2,
-      "ease": false,
-      "oscElev": 0.0,
       "preset": "aerial_pan",
       "a": {
         "elevDeg": 89.4,
         "azimDeg": 0.0,
-        "dist": 11.4,
-        "lxKm": -0.16,
+        "dist": 11.8,
+        "lxKm": 0.13,
         "ly": 0.0,
         "lzKm": 0.13,
         "fov": 32.0
@@ -421,11 +372,61 @@
       "b": {
         "elevDeg": 89.4,
         "azimDeg": 0.0,
-        "dist": 11.4,
-        "lxKm": 0.16,
+        "dist": 11.8,
+        "lxKm": -0.13,
         "ly": 0.0,
         "lzKm": -0.13,
         "fov": 32.0
+      }
+    },
+    {
+      "t0": 14.2,
+      "t1": 18.0,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "caption_orbit",
+      "a": {
+        "elevDeg": 26.0,
+        "azimDeg": -21.0,
+        "dist": 4.6,
+        "lxKm": 0.07,
+        "ly": 0.24,
+        "lzKm": -0.41,
+        "fov": 31.0
+      },
+      "b": {
+        "elevDeg": 26.0,
+        "azimDeg": -7.0,
+        "dist": 4.5,
+        "lxKm": 0.07,
+        "ly": 0.24,
+        "lzKm": -0.41,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 18.0,
+      "t1": 22.2,
+      "ease": false,
+      "oscElev": 0.8,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 50.0,
+        "azimDeg": -14.0,
+        "dist": 14.2,
+        "lxKm": 0.09,
+        "ly": 0.05,
+        "lzKm": -0.16,
+        "fov": 32.5
+      },
+      "b": {
+        "elevDeg": 50.0,
+        "azimDeg": -10.0,
+        "dist": 14.2,
+        "lxKm": -0.09,
+        "ly": 0.05,
+        "lzKm": 0.16,
+        "fov": 32.5
       }
     },
     {
@@ -433,23 +434,23 @@
       "t1": 26.0,
       "ease": false,
       "oscElev": 0.0,
-      "preset": "closeup_pan",
+      "preset": "caption_orbit",
       "a": {
-        "elevDeg": 24.0,
-        "azimDeg": 15,
-        "dist": 4.2,
-        "lxKm": 0.72,
+        "elevDeg": 26.0,
+        "azimDeg": 5.0,
+        "dist": 4.6,
+        "lxKm": 0.78,
         "ly": 0.24,
-        "lzKm": -0.4,
+        "lzKm": -0.43,
         "fov": 31.0
       },
       "b": {
-        "elevDeg": 24.0,
-        "azimDeg": 9,
-        "dist": 4.1,
-        "lxKm": 0.84,
+        "elevDeg": 26.0,
+        "azimDeg": 19.0,
+        "dist": 4.5,
+        "lxKm": 0.78,
         "ly": 0.24,
-        "lzKm": -0.46,
+        "lzKm": -0.43,
         "fov": 31.0
       }
     },
@@ -457,25 +458,25 @@
       "t0": 26.0,
       "t1": 29.4,
       "ease": false,
-      "oscElev": 0.0,
-      "preset": "low_skim",
+      "oscElev": 0.5,
+      "preset": "river_glide",
       "a": {
-        "elevDeg": 19.5,
-        "azimDeg": 8.0,
-        "dist": 5.8,
-        "lxKm": 0.78,
-        "ly": 0.14,
-        "lzKm": -0.43,
-        "fov": 31.2
+        "elevDeg": 28.0,
+        "azimDeg": -5.0,
+        "dist": 7.5,
+        "lxKm": -0.1,
+        "ly": 0.15,
+        "lzKm": 0.15,
+        "fov": 31.5
       },
       "b": {
-        "elevDeg": 20.0,
-        "azimDeg": 10.0,
-        "dist": 5.8,
-        "lxKm": 0.91,
-        "ly": 0.14,
-        "lzKm": -0.56,
-        "fov": 31.2
+        "elevDeg": 28.0,
+        "azimDeg": -3.0,
+        "dist": 7.5,
+        "lxKm": 0.1,
+        "ly": 0.15,
+        "lzKm": -0.15,
+        "fov": 31.5
       }
     },
     {
@@ -483,23 +484,23 @@
       "t1": 33.2,
       "ease": false,
       "oscElev": 0.0,
-      "preset": "closeup_pan",
+      "preset": "caption_orbit",
       "a": {
-        "elevDeg": 24.0,
-        "azimDeg": -9,
-        "dist": 4.2,
-        "lxKm": 0.2,
+        "elevDeg": 26.0,
+        "azimDeg": -19.0,
+        "dist": 4.6,
+        "lxKm": 0.26,
         "ly": 0.24,
-        "lzKm": -0.55,
+        "lzKm": -0.58,
         "fov": 31.0
       },
       "b": {
-        "elevDeg": 24.0,
-        "azimDeg": -15,
-        "dist": 4.1,
-        "lxKm": 0.32,
+        "elevDeg": 26.0,
+        "azimDeg": -5.0,
+        "dist": 4.5,
+        "lxKm": 0.26,
         "ly": 0.24,
-        "lzKm": -0.61,
+        "lzKm": -0.58,
         "fov": 31.0
       }
     },
@@ -510,20 +511,20 @@
       "oscElev": 0.0,
       "preset": "orbit",
       "a": {
-        "elevDeg": 31.0,
-        "azimDeg": -16.0,
-        "dist": 7.6,
+        "elevDeg": 34.0,
+        "azimDeg": -18.0,
+        "dist": 8.4,
         "lxKm": 0.0,
-        "ly": 0.16,
+        "ly": 0.14,
         "lzKm": 0.0,
         "fov": 31.5
       },
       "b": {
-        "elevDeg": 31.0,
-        "azimDeg": 12.0,
-        "dist": 7.6,
+        "elevDeg": 34.0,
+        "azimDeg": 4.0,
+        "dist": 8.4,
         "lxKm": 0.0,
-        "ly": 0.16,
+        "ly": 0.14,
         "lzKm": 0.0,
         "fov": 31.5
       }
@@ -532,25 +533,25 @@
       "t0": 37.4,
       "t1": 41.4,
       "ease": false,
-      "oscElev": 0.6,
-      "preset": "river_glide",
+      "oscElev": 0.0,
+      "preset": "aerial_pan",
       "a": {
-        "elevDeg": 28.0,
-        "azimDeg": 4.0,
-        "dist": 7.2,
-        "lxKm": -0.19,
-        "ly": 0.15,
-        "lzKm": 0.19,
-        "fov": 31.5
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 11.8,
+        "lxKm": 0.13,
+        "ly": 0.0,
+        "lzKm": 0.13,
+        "fov": 32.0
       },
       "b": {
-        "elevDeg": 28.0,
-        "azimDeg": 6.0,
-        "dist": 7.2,
-        "lxKm": 0.13,
-        "ly": 0.15,
-        "lzKm": -0.15,
-        "fov": 31.5
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 11.8,
+        "lxKm": -0.13,
+        "ly": 0.0,
+        "lzKm": -0.13,
+        "fov": 32.0
       }
     },
     {
@@ -558,23 +559,23 @@
       "t1": 45.2,
       "ease": false,
       "oscElev": 0.0,
-      "preset": "closeup_pan",
+      "preset": "caption_orbit",
       "a": {
-        "elevDeg": 24.0,
-        "azimDeg": 17,
-        "dist": 4.2,
-        "lxKm": 0.15,
+        "elevDeg": 26.0,
+        "azimDeg": 21.0,
+        "dist": 4.6,
+        "lxKm": 0.21,
         "ly": 0.24,
-        "lzKm": 0.04,
+        "lzKm": 0.01,
         "fov": 31.0
       },
       "b": {
-        "elevDeg": 24.0,
-        "azimDeg": 11,
-        "dist": 4.1,
-        "lxKm": 0.27,
+        "elevDeg": 26.0,
+        "azimDeg": 7.0,
+        "dist": 4.5,
+        "lxKm": 0.21,
         "ly": 0.24,
-        "lzKm": -0.02,
+        "lzKm": 0.01,
         "fov": 31.0
       }
     },
@@ -583,24 +584,24 @@
       "t1": 49.4,
       "ease": false,
       "oscElev": 0.0,
-      "preset": "aerial_pan",
+      "preset": "low_skim",
       "a": {
-        "elevDeg": 89.4,
-        "azimDeg": 0.0,
-        "dist": 11.4,
-        "lxKm": -0.16,
-        "ly": 0.0,
-        "lzKm": 0.13,
-        "fov": 32.0
+        "elevDeg": 20.5,
+        "azimDeg": -6.0,
+        "dist": 5.9,
+        "lxKm": 0.09,
+        "ly": 0.14,
+        "lzKm": -0.16,
+        "fov": 31.2
       },
       "b": {
-        "elevDeg": 89.4,
-        "azimDeg": 0.0,
-        "dist": 11.4,
-        "lxKm": 0.16,
-        "ly": 0.0,
-        "lzKm": -0.13,
-        "fov": 32.0
+        "elevDeg": 20.5,
+        "azimDeg": -4.5,
+        "dist": 5.9,
+        "lxKm": -0.09,
+        "ly": 0.14,
+        "lzKm": 0.16,
+        "fov": 31.2
       }
     },
     {
@@ -608,23 +609,23 @@
       "t1": 53.2,
       "ease": false,
       "oscElev": 0.0,
-      "preset": "closeup_pan",
+      "preset": "caption_orbit",
       "a": {
-        "elevDeg": 24.0,
-        "azimDeg": -11,
-        "dist": 4.2,
-        "lxKm": 0.46,
+        "elevDeg": 26.0,
+        "azimDeg": -7.0,
+        "dist": 4.6,
+        "lxKm": 0.52,
         "ly": 0.24,
-        "lzKm": -0.51,
+        "lzKm": -0.54,
         "fov": 31.0
       },
       "b": {
-        "elevDeg": 24.0,
-        "azimDeg": -17,
-        "dist": 4.1,
-        "lxKm": 0.58,
+        "elevDeg": 26.0,
+        "azimDeg": -21.0,
+        "dist": 4.5,
+        "lxKm": 0.52,
         "ly": 0.24,
-        "lzKm": -0.57,
+        "lzKm": -0.54,
         "fov": 31.0
       }
     },
@@ -632,25 +633,25 @@
       "t0": 53.2,
       "t1": 56.6,
       "ease": false,
-      "oscElev": 0.0,
-      "preset": "low_skim",
+      "oscElev": 0.8,
+      "preset": "wide_sweep",
       "a": {
-        "elevDeg": 19.5,
-        "azimDeg": 8.0,
-        "dist": 5.8,
-        "lxKm": 0.52,
-        "ly": 0.14,
-        "lzKm": -0.54,
-        "fov": 31.2
+        "elevDeg": 50.0,
+        "azimDeg": 18.0,
+        "dist": 14.2,
+        "lxKm": -0.1,
+        "ly": 0.05,
+        "lzKm": 0.15,
+        "fov": 32.5
       },
       "b": {
-        "elevDeg": 20.0,
-        "azimDeg": 10.0,
-        "dist": 5.8,
-        "lxKm": 0.65,
-        "ly": 0.14,
-        "lzKm": -0.67,
-        "fov": 31.2
+        "elevDeg": 50.0,
+        "azimDeg": 22.0,
+        "dist": 14.2,
+        "lxKm": 0.1,
+        "ly": 0.05,
+        "lzKm": -0.15,
+        "fov": 32.5
       }
     },
     {
@@ -658,23 +659,23 @@
       "t1": 60.4,
       "ease": false,
       "oscElev": 0.0,
-      "preset": "closeup_pan",
+      "preset": "caption_orbit",
       "a": {
-        "elevDeg": 24.0,
-        "azimDeg": 15,
-        "dist": 4.2,
-        "lxKm": 0.72,
+        "elevDeg": 26.0,
+        "azimDeg": 19.0,
+        "dist": 4.6,
+        "lxKm": 0.78,
         "ly": 0.24,
-        "lzKm": -0.4,
+        "lzKm": -0.43,
         "fov": 31.0
       },
       "b": {
-        "elevDeg": 24.0,
-        "azimDeg": 9,
-        "dist": 4.1,
-        "lxKm": 0.84,
+        "elevDeg": 26.0,
+        "azimDeg": 5.0,
+        "dist": 4.5,
+        "lxKm": 0.78,
         "ly": 0.24,
-        "lzKm": -0.46,
+        "lzKm": -0.43,
         "fov": 31.0
       }
     },
@@ -683,23 +684,23 @@
       "t1": 64.0,
       "ease": false,
       "oscElev": 0.0,
-      "preset": "crane_up",
+      "preset": "aerial_pan",
       "a": {
-        "elevDeg": 24.0,
-        "azimDeg": 6.0,
-        "dist": 5.6,
-        "lxKm": 0.0,
-        "ly": 0.16,
-        "lzKm": 0.0,
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 11.8,
+        "lxKm": 0.13,
+        "ly": 0.0,
+        "lzKm": -0.13,
         "fov": 32.0
       },
       "b": {
-        "elevDeg": 62.0,
-        "azimDeg": 10.0,
-        "dist": 12.0,
-        "lxKm": 0.0,
-        "ly": 0.04,
-        "lzKm": 0.0,
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 11.8,
+        "lxKm": -0.13,
+        "ly": 0.0,
+        "lzKm": 0.13,
         "fov": 32.0
       }
     },
@@ -707,19 +708,19 @@
       "t0": 64.0,
       "t1": 67.2,
       "ease": false,
-      "oscElev": 0.6,
+      "oscElev": 0.4,
       "preset": "river_glide",
       "a": {
-        "elevDeg": 29.0,
+        "elevDeg": 28.5,
         "azimDeg": 4.0,
-        "dist": 7.4,
+        "dist": 7.6,
         "lxKm": 0.0,
         "ly": 0.14,
-        "lzKm": 0.08,
+        "lzKm": 0.15,
         "fov": 31.5
       },
       "b": {
-        "elevDeg": 29.0,
+        "elevDeg": 28.5,
         "azimDeg": 2.0,
         "dist": 7.6,
         "lxKm": 0.0,
@@ -734,7 +735,7 @@
       "ease": true,
       "oscElev": 0.0,
       "a": {
-        "elevDeg": 29.0,
+        "elevDeg": 28.5,
         "azimDeg": 2.0,
         "dist": 7.6,
         "lxKm": 0.0,
@@ -750,7 +751,8 @@
         "ly": 0.0,
         "lzKm": 0.0,
         "fov": 33.5
-      }
+      },
+      "preset": "outro"
     }
   ]
 }

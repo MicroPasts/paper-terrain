@@ -12,7 +12,9 @@
 
   .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; overflow: hidden; }
   .viewport { flex: 1; min-width: 0; min-height: 0; position: relative; background: #887C6D; overflow: hidden; }
+  .viewport.studio-matte { background: #0E0D0C; }
   #glCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  .viewport.studio-matte #glCanvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(255,255,255,0.18), 0 18px 60px rgba(0,0,0,0.65); }
   #glCanvas:active { cursor: grabbing; }
 
   .glass { background: rgba(16, 15, 14, 0.74); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; }
@@ -559,10 +561,30 @@ async function init() {
     tgt.dist = clamp(tgt.dist * factor, 3.2, 34.0);
   };
 
+  let forcedAspect = null;
+  let stageRect = { w: 1, h: 1 };
   const syncViewportSize = () => {
-    const w = Math.max(1, viewportEl.clientWidth), h = Math.max(1, viewportEl.clientHeight);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+    const vw = Math.max(1, viewportEl.clientWidth), vh = Math.max(1, viewportEl.clientHeight);
+    if (forcedAspect) {
+      viewportEl.classList.add('studio-matte');
+      const padX = 48, padY = 148;
+      const availW = Math.max(160, vw - padX), availH = Math.max(160, vh - padY);
+      let fw = availW, fh = fw / forcedAspect;
+      if (fh > availH) { fh = availH; fw = fh * forcedAspect; }
+      fw = Math.round(fw); fh = Math.round(fh);
+      canvas.style.width = `${fw}px`;
+      canvas.style.height = `${fh}px`;
+      stageRect = { w: fw, h: fh };
+      camera.aspect = fw / fh; camera.updateProjectionMatrix();
+      renderer.setSize(fw, fh, false);
+    } else {
+      viewportEl.classList.remove('studio-matte');
+      canvas.style.width = '100%'; canvas.style.height = '100%';
+      stageRect = { w: vw, h: vh };
+      camera.aspect = vw / vh; camera.updateProjectionMatrix();
+      renderer.setSize(vw, vh, false);
+    }
+    window.dispatchEvent(new CustomEvent('stage-resize', { detail: stageRect }));
   };
   new ResizeObserver(syncViewportSize).observe(viewportEl);
   syncViewportSize();
@@ -585,8 +607,10 @@ async function init() {
       const { mountEditor } = await import('./editor.js');
       mountEditor({
         getStory: () => story, setStory: s => { story = s; },
-        places, cam, tgt, KM_TO_WORLD, mapTexByFile, xfadeUniforms, holoGroup, renderHoloPanel,
+        places, cam, tgt, camera, KM_TO_WORLD, mapTexByFile, xfadeUniforms, holoGroup, renderHoloPanel,
         clearPlacePin, renderHorizonTimeline,
+        setForcedAspect: r => { forcedAspect = r; syncViewportSize(); },
+        getStageRect: () => stageRect,
         setTargetDim: v => { targetDim = v; },
         setBeforePlaceFocusHook: fn => { beforePlaceFocusHook = fn; },
         setDragHook: h => { dragHook = h; },

@@ -132,7 +132,9 @@ const server = http.createServer((req, res) => {
       try { opts = JSON.parse(body || '{}'); } catch {}
       const aspect = ['1:1', '16:9', '4:3', '9:16'].includes(opts.aspect) ? opts.aspect : '1:1';
       const resPx = [720, 1080, 1440].includes(Number(opts.res)) ? Number(opts.res) : 1440;
-      const outDir = path.join(os.tmpdir(), 'place-story-studio-renders');
+      const now = new Date();
+      const dateFolder = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const outDir = path.join(process.cwd(), 'renders', dateFolder);
       fs.mkdirSync(outDir, { recursive: true });
       const fileName = `${active.id}_${aspect.replace(':', 'x')}_${resPx}p.mp4`;
       const outPath = path.join(outDir, fileName);

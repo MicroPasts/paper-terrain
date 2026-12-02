@@ -15,13 +15,13 @@ const PAUSE_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14z
 const DEL_SVG = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5-1-1h-5l-1 1H5v2h14V4h-3.5z"/></svg>';
 
 const PRESETS = {
-  low_skim:    { label: 'Low Skim',    elevA: 19.5, elevB: 20.0, distA:  5.7, distB:  5.7, lyA: 0.14, lyB: 0.14, fov: 31.2, defaultTravel: 1.8,  yawDrift:  1.5, oscElev: 0.0 },
-  river_glide: { label: 'River Glide', elevA: 28.0, elevB: 28.0, distA:  7.2, distB:  7.2, lyA: 0.15, lyB: 0.15, fov: 31.5, defaultTravel: 1.6,  yawDrift:  1.8, oscElev: 0.6 },
-  aerial_pan:  { label: 'Aerial Pan',  elevA: 89.4, elevB: 89.4, distA: 11.4, distB: 11.4, lyA: 0.00, lyB: 0.00, fov: 32.0, defaultTravel: 1.4,  yawDrift:  0.0, oscElev: 0.0 },
-  wide_sweep:  { label: 'Wide Sweep',  elevA: 52.0, elevB: 52.0, distA: 14.8, distB: 14.8, lyA: 0.05, lyB: 0.05, fov: 32.5, defaultTravel: 1.2,  yawDrift:  4.0, oscElev: 1.0 },
-  closeup_pan: { label: 'Close-Up',    elevA: 24.0, elevB: 24.0, distA:  4.2, distB:  4.1, lyA: 0.24, lyB: 0.24, fov: 31.0, defaultTravel: 0.26, yawDrift: -6.0, oscElev: 0.0 },
-  orbit:       { label: 'Orbit',       elevA: 32.0, elevB: 32.0, distA:  7.4, distB:  7.4, lyA: 0.16, lyB: 0.16, fov: 31.5, defaultTravel: 0.12, yawDrift: 28.0, oscElev: 0.0 },
-  crane_up:    { label: 'Crane Up',    elevA: 24.0, elevB: 68.0, distA:  5.4, distB: 12.0, lyA: 0.18, lyB: 0.04, fov: 32.0, defaultTravel: 0.20, yawDrift:  4.0, oscElev: 0.0 },
+  aerial_pan:    { label: 'Aerial Pan',  elevA: 89.4, elevB: 89.4, distA: 11.8, distB: 11.8, lyA: 0.00, lyB: 0.00, fov: 32.0, defaultTravel: 1.4,  yawDrift:  0.0, oscElev: 0.0 },
+  wide_sweep:    { label: 'Wide Sweep',  elevA: 52.0, elevB: 52.0, distA: 14.6, distB: 14.6, lyA: 0.05, lyB: 0.05, fov: 32.5, defaultTravel: 1.2,  yawDrift:  4.0, oscElev: 1.0 },
+  river_glide:   { label: 'River Glide', elevA: 28.0, elevB: 28.0, distA:  7.4, distB:  7.4, lyA: 0.15, lyB: 0.15, fov: 31.5, defaultTravel: 1.5,  yawDrift:  2.0, oscElev: 0.5 },
+  low_skim:      { label: 'Low Skim',    elevA: 20.0, elevB: 20.5, distA:  5.8, distB:  5.8, lyA: 0.14, lyB: 0.14, fov: 31.2, defaultTravel: 1.7,  yawDrift:  1.5, oscElev: 0.0 },
+  orbit:         { label: 'Wide Orbit',  elevA: 34.0, elevB: 34.0, distA:  8.2, distB:  8.2, lyA: 0.14, lyB: 0.14, fov: 31.5, defaultTravel: 0.0,  yawDrift: 24.0, oscElev: 0.0 },
+  caption_orbit: { label: 'Slow Orbit',  elevA: 26.0, elevB: 26.0, distA:  4.6, distB:  4.5, lyA: 0.24, lyB: 0.24, fov: 31.0, defaultTravel: 0.0,  yawDrift: 14.0, oscElev: 0.0 },
+  closeup_pan:   { label: 'Close-Up',    elevA: 24.0, elevB: 24.0, distA:  4.3, distB:  4.2, lyA: 0.24, lyB: 0.24, fov: 31.0, defaultTravel: 0.24, yawDrift: -5.0, oscElev: 0.0 },
 };
 
 const EDITOR_CSS = `
@@ -82,14 +82,10 @@ const EDITOR_CSS = `
   .ev-pop-cap { color: #E2DDD4; line-height: 1.35; outline: none; }
   .ev-pop-cap:focus { color: #FFF; background: rgba(255,255,255,0.07); padding: 1px 4px; border-radius: 2px; }
 
-  /* Unmistakable Director Studio Identity: Top-Right Badge + Live Aspect Crop-Frame Guide */
-  .studio-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.06em; color: #F5F2EC; }
-  .studio-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #DA623E; }
-  .studio-badge a { color: #A8A298; text-decoration: none; font-family: 'GS', sans-serif; letter-spacing: 0; font-size: 11.5px; border-left: 1px solid rgba(255,255,255,0.14); padding-left: 8px; }
-  .studio-badge a:hover { color: #FFF; }
+  /* Fixed-Aspect Letterboxed Stage Corner Badge (canvas itself is resized to exact WYSIWYG aspect!) */
   .crop-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
-  .crop-frame { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,0.28); box-shadow: 0 0 0 9999px rgba(10, 10, 10, 0.42); transition: width 0.2s, height 0.2s; }
-  .crop-tag { position: absolute; top: 8px; right: 10px; font-family: 'GSM', monospace; font-size: 10px; color: rgba(255,255,255,0.48); letter-spacing: 0.04em; }
+  .crop-frame { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .crop-tag { position: absolute; top: 8px; right: 10px; font-family: 'GSM', monospace; font-size: 10px; color: rgba(255,255,255,0.62); text-shadow: 0 1px 3px rgba(0,0,0,0.65); letter-spacing: 0.04em; }
 
   /* Compact Render Button + Popover */
   .render-btn { background: #DA623E; border-color: #DA623E; color: #FFF; padding: 5px 11px; font-size: 11.5px; border-radius: 5px; }
@@ -128,27 +124,26 @@ export function mountEditor(ctx) {
   `;
   topRight.appendChild(aspectBar);
 
-  // Live Aspect-Ratio Crop-Frame Guide over the 3D viewport
+  // True Letterboxed Fixed-Aspect WYSIWYG Stage (browser-size-agnostic!)
   const cropOverlay = document.createElement('div');
   cropOverlay.className = 'crop-overlay';
   cropOverlay.innerHTML = '<div id="cropFrame" class="crop-frame"><span id="cropTag" class="crop-tag">1:1 · 1440p</span></div>';
   document.getElementById('viewport').appendChild(cropOverlay);
 
+  const ASPECT_RATIOS = { '1:1': 1, '16:9': 16 / 9, '4:3': 4 / 3, '9:16': 9 / 16 };
   let renderAspect = '1:1', renderRes = 1440;
-  function updateCropGuide() {
-    const vp = document.getElementById('viewport');
-    const padX = 80, padY = 136;
-    const availW = Math.max(120, vp.clientWidth - padX), availH = Math.max(120, vp.clientHeight - padY);
-    const ratios = { '1:1': 1, '16:9': 16 / 9, '4:3': 4 / 3, '9:16': 9 / 16 };
-    const r = ratios[renderAspect] || 1;
-    let fw = availW, fh = fw / r;
-    if (fh > availH) { fh = availH; fw = fh * r; }
+  function updateStageBadge() {
+    const { w, h } = ctx.getStageRect ? ctx.getStageRect() : { w: 400, h: 400 };
     const cf = document.getElementById('cropFrame');
-    cf.style.width = `${Math.round(fw)}px`;
-    cf.style.height = `${Math.round(fh)}px`;
+    cf.style.width = `${w}px`;
+    cf.style.height = `${h}px`;
     document.getElementById('cropTag').textContent = `${renderAspect} · ${renderRes}p`;
   }
-  new ResizeObserver(updateCropGuide).observe(document.getElementById('viewport'));
+  function updateCropGuide() {
+    if (ctx.setForcedAspect) ctx.setForcedAspect(ASPECT_RATIOS[renderAspect] || 1);
+    updateStageBadge();
+  }
+  window.addEventListener('stage-resize', updateStageBadge);
   updateCropGuide();
 
   const dock = document.createElement('div');
@@ -182,6 +177,7 @@ export function mountEditor(ctx) {
       <a id="rpDlLink" href="./api/render/download" style="display:none;text-align:center;padding:6px 10px;border-radius:5px;background:#F5F2EC;color:#121212;font-size:11.5px;text-decoration:none;">Download MP4</a>
     </div>
 
+    <button id="rewindBtn" class="icon-btn" title="Rewind to start (0.0s)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
     <button id="playBtn" class="studio-play" title="Play / Pause (Space)"></button>
     <span id="timecode" class="studio-tc">0.0s / 76.0s</span>
     <div id="studioRail" class="studio-rail-wrap">
@@ -324,12 +320,11 @@ export function mountEditor(ctx) {
     if (idx === 0) return 'intro';
     if (idx === shots.length - 1) return 'outro';
     if (sh.preset && PRESETS[sh.preset]) return sh.preset;
-    const dDist = (sh.b.dist ?? 0) - (sh.a.dist ?? 0), dElev = (sh.b.elevDeg ?? 0) - (sh.a.elevDeg ?? 0);
-    if (dDist > 3.0 && dElev > 12) return 'crane_up';
-    if (Math.abs((sh.b.azimDeg ?? 0) - (sh.a.azimDeg ?? 0)) >= 18) return 'orbit';
+    const dAz = Math.abs((sh.b.azimDeg ?? 0) - (sh.a.azimDeg ?? 0));
     if (sh.a.elevDeg > 80) return 'aerial_pan';
     if (sh.a.dist > 13) return 'wide_sweep';
-    if (sh.a.dist <= 4.7) return 'closeup_pan';
+    if (sh.a.dist <= 4.9) return dAz >= 10 && getTravel(sh) < 0.08 ? 'caption_orbit' : 'closeup_pan';
+    if (dAz >= 18) return 'orbit';
     if (sh.a.elevDeg <= 21) return 'low_skim';
     return 'river_glide';
   }
@@ -376,6 +371,10 @@ export function mountEditor(ctx) {
     ctx.tgt.lx = lerp(sh.a.lxKm || 0, sh.b.lxKm || 0, u) * ctx.KM_TO_WORLD;
     ctx.tgt.ly = lerp(sh.a.ly || 0, sh.b.ly || 0, u);
     ctx.tgt.lz = lerp(sh.a.lzKm || 0, sh.b.lzKm || 0, u) * ctx.KM_TO_WORLD;
+    if (ctx.camera) {
+      const fov = lerp(sh.a.fov || 31.5, sh.b.fov || 31.5, u);
+      if (Math.abs(ctx.camera.fov - fov) > 0.01) { ctx.camera.fov = fov; ctx.camera.updateProjectionMatrix(); }
+    }
     if (instant) Object.assign(ctx.cam, ctx.tgt);
 
     const hms = story.historicalMaps || [];
@@ -502,11 +501,11 @@ export function mountEditor(ctx) {
         if (ev && placeYrNum(ev) <= yr) insertAt = i + 1;
       }
       insertAt = Math.max(1, Math.min(story.camShots.length - 1, insertAt));
-      const az = pl.azim ?? 14, el = pl.elev ?? 24;
+      const az = pl.azim ?? 14, el = pl.elev ?? 26;
       story.camShots.splice(insertAt, 0, {
-        t0: 0, t1: 3.6, oscElev: 0.0, ease: false, preset: 'closeup_pan',
-        a: { elevDeg: el, azimDeg: az + 3, dist: 4.2, lxKm: Number((pl.xKm - 0.10).toFixed(2)), ly: 0.24, lzKm: Number((pl.zKm + 0.05).toFixed(2)), fov: 31.0 },
-        b: { elevDeg: el, azimDeg: az - 3, dist: 4.1, lxKm: Number((pl.xKm + 0.10).toFixed(2)), ly: 0.24, lzKm: Number((pl.zKm - 0.05).toFixed(2)), fov: 31.0 },
+        t0: 0, t1: 3.8, oscElev: 0.0, ease: false, preset: 'caption_orbit',
+        a: { elevDeg: el, azimDeg: az - 7, dist: 4.6, lxKm: Number(pl.xKm.toFixed(2)), ly: 0.24, lzKm: Number(pl.zKm.toFixed(2)), fov: 31.0 },
+        b: { elevDeg: el, azimDeg: az + 7, dist: 4.5, lxKm: Number(pl.xKm.toFixed(2)), ly: 0.24, lzKm: Number(pl.zKm.toFixed(2)), fov: 31.0 },
       });
       recomputeTimings();
       const placed = story.camShots[insertAt];
@@ -541,6 +540,13 @@ export function mountEditor(ctx) {
 
   document.getElementById('evPopClose').onclick = () => evPop.classList.remove('open');
   document.getElementById('eventsPopBtn').onclick = e => { e.stopPropagation(); popoverOpen = false; shotPop.classList.remove('open'); renderEvPop(); evPop.classList.toggle('open'); };
+  document.getElementById('rewindBtn').onclick = () => {
+    setPlaying(false);
+    selectedIdx = 0;
+    popoverOpen = false; shotPop.classList.remove('open');
+    renderRail();
+    syncCameraToTime(0, true);
+  };
   document.getElementById('playBtn').onclick = () => setPlaying(!playing);
   document.getElementById('addShotBtn').onclick = () => {
     const story = ctx.getStory(); pushUndo();

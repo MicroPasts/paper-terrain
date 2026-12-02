@@ -5,8 +5,8 @@ Sculpted 3D architectural museum-plaster terrain paired with unbroken historical
 | Westport, MA (`1888`) | Red Hook, Brooklyn (`1947`) |
 | :---: | :---: |
 | ![Westport, MA](./docs/previews/westport.jpg) | ![Red Hook, Brooklyn](./docs/previews/red_hook.jpg) |
-| **Chelsea, NYC (`1947`)** | **Concord, MA (`1886`)** |
-| ![Chelsea, NYC](./docs/previews/chelsea.jpg) | ![Concord, MA](./docs/previews/concord.jpg) |
+| **Carlisle, MA (`1886`)** | **East Brunswick, NJ (`1888`)** |
+| ![Carlisle, MA](./docs/previews/carlisle.jpg) | ![East Brunswick, NJ](./docs/previews/east_brunswick.jpg) |
 
 ---
 
