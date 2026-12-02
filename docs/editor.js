@@ -251,7 +251,7 @@ export function mountEditor(ctx) {
       pollTimer = setInterval(pollRenderStatus, 750);
     }
   };
-  let playing = false, curT = 0, selectedIdx = 1, popoverOpen = false;
+  let playing = false, curT = 0, selectedIdx = 0, popoverOpen = false;
   let savedSnapshot = JSON.stringify(ctx.getStory());
   const undoStack = [];
 
@@ -615,7 +615,7 @@ export function mountEditor(ctx) {
     return false;
   });
 
-  // Start cleanly on Shot 2
+  // Start cleanly at 0.0s
   renderRail();
-  syncCameraToTime((ctx.getStory().camShots[selectedIdx] || ctx.getStory().camShots[0]).t0 + 0.2, false);
+  syncCameraToTime(0, true);
 }
