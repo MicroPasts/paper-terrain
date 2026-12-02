@@ -34,6 +34,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const smoothstep = (e0, e1, x) => { const t = clamp01((x - e0) / Math.max(1e-9, e1 - e0)); return t * t * (3 - 2 * t); };
 const easeInOut = t => { const u = clamp01(t); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3) / 2; };
 const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
+const easeInPow = t => Math.pow(clamp01(t), 2.1);
 const hashN = n => { let x = (Math.imul(n | 0, 0x45d9f3b) ^ 0x9e3779b9) >>> 0; x = Math.imul(x ^ (x >>> 16), 0x45d9f3b) >>> 0; x = (x ^ (x >>> 16)) >>> 0; return (x / 2147483647.5) - 1.0; };
 const loadImage = url => new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = url; });
 
@@ -329,7 +330,7 @@ async function init() {
     if (THUMB_MODE) return { elevDeg: 56.0, azimDeg: 0.0, dist: 24.2, lxW: 0.0, ly: 0.04, lzW: 0.0, fov: 32.5 };
     const sh = camShots.find(s => t >= s.t0 && t < s.t1) || camShots[camShots.length - 1];
     const rawU = clamp01((t - sh.t0) / Math.max(1e-6, sh.t1 - sh.t0));
-    const u = sh.ease === 'out' ? easeOutCubic(rawU) : (sh.ease ? easeInOut(rawU) : rawU);
+    const u = sh.ease === 'out' ? easeOutCubic(rawU) : (sh.ease === 'in' ? easeInPow(rawU) : (sh.ease ? easeInOut(rawU) : rawU));
     const uAz = sh.ease === 'out' ? rawU : u;
     const osc = Math.sin(u * Math.PI) * (sh.oscElev || 0);
     return {

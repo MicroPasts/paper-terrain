@@ -10,6 +10,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const smoothstep = (e0, e1, x) => { const t = clamp01((x - e0) / Math.max(1e-9, e1 - e0)); return t * t * (3 - 2 * t); };
 const easeInOut = t => { const u = clamp01(t); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3) / 2; };
 const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
+const easeInPow = t => Math.pow(clamp01(t), 2.1);
 
 const PLAY_SVG = '<svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>';
 const PAUSE_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
@@ -21,7 +22,9 @@ const PRESETS = {
   river_glide:   { label: 'River Glide', elevA: 28.0, elevB: 28.0, distA:  7.4, distB:  7.4, lyA: 0.15, lyB: 0.15, fov: 31.5, defaultTravel: 1.5,  yawDrift:  2.0, oscElev: 0.5 },
   low_skim:      { label: 'Low Skim',    elevA: 20.0, elevB: 20.5, distA:  5.8, distB:  5.8, lyA: 0.14, lyB: 0.14, fov: 31.2, defaultTravel: 1.7,  yawDrift:  1.5, oscElev: 0.0 },
   orbit:         { label: 'Wide Orbit',    elevA: 34.0, elevB: 34.0, distA:  8.2, distB:  8.2, lyA: 0.14, lyB: 0.14, fov: 31.5, defaultTravel: 0.0,  yawDrift: 24.0, oscElev: 0.0 },
-  push_orbit:    { label: 'Push-In Orbit', elevA: 48.0, elevB: 26.0, distA: 11.2, distB:  4.9, lyA: 0.10, lyB: 0.24, fov: 31.5, defaultTravel: 0.0,  yawDrift: 16.0, oscElev: 0.0, ease: 'out' },
+  big_drop:      { label: 'Big Drop',      elevA: 52.0, elevB: 26.0, distA: 12.2, distB:  4.9, lyA: 0.08, lyB: 0.24, fov: 31.8, defaultTravel: 0.0,  yawDrift: 16.0, oscElev: 0.0, ease: 'out' },
+  glide_in:      { label: 'Glide In',      elevA: 27.0, elevB: 26.5, distA:  5.8, distB:  4.8, lyA: 0.20, lyB: 0.24, fov: 31.2, defaultTravel: 0.9,  yawDrift: 12.0, oscElev: 0.0, ease: 'out' },
+  small_drop:    { label: 'Small Drop',    elevA: 34.0, elevB: 25.5, distA:  6.8, distB:  4.7, lyA: 0.18, lyB: 0.24, fov: 31.2, defaultTravel: 0.0,  yawDrift: 14.0, oscElev: 0.0, ease: 'out' },
   caption_orbit: { label: 'Slow Orbit',    elevA: 26.0, elevB: 26.0, distA:  4.6, distB:  4.5, lyA: 0.24, lyB: 0.24, fov: 31.0, defaultTravel: 0.0,  yawDrift: 14.0, oscElev: 0.0 },
   closeup_pan:   { label: 'Close-Up',    elevA: 24.0, elevB: 24.0, distA:  4.3, distB:  4.2, lyA: 0.24, lyB: 0.24, fov: 31.0, defaultTravel: 0.24, yawDrift: -5.0, oscElev: 0.0 },
 };
@@ -365,7 +368,7 @@ export function mountEditor(ctx) {
     const shIdx = story.camShots.findIndex(s => curT >= s.t0 && curT < s.t1);
     const sh = story.camShots[shIdx >= 0 ? shIdx : story.camShots.length - 1];
     const rawU = clamp01((curT - sh.t0) / Math.max(1e-6, sh.t1 - sh.t0));
-    const u = sh.ease === 'out' ? easeOutCubic(rawU) : (sh.ease ? easeInOut(rawU) : rawU);
+    const u = sh.ease === 'out' ? easeOutCubic(rawU) : (sh.ease === 'in' ? easeInPow(rawU) : (sh.ease ? easeInOut(rawU) : rawU));
     const uAz = sh.ease === 'out' ? rawU : u;
     const osc = Math.sin(u * Math.PI) * (sh.oscElev || 0);
     ctx.tgt.elev = Math.min(89.5, lerp(sh.a.elevDeg, sh.b.elevDeg, u) + osc);

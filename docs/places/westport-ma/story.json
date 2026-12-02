@@ -3,13 +3,13 @@
   "lat": 41.55,
   "lon": -71.066,
   "halfKm": 5.4,
-  "duration": 76,
+  "duration": 73.4,
   "maxElevScale": 0.68,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
   "captionHardCutOut": true,
   "todayLabel": false,
-  "liveOverlayStart": 66.8,
+  "liveOverlayStart": 64.51,
   "fadeOutSec": 1.8,
   "timelineYears": [
     1888,
@@ -23,54 +23,54 @@
   ],
   "historicalMaps": [
     {
-      "t": 0,
+      "t": 0.0,
       "file": "layers/historical/usgs_1888.webp",
       "fadeDur": 0
     },
     {
-      "t": 18.6,
+      "t": 17.96,
       "file": "layers/historical/usgs_1918.webp",
       "fadeDur": 1.4
     },
     {
-      "t": 31.6,
+      "t": 30.52,
       "file": "layers/historical/usgs_1943.webp",
       "fadeDur": 1.4
     },
     {
-      "t": 44.2,
+      "t": 42.69,
       "file": "layers/historical/usgs_1985.webp",
       "fadeDur": 1.4
     },
     {
-      "t": 66.8,
+      "t": 64.51,
       "file": "layers/historical/usgs_modern_topo.webp",
       "fadeDur": 1.8
     }
   ],
   "yearKeys": [
     [
-      0,
+      0.0,
       1888
     ],
     [
-      18.6,
+      17.96,
       1918
     ],
     [
-      31.6,
+      30.52,
       1943
     ],
     [
-      44.2,
+      42.69,
       1985
     ],
     [
-      66.8,
+      64.51,
       2026
     ],
     [
-      76,
+      73.4,
       2026
     ]
   ],
@@ -80,10 +80,10 @@
       "caption": "Handy House built near Hix Bridge.",
       "xKm": 0.37,
       "zKm": -1.72,
-      "panelYawDeg": 14,
+      "panelYawDeg": 16.0,
       "isAreaWide": false,
-      "tStart": 7.05,
-      "tEnd": 10.6,
+      "tStart": 7.8,
+      "tEnd": 11.6,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -92,10 +92,10 @@
       "caption": "Paul Cuffe builds his farm on the Westport River.",
       "xKm": 0.25,
       "zKm": 0.33,
-      "panelYawDeg": 18,
+      "panelYawDeg": 19.7,
       "isAreaWide": false,
-      "tStart": 14.85,
-      "tEnd": 18.4,
+      "tStart": 15.85,
+      "tEnd": 19.4,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -104,10 +104,10 @@
       "caption": "Whaling peaks at Westport Point.",
       "xKm": -0.58,
       "zKm": 3.44,
-      "panelYawDeg": -16,
+      "panelYawDeg": -13.7,
       "isAreaWide": false,
-      "tStart": 23.25,
-      "tEnd": 26.8,
+      "tStart": 23.2,
+      "tEnd": 26.6,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -116,10 +116,10 @@
       "caption": "The Great Hurricane levels Horseneck Beach.",
       "xKm": 1.17,
       "zKm": 4.67,
-      "panelYawDeg": 10,
+      "panelYawDeg": 12.0,
       "isAreaWide": false,
-      "tStart": 36.05,
-      "tEnd": 39.6,
+      "tStart": 34.8,
+      "tEnd": 38.6,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -128,10 +128,10 @@
       "caption": "Route 88 bridge opens to Horseneck Beach.",
       "xKm": 0.12,
       "zKm": 3.89,
-      "panelYawDeg": -14,
+      "panelYawDeg": -12.3,
       "isAreaWide": false,
-      "tStart": 48.85,
-      "tEnd": 52.4,
+      "tStart": 46.05,
+      "tEnd": 49.6,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -140,10 +140,10 @@
       "caption": "Osprey nesting platforms launch on the Westport River.",
       "xKm": 1.08,
       "zKm": 1.22,
-      "panelYawDeg": 16,
+      "panelYawDeg": 18.3,
       "isAreaWide": false,
-      "tStart": 56.65,
-      "tEnd": 60.2,
+      "tStart": 53.8,
+      "tEnd": 57.2,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -152,10 +152,10 @@
       "caption": "Westport Rivers Vineyard plants its first vines.",
       "xKm": 1.04,
       "zKm": -2.11,
-      "panelYawDeg": -12,
+      "panelYawDeg": -13.7,
       "isAreaWide": false,
-      "tStart": 60.45,
-      "tEnd": 64,
+      "tStart": 58.4,
+      "tEnd": 62.2,
       "highlightWords": [],
       "accentKind": 0
     }
@@ -339,9 +339,9 @@
   ],
   "camShots": [
     {
-      "t0": 0,
-      "t1": 3,
-      "ease": true,
+      "t0": 0.0,
+      "t1": 3.2,
+      "ease": "in",
       "oscElev": 0.0,
       "a": {
         "elevDeg": 89.4,
@@ -353,60 +353,60 @@
         "fov": 33.5
       },
       "b": {
-        "elevDeg": 46.0,
-        "azimDeg": 0.0,
-        "dist": 16.5,
+        "elevDeg": 50.0,
+        "azimDeg": 3.0,
+        "dist": 14.4,
         "lxKm": 0.0,
         "ly": 0.06,
-        "lzKm": 0.0,
-        "fov": 32.5
+        "lzKm": -0.648,
+        "fov": 32.4
       },
       "preset": "intro"
     },
     {
-      "t0": 3,
-      "t1": 6.8,
+      "t0": 3.2,
+      "t1": 6.6,
       "ease": false,
-      "oscElev": 0.8,
+      "oscElev": 0.0,
       "preset": "wide_sweep",
       "a": {
         "elevDeg": 50.0,
-        "azimDeg": 10.0,
-        "dist": 14.2,
-        "lxKm": -0.53,
-        "ly": 0.05,
-        "lzKm": 0.75,
-        "fov": 32.5
+        "azimDeg": 3.0,
+        "dist": 14.4,
+        "lxKm": 0.0,
+        "ly": 0.06,
+        "lzKm": -0.648,
+        "fov": 32.4
       },
       "b": {
         "elevDeg": 50.0,
-        "azimDeg": 14.0,
-        "dist": 14.2,
-        "lxKm": 0.53,
-        "ly": 0.05,
-        "lzKm": -0.75,
-        "fov": 32.5
+        "azimDeg": 6.0,
+        "dist": 12.2,
+        "lxKm": 0.204,
+        "ly": 0.08,
+        "lzKm": -0.946,
+        "fov": 31.8
       }
     },
     {
-      "t0": 6.8,
-      "t1": 10.6,
-      "ease": false,
+      "t0": 6.6,
+      "t1": 11.6,
+      "ease": "out",
       "oscElev": 0.0,
-      "preset": "caption_orbit",
+      "preset": "big_drop",
       "a": {
-        "elevDeg": 26.0,
-        "azimDeg": 7.0,
-        "dist": 4.6,
-        "lxKm": 0.37,
-        "ly": 0.24,
-        "lzKm": -1.72,
-        "fov": 31.0
+        "elevDeg": 50.0,
+        "azimDeg": 6.0,
+        "dist": 12.2,
+        "lxKm": 0.204,
+        "ly": 0.08,
+        "lzKm": -0.946,
+        "fov": 31.8
       },
       "b": {
         "elevDeg": 26.0,
         "azimDeg": 21.0,
-        "dist": 4.5,
+        "dist": 4.9,
         "lxKm": 0.37,
         "ly": 0.24,
         "lzKm": -1.72,
@@ -414,8 +414,58 @@
       }
     },
     {
-      "t0": 10.6,
-      "t1": 14.6,
+      "t0": 11.6,
+      "t1": 14.8,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 27.0,
+        "azimDeg": 7.0,
+        "dist": 6.4,
+        "lxKm": -1.838,
+        "ly": 0.18,
+        "lzKm": 1.903,
+        "fov": 31.4
+      },
+      "b": {
+        "elevDeg": 27.0,
+        "azimDeg": 11.0,
+        "dist": 5.8,
+        "lxKm": -0.699,
+        "ly": 0.2,
+        "lzKm": 1.045,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 14.8,
+      "t1": 19.4,
+      "ease": "out",
+      "oscElev": 0.0,
+      "preset": "glide_in",
+      "a": {
+        "elevDeg": 27.0,
+        "azimDeg": 11.0,
+        "dist": 5.8,
+        "lxKm": -0.699,
+        "ly": 0.2,
+        "lzKm": 1.045,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 26.5,
+        "azimDeg": 24.0,
+        "dist": 4.8,
+        "lxKm": 0.25,
+        "ly": 0.24,
+        "lzKm": 0.33,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 19.4,
+      "t1": 22.4,
       "ease": false,
       "oscElev": 0.0,
       "preset": "aerial_pan",
@@ -423,130 +473,205 @@
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": 0.65,
+        "lxKm": 0.34,
         "ly": 0.0,
-        "lzKm": 0.65,
+        "lzKm": -0.73,
         "fov": 32.0
       },
       "b": {
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": -0.65,
+        "lxKm": -0.34,
         "ly": 0.0,
-        "lzKm": -0.65,
+        "lzKm": 0.73,
         "fov": 32.0
       }
     },
     {
-      "t0": 14.6,
-      "t1": 18.4,
-      "ease": false,
+      "t0": 22.4,
+      "t1": 26.6,
+      "ease": "out",
       "oscElev": 0.0,
-      "preset": "caption_orbit",
+      "preset": "small_drop",
       "a": {
-        "elevDeg": 26.0,
-        "azimDeg": 11.0,
-        "dist": 4.6,
-        "lxKm": 0.25,
-        "ly": 0.24,
-        "lzKm": 0.33,
-        "fov": 31.0
+        "elevDeg": 34.0,
+        "azimDeg": -23.0,
+        "dist": 6.8,
+        "lxKm": -0.51,
+        "ly": 0.18,
+        "lzKm": 3.027,
+        "fov": 31.2
       },
       "b": {
-        "elevDeg": 26.0,
-        "azimDeg": 25.0,
-        "dist": 4.5,
-        "lxKm": 0.25,
+        "elevDeg": 25.5,
+        "azimDeg": -9.0,
+        "dist": 4.7,
+        "lxKm": -0.58,
         "ly": 0.24,
-        "lzKm": 0.33,
+        "lzKm": 3.44,
         "fov": 31.0
       }
     },
     {
-      "t0": 18.4,
-      "t1": 23,
+      "t0": 26.6,
+      "t1": 30.2,
       "ease": false,
-      "oscElev": 0.8,
+      "oscElev": 0.6,
       "preset": "wide_sweep",
       "a": {
         "elevDeg": 50.0,
-        "azimDeg": -14.0,
+        "azimDeg": -8.0,
         "dist": 14.2,
-        "lxKm": 0.46,
+        "lxKm": -0.46,
         "ly": 0.05,
-        "lzKm": -0.8,
+        "lzKm": 0.66,
         "fov": 32.5
       },
       "b": {
         "elevDeg": 50.0,
-        "azimDeg": -10.0,
+        "azimDeg": -4.0,
         "dist": 14.2,
-        "lxKm": -0.46,
+        "lxKm": 0.46,
         "ly": 0.05,
-        "lzKm": 0.8,
+        "lzKm": -0.66,
         "fov": 32.5
       }
     },
     {
-      "t0": 23,
-      "t1": 26.8,
+      "t0": 30.2,
+      "t1": 33.6,
       "ease": false,
-      "oscElev": 0.0,
-      "preset": "caption_orbit",
+      "oscElev": 0.4,
+      "preset": "wide_sweep",
       "a": {
-        "elevDeg": 26.0,
-        "azimDeg": -23.0,
-        "dist": 4.6,
-        "lxKm": -0.58,
-        "ly": 0.24,
-        "lzKm": 3.44,
-        "fov": 31.0
+        "elevDeg": 52.0,
+        "azimDeg": -4.0,
+        "dist": 13.6,
+        "lxKm": -0.001,
+        "ly": 0.06,
+        "lzKm": 1.645,
+        "fov": 32.2
+      },
+      "b": {
+        "elevDeg": 50.0,
+        "azimDeg": 2.0,
+        "dist": 12.0,
+        "lxKm": 0.643,
+        "ly": 0.08,
+        "lzKm": 2.569,
+        "fov": 31.8
+      }
+    },
+    {
+      "t0": 33.6,
+      "t1": 38.6,
+      "ease": "out",
+      "oscElev": 0.0,
+      "preset": "big_drop",
+      "a": {
+        "elevDeg": 50.0,
+        "azimDeg": 2.0,
+        "dist": 12.0,
+        "lxKm": 0.643,
+        "ly": 0.08,
+        "lzKm": 2.569,
+        "fov": 31.8
       },
       "b": {
         "elevDeg": 26.0,
-        "azimDeg": -9.0,
-        "dist": 4.5,
-        "lxKm": -0.58,
+        "azimDeg": 17.0,
+        "dist": 4.9,
+        "lxKm": 1.17,
         "ly": 0.24,
-        "lzKm": 3.44,
+        "lzKm": 4.67,
         "fov": 31.0
       }
     },
     {
-      "t0": 26.8,
-      "t1": 31.4,
+      "t0": 38.6,
+      "t1": 41.8,
       "ease": false,
-      "oscElev": 0.5,
+      "oscElev": 0.4,
       "preset": "river_glide",
       "a": {
         "elevDeg": 28.0,
-        "azimDeg": -5.0,
+        "azimDeg": 10.0,
         "dist": 7.5,
-        "lxKm": -0.53,
+        "lxKm": 0.57,
         "ly": 0.15,
-        "lzKm": 0.75,
+        "lzKm": 0.57,
         "fov": 31.5
       },
       "b": {
         "elevDeg": 28.0,
-        "azimDeg": -3.0,
+        "azimDeg": 12.0,
         "dist": 7.5,
-        "lxKm": 0.53,
+        "lxKm": -0.57,
         "ly": 0.15,
-        "lzKm": -0.75,
+        "lzKm": -0.57,
         "fov": 31.5
       }
     },
     {
-      "t0": 31.4,
-      "t1": 35.8,
+      "t0": 41.8,
+      "t1": 45.0,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 27.0,
+        "azimDeg": -25.0,
+        "dist": 6.4,
+        "lxKm": -0.817,
+        "ly": 0.18,
+        "lzKm": 6.33,
+        "fov": 31.4
+      },
+      "b": {
+        "elevDeg": 27.0,
+        "azimDeg": -21.0,
+        "dist": 5.8,
+        "lxKm": -0.306,
+        "ly": 0.2,
+        "lzKm": 4.999,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 45.0,
+      "t1": 49.6,
+      "ease": "out",
+      "oscElev": 0.0,
+      "preset": "glide_in",
+      "a": {
+        "elevDeg": 27.0,
+        "azimDeg": -21.0,
+        "dist": 5.8,
+        "lxKm": -0.306,
+        "ly": 0.2,
+        "lzKm": 4.999,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 26.5,
+        "azimDeg": -8.0,
+        "dist": 4.8,
+        "lxKm": 0.12,
+        "ly": 0.24,
+        "lzKm": 3.89,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 49.6,
+      "t1": 53.0,
       "ease": false,
       "oscElev": 0.0,
       "preset": "orbit",
       "a": {
         "elevDeg": 34.0,
-        "azimDeg": -8.0,
+        "azimDeg": 10.0,
         "dist": 8.4,
         "lxKm": 0.0,
         "ly": 0.14,
@@ -555,7 +680,7 @@
       },
       "b": {
         "elevDeg": 34.0,
-        "azimDeg": 14.0,
+        "azimDeg": 30.0,
         "dist": 8.4,
         "lxKm": 0.0,
         "ly": 0.14,
@@ -564,149 +689,24 @@
       }
     },
     {
-      "t0": 35.8,
-      "t1": 39.6,
-      "ease": false,
+      "t0": 53.0,
+      "t1": 57.2,
+      "ease": "out",
       "oscElev": 0.0,
-      "preset": "caption_orbit",
+      "preset": "small_drop",
       "a": {
-        "elevDeg": 26.0,
-        "azimDeg": 17.0,
-        "dist": 4.6,
-        "lxKm": 1.17,
-        "ly": 0.24,
-        "lzKm": 4.67,
-        "fov": 31.0
-      },
-      "b": {
-        "elevDeg": 26.0,
-        "azimDeg": 3.0,
-        "dist": 4.5,
-        "lxKm": 1.17,
-        "ly": 0.24,
-        "lzKm": 4.67,
-        "fov": 31.0
-      }
-    },
-    {
-      "t0": 39.6,
-      "t1": 44,
-      "ease": false,
-      "oscElev": 0.0,
-      "preset": "aerial_pan",
-      "a": {
-        "elevDeg": 89.4,
-        "azimDeg": 0.0,
-        "dist": 11.8,
-        "lxKm": 0.65,
-        "ly": 0.0,
-        "lzKm": 0.65,
-        "fov": 32.0
-      },
-      "b": {
-        "elevDeg": 89.4,
-        "azimDeg": 0.0,
-        "dist": 11.8,
-        "lxKm": -0.65,
-        "ly": 0.0,
-        "lzKm": -0.65,
-        "fov": 32.0
-      }
-    },
-    {
-      "t0": 44,
-      "t1": 48.6,
-      "ease": false,
-      "oscElev": 0.0,
-      "preset": "low_skim",
-      "a": {
-        "elevDeg": 20.5,
-        "azimDeg": -12.0,
-        "dist": 5.9,
-        "lxKm": -0.8,
-        "ly": 0.14,
-        "lzKm": 0.46,
-        "fov": 31.2
-      },
-      "b": {
-        "elevDeg": 20.5,
-        "azimDeg": -10.5,
-        "dist": 5.9,
-        "lxKm": 0.8,
-        "ly": 0.14,
-        "lzKm": -0.46,
-        "fov": 31.2
-      }
-    },
-    {
-      "t0": 48.6,
-      "t1": 52.4,
-      "ease": false,
-      "oscElev": 0.0,
-      "preset": "caption_orbit",
-      "a": {
-        "elevDeg": 26.0,
-        "azimDeg": -21.0,
-        "dist": 4.6,
-        "lxKm": 0.12,
-        "ly": 0.24,
-        "lzKm": 3.89,
-        "fov": 31.0
-      },
-      "b": {
-        "elevDeg": 26.0,
-        "azimDeg": -7.0,
-        "dist": 4.5,
-        "lxKm": 0.12,
-        "ly": 0.24,
-        "lzKm": 3.89,
-        "fov": 31.0
-      }
-    },
-    {
-      "t0": 52.4,
-      "t1": 56.4,
-      "ease": false,
-      "oscElev": 0.8,
-      "preset": "wide_sweep",
-      "a": {
-        "elevDeg": 50.0,
-        "azimDeg": -14.0,
-        "dist": 14.2,
-        "lxKm": -0.86,
-        "ly": 0.05,
-        "lzKm": -0.31,
-        "fov": 32.5
-      },
-      "b": {
-        "elevDeg": 50.0,
-        "azimDeg": -10.0,
-        "dist": 14.2,
-        "lxKm": 0.86,
-        "ly": 0.05,
-        "lzKm": 0.31,
-        "fov": 32.5
-      }
-    },
-    {
-      "t0": 56.4,
-      "t1": 60.2,
-      "ease": false,
-      "oscElev": 0.0,
-      "preset": "caption_orbit",
-      "a": {
-        "elevDeg": 26.0,
+        "elevDeg": 34.0,
         "azimDeg": 9.0,
-        "dist": 4.6,
-        "lxKm": 1.08,
-        "ly": 0.24,
-        "lzKm": 1.22,
-        "fov": 31.0
+        "dist": 6.8,
+        "lxKm": 0.95,
+        "ly": 0.18,
+        "lzKm": 1.074,
+        "fov": 31.2
       },
       "b": {
-        "elevDeg": 26.0,
+        "elevDeg": 25.5,
         "azimDeg": 23.0,
-        "dist": 4.5,
+        "dist": 4.7,
         "lxKm": 1.08,
         "ly": 0.24,
         "lzKm": 1.22,
@@ -714,24 +714,24 @@
       }
     },
     {
-      "t0": 60.2,
-      "t1": 64,
-      "ease": false,
+      "t0": 57.2,
+      "t1": 62.2,
+      "ease": "out",
       "oscElev": 0.0,
-      "preset": "caption_orbit",
+      "preset": "big_drop",
       "a": {
-        "elevDeg": 26.0,
-        "azimDeg": -5.0,
-        "dist": 4.6,
-        "lxKm": 1.04,
-        "ly": 0.24,
-        "lzKm": -2.11,
-        "fov": 31.0
+        "elevDeg": 52.0,
+        "azimDeg": -3.0,
+        "dist": 12.2,
+        "lxKm": 0.572,
+        "ly": 0.08,
+        "lzKm": -1.161,
+        "fov": 31.8
       },
       "b": {
         "elevDeg": 26.0,
         "azimDeg": -19.0,
-        "dist": 4.5,
+        "dist": 4.9,
         "lxKm": 1.04,
         "ly": 0.24,
         "lzKm": -2.11,
@@ -739,8 +739,8 @@
       }
     },
     {
-      "t0": 64,
-      "t1": 68,
+      "t0": 62.2,
+      "t1": 65.2,
       "ease": false,
       "oscElev": 0.0,
       "preset": "aerial_pan",
@@ -748,24 +748,24 @@
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": 0.65,
+        "lxKm": 0.57,
         "ly": 0.0,
-        "lzKm": -0.65,
+        "lzKm": -0.57,
         "fov": 32.0
       },
       "b": {
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": -0.65,
+        "lxKm": -0.57,
         "ly": 0.0,
-        "lzKm": 0.65,
+        "lzKm": 0.57,
         "fov": 32.0
       }
     },
     {
-      "t0": 68,
-      "t1": 71.2,
+      "t0": 65.2,
+      "t1": 68.6,
       "ease": false,
       "oscElev": 0.4,
       "preset": "river_glide",
@@ -789,8 +789,8 @@
       }
     },
     {
-      "t0": 71.2,
-      "t1": 76,
+      "t0": 68.6,
+      "t1": 73.4,
       "ease": true,
       "oscElev": 0.0,
       "a": {

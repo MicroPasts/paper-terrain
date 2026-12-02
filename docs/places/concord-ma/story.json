@@ -6,10 +6,10 @@
   "todayLabel": false,
   "halfKm": 5.4,
   "maxElevScale": 0.68,
-  "duration": 80,
+  "duration": 87.7,
   "fps": 30,
   "railAppearT": 1,
-  "liveOverlayStart": 70.6,
+  "liveOverlayStart": 77.4,
   "fadeOutSec": 1.8,
   "waterStyle": "concord_flood",
   "railTicks": [
@@ -23,42 +23,42 @@
   ],
   "historicalMaps": [
     {
-      "t": 0,
+      "t": 0.0,
       "file": "layers/historical/usgs_1886.webp",
       "fadeDur": 0
     },
     {
-      "t": 16.6,
+      "t": 18.2,
       "file": "layers/historical/usgs_1894.webp",
       "fadeDur": 1.3
     },
     {
-      "t": 27,
+      "t": 29.6,
       "file": "layers/historical/usgs_1918.webp",
       "fadeDur": 1.3
     },
     {
-      "t": 34.6,
+      "t": 37.93,
       "file": "layers/historical/usgs_1943.webp",
       "fadeDur": 1.3
     },
     {
-      "t": 44.2,
+      "t": 48.45,
       "file": "layers/historical/usgs_1958.webp",
       "fadeDur": 1.3
     },
     {
-      "t": 53.8,
+      "t": 58.98,
       "file": "layers/historical/usgs_1970.webp",
       "fadeDur": 1.3
     },
     {
-      "t": 63,
+      "t": 69.06,
       "file": "layers/historical/usgs_1979.webp",
       "fadeDur": 1.3
     },
     {
-      "t": 70.6,
+      "t": 77.4,
       "file": "layers/historical/usgs_modern_topo.webp",
       "fadeDur": 1.6
     }
@@ -79,10 +79,10 @@
   },
   "camShots": [
     {
-      "t0": 0,
-      "t1": 3,
+      "t0": 0.0,
+      "t1": 3.2,
       "oscElev": 0.0,
-      "ease": true,
+      "ease": "in",
       "preset": "intro",
       "a": {
         "elevDeg": 89.4,
@@ -94,59 +94,59 @@
         "fov": 33.5
       },
       "b": {
-        "elevDeg": 46.0,
-        "azimDeg": 0.0,
-        "dist": 16.5,
+        "elevDeg": 50.0,
+        "azimDeg": 3.0,
+        "dist": 14.4,
         "lxKm": 0.0,
         "ly": 0.06,
-        "lzKm": 0.0,
-        "fov": 32.5
+        "lzKm": -0.648,
+        "fov": 32.4
       }
     },
     {
-      "t0": 3,
-      "t1": 5.6,
-      "oscElev": 0.8,
+      "t0": 3.2,
+      "t1": 6.6,
+      "oscElev": 0.0,
       "ease": false,
       "preset": "wide_sweep",
       "a": {
         "elevDeg": 50.0,
-        "azimDeg": 10.0,
-        "dist": 14.2,
-        "lxKm": -0.53,
-        "ly": 0.05,
-        "lzKm": 0.75,
-        "fov": 32.5
+        "azimDeg": 3.0,
+        "dist": 14.4,
+        "lxKm": 0.0,
+        "ly": 0.06,
+        "lzKm": -0.648,
+        "fov": 32.4
       },
       "b": {
         "elevDeg": 50.0,
-        "azimDeg": 14.0,
-        "dist": 14.2,
-        "lxKm": 0.53,
-        "ly": 0.05,
-        "lzKm": -0.75,
-        "fov": 32.5
+        "azimDeg": 11.0,
+        "dist": 12.2,
+        "lxKm": 1.183,
+        "ly": 0.08,
+        "lzKm": 1.056,
+        "fov": 31.8
       }
     },
     {
-      "t0": 5.6,
-      "t1": 9.4,
+      "t0": 6.6,
+      "t1": 11.6,
       "oscElev": 0.0,
-      "ease": false,
-      "preset": "caption_orbit",
+      "ease": "out",
+      "preset": "big_drop",
       "a": {
-        "elevDeg": 26.0,
-        "azimDeg": 12.0,
-        "dist": 4.6,
-        "lxKm": 2.15,
-        "ly": 0.24,
-        "lzKm": 1.92,
-        "fov": 31.0
+        "elevDeg": 50.0,
+        "azimDeg": 11.0,
+        "dist": 12.2,
+        "lxKm": 1.183,
+        "ly": 0.08,
+        "lzKm": 1.056,
+        "fov": 31.8
       },
       "b": {
         "elevDeg": 26.0,
         "azimDeg": 26.0,
-        "dist": 4.5,
+        "dist": 4.9,
         "lxKm": 2.15,
         "ly": 0.24,
         "lzKm": 1.92,
@@ -154,24 +154,24 @@
       }
     },
     {
-      "t0": 9.4,
-      "t1": 13,
+      "t0": 11.6,
+      "t1": 16.2,
       "oscElev": 0.0,
-      "ease": false,
-      "preset": "caption_orbit",
+      "ease": "out",
+      "preset": "glide_in",
       "a": {
-        "elevDeg": 26.0,
+        "elevDeg": 27.0,
         "azimDeg": 22.0,
-        "dist": 4.6,
-        "lxKm": 2.38,
-        "ly": 0.24,
-        "lzKm": 0.03,
-        "fov": 31.0
+        "dist": 5.8,
+        "lxKm": 2.786,
+        "ly": 0.2,
+        "lzKm": 1.146,
+        "fov": 31.2
       },
       "b": {
-        "elevDeg": 26.0,
-        "azimDeg": 8.0,
-        "dist": 4.5,
+        "elevDeg": 26.5,
+        "azimDeg": 9.0,
+        "dist": 4.8,
         "lxKm": 2.38,
         "ly": 0.24,
         "lzKm": 0.03,
@@ -179,24 +179,24 @@
       }
     },
     {
-      "t0": 13,
-      "t1": 16.4,
+      "t0": 16.2,
+      "t1": 20.4,
       "oscElev": 0.0,
-      "ease": false,
-      "preset": "caption_orbit",
+      "ease": "out",
+      "preset": "small_drop",
       "a": {
-        "elevDeg": 26.0,
+        "elevDeg": 34.0,
         "azimDeg": -20.0,
-        "dist": 4.6,
-        "lxKm": 1.77,
-        "ly": 0.24,
-        "lzKm": 0.16,
-        "fov": 31.0
+        "dist": 6.8,
+        "lxKm": 1.558,
+        "ly": 0.18,
+        "lzKm": 0.141,
+        "fov": 31.2
       },
       "b": {
-        "elevDeg": 26.0,
+        "elevDeg": 25.5,
         "azimDeg": -6.0,
-        "dist": 4.5,
+        "dist": 4.7,
         "lxKm": 1.77,
         "ly": 0.24,
         "lzKm": 0.16,
@@ -204,8 +204,83 @@
       }
     },
     {
-      "t0": 16.4,
-      "t1": 19.6,
+      "t0": 20.4,
+      "t1": 23.8,
+      "oscElev": 0.4,
+      "ease": false,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 52.0,
+        "azimDeg": 19.0,
+        "dist": 13.6,
+        "lxKm": -0.915,
+        "ly": 0.06,
+        "lzKm": -0.835,
+        "fov": 32.2
+      },
+      "b": {
+        "elevDeg": 50.0,
+        "azimDeg": 25.0,
+        "dist": 12.0,
+        "lxKm": -1.391,
+        "ly": 0.08,
+        "lzKm": 0.187,
+        "fov": 31.8
+      }
+    },
+    {
+      "t0": 23.8,
+      "t1": 28.8,
+      "oscElev": 0.0,
+      "ease": "out",
+      "preset": "big_drop",
+      "a": {
+        "elevDeg": 50.0,
+        "azimDeg": 25.0,
+        "dist": 12.0,
+        "lxKm": -1.391,
+        "ly": 0.08,
+        "lzKm": 0.187,
+        "fov": 31.8
+      },
+      "b": {
+        "elevDeg": 26.0,
+        "azimDeg": 40.0,
+        "dist": 4.9,
+        "lxKm": -2.53,
+        "ly": 0.24,
+        "lzKm": 0.34,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 28.8,
+      "t1": 33.4,
+      "oscElev": 0.0,
+      "ease": "out",
+      "preset": "glide_in",
+      "a": {
+        "elevDeg": 27.0,
+        "azimDeg": 20.0,
+        "dist": 5.8,
+        "lxKm": 1.005,
+        "ly": 0.2,
+        "lzKm": 1.721,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 26.5,
+        "azimDeg": 7.0,
+        "dist": 4.8,
+        "lxKm": 0.56,
+        "ly": 0.24,
+        "lzKm": 0.62,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 33.4,
+      "t1": 36.4,
       "oscElev": 0.0,
       "ease": false,
       "preset": "aerial_pan",
@@ -213,130 +288,105 @@
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": 0.46,
+        "lxKm": -0.46,
         "ly": 0.0,
-        "lzKm": -0.8,
+        "lzKm": -0.66,
         "fov": 32.0
       },
       "b": {
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": -0.46,
+        "lxKm": 0.46,
         "ly": 0.0,
-        "lzKm": 0.8,
+        "lzKm": 0.66,
         "fov": 32.0
       }
     },
     {
-      "t0": 19.6,
-      "t1": 23.4,
-      "oscElev": 0.0,
-      "ease": false,
-      "preset": "caption_orbit",
-      "a": {
-        "elevDeg": 26.0,
-        "azimDeg": 26.0,
-        "dist": 4.6,
-        "lxKm": -2.53,
-        "ly": 0.24,
-        "lzKm": 0.34,
-        "fov": 31.0
-      },
-      "b": {
-        "elevDeg": 26.0,
-        "azimDeg": 40.0,
-        "dist": 4.5,
-        "lxKm": -2.53,
-        "ly": 0.24,
-        "lzKm": 0.34,
-        "fov": 31.0
-      }
-    },
-    {
-      "t0": 23.4,
-      "t1": 26.8,
-      "oscElev": 0.0,
-      "ease": false,
-      "preset": "caption_orbit",
-      "a": {
-        "elevDeg": 26.0,
-        "azimDeg": 20.0,
-        "dist": 4.6,
-        "lxKm": 0.56,
-        "ly": 0.24,
-        "lzKm": 0.62,
-        "fov": 31.0
-      },
-      "b": {
-        "elevDeg": 26.0,
-        "azimDeg": 6.0,
-        "dist": 4.5,
-        "lxKm": 0.56,
-        "ly": 0.24,
-        "lzKm": 0.62,
-        "fov": 31.0
-      }
-    },
-    {
-      "t0": 26.8,
-      "t1": 30.8,
-      "oscElev": 0.8,
+      "t0": 36.4,
+      "t1": 40.0,
+      "oscElev": 0.6,
       "ease": false,
       "preset": "wide_sweep",
       "a": {
         "elevDeg": 50.0,
-        "azimDeg": 10.0,
+        "azimDeg": -12.0,
         "dist": 14.2,
-        "lxKm": -0.65,
+        "lxKm": 0.57,
         "ly": 0.05,
-        "lzKm": -0.65,
+        "lzKm": -0.57,
         "fov": 32.5
       },
       "b": {
         "elevDeg": 50.0,
-        "azimDeg": 14.0,
+        "azimDeg": -8.0,
         "dist": 14.2,
-        "lxKm": 0.65,
+        "lxKm": -0.57,
         "ly": 0.05,
-        "lzKm": 0.65,
+        "lzKm": 0.57,
         "fov": 32.5
       }
     },
     {
-      "t0": 30.8,
-      "t1": 34.4,
-      "oscElev": 0.5,
+      "t0": 40.0,
+      "t1": 43.2,
+      "oscElev": 0.4,
       "ease": false,
       "preset": "river_glide",
       "a": {
         "elevDeg": 28.0,
-        "azimDeg": -8.0,
+        "azimDeg": 10.0,
         "dist": 7.5,
-        "lxKm": 0.65,
+        "lxKm": 0.57,
         "ly": 0.15,
-        "lzKm": -0.65,
+        "lzKm": 0.57,
         "fov": 31.5
       },
       "b": {
         "elevDeg": 28.0,
-        "azimDeg": -6.0,
+        "azimDeg": 12.0,
         "dist": 7.5,
-        "lxKm": -0.65,
+        "lxKm": -0.57,
         "ly": 0.15,
-        "lzKm": 0.65,
+        "lzKm": -0.57,
         "fov": 31.5
       }
     },
     {
-      "t0": 34.4,
-      "t1": 38,
+      "t0": 43.2,
+      "t1": 47.4,
+      "oscElev": 0.0,
+      "ease": "out",
+      "preset": "small_drop",
+      "a": {
+        "elevDeg": 34.0,
+        "azimDeg": -2.0,
+        "dist": 6.8,
+        "lxKm": 0.933,
+        "ly": 0.18,
+        "lzKm": -0.053,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 25.5,
+        "azimDeg": -16.0,
+        "dist": 4.7,
+        "lxKm": 1.06,
+        "ly": 0.24,
+        "lzKm": -0.06,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 47.4,
+      "t1": 50.8,
       "oscElev": 0.0,
       "ease": false,
       "preset": "orbit",
       "a": {
         "elevDeg": 34.0,
-        "azimDeg": 12.0,
+        "azimDeg": -16.0,
         "dist": 8.4,
         "lxKm": 0.0,
         "ly": 0.14,
@@ -345,7 +395,7 @@
       },
       "b": {
         "elevDeg": 34.0,
-        "azimDeg": 34.0,
+        "azimDeg": 4.0,
         "dist": 8.4,
         "lxKm": 0.0,
         "ly": 0.14,
@@ -354,33 +404,8 @@
       }
     },
     {
-      "t0": 38,
-      "t1": 41.6,
-      "oscElev": 0.0,
-      "ease": false,
-      "preset": "caption_orbit",
-      "a": {
-        "elevDeg": 26.0,
-        "azimDeg": -2.0,
-        "dist": 4.6,
-        "lxKm": 1.06,
-        "ly": 0.24,
-        "lzKm": -0.06,
-        "fov": 31.0
-      },
-      "b": {
-        "elevDeg": 26.0,
-        "azimDeg": -16.0,
-        "dist": 4.5,
-        "lxKm": 1.06,
-        "ly": 0.24,
-        "lzKm": -0.06,
-        "fov": 31.0
-      }
-    },
-    {
-      "t0": 41.6,
-      "t1": 44.2,
+      "t0": 50.8,
+      "t1": 53.8,
       "oscElev": 0.0,
       "ease": false,
       "preset": "aerial_pan",
@@ -388,99 +413,174 @@
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": 0.46,
+        "lxKm": -0.73,
         "ly": 0.0,
-        "lzKm": -0.8,
+        "lzKm": -0.34,
         "fov": 32.0
       },
       "b": {
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": -0.46,
+        "lxKm": 0.73,
         "ly": 0.0,
-        "lzKm": 0.8,
+        "lzKm": 0.34,
         "fov": 32.0
       }
     },
     {
-      "t0": 44.2,
-      "t1": 47.8,
+      "t0": 53.8,
+      "t1": 57.2,
+      "oscElev": 0.4,
+      "ease": false,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 52.0,
+        "azimDeg": -3.0,
+        "dist": 13.6,
+        "lxKm": 0.044,
+        "ly": 0.06,
+        "lzKm": -0.974,
+        "fov": 32.2
+      },
+      "b": {
+        "elevDeg": 50.0,
+        "azimDeg": 3.0,
+        "dist": 12.0,
+        "lxKm": 0.688,
+        "ly": 0.08,
+        "lzKm": -1.898,
+        "fov": 31.8
+      }
+    },
+    {
+      "t0": 57.2,
+      "t1": 62.2,
+      "oscElev": 0.0,
+      "ease": "out",
+      "preset": "big_drop",
+      "a": {
+        "elevDeg": 50.0,
+        "azimDeg": 3.0,
+        "dist": 12.0,
+        "lxKm": 0.688,
+        "ly": 0.08,
+        "lzKm": -1.898,
+        "fov": 31.8
+      },
+      "b": {
+        "elevDeg": 26.0,
+        "azimDeg": 18.0,
+        "dist": 4.9,
+        "lxKm": 1.25,
+        "ly": 0.24,
+        "lzKm": -3.45,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 62.2,
+      "t1": 65.4,
+      "oscElev": 0.0,
+      "ease": false,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 27.0,
+        "azimDeg": 8.0,
+        "dist": 6.4,
+        "lxKm": -0.884,
+        "ly": 0.18,
+        "lzKm": 1.466,
+        "fov": 31.4
+      },
+      "b": {
+        "elevDeg": 27.0,
+        "azimDeg": 12.0,
+        "dist": 5.8,
+        "lxKm": 0.269,
+        "ly": 0.2,
+        "lzKm": 0.628,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 65.4,
+      "t1": 70.0,
+      "oscElev": 0.0,
+      "ease": "out",
+      "preset": "glide_in",
+      "a": {
+        "elevDeg": 27.0,
+        "azimDeg": 12.0,
+        "dist": 5.8,
+        "lxKm": 0.269,
+        "ly": 0.2,
+        "lzKm": 0.628,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 26.5,
+        "azimDeg": 25.0,
+        "dist": 4.8,
+        "lxKm": 1.23,
+        "ly": 0.24,
+        "lzKm": -0.07,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 70.0,
+      "t1": 72.9,
       "oscElev": 0.0,
       "ease": false,
       "preset": "low_skim",
       "a": {
         "elevDeg": 20.5,
-        "azimDeg": 10.0,
+        "azimDeg": -6.0,
         "dist": 5.9,
-        "lxKm": -0.86,
+        "lxKm": -0.73,
         "ly": 0.14,
-        "lzKm": -0.31,
+        "lzKm": 0.34,
         "fov": 31.2
       },
       "b": {
         "elevDeg": 20.5,
-        "azimDeg": 11.5,
+        "azimDeg": -4.5,
         "dist": 5.9,
-        "lxKm": 0.86,
+        "lxKm": 0.73,
         "ly": 0.14,
-        "lzKm": 0.31,
+        "lzKm": -0.34,
         "fov": 31.2
       }
     },
     {
-      "t0": 47.8,
-      "t1": 50.2,
-      "oscElev": 0.8,
+      "t0": 72.9,
+      "t1": 76.5,
+      "oscElev": 0.6,
       "ease": false,
       "preset": "wide_sweep",
       "a": {
         "elevDeg": 50.0,
-        "azimDeg": 18.0,
+        "azimDeg": -8.0,
         "dist": 14.2,
-        "lxKm": -0.53,
+        "lxKm": 0.34,
         "ly": 0.05,
-        "lzKm": 0.75,
+        "lzKm": -0.73,
         "fov": 32.5
       },
       "b": {
         "elevDeg": 50.0,
-        "azimDeg": 22.0,
+        "azimDeg": -4.0,
         "dist": 14.2,
-        "lxKm": 0.53,
+        "lxKm": -0.34,
         "ly": 0.05,
-        "lzKm": -0.75,
+        "lzKm": 0.73,
         "fov": 32.5
       }
     },
     {
-      "t0": 50.2,
-      "t1": 53.8,
-      "oscElev": 0.0,
-      "ease": false,
-      "preset": "caption_orbit",
-      "a": {
-        "elevDeg": 26.0,
-        "azimDeg": 18.0,
-        "dist": 4.6,
-        "lxKm": 1.25,
-        "ly": 0.24,
-        "lzKm": -3.45,
-        "fov": 31.0
-      },
-      "b": {
-        "elevDeg": 26.0,
-        "azimDeg": 4.0,
-        "dist": 4.5,
-        "lxKm": 1.25,
-        "ly": 0.24,
-        "lzKm": -3.45,
-        "fov": 31.0
-      }
-    },
-    {
-      "t0": 53.8,
-      "t1": 57,
+      "t0": 76.5,
+      "t1": 79.5,
       "oscElev": 0.0,
       "ease": false,
       "preset": "aerial_pan",
@@ -488,124 +588,24 @@
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": 0.65,
+        "lxKm": -0.73,
         "ly": 0.0,
-        "lzKm": -0.65,
+        "lzKm": -0.34,
         "fov": 32.0
       },
       "b": {
         "elevDeg": 89.4,
         "azimDeg": 0.0,
         "dist": 11.8,
-        "lxKm": -0.65,
+        "lxKm": 0.73,
         "ly": 0.0,
-        "lzKm": 0.65,
+        "lzKm": 0.34,
         "fov": 32.0
       }
     },
     {
-      "t0": 57,
-      "t1": 60.6,
-      "oscElev": 0.0,
-      "ease": false,
-      "preset": "caption_orbit",
-      "a": {
-        "elevDeg": 26.0,
-        "azimDeg": 26.0,
-        "dist": 4.6,
-        "lxKm": 1.23,
-        "ly": 0.24,
-        "lzKm": -0.07,
-        "fov": 31.0
-      },
-      "b": {
-        "elevDeg": 26.0,
-        "azimDeg": 12.0,
-        "dist": 4.5,
-        "lxKm": 1.23,
-        "ly": 0.24,
-        "lzKm": -0.07,
-        "fov": 31.0
-      }
-    },
-    {
-      "t0": 60.6,
-      "t1": 63,
-      "oscElev": 0.8,
-      "ease": false,
-      "preset": "wide_sweep",
-      "a": {
-        "elevDeg": 50.0,
-        "azimDeg": 18.0,
-        "dist": 14.2,
-        "lxKm": -0.8,
-        "ly": 0.05,
-        "lzKm": 0.46,
-        "fov": 32.5
-      },
-      "b": {
-        "elevDeg": 50.0,
-        "azimDeg": 22.0,
-        "dist": 14.2,
-        "lxKm": 0.8,
-        "ly": 0.05,
-        "lzKm": -0.46,
-        "fov": 32.5
-      }
-    },
-    {
-      "t0": 63,
-      "t1": 67,
-      "oscElev": 0.5,
-      "ease": false,
-      "preset": "river_glide",
-      "a": {
-        "elevDeg": 28.0,
-        "azimDeg": -5.0,
-        "dist": 7.5,
-        "lxKm": 0.46,
-        "ly": 0.15,
-        "lzKm": -0.8,
-        "fov": 31.5
-      },
-      "b": {
-        "elevDeg": 28.0,
-        "azimDeg": -3.0,
-        "dist": 7.5,
-        "lxKm": -0.46,
-        "ly": 0.15,
-        "lzKm": 0.8,
-        "fov": 31.5
-      }
-    },
-    {
-      "t0": 67,
-      "t1": 70.4,
-      "oscElev": 0.0,
-      "ease": false,
-      "preset": "aerial_pan",
-      "a": {
-        "elevDeg": 89.4,
-        "azimDeg": 0.0,
-        "dist": 11.8,
-        "lxKm": -0.86,
-        "ly": 0.0,
-        "lzKm": -0.31,
-        "fov": 32.0
-      },
-      "b": {
-        "elevDeg": 89.4,
-        "azimDeg": 0.0,
-        "dist": 11.8,
-        "lxKm": 0.86,
-        "ly": 0.0,
-        "lzKm": 0.31,
-        "fov": 32.0
-      }
-    },
-    {
-      "t0": 70.4,
-      "t1": 74.4,
+      "t0": 79.5,
+      "t1": 82.9,
       "oscElev": 0.4,
       "ease": false,
       "preset": "river_glide",
@@ -629,8 +629,8 @@
       }
     },
     {
-      "t0": 74.4,
-      "t1": 80,
+      "t0": 82.9,
+      "t1": 87.7,
       "oscElev": 0.0,
       "ease": true,
       "preset": "outro",
@@ -656,115 +656,115 @@
   ],
   "yearKeys": [
     [
-      0,
+      0.0,
       1845
     ],
     [
-      9.4,
+      10.3,
       1845
     ],
     [
-      9.6,
+      10.52,
       1868
     ],
     [
-      13,
+      14.25,
       1868
     ],
     [
-      13.2,
+      14.47,
       1886
     ],
     [
-      16.6,
+      18.2,
       1886
     ],
     [
-      18,
+      19.73,
       1894
     ],
     [
-      23.4,
+      25.65,
       1894
     ],
     [
-      23.6,
+      25.87,
       1911
     ],
     [
-      27,
+      29.6,
       1911
     ],
     [
-      28.4,
+      31.13,
       1918
     ],
     [
-      34.6,
+      37.93,
       1918
     ],
     [
-      36,
+      39.46,
       1940
-    ],
-    [
-      41.6,
-      1940
-    ],
-    [
-      42.2,
-      1943
-    ],
-    [
-      44.2,
-      1943
     ],
     [
       45.6,
+      1940
+    ],
+    [
+      46.26,
+      1943
+    ],
+    [
+      48.45,
+      1943
+    ],
+    [
+      49.99,
       1958
     ],
     [
-      50,
+      54.81,
       1958
     ],
     [
-      50.4,
+      55.25,
       1965
     ],
     [
-      53.8,
+      58.98,
       1965
     ],
     [
-      55.2,
+      60.51,
       1967
     ],
     [
-      60.6,
+      66.43,
       1967
     ],
     [
-      61.2,
+      67.09,
       1970
     ],
     [
-      63,
+      69.06,
       1970
-    ],
-    [
-      64.4,
-      1979
     ],
     [
       70.6,
       1979
     ],
     [
-      72.4,
+      77.4,
+      1979
+    ],
+    [
+      79.37,
       2026
     ],
     [
-      80,
+      87.7,
       2026
     ]
   ],
@@ -774,10 +774,10 @@
       "caption": "Thoreau builds his cabin at Walden Pond.",
       "xKm": 2.15,
       "zKm": 1.92,
-      "panelYawDeg": 19,
+      "panelYawDeg": 21.0,
       "isAreaWide": false,
-      "tStart": 5.85,
-      "tEnd": 9.4,
+      "tStart": 7.8,
+      "tEnd": 11.6,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -786,10 +786,10 @@
       "caption": "Louisa May Alcott writes Little Women at Orchard House.",
       "xKm": 2.38,
       "zKm": 0.03,
-      "panelYawDeg": 15,
+      "panelYawDeg": 13.3,
       "isAreaWide": false,
-      "tStart": 9.65,
-      "tEnd": 13,
+      "tStart": 12.65,
+      "tEnd": 16.2,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -798,10 +798,10 @@
       "caption": "Concord Museum opens.",
       "xKm": 1.77,
       "zKm": 0.16,
-      "panelYawDeg": -13,
+      "panelYawDeg": -10.7,
       "isAreaWide": false,
-      "tStart": 13.25,
-      "tEnd": 16.4,
+      "tStart": 17.0,
+      "tEnd": 20.4,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -810,10 +810,10 @@
       "caption": "West Concord Union Station opens.",
       "xKm": -2.53,
       "zKm": 0.34,
-      "panelYawDeg": 33,
+      "panelYawDeg": 35.0,
       "isAreaWide": false,
-      "tStart": 19.85,
-      "tEnd": 23.4,
+      "tStart": 25.0,
+      "tEnd": 28.8,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -822,10 +822,10 @@
       "caption": "Emerson Hospital opens.",
       "xKm": 0.56,
       "zKm": 0.62,
-      "panelYawDeg": 13,
+      "panelYawDeg": 11.3,
       "isAreaWide": false,
-      "tStart": 23.65,
-      "tEnd": 26.8,
+      "tStart": 29.85,
+      "tEnd": 33.4,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -834,10 +834,10 @@
       "caption": "Concord Bookshop opens.",
       "xKm": 1.06,
       "zKm": -0.06,
-      "panelYawDeg": -9,
+      "panelYawDeg": -11.3,
       "isAreaWide": false,
-      "tStart": 38.25,
-      "tEnd": 41.6,
+      "tStart": 44.0,
+      "tEnd": 47.4,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -846,10 +846,10 @@
       "caption": "Estabrook Woods established.",
       "xKm": 1.25,
       "zKm": -3.45,
-      "panelYawDeg": 11,
+      "panelYawDeg": 13.0,
       "isAreaWide": false,
-      "tStart": 50.45,
-      "tEnd": 53.8,
+      "tStart": 58.4,
+      "tEnd": 62.2,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -858,10 +858,10 @@
       "caption": "Concord Cheese Shop opens.",
       "xKm": 1.23,
       "zKm": -0.07,
-      "panelYawDeg": 19,
+      "panelYawDeg": 20.7,
       "isAreaWide": false,
-      "tStart": 57.25,
-      "tEnd": 60.6,
+      "tStart": 66.45,
+      "tEnd": 70.0,
       "highlightWords": [],
       "accentKind": 0
     }
