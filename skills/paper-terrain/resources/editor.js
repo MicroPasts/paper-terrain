@@ -115,13 +115,18 @@ export function mountEditor(ctx) {
   document.getElementById('horizonDock').classList.add('hidden');
   document.getElementById('viewSeg').style.display = 'none';
 
-  // Top-right unmistakable STUDIO badge + 1-click Explorer link
+  // Top-right live Aspect Ratio switcher (1:1 | 16:9 | 4:3 | 9:16) — replaces [Top | 3D] in Video Studio!
   const topRight = document.querySelector('.top-right');
-  const badgeEl = document.createElement('div');
-  badgeEl.className = 'glass studio-badge';
-  const exploreHref = ctx.pq ? `./${ctx.pq}` : './';
-  badgeEl.innerHTML = `<span class="studio-badge-dot"></span><span>STUDIO</span><a href="${exploreHref}" title="Open public Explorer view">Explorer ↗</a>`;
-  topRight.appendChild(badgeEl);
+  const aspectBar = document.createElement('div');
+  aspectBar.id = 'studioAspectSeg';
+  aspectBar.className = 'glass seg';
+  aspectBar.innerHTML = `
+    <button class="seg-btn active" data-a="1:1">1:1</button>
+    <button class="seg-btn" data-a="16:9">16:9</button>
+    <button class="seg-btn" data-a="4:3">4:3</button>
+    <button class="seg-btn" data-a="9:16">9:16</button>
+  `;
+  topRight.appendChild(aspectBar);
 
   // Live Aspect-Ratio Crop-Frame Guide over the 3D viewport
   const cropOverlay = document.createElement('div');
@@ -205,11 +210,12 @@ export function mountEditor(ctx) {
     const [w, h] = map[renderAspect];
     document.getElementById('rpDim').textContent = `${w}×${h}`;
   };
-  document.querySelectorAll('#rpAspect .rp-opt').forEach(b => b.onclick = () => {
-    renderAspect = b.dataset.a;
-    document.querySelectorAll('#rpAspect .rp-opt').forEach(x => x.classList.toggle('active', x === b));
+  const setAspect = a => {
+    renderAspect = a;
+    document.querySelectorAll('#rpAspect .rp-opt, #studioAspectSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.a === a));
     updateCropGuide(); calcDimLabel();
-  });
+  };
+  document.querySelectorAll('#rpAspect .rp-opt, #studioAspectSeg .seg-btn').forEach(b => b.onclick = () => setAspect(b.dataset.a));
   document.querySelectorAll('#rpRes .rp-opt').forEach(b => b.onclick = () => {
     renderRes = parseInt(b.dataset.r, 10);
     document.querySelectorAll('#rpRes .rp-opt').forEach(x => x.classList.toggle('active', x === b));

@@ -567,6 +567,18 @@ async function init() {
   new ResizeObserver(syncViewportSize).observe(viewportEl);
   syncViewportSize();
 
+  // Local Studio toggle: ONLY appears when running local studio.mjs (NEVER on static GitHub Pages / Zipline!)
+  if (isLocalServer) {
+    const slot = document.getElementById('topCenterSlot');
+    const qBase = pq ? `${pq}&` : '?';
+    slot.innerHTML = `
+      <div class="glass seg">
+        <a href="${pq ? `./${pq}` : './'}" class="seg-btn ${!editMode ? 'active' : ''}" style="text-decoration:none;">Explore</a>
+        <a href="./${qBase}edit=1" class="seg-btn ${editMode ? 'active' : ''}" style="text-decoration:none;">Video Studio</a>
+      </div>
+    `;
+  }
+
   // Optional modular Studio Editor (loaded ONLY when ?edit=1 on local studio.mjs!)
   if (editMode && isLocalServer) {
     try {
