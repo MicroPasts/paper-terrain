@@ -376,7 +376,7 @@ async function init() {
   }
 
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.12, 140);
-  const thumbMode = urlParams.get('thumb') === '1';
+  const thumbMode = new URLSearchParams(window.location.search).get('thumb') === '1';
   const cam = thumbMode
     ? { lx: 0, lz: 0, ly: 0.04, dist: 24.2, elev: 56, azim: 0 }
     : { lx: 0, lz: 0, ly: 0.05, dist: 19.5, elev: 48, azim: 0 };
