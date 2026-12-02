@@ -1,0 +1,349 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#2251cc" stroke-width="0.85" stroke-opacity="0.24" />
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8 z" fill="#888884" />
+    </marker>
+    <style>
+      .t-title     { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 72px; font-weight: 700; fill: #121210; letter-spacing: -2.4px; }
+      .t-desc      { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 400; fill: #50504c; letter-spacing: -0.2px; }
+      .t-sec-num   { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 300; fill: #a0a09a; }
+      .t-sec       { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #141413; letter-spacing: -0.5px; }
+      .t-sec-note  { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: #767670; }
+      .t-run       { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15.5px; font-weight: 400; fill: #484844; letter-spacing: -0.1px; }
+      .t-run-atom  { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: #484844; letter-spacing: -0.1px; }
+      .t-lead      { font-weight: 700; fill: #141413; }
+      .t-tree-head { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #84847e; letter-spacing: 1.5px; }
+      .t-tree-dir  { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 13.5px; font-weight: 600; fill: #1a1a18; }
+      .t-tree-file { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 13.5px; font-weight: 400; fill: #32322e; }
+      .t-date      { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 400; fill: #8a8a84; letter-spacing: 0.9px; }
+
+      .box-solid   { fill: #ffffff; stroke: #c6c6c1; stroke-width: 1.15; }
+      .box-dash    { fill: #ffffff; stroke: #bdbdb7; stroke-width: 1.1; stroke-dasharray: 5 4; }
+      .box-group   { fill: #ffffff; stroke: #b8b8b2; stroke-width: 1.1; stroke-dasharray: 6 4; }
+      .conn        { fill: none; stroke: #94948e; stroke-width: 1.3; }
+      .rail-rule   { stroke: #e2e2de; stroke-width: 1; }
+      .tree-line   { fill: none; stroke: #c2c2bc; stroke-width: 1; }
+
+      .ink         { fill: none; stroke: #2251cc; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+      .ink-thin    { fill: none; stroke: #2251cc; stroke-width: 0.95; stroke-linecap: round; stroke-linejoin: round; }
+      .ink-soft    { fill: #f3f6fe; stroke: #2251cc; stroke-width: 1.05; stroke-linejoin: round; }
+      .ink-box     { fill: #ffffff; stroke: #2251cc; stroke-width: 1.05; stroke-linejoin: round; }
+      .tree-thin   { fill: none; stroke: #1a1a18; stroke-width: 0.95; stroke-linecap: round; stroke-linejoin: round; }
+      .tree-soft   { fill: #f5f5f2; stroke: #1a1a18; stroke-width: 1.05; stroke-linejoin: round; }
+      .tree-box    { fill: #ffffff; stroke: #1a1a18; stroke-width: 1.05; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff" />
+
+  <!-- ==================== LEFT RAIL ==================== -->
+  <text x="44" y="106" class="t-title">Paper</text>
+  <text x="44" y="176" class="t-title">Terrain</text>
+
+  <text x="44" y="232" class="t-desc">An agent skill that turns</text>
+  <text x="44" y="260" class="t-desc">any place into a 3D map</text>
+  <text x="44" y="288" class="t-desc">explorer and film.</text>
+
+  <!-- Drawn SKILL PACKAGE file tree -->
+  <text x="44" y="424" class="t-tree-head">SKILL PACKAGE</text>
+  <line x1="44" y1="440" x2="360" y2="440" class="rail-rule" />
+
+  <g transform="translate(44, 460)">
+    <path d="M 0 3 L 0 16 L 20 16 L 20 5 L 10 5 L 8 3 Z" class="tree-soft" />
+    <text x="29" y="14" class="t-tree-dir">paper-terrain/</text>
+
+    <path d="M 10 16 L 10 198" class="tree-line" />
+
+    <!-- SKILL.md -->
+    <path d="M 10 40 L 28 40" class="tree-line" />
+    <g transform="translate(33, 31)">
+      <rect x="0" y="0" width="14" height="17" class="tree-box" />
+      <line x1="3" y1="5.5" x2="11" y2="5.5" class="tree-thin" stroke-opacity="0.55" />
+      <line x1="3" y1="9.5" x2="9.5" y2="9.5" class="tree-thin" stroke-opacity="0.4" />
+    </g>
+    <text x="55" y="44" class="t-tree-file">SKILL.md</text>
+
+    <!-- resources/ -->
+    <path d="M 10 72 L 28 72" class="tree-line" />
+    <g transform="translate(33, 63)">
+      <path d="M 0 2.5 L 0 14 L 18 14 L 18 4.5 L 9 4.5 L 7 2.5 Z" class="tree-soft" />
+    </g>
+    <text x="59" y="75" class="t-tree-dir">resources/</text>
+
+    <path d="M 42 77 L 42 162" class="tree-line" />
+    <path d="M 42 102 L 60 102" class="tree-line" />
+    <g transform="translate(65, 93)">
+      <rect x="0" y="0" width="14" height="17" class="tree-box" />
+      <circle cx="7" cy="8.5" r="3.5" class="tree-thin" stroke-opacity="0.6" />
+    </g>
+    <text x="87" y="106" class="t-tree-file">explorer.html</text>
+
+    <path d="M 42 132 L 60 132" class="tree-line" />
+    <g transform="translate(65, 123)">
+      <rect x="0" y="0" width="14" height="17" class="tree-box" />
+      <path d="M 3 8.5 L 11 8.5" class="tree-thin" stroke-opacity="0.55" />
+      <circle cx="7" cy="8.5" r="2" fill="#1a1a18" />
+    </g>
+    <text x="87" y="136" class="t-tree-file">editor.js</text>
+
+    <path d="M 42 162 L 60 162" class="tree-line" />
+    <g transform="translate(65, 153)">
+      <rect x="0" y="0" width="14" height="17" class="tree-soft" />
+      <path d="M 3 12 L 6 7 L 9 10 L 11 6" class="tree-thin" stroke-opacity="0.6" />
+    </g>
+    <text x="87" y="166" class="t-tree-file">viewer.html</text>
+
+    <!-- scripts/ -->
+    <path d="M 10 198 L 28 198" class="tree-line" />
+    <g transform="translate(33, 189)">
+      <path d="M 0 2.5 L 0 14 L 18 14 L 18 4.5 L 9 4.5 L 7 2.5 Z" class="tree-soft" />
+    </g>
+    <text x="59" y="201" class="t-tree-dir">scripts/</text>
+
+    <path d="M 42 203 L 42 288" class="tree-line" />
+    <path d="M 42 228 L 60 228" class="tree-line" />
+    <g transform="translate(65, 219)">
+      <rect x="0" y="0" width="14" height="17" class="tree-box" />
+      <path d="M 3 6 L 11 6 M 3 10 L 11 10" class="tree-thin" stroke-opacity="0.5" />
+    </g>
+    <text x="87" y="232" class="t-tree-file">studio.mjs</text>
+
+    <path d="M 42 258 L 60 258" class="tree-line" />
+    <g transform="translate(65, 249)">
+      <rect x="0" y="0" width="14" height="17" class="tree-soft" />
+      <rect x="2.5" y="3" width="9" height="9" class="tree-thin" stroke-opacity="0.55" />
+    </g>
+    <text x="87" y="262" class="t-tree-file">render.mjs</text>
+
+    <path d="M 42 288 L 60 288" class="tree-line" />
+    <g transform="translate(65, 279)">
+      <rect x="0" y="0" width="14" height="17" class="tree-soft" />
+      <path d="M 3 9 Q 7 4.5 11 9" class="tree-thin" />
+    </g>
+    <text x="87" y="292" class="t-tree-file">generate_audio.py</text>
+  </g>
+
+  <text x="44" y="854" class="t-date">UPDATED DEC 02, 2026</text>
+
+  <line x1="398" y1="46" x2="398" y2="854" class="rail-rule" />
+
+  <!-- ==================== RIGHT CANVAS (x=436..1556, w=1120) ==================== -->
+
+  <!-- STEP 1: RESEARCH & OPEN DATA -->
+  <text x="436" y="70"><tspan class="t-sec-num">1</tspan><tspan dx="12" class="t-sec">Research &amp; Open Data</tspan></text>
+
+  <!-- Card 1A: History -->
+  <g transform="translate(436, 86)">
+    <rect width="348" height="132" rx="4" class="box-solid" />
+    <g transform="translate(26, 20)">
+      <rect x="0" y="4" width="44" height="54" rx="2" class="ink-soft" />
+      <line x1="9" y1="18" x2="35" y2="18" class="ink" />
+      <line x1="9" y1="28" x2="31" y2="28" class="ink-thin" />
+      <line x1="9" y1="38" x2="34" y2="38" class="ink-thin" />
+      <line x1="9" y1="48" x2="24" y2="48" class="ink-thin" />
+      <circle cx="54" cy="24" r="3" fill="#2251cc" />
+      <line x1="54" y1="27" x2="54" y2="54" class="ink-thin" />
+    </g>
+    <text x="108" y="64" class="t-run"><tspan class="t-lead">Place research:</tspan> Curate</text>
+    <text x="108" y="86" class="t-run">factual local landmarks</text>
+  </g>
+
+  <!-- + connector -->
+  <g transform="translate(794, 152)">
+    <line x1="0" y1="0" x2="18" y2="0" class="conn" />
+    <line x1="9" y1="-9" x2="9" y2="9" class="conn" />
+  </g>
+
+  <!-- Card 1B: 3DEP + USGS -->
+  <g transform="translate(822, 86)">
+    <rect width="348" height="132" rx="4" class="box-solid" />
+    <g transform="translate(22, 24)">
+      <polygon points="8,44 38,32 68,44 38,56" class="ink-soft" />
+      <polygon points="8,30 38,18 68,30 38,42" fill="url(#hatch)" stroke="#2251cc" stroke-width="1.05" />
+      <polygon points="8,16 38,4 68,16 38,28" class="ink-box" />
+      <path d="M 24 16 Q 38 11 52 16" class="ink-thin" />
+    </g>
+    <text x="106" y="64" class="t-run"><tspan class="t-lead">USGS open data:</tspan> 3DEP</text>
+    <text x="106" y="86" class="t-run">LiDAR &amp; historical maps</text>
+  </g>
+
+  <!-- -> connector -->
+  <line x1="1174" y1="152" x2="1202" y2="152" class="conn" marker-end="url(#arr)" />
+
+  <!-- Card 1C: story.json -->
+  <g transform="translate(1208, 86)">
+    <rect width="348" height="132" rx="4" class="box-solid" />
+    <g transform="translate(26, 22)">
+      <rect x="0" y="4" width="52" height="54" rx="2" class="ink-box" />
+      <rect x="8" y="13" width="36" height="10" rx="1.5" class="ink-soft" />
+      <line x1="8" y1="33" x2="44" y2="33" class="ink-thin" />
+      <circle cx="16" cy="33" r="2.5" fill="#2251cc" />
+      <circle cx="30" cy="33" r="2.5" fill="#2251cc" />
+      <circle cx="40" cy="33" r="2.5" fill="#2251cc" />
+      <line x1="8" y1="46" x2="34" y2="46" class="ink-thin" />
+    </g>
+    <text x="98" y="64" class="t-run"><tspan class="t-lead">Story manifest:</tspan> Maps,</text>
+    <text x="98" y="86" class="t-run">events &amp; camera shots</text>
+  </g>
+
+  <!-- STEP 2: 3D ENGINE & INTERACTIVE MODULES -->
+  <text x="436" y="280"><tspan class="t-sec-num">2</tspan><tspan dx="12" class="t-sec">3D Engine &amp; Interactive Views</tspan><tspan dx="12" class="t-sec-note">· Zero-dependency WebGL + modular Studio</tspan></text>
+
+  <g transform="translate(436, 296)">
+    <rect width="1120" height="224" rx="5" class="box-group" />
+
+    <!-- Atom 1: Terrain slab -->
+    <g transform="translate(20, 18)">
+      <rect width="170" height="188" rx="4" class="box-solid" />
+      <g transform="translate(28, 22)">
+        <polygon points="8,54 57,36 106,54 57,72" class="ink-soft" />
+        <path d="M 8 54 L 8 64 L 57 82 L 106 64 L 106 54" class="ink" />
+        <path d="M 24 52 Q 44 26 62 44 Q 76 34 90 50" fill="url(#hatch)" stroke="#2251cc" stroke-width="1.2" />
+      </g>
+      <text x="16" y="138" class="t-run-atom"><tspan class="t-lead">Terrain slab:</tspan></text>
+      <text x="16" y="158" class="t-run-atom">Hydro-flat 3DEP relief</text>
+    </g>
+
+    <!-- Atom 2: Map crossfade -->
+    <g transform="translate(202, 18)">
+      <rect width="170" height="188" rx="4" class="box-solid" />
+      <g transform="translate(30, 22)">
+        <rect x="4" y="10" width="54" height="54" rx="2" class="ink-box" />
+        <rect x="26" y="24" width="54" height="54" rx="2" fill="url(#hatch)" stroke="#2251cc" stroke-width="1.15" />
+        <rect x="48" y="38" width="54" height="54" rx="2" class="ink-soft" />
+        <line x1="60" y1="56" x2="90" y2="56" class="ink-thin" />
+        <line x1="60" y1="68" x2="82" y2="68" class="ink-thin" />
+      </g>
+      <text x="16" y="138" class="t-run-atom"><tspan class="t-lead">Map crossfade:</tspan></text>
+      <text x="16" y="158" class="t-run-atom">Historical to 2026</text>
+    </g>
+
+    <!-- Atom 3: 3D Captions -->
+    <g transform="translate(384, 18)">
+      <rect width="170" height="188" rx="4" class="box-solid" />
+      <g transform="translate(28, 26)">
+        <rect x="6" y="8" width="102" height="30" rx="2" class="ink-soft" />
+        <line x1="18" y1="23" x2="94" y2="23" class="ink" />
+        <line x1="57" y1="38" x2="57" y2="74" class="ink-thin" />
+        <circle cx="57" cy="76" r="3.5" fill="#2251cc" />
+        <ellipse cx="57" cy="76" rx="14" ry="4.5" class="ink-thin" stroke-opacity="0.45" />
+      </g>
+      <text x="16" y="138" class="t-run-atom"><tspan class="t-lead">3D captions:</tspan></text>
+      <text x="16" y="158" class="t-run-atom">Borderless glass pins</text>
+    </g>
+
+    <!-- Atom 4: Camera moves -->
+    <g transform="translate(566, 18)">
+      <rect width="170" height="188" rx="4" class="box-solid" />
+      <g transform="translate(26, 22)">
+        <ellipse cx="58" cy="48" rx="42" ry="22" class="ink-thin" stroke-dasharray="4 3" />
+        <path d="M 22 36 Q 58 14 96 42" class="ink" />
+        <polygon points="94,37 101,44 92,45" fill="#2251cc" />
+        <circle cx="58" cy="48" r="5" class="ink-soft" />
+      </g>
+      <text x="16" y="138" class="t-run-atom"><tspan class="t-lead">Camera presets:</tspan></text>
+      <text x="16" y="158" class="t-run-atom">Seven linear moves</text>
+    </g>
+
+    <!-- Atom 5: Web Explorer -->
+    <g transform="translate(748, 18)">
+      <rect width="170" height="188" rx="4" class="box-solid" />
+      <g transform="translate(24, 24)">
+        <rect x="4" y="6" width="114" height="72" rx="3" class="ink-box" />
+        <rect x="12" y="14" width="34" height="10" rx="2" class="ink-soft" />
+        <line x1="16" y1="64" x2="106" y2="64" class="ink-thin" />
+        <rect x="30" y="59" width="16" height="10" rx="1.5" class="ink-soft" />
+        <rect x="78" y="59" width="16" height="10" rx="1.5" class="ink-soft" />
+        <circle cx="58" cy="64" r="2.8" fill="#2251cc" />
+        <circle cx="68" cy="64" r="2.8" fill="#2251cc" />
+      </g>
+      <text x="16" y="138" class="t-run-atom"><tspan class="t-lead">Web explorer:</tspan></text>
+      <text x="16" y="158" class="t-run-atom">Static horizontal rail</text>
+    </g>
+
+    <!-- Atom 6: Director Studio (optional dashed) -->
+    <g transform="translate(930, 18)">
+      <rect width="170" height="188" rx="4" class="box-dash" />
+      <g transform="translate(24, 24)">
+        <rect x="4" y="6" width="114" height="72" rx="3" class="ink-box" />
+        <rect x="26" y="14" width="70" height="40" rx="1" fill="url(#hatch)" stroke="#2251cc" stroke-width="1" stroke-dasharray="3 2" />
+        <line x1="14" y1="66" x2="108" y2="66" class="ink-thin" />
+        <circle cx="34" cy="66" r="3" fill="#2251cc" />
+        <circle cx="62" cy="66" r="3.5" class="ink-soft" />
+        <circle cx="88" cy="66" r="3" fill="#2251cc" />
+      </g>
+      <text x="16" y="138" class="t-run-atom"><tspan class="t-lead">Director studio:</tspan></text>
+      <text x="16" y="158" class="t-run-atom">Crop guides &amp; ?edit=1</text>
+    </g>
+  </g>
+
+  <!-- STEP 3: POLISH & MULTI-ASPECT EXPORT -->
+  <text x="436" y="596"><tspan class="t-sec-num">3</tspan><tspan dx="12" class="t-sec">Polish &amp; Export</tspan></text>
+
+  <!-- Card 3A: HDR Optics -->
+  <g transform="translate(436, 616)">
+    <rect width="228" height="238" rx="4" class="box-solid" />
+    <g transform="translate(48, 30)">
+      <circle cx="66" cy="54" r="40" class="ink-thin" stroke-dasharray="4 3" />
+      <circle cx="66" cy="54" r="24" class="ink-soft" />
+      <circle cx="66" cy="54" r="9" fill="url(#hatch)" stroke="#2251cc" stroke-width="1.2" />
+      <line x1="14" y1="54" x2="118" y2="54" class="ink-thin" stroke-opacity="0.45" />
+    </g>
+    <text x="20" y="176" class="t-run"><tspan class="t-lead">HDR optics:</tspan> Tilt-shift</text>
+    <text x="20" y="198" class="t-run">bokeh, ACES &amp; clouds</text>
+  </g>
+
+  <!-- Card 3B: Tape Audio -->
+  <g transform="translate(680, 616)">
+    <rect width="228" height="238" rx="4" class="box-solid" />
+    <g transform="translate(34, 34)">
+      <path d="M 8 52 Q 28 18 48 52 T 88 52 T 128 52 T 156 52" class="ink" />
+      <path d="M 8 52 Q 28 34 48 52 T 88 52 T 128 52 T 156 52" class="ink-thin" stroke-opacity="0.45" />
+      <line x1="8" y1="84" x2="156" y2="84" class="ink-thin" stroke-opacity="0.4" />
+      <circle cx="48" cy="84" r="3.5" fill="#2251cc" />
+      <circle cx="104" cy="84" r="3.5" fill="#2251cc" />
+    </g>
+    <text x="20" y="176" class="t-run"><tspan class="t-lead">Tape audio:</tspan> 48 kHz</text>
+    <text x="20" y="198" class="t-run">drone &amp; tonal chimes</text>
+  </g>
+
+  <!-- Card 3C: Multi-Aspect -->
+  <g transform="translate(924, 616)">
+    <rect width="228" height="238" rx="4" class="box-solid" />
+    <g transform="translate(36, 30)">
+      <rect x="6" y="24" width="108" height="62" rx="2" class="ink-box" />
+      <rect x="26" y="14" width="68" height="68" rx="2" class="ink-soft" />
+      <rect x="44" y="6" width="38" height="72" rx="2" fill="url(#hatch)" stroke="#2251cc" stroke-width="1.15" />
+    </g>
+    <text x="20" y="176" class="t-run"><tspan class="t-lead">Multi-aspect:</tspan> 1:1,</text>
+    <text x="20" y="198" class="t-run">16:9, 4:3, or 9:16</text>
+  </g>
+
+  <!-- -> connector to Output -->
+  <line x1="1156" y1="735" x2="1186" y2="735" class="conn" marker-end="url(#arr)" />
+
+  <!-- Card 3D: Output -->
+  <g transform="translate(1192, 616)">
+    <rect width="364" height="238" rx="4" class="box-solid" />
+    <g transform="translate(56, 26)">
+      <!-- Left: Static Web Explorer Frame -->
+      <rect x="0" y="16" width="114" height="84" rx="3" class="ink-box" />
+      <polygon points="18,62 56,48 96,62 56,76" class="ink-soft" />
+      <line x1="16" y1="88" x2="98" y2="88" class="ink-thin" />
+      <circle cx="40" cy="88" r="2.2" fill="#2251cc" />
+      <circle cx="72" cy="88" r="2.2" fill="#2251cc" />
+
+      <!-- Right: 1440p Documentary MP4 Frame -->
+      <rect x="134" y="10" width="116" height="96" rx="3" class="ink-box" />
+      <rect x="144" y="20" width="96" height="60" rx="1.5" fill="url(#hatch)" stroke="#2251cc" stroke-width="1" />
+      <polygon points="148,93 155,97 148,101" fill="#2251cc" />
+      <line x1="163" y1="97" x2="236" y2="97" class="ink-thin" />
+      <circle cx="192" cy="97" r="2.5" fill="#2251cc" />
+    </g>
+    <text x="24" y="176" class="t-run"><tspan class="t-lead">Output:</tspan> Static GitHub Pages Explorer</text>
+    <text x="24" y="198" class="t-run">&amp; 1440p 30fps documentary MP4</text>
+  </g>
+</svg>

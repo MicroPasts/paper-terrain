@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Paper Terrain — 3D Historical Map Documentary Renderer</title>
+<style>
+  @font-face { font-family: 'GoogleSansMed'; src: url('/fonts/GoogleSans-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
+  @font-face { font-family: 'GoogleSansMonoMed'; src: url('/fonts/GoogleSansMono-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #9C9182; display: flex; align-items: center; justify-content: center; font-family: 'GoogleSansMed', -apple-system, sans-serif; }
+  #outCanvas { display: block; max-width: 100vmin; max-height: 100vmin; }
+</style>
+</head>
+<body>
+<canvas id="outCanvas"></canvas>
+
+<script type="module">
+import * as THREE from '/vendor/three.module.min.js';
+
+const params = new URLSearchParams(window.location.search);
+const RES = parseInt(params.get('res') || '1440', 10);
+const PW = parseInt(params.get('w') || String(RES), 10);
+const PH = parseInt(params.get('h') || String(RES), 10);
+const S = Math.min(PW, PH) / 1080;
+const V_W = PW / S, V_H = PH / S;
+
+const outCanvas = document.getElementById('outCanvas');
+outCanvas.width = PW; outCanvas.height = PH;
+const octx = outCanvas.getContext('2d');
+const glCanvas = document.createElement('canvas');
+glCanvas.width = PW; glCanvas.height = PH;
+
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (e0, e1, x) => { const t = clamp01((x - e0) / Math.max(1e-9, e1 - e0)); return t * t * (3 - 2 * t); };
+const easeInOut = t => { const u = clamp01(t); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3) / 2; };
+const hashN = n => { let x = (Math.imul(n | 0, 0x45d9f3b) ^ 0x9e3779b9) >>> 0; x = Math.imul(x ^ (x >>> 16), 0x45d9f3b) >>> 0; x = (x ^ (x >>> 16)) >>> 0; return (x / 2147483647.5) - 1.0; };
+const loadImage = url => new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = url; });
+
+async function init() {
+  await Promise.all([
+    document.fonts.load('500 54px GoogleSansMed'),
+    document.fonts.load('500 12px GoogleSansMonoMed'),
+    document.fonts.ready,
+  ]);
+
+  const [story, meta] = await Promise.all([
+    fetch('/story.json').then(r => r.json()),
+    fetch('/assets/meta.json').then(r => r.json()),
+  ]);
+
+  const FPS = story.fps || 30;
+  const TOTAL_SEC = story.duration || 76.0;
+  const PIN_PX = meta.pinPx || 384, PIN_PY = meta.pinPy || 384, M_PER_PX = meta.mPerPx || 28.2;
+  const HALF_KM = story.halfKm || 5.4;
+  const HALF_WORLD = 5.4, SLAB_SIZE = 10.8, SLAB_THICK = 0.62;
+  const KM_TO_WORLD = HALF_WORLD / HALF_KM;
+  const MAX_ELEV = story.maxElevScale ?? 0.68;
+  const kmToW = (xKm, zKm) => [xKm * KM_TO_WORLD, zKm * KM_TO_WORLD];
+
+  // 1. Decode 3x3 AWS Terrarium DEM with colorSpaceConversion:'none' (prevents +256m coastal R=127->128 spikes!)
+  const GRID = 200;
+  let dem = Array.from({ length: GRID }, () => new Float32Array(GRID));
+  let demMinM = 1e9, demMaxM = -1e9;
+  {
+    const tc = document.createElement('canvas'); tc.width = 768; tc.height = 768;
+    const tctx = tc.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true });
+    tctx.imageSmoothingEnabled = false;
+    const loadDemTile = async url => {
+      try {
+        const blob = await fetch(url).then(r => r.blob());
+        return await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+      } catch { return null; }
+    };
+    const tiles = await Promise.all([0,1,2].flatMap(dy => [0,1,2].map(dx => loadDemTile(`/assets/terrarium_${dx}_${dy}.png`).then(im => ({ dx, dy, im })))));
+    for (const { dx, dy, im } of tiles) if (im) tctx.drawImage(im, dx * 256, dy * 256, 256, 256);
+    const ptr = tctx.getImageData(0, 0, 768, 768).data;
+    const halfPx = (HALF_KM * 1000.0) / M_PER_PX;
+    const g = (x, y) => { const o = (y * 768 + x) * 4; return Math.max(0, (ptr[o]*256 + ptr[o+1] + ptr[o+2]/256) - 32768); };
+    const sBilin = (xTD, yTD) => {
+      const cx = Math.max(0, Math.min(766, xTD)), cy = Math.max(0, Math.min(766, yTD));
+      const ix = Math.floor(cx), iy = Math.floor(cy), fx = cx - ix, fy = cy - iy;
+      return (g(ix,iy)*(1-fx)+g(ix+1,iy)*fx)*(1-fy) + (g(ix,iy+1)*(1-fx)+g(ix+1,iy+1)*fx)*fy;
+    };
+    for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
+      const m = sBilin(PIN_PX + ((i/(GRID-1))*2 - 1)*halfPx, PIN_PY + ((j/(GRID-1))*2 - 1)*halfPx);
+      dem[j][i] = m; if (m < demMinM) demMinM = m; if (m > demMaxM) demMaxM = m;
+    }
+    for (let p = 0; p < (story.demSmoothPasses ?? 2); p++) {
+      const sm = Array.from({ length: GRID }, (_, j) => Float32Array.from(dem[j]));
+      for (let j = 1; j < GRID - 1; j++) for (let i = 1; i < GRID - 1; i++)
+        sm[j][i] = (dem[j][i]*4 + dem[j-1][i] + dem[j+1][i] + dem[j][i-1] + dem[j][i+1]) / 8.0;
+      dem = sm;
+    }
+  }
+  const SPAN_M = Math.max(story.minSpanM ?? 8.0, demMaxM - demMinM);
+  const elevAtW = (xW, zW) => {
+    const fx = Math.max(0, Math.min(GRID - 1, (xW / HALF_WORLD + 1) * 0.5 * (GRID - 1)));
+    const fz = Math.max(0, Math.min(GRID - 1, (zW / HALF_WORLD + 1) * 0.5 * (GRID - 1)));
+    const i0 = Math.min(GRID - 2, Math.floor(fx)), j0 = Math.min(GRID - 2, Math.floor(fz));
+    const tx = fx - i0, tz = fz - j0;
+    const m = (dem[j0][i0]*(1-tx)+dem[j0][i0+1]*tx)*(1-tz) + (dem[j0+1][i0]*(1-tx)+dem[j0+1][i0+1]*tx)*tz;
+    return Math.pow(clamp01((m - demMinM) / SPAN_M), 0.90) * MAX_ELEV;
+  };
+
+  // 2. Three.js Warm Museum-Plaster Studio Scene
+  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setSize(PW, PH, false); renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.96;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9C9182);
+  scene.fog = new THREE.Fog(0x9C9182, 24, 62);
+
+  // Procedural Gypsum Micro-Grain Normal + Roughness
+  function createPlasterMaps() {
+    const N = 256, hField = new Float32Array(N * N);
+    const gridNoise = (freq, seed) => {
+      const g = new Float32Array(freq * freq);
+      for (let i = 0; i < g.length; i++) g[i] = hashN(seed + i * 19.37) * 0.5 + 0.5;
+      return (u, v) => {
+        const fx = u * freq, fy = v * freq;
+        const x0 = Math.floor(fx) % freq, y0 = Math.floor(fy) % freq;
+        const x1 = (x0 + 1) % freq, y1 = (y0 + 1) % freq;
+        const tx = fx - Math.floor(fx), ty = fy - Math.floor(fy);
+        const sx = tx*tx*(3-2*tx), sy = ty*ty*(3-2*ty);
+        return lerp(lerp(g[y0*freq+x0], g[y0*freq+x1], sx), lerp(g[y1*freq+x0], g[y1*freq+x1], sx), sy);
+      };
+    };
+    const n1 = gridNoise(8, 101), n2 = gridNoise(24, 307), n3 = gridNoise(64, 719);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
+      hField[y*N+x] = n1(x/N, y/N)*0.40 + n2(x/N, y/N)*0.30 + n3(x/N, y/N)*0.18 + (hashN(x*127.1+y*311.7)*0.5+0.5)*0.12;
+    const normC = document.createElement('canvas'); normC.width = N; normC.height = N;
+    const roughC = document.createElement('canvas'); roughC.width = N; roughC.height = N;
+    const nImg = normC.getContext('2d').createImageData(N, N);
+    const rImg = roughC.getContext('2d').createImageData(N, N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const idx = y*N+x, p = idx*4, h = hField[idx];
+      const dx = (hField[y*N+((x-1+N)%N)] - hField[y*N+((x+1)%N)]) * 2.2;
+      const dy = (hField[((y-1+N)%N)*N+x] - hField[((y+1)%N)*N+x]) * 2.2;
+      const invL = 1.0 / Math.hypot(dx, dy, 1.0);
+      nImg.data[p] = Math.round((dx*invL*0.5+0.5)*255); nImg.data[p+1] = Math.round((dy*invL*0.5+0.5)*255);
+      nImg.data[p+2] = Math.round((invL*0.5+0.5)*255); nImg.data[p+3] = 255;
+      const rv = Math.round((0.86 + (1.0 - h) * 0.11) * 255);
+      rImg.data[p] = rImg.data[p+1] = rImg.data[p+2] = rv; rImg.data[p+3] = 255;
+    }
+    normC.getContext('2d').putImageData(nImg, 0, 0);
+    roughC.getContext('2d').putImageData(rImg, 0, 0);
+    const mk = (c, rep) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; return t; };
+    return { normalMap: mk(normC, 12), roughnessMap: mk(roughC, 12) };
+  }
+  const plasterMaps = createPlasterMaps();
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), new THREE.MeshStandardMaterial({ color: 0xA89C8B, roughness: 0.96, metalness: 0.0 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -SLAB_THICK - 0.002; floor.receiveShadow = true;
+  scene.add(floor);
+
+  // Load Historical + Modern Map Stack
+  const histSchedule = [];
+  for (const hm of (story.historicalMaps || [])) {
+    if (!hm.file || hm.file === '__plaster__') continue;
+    const img = await loadImage(`/assets/${hm.file}`);
+    if (!img) continue;
+    const tex = new THREE.Texture(img);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 16; tex.needsUpdate = true;
+    histSchedule.push({ t: hm.t, fadeDur: hm.fadeDur ?? 1.4, tex });
+  }
+  const fallbackTex = histSchedule[0]?.tex || null;
+
+  // Sculpted Terrain Slab with Baked Crevice AO & Dual-Texture Linear-PBR Crossfade
+  const topGeo = new THREE.PlaneGeometry(SLAB_SIZE, SLAB_SIZE, GRID - 1, GRID - 1);
+  topGeo.rotateX(-Math.PI / 2);
+  const pos = topGeo.attributes.position;
+  const aoColors = new Float32Array(GRID * GRID * 3);
+  for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
+    const idx = j * GRID + i;
+    const nE = clamp01((dem[j][i] - demMinM) / SPAN_M);
+    pos.setY(idx, Math.pow(nE, 0.90) * MAX_ELEV);
+    const lap = (dem[Math.max(0,j-1)][i] + dem[Math.min(GRID-1,j+1)][i] + dem[j][Math.max(0,i-1)] + dem[j][Math.min(GRID-1,i+1)]) * 0.25 - dem[j][i];
+    const ao = Math.max(0.84, Math.min(1.0, 1.0 - Math.max(0, lap / Math.max(1, SPAN_M)) * 1.8));
+    aoColors[idx*3] = aoColors[idx*3+1] = aoColors[idx*3+2] = ao;
+  }
+  topGeo.setAttribute('color', new THREE.BufferAttribute(aoColors, 3));
+  topGeo.computeVertexNormals();
+
+  const xfadeUniforms = {
+    uMapA: { value: fallbackTex }, uMapB: { value: fallbackTex }, uMix: { value: 1.0 },
+    uTime: { value: 0.0 }, uLiveAmt: { value: 0.0 },
+  };
+  const topMat = new THREE.MeshStandardMaterial({
+    color: 0xFFFFFF, map: fallbackTex,
+    normalMap: plasterMaps.normalMap, normalScale: new THREE.Vector2(0.24, 0.24),
+    roughnessMap: plasterMaps.roughnessMap, roughness: 0.94, metalness: 0.0, vertexColors: true,
+  });
+  topMat.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, xfadeUniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vSlabUv;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvSlabUv = uv;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying vec2 vSlabUv;
+        uniform sampler2D uMapA; uniform sampler2D uMapB; uniform float uMix;
+        uniform float uTime; uniform float uLiveAmt;
+        float h21L(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+        float vnL(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h21L(i),h21L(i+vec2(1,0)),f.x),mix(h21L(i+vec2(0,1)),h21L(i+vec2(1,1)),f.x),f.y); }
+        float fbmL(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<4;i++){ v+=a*vnL(p); p*=2.03; a*=0.5; } return v; }
+      `)
+      .replace('#include <map_fragment>', `
+        vec4 mixedCol = mix(texture2D(uMapA, vSlabUv), texture2D(uMapB, vSlabUv), uMix);
+        if (uLiveAmt > 0.005) {
+          float cl = fbmL(vSlabUv * 2.8 + vec2(-uTime * 0.052, uTime * 0.026));
+          mixedCol.rgb *= mix(1.0, 0.82, smoothstep(0.46, 0.74, cl) * 0.58 * uLiveAmt);
+        }
+        diffuseColor *= mixedCol;
+      `);
+  };
+  const slabMesh = new THREE.Mesh(topGeo, topMat);
+  slabMesh.castShadow = true; slabMesh.receiveShadow = true;
+  scene.add(slabMesh);
+
+  const sideBox = new THREE.Mesh(new THREE.BoxGeometry(SLAB_SIZE, SLAB_THICK, SLAB_SIZE), new THREE.MeshStandardMaterial({ color: 0x7A6D5D, roughness: 0.95 }));
+  sideBox.position.y = -SLAB_THICK * 0.5 - 0.015; sideBox.castShadow = true; sideBox.receiveShadow = true;
+  scene.add(sideBox);
+
+  // Museum Daylight + Pin Spotlight
+  const sun = new THREE.DirectionalLight(0xFFF6E6, 2.25);
+  sun.position.set(-13.5, 6.2, 4.8);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -12.5; sun.shadow.camera.right = 12.5;
+  sun.shadow.camera.top = 12.5; sun.shadow.camera.bottom = -12.5;
+  sun.shadow.near = 0.5; sun.shadow.far = 48.0; sun.shadow.bias = -0.0005; sun.shadow.radius = 4.0;
+  scene.add(sun);
+  const sky = new THREE.DirectionalLight(0xF8F2E8, 0.65); sky.position.set(6.0, 18.0, 8.0); scene.add(sky);
+  const amb = new THREE.AmbientLight(0xFFF8EE, 0.28); scene.add(amb);
+  const pinLight = new THREE.PointLight(0xFFFBF2, 0.0, 2.2, 2.0); scene.add(pinLight);
+
+  // 3. Borderless 3D Smoked-Glass Holographic Caption Rig
+  const holoGroup = new THREE.Group(); holoGroup.visible = false; scene.add(holoGroup);
+  const holoCanvas = document.createElement('canvas'); holoCanvas.width = 1024; holoCanvas.height = 128;
+  const holoCtx = holoCanvas.getContext('2d');
+  let holoTex = new THREE.CanvasTexture(holoCanvas); holoTex.colorSpace = THREE.SRGBColorSpace; holoTex.anisotropy = 16;
+  const holoMat = new THREE.MeshBasicMaterial({ map: holoTex, transparent: true, side: THREE.DoubleSide, depthWrite: true, opacity: 0.0 });
+  const holoPanelMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), holoMat); holoGroup.add(holoPanelMesh);
+  const holoStemH = 0.28;
+  const holoStemMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.0 });
+  const holoStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, holoStemH, 8), holoStemMat);
+  holoStem.position.set(0, holoStemH * 0.5, 0); holoGroup.add(holoStem);
+  const holoPinCoreMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.0, depthWrite: false });
+  const holoPinCore = new THREE.Mesh(new THREE.SphereGeometry(0.020, 20, 20), holoPinCoreMat);
+  holoPinCore.position.set(0, 0.015, 0); holoGroup.add(holoPinCore);
+  const holoPinC = document.createElement('canvas'); holoPinC.width = 128; holoPinC.height = 128;
+  const hpctx = holoPinC.getContext('2d');
+  const hpg = hpctx.createRadialGradient(64, 64, 4, 64, 64, 60);
+  hpg.addColorStop(0.0, 'rgba(255,255,255,1.0)'); hpg.addColorStop(0.28, 'rgba(255,253,248,0.85)');
+  hpg.addColorStop(0.55, 'rgba(255,250,240,0.20)'); hpg.addColorStop(1.0, 'rgba(255,250,240,0.0)');
+  hpctx.fillStyle = hpg; hpctx.fillRect(0, 0, 128, 128);
+  const holoPinGlowMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(holoPinC), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.0 });
+  const holoPinGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.18), holoPinGlowMat);
+  holoPinGlow.rotation.x = -Math.PI / 2; holoPinGlow.position.set(0, 0.014, 0); holoGroup.add(holoPinGlow);
+
+  // 4. Linear HDR RenderTarget + 16-Tap Optical Tilt-Shift Bokeh + ACES Tone Mapping
+  const camera = new THREE.PerspectiveCamera(33.5, PW / PH, 0.12, 120.0);
+  const rt = new THREE.WebGLRenderTarget(PW, PH, { type: THREE.HalfFloatType, samples: 4 });
+  rt.depthTexture = new THREE.DepthTexture(PW, PH, THREE.UnsignedIntType);
+  const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const dofMat = new THREE.ShaderMaterial({
+    uniforms: {
+      tColor: { value: rt.texture }, tDepth: { value: rt.depthTexture },
+      uRes: { value: new THREE.Vector2(PW, PH) }, uNear: { value: 0.12 }, uFar: { value: 120.0 },
+      uFocusDist: { value: 10.0 }, uBlurScale: { value: 1.0 }, uMaxBlurPx: { value: 7.5 * S }, uTime: { value: 0.0 },
+    },
+    vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: `
+      uniform sampler2D tColor; uniform sampler2D tDepth; uniform vec2 uRes;
+      uniform float uNear, uFar, uFocusDist, uBlurScale, uMaxBlurPx, uTime; varying vec2 vUv;
+      float getLinearDepth(vec2 uv) { float z = texture2D(tDepth, uv).r * 2.0 - 1.0; return (2.0 * uNear * uFar) / (uFar + uNear - z * (uFar - uNear)); }
+      float hash12(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+      void main() {
+        float d = getLinearDepth(vUv);
+        float coc = smoothstep(0.085, 0.48, abs(d - uFocusDist) / max(1.0, uFocusDist)) * uBlurScale;
+        vec2 texel = 1.0 / uRes; vec3 col = texture2D(tColor, vUv).rgb;
+        if (coc > 0.015) {
+          float rad = coc * uMaxBlurPx; vec3 acc = col; float wSum = 1.0;
+          for (int i = 1; i <= 16; i++) {
+            float fi = float(i); vec2 off = vec2(cos(fi * 2.39996323), sin(fi * 2.39996323)) * (sqrt(fi / 16.0) * rad) * texel;
+            vec2 suv = clamp(vUv + off, vec2(0.001), vec2(0.999));
+            float sd = getLinearDepth(suv);
+            float sCoc = smoothstep(0.085, 0.48, abs(sd - uFocusDist) / max(1.0, uFocusDist)) * uBlurScale;
+            float w = (sd < d) ? 1.0 : smoothstep(0.0, 0.12, sCoc + 0.04);
+            acc += texture2D(tColor, suv).rgb * w; wSum += w;
+          }
+          col = acc / wSum;
+        }
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        float grain = (hash12(vUv * uRes + fract(uTime * 17.3) * 100.0) - 0.5) * 0.016;
+        gl_FragColor.rgb = clamp(gl_FragColor.rgb + grain, 0.0, 1.0);
+      }
+    `,
+  });
+  postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), dofMat));
+
+  // 5. Camera & Timeline Samplers
+  const mapPt = p => p ? ({ ...p, lxW: (p.lxKm ?? 0) * KM_TO_WORLD, lzW: (p.lzKm ?? 0) * KM_TO_WORLD }) : null;
+  const camShots = (story.camShots || []).map(sh => ({ ...sh, a: mapPt(sh.a), b: mapPt(sh.b) }));
+  const yearKeys = story.yearKeys || [[0, 1888], [TOTAL_SEC, 2026]];
+  const historicalEvents = (story.historicalEvents || []).map(ev => {
+    const [xW, zW] = kmToW(ev.xKm, ev.zKm);
+    return { ...ev, xW, zW };
+  });
+
+  function sampleCam(t) {
+    const sh = camShots.find(s => t >= s.t0 && t < s.t1) || camShots[camShots.length - 1];
+    const rawU = clamp01((t - sh.t0) / Math.max(1e-6, sh.t1 - sh.t0));
+    const u = sh.ease ? easeInOut(rawU) : rawU;
+    const osc = Math.sin(u * Math.PI) * (sh.oscElev || 0);
+    return {
+      elevDeg: Math.min(89.5, lerp(sh.a.elevDeg, sh.b.elevDeg, u) + osc),
+      azimDeg: lerp(sh.a.azimDeg || 0, sh.b.azimDeg || 0, u),
+      dist: lerp(sh.a.dist, sh.b.dist, u),
+      lxW: lerp(sh.a.lxW, sh.b.lxW, u), ly: lerp(sh.a.ly || 0, sh.b.ly || 0, u), lzW: lerp(sh.a.lzW, sh.b.lzW, u),
+      fov: lerp(sh.a.fov || 32, sh.b.fov || 32, u),
+    };
+  }
+  function sampleYear(t) {
+    if (t <= yearKeys[0][0]) return yearKeys[0][1];
+    for (let i = 0; i < yearKeys.length - 1; i++) {
+      const [t0, y0] = yearKeys[i], [t1, y1] = yearKeys[i + 1];
+      if (t <= t1) return lerp(y0, y1, clamp01((t - t0) / Math.max(1e-6, t1 - t0)));
+    }
+    return yearKeys[yearKeys.length - 1][1];
+  }
+
+  let lastHoloKey = '';
+  function renderFrame(f) {
+    const t = f / FPS;
+    const cam = sampleCam(t);
+    camera.fov = cam.fov; camera.updateProjectionMatrix();
+    const eR = cam.elevDeg * Math.PI / 180, aR = cam.azimDeg * Math.PI / 180, hr = cam.dist * Math.cos(eR);
+    camera.position.set(cam.lxW + Math.sin(aR)*hr, cam.ly + cam.dist*Math.sin(eR), cam.lzW + Math.cos(aR)*hr);
+    camera.lookAt(cam.lxW, cam.ly, cam.lzW);
+
+    // Historical Map Crossfade + Drifting Cloud Shadows
+    if (histSchedule.length) {
+      let ci = 0; for (let i = 0; i < histSchedule.length; i++) if (t >= histSchedule[i].t) ci = i;
+      const curM = histSchedule[ci], prevM = ci > 0 ? histSchedule[ci - 1] : curM;
+      xfadeUniforms.uMapA.value = prevM.tex;
+      xfadeUniforms.uMapB.value = curM.tex;
+      xfadeUniforms.uMix.value = (ci === 0 || !(curM.fadeDur > 0)) ? 1.0 : easeInOut(clamp01((t - curM.t) / curM.fadeDur));
+    }
+    xfadeUniforms.uTime.value = t;
+    xfadeUniforms.uLiveAmt.value = (story.liveOverlayStart !== undefined) ? smoothstep(story.liveOverlayStart, story.liveOverlayStart + 1.5, t) : 0.0;
+
+    // 3D Borderless Smoked-Glass Caption + Gallery Dimming
+    const ev = historicalEvents.find(e => t >= e.tStart && t < e.tEnd);
+    let dimA = 0.0;
+    if (ev) {
+      const hardCut = (story.captionHardCutOut !== false);
+      const aIn = smoothstep(ev.tStart, ev.tStart + 0.25, t);
+      const aOut = hardCut ? 1.0 : smoothstep(ev.tEnd, ev.tEnd - 0.25, t);
+      dimA = aIn * aOut;
+      const text = `${ev.year ? ev.year + ' ' : ''}${ev.caption}`;
+      const prog = smoothstep(0.10, 0.72, t - ev.tStart);
+      const key = `${text}|${Math.round(prog * 60)}`;
+      if (key !== lastHoloKey) {
+        lastHoloKey = key;
+        const fSz = 36, padX = 28, padY = 18;
+        holoCtx.font = `500 ${fSz}px GoogleSansMed, sans-serif`;
+        const cw = Math.min(1600, Math.ceil(holoCtx.measureText(text).width + padX * 2));
+        const ch = Math.ceil(padY * 2 + fSz * 1.32);
+        if (holoCanvas.width !== cw || holoCanvas.height !== ch) {
+          holoCanvas.width = cw; holoCanvas.height = ch;
+          holoTex.dispose(); holoTex = new THREE.CanvasTexture(holoCanvas); holoTex.colorSpace = THREE.SRGBColorSpace; holoTex.anisotropy = 16;
+          holoMat.map = holoTex; holoMat.needsUpdate = true;
+        }
+        holoCtx.clearRect(0, 0, cw, ch);
+        const g = holoCtx.createLinearGradient(0, 0, 0, ch);
+        g.addColorStop(0.0, 'rgba(14, 14, 16, 0.52)'); g.addColorStop(0.5, 'rgba(12, 12, 14, 0.48)'); g.addColorStop(1.0, 'rgba(16, 15, 14, 0.56)');
+        holoCtx.fillStyle = g; holoCtx.fillRect(0, 0, cw, ch);
+        const sub = text.slice(0, Math.max(0, Math.round(text.length * prog)));
+        if (sub) {
+          holoCtx.font = `500 ${fSz}px GoogleSansMed, sans-serif`; holoCtx.textAlign = 'left'; holoCtx.textBaseline = 'middle';
+          holoCtx.fillStyle = '#FFFFFF'; holoCtx.fillText(sub, padX, ch * 0.5);
+        }
+        holoTex.needsUpdate = true;
+        const pxToW = 0.00148;
+        holoPanelMesh.scale.set(cw * pxToW, ch * pxToW, 1);
+        holoPanelMesh.position.set(0, holoStemH + (ch * pxToW) * 0.5, 0);
+      }
+      const yG = elevAtW(ev.xW, ev.zW);
+      holoGroup.position.set(ev.xW, yG, ev.zW);
+      holoGroup.rotation.y = (ev.panelYawDeg ?? cam.azimDeg) * Math.PI / 180;
+      holoMat.opacity = dimA; holoStemMat.opacity = 0.90 * dimA; holoPinCoreMat.opacity = dimA; holoPinGlowMat.opacity = 0.65 * dimA;
+      holoGroup.visible = true;
+      pinLight.position.set(ev.xW, yG + 0.24, ev.zW);
+    } else {
+      holoGroup.visible = false;
+    }
+
+    const gDim = 1.0 - 0.66 * dimA;
+    sun.intensity = 2.25 * gDim; sky.intensity = 0.65 * gDim; amb.intensity = 0.28 * gDim;
+    pinLight.intensity = 0.26 * dimA;
+
+    dofMat.uniforms.uFocusDist.value = cam.dist;
+    dofMat.uniforms.uBlurScale.value = smoothstep(88.0, 58.0, cam.elevDeg);
+    dofMat.uniforms.uTime.value = t;
+
+    renderer.setRenderTarget(rt); renderer.render(scene, camera);
+    renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+
+    // 2D Composite: WebGL + Bottom Timeline Rail + Fade Out
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+    octx.drawImage(glCanvas, 0, 0, PW, PH);
+    octx.setTransform(S, 0, 0, S, 0, 0);
+
+    const railA = smoothstep(story.railAppearT ?? 2.8, (story.railAppearT ?? 2.8) + 0.6, t);
+    if (railA > 0.01) {
+      const curYr = sampleYear(t);
+      const minY = yearKeys[0][1], maxY = yearKeys[yearKeys.length - 1][1];
+      const useToday = (story.todayLabel === true);
+      const yrStr = (useToday && Math.round(curYr) >= maxY - 1) ? 'Today' : String(Math.round(curYr));
+      const bgGrad = octx.createLinearGradient(0, V_H - 130, 0, V_H);
+      bgGrad.addColorStop(0.0, 'rgba(20,17,14,0)'); bgGrad.addColorStop(0.55, `rgba(20,17,14,${(0.16*railA).toFixed(3)})`); bgGrad.addColorStop(1.0, `rgba(20,17,14,${(0.40*railA).toFixed(3)})`);
+      octx.fillStyle = bgGrad; octx.fillRect(0, V_H - 130, V_W, 130);
+
+      const yRail = V_H - 40, x0 = 96, x1 = V_W - 96;
+      const xFor = yr => x0 + clamp01((yr - minY) / Math.max(1, maxY - minY)) * (x1 - x0);
+      const curX = xFor(curYr);
+      octx.strokeStyle = `rgba(255,255,255,${(0.34*railA).toFixed(3)})`; octx.lineWidth = 1.6; octx.lineCap = 'round';
+      octx.beginPath(); octx.moveTo(x0, yRail); octx.lineTo(x1, yRail); octx.stroke();
+      octx.strokeStyle = `rgba(224,104,68,${(0.95*railA).toFixed(3)})`; octx.lineWidth = 2.2;
+      octx.beginPath(); octx.moveTo(x0, yRail); octx.lineTo(curX, yRail); octx.stroke();
+
+      const ticks = story.railTicks || story.timelineYears || [minY, maxY];
+      octx.font = '500 11.5px GoogleSansMonoMed'; octx.textAlign = 'center'; octx.textBaseline = 'top';
+      for (const yr of ticks) {
+        const tx = xFor(yr);
+        octx.strokeStyle = `rgba(255,255,255,${(0.48*railA).toFixed(3)})`; octx.lineWidth = 1.0;
+        octx.beginPath(); octx.moveTo(tx, yRail - 3.5); octx.lineTo(tx, yRail + 3.5); octx.stroke();
+        octx.fillStyle = `rgba(255,255,255,${(0.84*railA).toFixed(3)})`;
+        octx.fillText((useToday && yr >= maxY) ? 'Today' : String(yr), tx, yRail + 8);
+      }
+
+      octx.fillStyle = `rgba(224,104,68,${(0.98*railA).toFixed(3)})`; octx.beginPath(); octx.arc(curX, yRail, 4.5, 0, Math.PI*2); octx.fill();
+      octx.fillStyle = `rgba(255,255,255,${(0.94*railA).toFixed(3)})`; octx.beginPath(); octx.arc(curX, yRail, 1.8, 0, Math.PI*2); octx.fill();
+
+      octx.font = '500 13.5px GoogleSansMonoMed';
+      const bw = Math.round(octx.measureText(yrStr).width + 16), bh = 24;
+      const bx = Math.round(Math.max(x0 - 8, Math.min(x1 - bw + 8, curX - bw * 0.5))), by = Math.round(yRail - 34);
+      octx.fillStyle = `rgba(218,98,62,${(0.96*railA).toFixed(3)})`; octx.fillRect(bx, by, bw, bh);
+      octx.fillStyle = `rgba(255,254,251,${(0.98*railA).toFixed(3)})`; octx.textAlign = 'center'; octx.textBaseline = 'middle';
+      octx.fillText(yrStr, bx + bw * 0.5, by + bh * 0.5 + 0.5);
+    }
+
+    if (story.fadeOutSec > 0) {
+      const fb = smoothstep(TOTAL_SEC - story.fadeOutSec, TOTAL_SEC, t);
+      if (fb > 0.005) { octx.setTransform(1,0,0,1,0,0); octx.fillStyle = `rgba(0,0,0,${fb.toFixed(3)})`; octx.fillRect(0,0,PW,PH); }
+    }
+  }
+
+  window.__PLACE_STORY__ = {
+    renderFrame,
+    getTotalFrames: () => Math.round((story.duration || TOTAL_SEC) * FPS),
+    getSfxCues: () => ({
+      duration: TOTAL_SEC, riverStart: -1, pondStart: -1, majorRoadStart: -1, minorRoadStart: -1, titleT: -1,
+      waterCues: [], placeCues: [],
+      eventCues: historicalEvents.map(ev => ({ year: ev.year, caption: ev.caption, tStart: ev.tStart, isAreaWide: false })),
+    }),
+    getCanvasDataUrl: () => outCanvas.toDataURL('image/png'),
+    getJpegBase64: () => outCanvas.toDataURL('image/jpeg', 0.96).split(',')[1],
+    ready: true,
+  };
+  renderFrame(0);
+}
+
+window.__PLACE_STORY_PROMISE__ = init().catch(err => { console.error(err); window.__PLACE_STORY_ERROR__ = String(err); });
+</script>
+</body>
+</html>

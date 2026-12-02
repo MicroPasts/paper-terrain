@@ -1,0 +1,1080 @@
+{
+  "title": "Concord, Massachusetts",
+  "captionStyle": "holo3d",
+  "captionHardCutOut": true,
+  "showPlaceSign": false,
+  "todayLabel": false,
+  "halfKm": 5.4,
+  "maxElevScale": 0.68,
+  "duration": 80,
+  "fps": 30,
+  "railAppearT": 1,
+  "liveOverlayStart": 70.6,
+  "fadeOutSec": 1.8,
+  "waterStyle": "concord_flood",
+  "railTicks": [
+    1850,
+    1880,
+    1910,
+    1940,
+    1970,
+    2000,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1886.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 16.6,
+      "file": "layers/historical/usgs_1894.webp",
+      "fadeDur": 1.3
+    },
+    {
+      "t": 27,
+      "file": "layers/historical/usgs_1918.webp",
+      "fadeDur": 1.3
+    },
+    {
+      "t": 34.6,
+      "file": "layers/historical/usgs_1943.webp",
+      "fadeDur": 1.3
+    },
+    {
+      "t": 44.2,
+      "file": "layers/historical/usgs_1958.webp",
+      "fadeDur": 1.3
+    },
+    {
+      "t": 53.8,
+      "file": "layers/historical/usgs_1970.webp",
+      "fadeDur": 1.3
+    },
+    {
+      "t": 63,
+      "file": "layers/historical/usgs_1979.webp",
+      "fadeDur": 1.3
+    },
+    {
+      "t": 70.6,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.6
+    }
+  ],
+  "timings": {
+    "riseStart": 0.2,
+    "riseDur": 2.4,
+    "riverStart": 999,
+    "riverDur": 0,
+    "pondStart": 999,
+    "pondDur": 0,
+    "majorRoadStart": 999,
+    "majorRoadDur": 0,
+    "minorRoadStart": 999,
+    "minorRoadDur": 0,
+    "roadLabelStart": 999,
+    "roadLabelDur": 0
+  },
+  "camShots": [
+    {
+      "t0": 0,
+      "t1": 3,
+      "oscElev": 0,
+      "ease": true,
+      "preset": "intro",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 26.8,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
+        "fov": 33.5
+      },
+      "b": {
+        "elevDeg": 46,
+        "azimDeg": 0,
+        "dist": 16.5,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0.4,
+        "fov": 33
+      }
+    },
+    {
+      "t0": 3,
+      "t1": 5.6,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19,
+        "azimDeg": -8,
+        "dist": 5.6,
+        "lxKm": 0.35,
+        "ly": 0.14,
+        "lzKm": 2.25,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 19.5,
+        "azimDeg": -6.5,
+        "dist": 5.6,
+        "lxKm": 0.85,
+        "ly": 0.14,
+        "lzKm": 0.15,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 5.6,
+      "t1": 9.4,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 34,
+        "azimDeg": 22,
+        "dist": 4.3,
+        "lxKm": 2.05,
+        "ly": 0.24,
+        "lzKm": 1.98,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 34,
+        "azimDeg": 16,
+        "dist": 4.2,
+        "lxKm": 2.24,
+        "ly": 0.24,
+        "lzKm": 1.88,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 9.4,
+      "t1": 13,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 18,
+        "dist": 4.2,
+        "lxKm": 2.28,
+        "ly": 0.26,
+        "lzKm": 0.07,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 12,
+        "dist": 4.1,
+        "lxKm": 2.48,
+        "ly": 0.26,
+        "lzKm": -0.01,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 13,
+      "t1": 16.4,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -16,
+        "dist": 4.2,
+        "lxKm": 1.67,
+        "ly": 0.26,
+        "lzKm": 0.21,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -10,
+        "dist": 4.1,
+        "lxKm": 1.87,
+        "ly": 0.26,
+        "lzKm": 0.11,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 16.4,
+      "t1": 19.6,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": -0.5,
+        "ly": 0,
+        "lzKm": 0.15,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": -2.1,
+        "ly": 0,
+        "lzKm": 0.35,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 19.6,
+      "t1": 23.4,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 36,
+        "dist": 4.2,
+        "lxKm": -2.43,
+        "ly": 0.26,
+        "lzKm": 0.4,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 30,
+        "dist": 4.1,
+        "lxKm": -2.63,
+        "ly": 0.26,
+        "lzKm": 0.28,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 23.4,
+      "t1": 26.8,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 16,
+        "dist": 4.2,
+        "lxKm": 0.46,
+        "ly": 0.26,
+        "lzKm": 0.67,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 10,
+        "dist": 4.1,
+        "lxKm": 0.66,
+        "ly": 0.26,
+        "lzKm": 0.57,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 26.8,
+      "t1": 30.8,
+      "oscElev": 1.2,
+      "ease": false,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 52,
+        "azimDeg": -4,
+        "dist": 14.8,
+        "lxKm": 0.45,
+        "ly": 0.05,
+        "lzKm": -0.45,
+        "fov": 32.5
+      },
+      "b": {
+        "elevDeg": 55,
+        "azimDeg": 0,
+        "dist": 14.2,
+        "lxKm": -0.65,
+        "ly": 0.05,
+        "lzKm": 0.85,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 30.8,
+      "t1": 34.4,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 23,
+        "azimDeg": 22,
+        "dist": 4.3,
+        "lxKm": -0.75,
+        "ly": 0.18,
+        "lzKm": 1.95,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 23,
+        "azimDeg": 18,
+        "dist": 4.3,
+        "lxKm": -1.35,
+        "ly": 0.18,
+        "lzKm": 2.55,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 34.4,
+      "t1": 38,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": 0.6,
+        "ly": 0,
+        "lzKm": 0.2,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": 2.15,
+        "ly": 0,
+        "lzKm": -1.05,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 38,
+      "t1": 41.6,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -12,
+        "dist": 4.2,
+        "lxKm": 0.96,
+        "ly": 0.26,
+        "lzKm": -0.02,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -6,
+        "dist": 4.1,
+        "lxKm": 1.16,
+        "ly": 0.26,
+        "lzKm": -0.1,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 41.6,
+      "t1": 44.2,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": -36,
+        "dist": 5.6,
+        "lxKm": 0.85,
+        "ly": 0.14,
+        "lzKm": -0.65,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20,
+        "azimDeg": -34,
+        "dist": 5.6,
+        "lxKm": 2.35,
+        "ly": 0.14,
+        "lzKm": -1.85,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 44.2,
+      "t1": 47.8,
+      "oscElev": 0.8,
+      "ease": false,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 34,
+        "azimDeg": -24,
+        "dist": 8,
+        "lxKm": 2.25,
+        "ly": 0.14,
+        "lzKm": 1.55,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 34.8,
+        "azimDeg": -22,
+        "dist": 8,
+        "lxKm": 0.45,
+        "ly": 0.14,
+        "lzKm": 0.05,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 47.8,
+      "t1": 50.2,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -8,
+        "dist": 4.4,
+        "lxKm": 0.9,
+        "ly": 0.18,
+        "lzKm": -0.15,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -4,
+        "dist": 4.4,
+        "lxKm": 1.5,
+        "ly": 0.18,
+        "lzKm": -0.3,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 50.2,
+      "t1": 53.8,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 25,
+        "azimDeg": 14,
+        "dist": 4.3,
+        "lxKm": 1.15,
+        "ly": 0.26,
+        "lzKm": -3.4,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 25,
+        "azimDeg": 8,
+        "dist": 4.2,
+        "lxKm": 1.35,
+        "ly": 0.26,
+        "lzKm": -3.5,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 53.8,
+      "t1": 57,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.8,
+        "lxKm": 0.85,
+        "ly": 0,
+        "lzKm": -0.45,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.8,
+        "lxKm": 1.65,
+        "ly": 0,
+        "lzKm": 1.15,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 57,
+      "t1": 60.6,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 22,
+        "dist": 4.2,
+        "lxKm": 1.13,
+        "ly": 0.26,
+        "lzKm": -0.02,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 16,
+        "dist": 4.1,
+        "lxKm": 1.33,
+        "ly": 0.26,
+        "lzKm": -0.12,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 60.6,
+      "t1": 63,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 20,
+        "azimDeg": 56,
+        "dist": 5.8,
+        "lxKm": -2.35,
+        "ly": 0.14,
+        "lzKm": 0.35,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20.5,
+        "azimDeg": 54.5,
+        "dist": 5.8,
+        "lxKm": -0.65,
+        "ly": 0.14,
+        "lzKm": 0.05,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 63,
+      "t1": 67,
+      "oscElev": 1.2,
+      "ease": false,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 50,
+        "azimDeg": 6,
+        "dist": 14.6,
+        "lxKm": -0.85,
+        "ly": 0.05,
+        "lzKm": 0.15,
+        "fov": 32.5
+      },
+      "b": {
+        "elevDeg": 53,
+        "azimDeg": 2,
+        "dist": 14.2,
+        "lxKm": 0.65,
+        "ly": 0.05,
+        "lzKm": -0.35,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 67,
+      "t1": 70.4,
+      "oscElev": 0,
+      "ease": false,
+      "preset": "swoop_out",
+      "a": {
+        "elevDeg": 21,
+        "azimDeg": 0,
+        "dist": 5.8,
+        "lxKm": 1.16,
+        "ly": 0.16,
+        "lzKm": 1.53,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 50,
+        "azimDeg": -3,
+        "dist": 13.8,
+        "lxKm": 2.44,
+        "ly": 0.05,
+        "lzKm": 2.07,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 70.4,
+      "t1": 74.4,
+      "oscElev": 0.5,
+      "ease": false,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 29,
+        "azimDeg": -19.5,
+        "dist": 6.4,
+        "lxKm": 0.65,
+        "ly": 0.16,
+        "lzKm": 0.15,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 29,
+        "azimDeg": -18,
+        "dist": 6.2,
+        "lxKm": 1.05,
+        "ly": 0.16,
+        "lzKm": 0.55,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 74.4,
+      "t1": 80,
+      "oscElev": 0,
+      "ease": true,
+      "preset": "outro",
+      "a": {
+        "elevDeg": 29,
+        "azimDeg": -18,
+        "dist": 6.2,
+        "lxKm": 1.05,
+        "ly": 0.16,
+        "lzKm": 0.55,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 28.8,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
+        "fov": 33.5
+      }
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1845
+    ],
+    [
+      9.4,
+      1845
+    ],
+    [
+      9.6,
+      1868
+    ],
+    [
+      13,
+      1868
+    ],
+    [
+      13.2,
+      1886
+    ],
+    [
+      16.6,
+      1886
+    ],
+    [
+      18,
+      1894
+    ],
+    [
+      23.4,
+      1894
+    ],
+    [
+      23.6,
+      1911
+    ],
+    [
+      27,
+      1911
+    ],
+    [
+      28.4,
+      1918
+    ],
+    [
+      34.6,
+      1918
+    ],
+    [
+      36,
+      1940
+    ],
+    [
+      41.6,
+      1940
+    ],
+    [
+      42.2,
+      1943
+    ],
+    [
+      44.2,
+      1943
+    ],
+    [
+      45.6,
+      1958
+    ],
+    [
+      50,
+      1958
+    ],
+    [
+      50.4,
+      1965
+    ],
+    [
+      53.8,
+      1965
+    ],
+    [
+      55.2,
+      1967
+    ],
+    [
+      60.6,
+      1967
+    ],
+    [
+      61.2,
+      1970
+    ],
+    [
+      63,
+      1970
+    ],
+    [
+      64.4,
+      1979
+    ],
+    [
+      70.6,
+      1979
+    ],
+    [
+      72.4,
+      2026
+    ],
+    [
+      80,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1845:",
+      "caption": "Thoreau builds his cabin at Walden Pond.",
+      "xKm": 2.15,
+      "zKm": 1.92,
+      "panelYawDeg": 19,
+      "isAreaWide": false,
+      "tStart": 5.85,
+      "tEnd": 9.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1868:",
+      "caption": "Louisa May Alcott writes Little Women at Orchard House.",
+      "xKm": 2.38,
+      "zKm": 0.03,
+      "panelYawDeg": 15,
+      "isAreaWide": false,
+      "tStart": 9.65,
+      "tEnd": 13,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1886:",
+      "caption": "Concord Museum opens.",
+      "xKm": 1.77,
+      "zKm": 0.16,
+      "panelYawDeg": -13,
+      "isAreaWide": false,
+      "tStart": 13.25,
+      "tEnd": 16.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1894:",
+      "caption": "West Concord Union Station opens.",
+      "xKm": -2.53,
+      "zKm": 0.34,
+      "panelYawDeg": 33,
+      "isAreaWide": false,
+      "tStart": 19.85,
+      "tEnd": 23.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1911:",
+      "caption": "Emerson Hospital opens.",
+      "xKm": 0.56,
+      "zKm": 0.62,
+      "panelYawDeg": 13,
+      "isAreaWide": false,
+      "tStart": 23.65,
+      "tEnd": 26.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1940:",
+      "caption": "Concord Bookshop opens.",
+      "xKm": 1.06,
+      "zKm": -0.06,
+      "panelYawDeg": -9,
+      "isAreaWide": false,
+      "tStart": 38.25,
+      "tEnd": 41.6,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1965:",
+      "caption": "Estabrook Woods established.",
+      "xKm": 1.25,
+      "zKm": -3.45,
+      "panelYawDeg": 11,
+      "isAreaWide": false,
+      "tStart": 50.45,
+      "tEnd": 53.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1967:",
+      "caption": "Concord Cheese Shop opens.",
+      "xKm": 1.23,
+      "zKm": -0.07,
+      "panelYawDeg": 19,
+      "isAreaWide": false,
+      "tStart": 57.25,
+      "tEnd": 60.6,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "Pre-1635:",
+      "name": "Musketaquid / Egg Rock",
+      "caption": "Confluence of the Sudbury, Assabet, and Concord Rivers.",
+      "xKm": 0.12,
+      "zKm": -0.68,
+      "era": "1886"
+    },
+    {
+      "year": "1635:",
+      "name": "Concord Incorporated",
+      "caption": "First inland town in the Massachusetts Bay Colony.",
+      "xKm": 1.13,
+      "zKm": -0.13,
+      "era": "1886"
+    },
+    {
+      "year": "1716:",
+      "name": "Colonial Inn",
+      "caption": "Core structure built on Monument Square.",
+      "xKm": 1.18,
+      "zKm": -0.3,
+      "era": "1886"
+    },
+    {
+      "year": "1747:",
+      "name": "Wright Tavern",
+      "caption": "Built on the town green; British HQ on April 19, 1775.",
+      "xKm": 1.25,
+      "zKm": -0.16,
+      "era": "1886"
+    },
+    {
+      "year": "1770:",
+      "name": "The Old Manse",
+      "caption": "Georgian home overlooking Old North Bridge.",
+      "xKm": 1.29,
+      "zKm": -1.05,
+      "era": "1886"
+    },
+    {
+      "year": "1775:",
+      "name": "Old North Bridge",
+      "caption": "Battle of Old North Bridge, April 19.",
+      "xKm": 0.85,
+      "zKm": -1.35,
+      "era": "1886"
+    },
+    {
+      "year": "1834:",
+      "name": "Emerson House",
+      "caption": "Ralph Waldo Emerson moves to Concord.",
+      "xKm": 1.78,
+      "zKm": 0.12,
+      "era": "1886"
+    },
+    {
+      "year": "1840:",
+      "name": "Thoreau Pencil Factory",
+      "caption": "Thoreau develops America's first graded pencils on Main St.",
+      "xKm": 1.05,
+      "zKm": -0.05,
+      "era": "1886"
+    },
+    {
+      "year": "1845:",
+      "name": "Walden Pond Cabin",
+      "caption": "Thoreau builds his cabin at Walden Pond.",
+      "xKm": 2.15,
+      "zKm": 1.92,
+      "era": "1886",
+      "elev": 34,
+      "azim": 19
+    },
+    {
+      "year": "1853:",
+      "name": "The Concord Grape",
+      "caption": "Ephraim Bull breeds the Concord Grape from 22,000 seedlings.",
+      "xKm": 2.62,
+      "zKm": 0.01,
+      "era": "1886"
+    },
+    {
+      "year": "1855:",
+      "name": "Sleepy Hollow Cemetery",
+      "caption": "Consecrated by Emerson; Author's Ridge overlooks town.",
+      "xKm": 1.35,
+      "zKm": -0.26,
+      "era": "1886"
+    },
+    {
+      "year": "1862:",
+      "name": "Damon Mill",
+      "caption": "Weaves 50,000 yards of Union cloth on the Assabet River.",
+      "xKm": -3.69,
+      "zKm": 0.64,
+      "era": "1886"
+    },
+    {
+      "year": "1868:",
+      "name": "Orchard House",
+      "caption": "Louisa May Alcott writes Little Women at Orchard House.",
+      "xKm": 2.38,
+      "zKm": 0.03,
+      "era": "1886",
+      "azim": 15
+    },
+    {
+      "year": "1873:",
+      "name": "Concord Public Library",
+      "caption": "Concord Free Public Library opens with an address by Emerson.",
+      "xKm": 0.97,
+      "zKm": 0.02,
+      "era": "1886"
+    },
+    {
+      "year": "1886:",
+      "name": "Concord Museum",
+      "caption": "Concord Museum opens.",
+      "xKm": 1.77,
+      "zKm": 0.16,
+      "era": "1886",
+      "azim": -13
+    },
+    {
+      "year": "1894:",
+      "name": "West Concord Union Station",
+      "caption": "West Concord Union Station opens.",
+      "xKm": -2.53,
+      "zKm": 0.34,
+      "era": "1894",
+      "azim": 33
+    },
+    {
+      "year": "1911:",
+      "name": "Emerson Hospital",
+      "caption": "Emerson Hospital opens.",
+      "xKm": 0.56,
+      "zKm": 0.62,
+      "era": "1894",
+      "azim": 13
+    },
+    {
+      "year": "1918:",
+      "name": "Verrill Farm",
+      "caption": "Verrill Farm opens as Concord becomes New England's asparagus hub.",
+      "xKm": -1.08,
+      "zKm": 2.42,
+      "era": "1918",
+      "azim": 20
+    },
+    {
+      "year": "1940:",
+      "name": "Concord Bookshop",
+      "caption": "Concord Bookshop opens.",
+      "xKm": 1.06,
+      "zKm": -0.06,
+      "era": "1943"
+    },
+    {
+      "year": "1944:",
+      "name": "Great Meadows Refuge",
+      "caption": "Great Meadows National Wildlife Refuge established.",
+      "xKm": 3.04,
+      "zKm": -1.42,
+      "era": "1943",
+      "azim": -26
+    },
+    {
+      "year": "1959:",
+      "name": "Minute Man NHP",
+      "caption": "Minute Man National Historical Park established.",
+      "xKm": 0.85,
+      "zKm": -1.35,
+      "era": "1958",
+      "azim": 12
+    },
+    {
+      "year": "1965:",
+      "name": "Estabrook Woods",
+      "caption": "Estabrook Woods established.",
+      "xKm": 1.25,
+      "zKm": -3.45,
+      "era": "1958"
+    },
+    {
+      "year": "1967:",
+      "name": "Concord Cheese Shop",
+      "caption": "Concord Cheese Shop opens.",
+      "xKm": 1.23,
+      "zKm": -0.07,
+      "era": "1970"
+    },
+    {
+      "year": "1990:",
+      "name": "Walden Woods Project",
+      "caption": "Walden Woods Project founded to protect woods around Walden Pond.",
+      "xKm": 2.25,
+      "zKm": 1.85,
+      "era": "2026"
+    },
+    {
+      "year": "2019:",
+      "name": "Bruce Freeman Rail Trail",
+      "caption": "1872 railroad corridor reopens as a paved bikeway in West Concord.",
+      "xKm": -2.42,
+      "zKm": -0.05,
+      "era": "2026"
+    }
+  ]
+}

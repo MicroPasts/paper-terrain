@@ -1,0 +1,25 @@
+{
+  "defaultId": "westport-ma",
+  "places": [
+    {
+      "id": "westport-ma",
+      "title": "Westport, MA"
+    },
+    {
+      "id": "concord-ma",
+      "title": "Concord, Massachusetts"
+    },
+    {
+      "id": "carlisle-ma",
+      "title": "Carlisle, MA"
+    },
+    {
+      "id": "east-brunswick-nj",
+      "title": "East Brunswick, NJ"
+    },
+    {
+      "id": "chelsea-111-8th-nyc",
+      "title": "8th\u20139th Ave \u00b7 W 15th\u201316th St"
+    }
+  ]
+}

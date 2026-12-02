@@ -1,0 +1,14 @@
+{
+  "slug": "concord-ma",
+  "name": "Concord, Massachusetts",
+  "lat0": 42.459,
+  "lon0": -71.364,
+  "zoom": 12,
+  "xt": 1236,
+  "yt": 1513,
+  "pinPx": 265.28,
+  "pinPy": 371.71,
+  "mPerPx": 28.196,
+  "kmPerLat": 111.08,
+  "kmPerLon": 82.1275
+}

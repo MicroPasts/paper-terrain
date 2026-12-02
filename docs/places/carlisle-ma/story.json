@@ -1,0 +1,785 @@
+{
+  "title": "Carlisle, MA",
+  "lat": 42.529,
+  "lon": -71.351,
+  "halfKm": 3.5,
+  "duration": 73.2,
+  "maxElevScale": 0.68,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": true,
+  "todayLabel": false,
+  "liveOverlayStart": 64,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1886,
+    1910,
+    1930,
+    1950,
+    1970,
+    1990,
+    2010,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1886.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 18.2,
+      "file": "layers/historical/usgs_1918.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 37.8,
+      "file": "layers/historical/usgs_1941.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 45.6,
+      "file": "layers/historical/usgs_1965.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 53.6,
+      "file": "layers/historical/usgs_1987.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 64,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.8
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1886
+    ],
+    [
+      18.2,
+      1918
+    ],
+    [
+      37.8,
+      1941
+    ],
+    [
+      45.6,
+      1965
+    ],
+    [
+      53.6,
+      1987
+    ],
+    [
+      64,
+      2026
+    ],
+    [
+      73.2,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1740:",
+      "caption": "Samuel Heald House built on Concord Street.",
+      "xKm": -1.21,
+      "zKm": 1.5,
+      "panelYawDeg": 14,
+      "isAreaWide": false,
+      "tStart": 7.05,
+      "tEnd": 10.6,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1805:",
+      "caption": "Town of Carlisle incorporated.",
+      "xKm": 0,
+      "zKm": 0,
+      "panelYawDeg": -12,
+      "isAreaWide": false,
+      "tStart": 14.45,
+      "tEnd": 18,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1896:",
+      "caption": "Gleason Public Library opens at the center.",
+      "xKm": 0.2,
+      "zKm": -0.01,
+      "panelYawDeg": 16,
+      "isAreaWide": false,
+      "tStart": 22.45,
+      "tEnd": 26,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1903:",
+      "caption": "Curve Street Cranberry Bog opens.",
+      "xKm": -1.54,
+      "zKm": -2.43,
+      "panelYawDeg": -14,
+      "isAreaWide": false,
+      "tStart": 29.85,
+      "tEnd": 33.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1951:",
+      "caption": "Ferns Country Store opens at the rotary.",
+      "xKm": 0.15,
+      "zKm": 0,
+      "panelYawDeg": 12,
+      "isAreaWide": false,
+      "tStart": 41.85,
+      "tEnd": 45.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1967:",
+      "caption": "Great Brook Farm State Park established.",
+      "xKm": 0.08,
+      "zKm": -2.88,
+      "panelYawDeg": -16,
+      "isAreaWide": false,
+      "tStart": 49.85,
+      "tEnd": 53.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1999:",
+      "caption": "Kimball's Ice Cream opens on Bedford Road.",
+      "xKm": 1.06,
+      "zKm": 0.47,
+      "panelYawDeg": 14,
+      "isAreaWide": false,
+      "tStart": 57.65,
+      "tEnd": 61.2,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1651:",
+      "name": "First Farms",
+      "caption": "First farms settled across four town edges.",
+      "xKm": -0.16,
+      "zKm": 0.28,
+      "era": "1886"
+    },
+    {
+      "year": "1740:",
+      "name": "Heald House",
+      "caption": "Samuel Heald House built on Concord Street.",
+      "xKm": -1.21,
+      "zKm": 1.5,
+      "era": "1886"
+    },
+    {
+      "year": "1780:",
+      "name": "Second District of Carlisle",
+      "caption": "Carlisle splits from four neighboring towns.",
+      "xKm": 0,
+      "zKm": 0,
+      "era": "1886"
+    },
+    {
+      "year": "1805:",
+      "name": "Carlisle Incorporated",
+      "caption": "Town of Carlisle incorporated.",
+      "xKm": 0,
+      "zKm": 0,
+      "era": "1886"
+    },
+    {
+      "year": "1811:",
+      "name": "First Religious Society",
+      "caption": "Meetinghouse built on School Street.",
+      "xKm": 0.12,
+      "zKm": 0.05,
+      "era": "1886"
+    },
+    {
+      "year": "1896:",
+      "name": "Gleason Public Library",
+      "caption": "Gleason Public Library opens at the center.",
+      "xKm": 0.2,
+      "zKm": -0.01,
+      "era": "1918"
+    },
+    {
+      "year": "1903:",
+      "name": "Carlisle Cranberry Bog",
+      "caption": "Curve Street Cranberry Bog opens.",
+      "xKm": -1.54,
+      "zKm": -2.43,
+      "era": "1918"
+    },
+    {
+      "year": "1938:",
+      "name": "Estabrook Woods",
+      "caption": "Great Hurricane reshapes Estabrook Woods.",
+      "xKm": -0.62,
+      "zKm": 3.06,
+      "era": "1941"
+    },
+    {
+      "year": "1947:",
+      "name": "Greenough Barn",
+      "caption": "Greenough dairy barn built along river meadows.",
+      "xKm": 2.77,
+      "zKm": -0.04,
+      "era": "1941"
+    },
+    {
+      "year": "1949:",
+      "name": "Carlisle Public School",
+      "caption": "Carlisle Public School campus opens.",
+      "xKm": 0.1,
+      "zKm": 0.13,
+      "era": "1941"
+    },
+    {
+      "year": "1951:",
+      "name": "Ferns Country Store",
+      "caption": "Ferns Country Store opens at the rotary.",
+      "xKm": 0.15,
+      "zKm": 0,
+      "era": "1965"
+    },
+    {
+      "year": "1962:",
+      "name": "Carlisle Town Hall",
+      "caption": "Carlisle Town Hall opens on Westford Street.",
+      "xKm": -0.04,
+      "zKm": 0.02,
+      "era": "1965"
+    },
+    {
+      "year": "1967:",
+      "name": "Great Brook Farm",
+      "caption": "Great Brook Farm State Park established.",
+      "xKm": 0.08,
+      "zKm": -2.88,
+      "era": "1965"
+    },
+    {
+      "year": "1975:",
+      "name": "Foss Farm & Towle Land",
+      "caption": "Foss Farm and Towle Land permanently protected.",
+      "xKm": 1.27,
+      "zKm": 0.72,
+      "era": "1987"
+    },
+    {
+      "year": "1986:",
+      "name": "Cranberry Bog Preserved",
+      "caption": "Carlisle and Chelmsford jointly preserve the bog.",
+      "xKm": -1.54,
+      "zKm": -2.43,
+      "era": "1987"
+    },
+    {
+      "year": "1999:",
+      "name": "Kimball's Ice Cream",
+      "caption": "Kimball's Ice Cream opens on Bedford Road.",
+      "xKm": 1.06,
+      "zKm": 0.47,
+      "era": "2026"
+    },
+    {
+      "year": "2006:",
+      "name": "Clark Organic Farm",
+      "caption": "Clark Farm relaunches as organic farm on Concord St.",
+      "xKm": -0.2,
+      "zKm": 0.47,
+      "era": "2026"
+    }
+  ],
+  "camShots": [
+    {
+      "t0": 0,
+      "t1": 3,
+      "ease": true,
+      "oscElev": 0,
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 26.8,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
+        "fov": 33.5
+      },
+      "b": {
+        "elevDeg": 46,
+        "azimDeg": 0,
+        "dist": 16.5,
+        "lxKm": 0,
+        "ly": 0.06,
+        "lzKm": 0,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 3,
+      "t1": 6.8,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "swoop_in",
+      "a": {
+        "elevDeg": 69.7,
+        "azimDeg": -3,
+        "dist": 26,
+        "lxKm": -0.26,
+        "ly": 0.06,
+        "lzKm": 0.99,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 69.7,
+        "azimDeg": 1,
+        "dist": 12.52,
+        "lxKm": 0.24,
+        "ly": 0.16,
+        "lzKm": 0.09,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 6.8,
+      "t1": 10.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 17,
+        "dist": 4.2,
+        "lxKm": -1.27,
+        "ly": 0.24,
+        "lzKm": 1.53,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 11,
+        "dist": 4.1,
+        "lxKm": -1.15,
+        "ly": 0.24,
+        "lzKm": 1.47,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 10.6,
+      "t1": 14.2,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": 8,
+        "dist": 5.8,
+        "lxKm": -1.21,
+        "ly": 0.14,
+        "lzKm": 1.5,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20,
+        "azimDeg": 10,
+        "dist": 5.8,
+        "lxKm": -0.65,
+        "ly": 0.14,
+        "lzKm": 0.94,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 14.2,
+      "t1": 18,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -9,
+        "dist": 4.2,
+        "lxKm": -0.06,
+        "ly": 0.24,
+        "lzKm": 0.03,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -15,
+        "dist": 4.1,
+        "lxKm": 0.06,
+        "ly": 0.24,
+        "lzKm": -0.03,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 18,
+      "t1": 22.2,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": -0.88,
+        "ly": 0,
+        "lzKm": 0.53,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": 0.7,
+        "ly": 0,
+        "lzKm": -0.53,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 22.2,
+      "t1": 26,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 19,
+        "dist": 4.2,
+        "lxKm": 0.14,
+        "ly": 0.24,
+        "lzKm": 0.02,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 13,
+        "dist": 4.1,
+        "lxKm": 0.26,
+        "ly": 0.24,
+        "lzKm": -0.04,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 26,
+      "t1": 29.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": 8,
+        "dist": 5.8,
+        "lxKm": 0.2,
+        "ly": 0.14,
+        "lzKm": -0.01,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20,
+        "azimDeg": 10,
+        "dist": 5.8,
+        "lxKm": 0.76,
+        "ly": 0.14,
+        "lzKm": -0.57,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 29.6,
+      "t1": 33.4,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -11,
+        "dist": 4.2,
+        "lxKm": -1.6,
+        "ly": 0.24,
+        "lzKm": -2.4,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -17,
+        "dist": 4.1,
+        "lxKm": -1.48,
+        "ly": 0.24,
+        "lzKm": -2.46,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 33.4,
+      "t1": 37.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "orbit",
+      "a": {
+        "elevDeg": 31,
+        "azimDeg": -16,
+        "dist": 7.6,
+        "lxKm": 0,
+        "ly": 0.16,
+        "lzKm": 0,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 31,
+        "azimDeg": 12,
+        "dist": 7.6,
+        "lxKm": 0,
+        "ly": 0.16,
+        "lzKm": 0,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 37.6,
+      "t1": 41.6,
+      "ease": false,
+      "oscElev": 1,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 50,
+        "azimDeg": -6,
+        "dist": 14,
+        "lxKm": -0.63,
+        "ly": 0.05,
+        "lzKm": -0.35,
+        "fov": 32.5
+      },
+      "b": {
+        "elevDeg": 50,
+        "azimDeg": -2,
+        "dist": 14,
+        "lxKm": 0.63,
+        "ly": 0.05,
+        "lzKm": 0.42,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 41.6,
+      "t1": 45.4,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 15,
+        "dist": 4.2,
+        "lxKm": 0.09,
+        "ly": 0.24,
+        "lzKm": 0.03,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 9,
+        "dist": 4.1,
+        "lxKm": 0.21,
+        "ly": 0.24,
+        "lzKm": -0.03,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 45.4,
+      "t1": 49.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": -0.88,
+        "ly": 0,
+        "lzKm": 0.53,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": 0.7,
+        "ly": 0,
+        "lzKm": -0.53,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 49.6,
+      "t1": 53.4,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -13,
+        "dist": 4.2,
+        "lxKm": 0.02,
+        "ly": 0.24,
+        "lzKm": -2.85,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -19,
+        "dist": 4.1,
+        "lxKm": 0.14,
+        "ly": 0.24,
+        "lzKm": -2.91,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 53.4,
+      "t1": 57.4,
+      "ease": false,
+      "oscElev": 1,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 50,
+        "azimDeg": -6,
+        "dist": 14,
+        "lxKm": -0.63,
+        "ly": 0.05,
+        "lzKm": -0.35,
+        "fov": 32.5
+      },
+      "b": {
+        "elevDeg": 50,
+        "azimDeg": -2,
+        "dist": 14,
+        "lxKm": 0.63,
+        "ly": 0.05,
+        "lzKm": 0.42,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 57.4,
+      "t1": 61.2,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 17,
+        "dist": 4.2,
+        "lxKm": 1,
+        "ly": 0.24,
+        "lzKm": 0.5,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 11,
+        "dist": 4.1,
+        "lxKm": 1.12,
+        "ly": 0.24,
+        "lzKm": 0.44,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 61.2,
+      "t1": 65,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "crane_up",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 6,
+        "dist": 5.6,
+        "lxKm": 0,
+        "ly": 0.16,
+        "lzKm": 0,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 62,
+        "azimDeg": 10,
+        "dist": 12,
+        "lxKm": 0,
+        "ly": 0.04,
+        "lzKm": 0,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 65,
+      "t1": 68.4,
+      "ease": false,
+      "oscElev": 0.6,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 29,
+        "azimDeg": 4,
+        "dist": 7.4,
+        "lxKm": -0.35,
+        "ly": 0.14,
+        "lzKm": 0.35,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 29,
+        "azimDeg": 2,
+        "dist": 7.6,
+        "lxKm": 0,
+        "ly": 0.14,
+        "lzKm": 0,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 68.4,
+      "t1": 73.2,
+      "ease": true,
+      "oscElev": 0,
+      "a": {
+        "elevDeg": 29,
+        "azimDeg": 2,
+        "dist": 7.6,
+        "lxKm": 0,
+        "ly": 0.14,
+        "lzKm": 0,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 28.8,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
+        "fov": 33.5
+      }
+    }
+  ]
+}

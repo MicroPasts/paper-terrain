@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paper Terrain — 3D Historical Map Explorer</title>
+<style>
+  @font-face { font-family: 'GS'; src: url('./fonts/GoogleSans-Medium.ttf') format('truetype'); font-weight: 500; }
+  @font-face { font-family: 'GSM'; src: url('./fonts/GoogleSansMono-Medium.ttf') format('truetype'); font-weight: 500; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #101010; font-family: 'GS', -apple-system, sans-serif; color: #F5F2EC; user-select: none; }
+
+  .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; overflow: hidden; }
+  .viewport { flex: 1; min-width: 0; min-height: 0; position: relative; background: #887C6D; overflow: hidden; }
+  #glCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  #glCanvas:active { cursor: grabbing; }
+
+  .glass { background: rgba(16, 15, 14, 0.74); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; }
+  .ico { width: 16px; height: 16px; display: inline-block; flex-shrink: 0; fill: currentColor; }
+  .ico-sm { width: 14px; height: 14px; }
+  button { background: transparent; color: #E2DDD4; border: 1px solid rgba(255,255,255,0.11); border-radius: 5px; padding: 5px 10px; font: inherit; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: background 0.13s, border-color 0.13s, color 0.13s; }
+  button:hover { background: rgba(255,255,255,0.09); color: #FFF; }
+  button.icon-btn { padding: 0; width: 28px; height: 28px; border-color: transparent; color: #B8B2A8; }
+  button.icon-btn:hover { background: rgba(255,255,255,0.09); color: #FFF; }
+  button.bare { border-color: transparent; padding: 4px 8px; color: #B8B2A8; }
+  button.bare:hover { background: rgba(255,255,255,0.08); color: #FFF; }
+
+  /* Quiet viewport-corner chrome */
+  .top-left { position: absolute; top: 16px; left: 16px; z-index: 30; }
+  .top-center { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 30; }
+  .top-right { position: absolute; top: 16px; right: 16px; z-index: 30; display: flex; align-items: center; gap: 6px; }
+
+  /* Standalone City Selector Pill + Dropdown */
+  .city-wrap { position: relative; }
+  .city-btn { padding: 7px 12px; font-size: 12.5px; gap: 6px; color: #F5F2EC; }
+  .city-btn.static { cursor: default; }
+  .city-btn.static:hover { background: rgba(16, 15, 14, 0.74); }
+  .city-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 220px; padding: 4px; display: none; flex-direction: column; gap: 2px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+  .city-menu.open { display: flex; }
+  .city-item { width: 100%; justify-content: space-between; border: 0; border-radius: 4px; padding: 7px 10px; font-size: 12px; color: #CBC5BB; text-align: left; }
+  .city-item:hover { background: rgba(255,255,255,0.09); color: #FFF; }
+  .city-item.active { background: rgba(255,255,255,0.12); color: #FFF; }
+  .city-item .chk { width: 6px; height: 6px; border-radius: 50%; background: #DA623E; }
+
+  .seg { display: inline-flex; align-items: center; gap: 2px; padding: 3px; }
+  .seg-btn { border: 0; border-radius: 4px; padding: 5px 10px; font-size: 11.5px; color: #B8B2A8; background: transparent; gap: 5px; }
+  .seg-btn:hover { color: #FFF; background: rgba(255,255,255,0.06); }
+  .seg-btn.active { background: #F5F2EC; color: #121212; }
+
+  /* Unified Bottom Horizontal Map + Event Dot Timeline */
+  .horizon-dock { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 25; width: min(92vw, 960px); padding: 11px 20px 11px 14px; display: flex; align-items: center; gap: 14px; }
+  .horizon-dock.hidden { display: none; }
+  .tour-btn { width: 30px; height: 30px; flex-shrink: 0; padding: 0; border-radius: 50%; background: rgba(245, 242, 236, 0.14); border: 1px solid rgba(255,255,255,0.18); color: #F5F2EC; }
+  .tour-btn:hover { background: #F5F2EC; border-color: #F5F2EC; color: #121212; }
+  .tour-btn.playing { background: #DA623E; border-color: #DA623E; color: #FFF; }
+  .horizon-rail-wrap { position: relative; flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; }
+  .rail-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,0.22); pointer-events: none; }
+  .rail-pre { position: absolute; left: 0; top: 50%; height: 0; border-top: 1px dashed rgba(255,255,255,0.28); pointer-events: none; }
+
+  .map-node { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 4; font-family: 'GSM', monospace; font-size: 11px; color: #D8D2C8; background: #1B1A19; border: 1px solid rgba(255,255,255,0.24); border-radius: 4px; padding: 4px 8px; line-height: 1; transition: background 0.14s, border-color 0.14s, color 0.14s, transform 0.12s; }
+  .map-node:hover { background: #2A2826; border-color: rgba(255,255,255,0.50); color: #FFF; transform: translate(-50%, -50%) scale(1.04); }
+  .map-node.active { background: #DA623E; border-color: #DA623E; color: #FFF; }
+
+  .ev-dot-hit { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 3; width: 20px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: transparent; border: 0; padding: 0; }
+  .ev-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(245, 242, 236, 0.62); border: 1px solid rgba(16, 15, 14, 0.8); transition: transform 0.14s, background 0.14s, box-shadow 0.14s; }
+  .ev-dot-hit.pre .ev-dot { background: rgba(245, 242, 236, 0.42); }
+  .ev-dot-hit:hover .ev-dot { transform: scale(1.55); background: #FFFFFF; }
+  .ev-dot-hit.active .ev-dot { transform: scale(1.55); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(218, 98, 62, 0.85); }
+
+  /* Whisper-quiet caption-only hover tooltip above the rail */
+  .ev-tip { position: absolute; bottom: calc(100% + 10px); transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity 0.12s; background: rgba(14, 14, 16, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 5px; padding: 6px 11px; font-size: 12px; color: #FFFFFF; white-space: nowrap; max-width: min(86vw, 620px); overflow: hidden; text-overflow: ellipsis; z-index: 40; }
+  .ev-tip.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="appRoot" class="app">
+  <main id="viewport" class="viewport">
+    <canvas id="glCanvas"></canvas>
+
+    <!-- Standalone Top-Left City Selector -->
+    <div class="top-left">
+      <div class="city-wrap">
+        <button id="cityBtn" class="glass city-btn static">
+          <span id="placeTitle">Paper Terrain</span>
+          <svg id="cityCaret" class="ico ico-sm" viewBox="0 0 24 24" style="display:none;"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <div id="cityMenu" class="glass city-menu"></div>
+      </div>
+    </div>
+
+    <!-- Reserved slot for optional Studio [Explore | Timeline] switch (empty in public Explorer!) -->
+    <div id="topCenterSlot" class="top-center"></div>
+
+    <!-- Top-Right View Toggle -->
+    <div class="top-right">
+      <div id="viewSeg" class="glass seg">
+        <button id="overheadBtn" class="seg-btn" title="Top-down map view">Top</button>
+        <button id="view3dBtn" class="seg-btn active" title="3D perspective view">3D</button>
+      </div>
+    </div>
+
+    <!-- Unified Bottom Horizontal Map + Event Dot Timeline -->
+    <div id="horizonDock" class="glass horizon-dock">
+      <button id="tourBtn" class="tour-btn" title="Auto-tour timeline (Space)">
+        <svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div id="evTip" class="ev-tip"></div>
+      <div id="horizonRail" class="horizon-rail-wrap">
+        <div id="railLine" class="rail-line"></div>
+        <div id="railPre" class="rail-pre" style="display:none;"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const clamp01 = x => clamp(x, 0, 1);
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (e0, e1, x) => { const t = clamp01((x - e0) / Math.max(1e-9, e1 - e0)); return t * t * (3 - 2 * t); };
+const loadImage = url => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = url; });
+const parseYearNum = s => { const m = String(s || '').match(/\d{4}/); return m ? parseInt(m[0], 10) : 1600; };
+
+async function resolveDataUrls() {
+  const urlParams = new URLSearchParams(window.location.search);
+  let placeId = urlParams.get('place') || '';
+  let placesList = [], isLocalServer = false;
+
+  try {
+    const r = await fetch('./api/places');
+    if (r.ok) {
+      const pInfo = await r.json();
+      isLocalServer = true;
+      placesList = pInfo.places || [];
+      if (!placeId && pInfo.defaultId) placeId = pInfo.defaultId;
+    }
+  } catch {}
+  if (!isLocalServer) {
+    try {
+      const r = await fetch('./places.json');
+      if (r.ok) {
+        const pInfo = await r.json();
+        placesList = pInfo.places || [];
+        if (!placeId) placeId = pInfo.defaultId || (placesList[0]?.id || '');
+      }
+    } catch {}
+  }
+
+  // Wire standalone top-left City Selector dropdown if 2+ places exist
+  if (placesList.length >= 2) {
+    const btn = document.getElementById('cityBtn');
+    const menu = document.getElementById('cityMenu');
+    document.getElementById('cityCaret').style.display = 'inline-block';
+    btn.classList.remove('static');
+    for (const p of placesList) {
+      const item = document.createElement('button');
+      item.className = `city-item ${p.id === placeId ? 'active' : ''}`;
+      item.innerHTML = `<span>${p.title}</span>${p.id === placeId ? '<span class="chk"></span>' : ''}`;
+      item.onclick = () => {
+        const next = new URL(window.location.href);
+        next.searchParams.set('place', p.id);
+        window.location.href = next.toString();
+      };
+      menu.appendChild(item);
+    }
+    btn.onclick = e => { e.stopPropagation(); menu.classList.toggle('open'); };
+    window.addEventListener('click', () => menu.classList.remove('open'));
+  }
+
+  const pq = placeId ? `?place=${encodeURIComponent(placeId)}` : '';
+  const storyUrl = isLocalServer ? `./story.json${pq}` : (placeId ? `./places/${placeId}/story.json` : './story.json');
+  const assetUrl = rel => isLocalServer ? `./assets/${rel}${pq}` : (placeId ? `./places/${placeId}/assets/${rel}` : `./assets/${rel}`);
+  return { storyUrl, assetUrl, pq, isLocalServer, editMode: urlParams.get('edit') === '1' };
+}
+
+async function init() {
+  try { await document.fonts.load('500 36px GS'); } catch {}
+  const { storyUrl, assetUrl, pq, isLocalServer, editMode } = await resolveDataUrls();
+  let [story, meta] = await Promise.all([
+    fetch(storyUrl).then(r => r.json()),
+    fetch(assetUrl('meta.json')).then(r => r.json()),
+  ]);
+
+  document.title = `${story.title || 'Paper Terrain'} — 3D Historical Map Explorer`;
+  document.getElementById('placeTitle').textContent = story.title || 'Paper Terrain';
+  const HALF_KM = story.halfKm || 5.4, SLAB_SIZE = 12.8, SLAB_THICK = 0.56;
+  const KM_TO_WORLD = (SLAB_SIZE * 0.5) / HALF_KM;
+  const MAX_ELEV = story.maxElevScale ?? 0.68;
+
+  // Decode 3x3 DEM with colorSpaceConversion:'none' (prevents coastal R=127->128 spikes)
+  const tileCanvas = document.createElement('canvas'); tileCanvas.width = 768; tileCanvas.height = 768;
+  const tctx = tileCanvas.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true });
+  tctx.imageSmoothingEnabled = false;
+  const loadDemTile = async url => {
+    const blob = await fetch(url).then(r => r.blob());
+    return createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  };
+  const tileImgs = await Promise.all([0,1,2].flatMap(dy => [0,1,2].map(dx => loadDemTile(assetUrl(`terrarium_${dx}_${dy}.png`)).then(img => ({ dx, dy, img })))));
+  for (const { dx, dy, img } of tileImgs) tctx.drawImage(img, dx * 256, dy * 256);
+  const tData = tctx.getImageData(0, 0, 768, 768).data;
+
+  const GRID = 200;
+  let dem = Array.from({ length: GRID }, () => new Float32Array(GRID));
+  for (let j = 0; j < GRID; j++) {
+    const zKm = ((j / (GRID - 1)) * 2 - 1) * HALF_KM;
+    const py = Math.max(0, Math.min(767, Math.round(meta.pinPy + (zKm * 1000) / meta.mPerPx)));
+    for (let i = 0; i < GRID; i++) {
+      const xKm = ((i / (GRID - 1)) * 2 - 1) * HALF_KM;
+      const px = Math.max(0, Math.min(767, Math.round(meta.pinPx + (xKm * 1000) / meta.mPerPx)));
+      const idx = (py * 768 + px) * 4;
+      dem[j][i] = Math.max(0, (tData[idx] * 256 + tData[idx + 1] + tData[idx + 2] / 256) - 32768);
+    }
+  }
+  for (let p = 0; p < 2; p++) {
+    const sm = Array.from({ length: GRID }, (_, j) => Float32Array.from(dem[j]));
+    for (let j = 1; j < GRID - 1; j++) for (let i = 1; i < GRID - 1; i++)
+      sm[j][i] = (dem[j][i]*4 + dem[j-1][i] + dem[j+1][i] + dem[j][i-1] + dem[j][i+1]) / 8.0;
+    dem = sm;
+  }
+  let demMinM = 1e9, demMaxM = -1e9;
+  for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
+    if (dem[j][i] < demMinM) demMinM = dem[j][i];
+    if (dem[j][i] > demMaxM) demMaxM = dem[j][i];
+  }
+  const SPAN_M = Math.max(20, demMaxM - demMinM);
+  const elevAtKm = (xKm, zKm) => {
+    const fi = clamp01((xKm / HALF_KM) * 0.5 + 0.5) * (GRID - 1);
+    const fj = clamp01((zKm / HALF_KM) * 0.5 + 0.5) * (GRID - 1);
+    const i0 = Math.floor(fi), j0 = Math.floor(fj);
+    const i1 = Math.min(GRID - 1, i0 + 1), j1 = Math.min(GRID - 1, j0 + 1);
+    const tx = fi - i0, tz = fj - j0;
+    const e = lerp(lerp(dem[j0][i0], dem[j0][i1], tx), lerp(dem[j1][i0], dem[j1][i1], tx), tz);
+    return Math.pow(clamp01((e - demMinM) / SPAN_M), 0.90) * MAX_ELEV;
+  };
+
+  // Load historical + modern USGS maps (always using real publication/current year, e.g. 2026)
+  const mapEntries = (story.historicalMaps || []).filter(m => m.file && m.file !== '__plaster__').map(m => {
+    const match = m.file.match(/(\d{4})/);
+    const yearNum = m.file.includes('modern') ? 2026 : (match ? parseInt(match[1], 10) : 2026);
+    const label = String(yearNum);
+    return { label, yearNum, file: m.file, t: m.t, fadeDur: m.fadeDur ?? 1.2 };
+  }).sort((a, b) => a.yearNum - b.yearNum);
+
+  const mapTexByFile = new Map(), mapTexByLabel = new Map();
+  await Promise.all(mapEntries.map(async m => {
+    const img = await loadImage(assetUrl(m.file));
+    const tex = new THREE.Texture(img);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 16; tex.needsUpdate = true;
+    mapTexByFile.set(m.file, tex); mapTexByLabel.set(m.label, tex);
+  }));
+
+  // Three.js Scene
+  const viewportEl = document.getElementById('viewport');
+  const canvas = document.getElementById('glCanvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setSize(viewportEl.clientWidth, viewportEl.clientHeight, false);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.96;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x887C6D);
+  scene.fog = new THREE.Fog(0x887C6D, 24, 62);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), new THREE.MeshStandardMaterial({ color: 0xA29584, roughness: 0.96 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -SLAB_THICK - 0.002; floor.receiveShadow = true;
+  scene.add(floor);
+
+  const slabGeo = new THREE.PlaneGeometry(SLAB_SIZE, SLAB_SIZE, GRID - 1, GRID - 1);
+  slabGeo.rotateX(-Math.PI / 2);
+  const pos = slabGeo.attributes.position;
+  for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) pos.setY(j * GRID + i, Math.pow(clamp01((dem[j][i] - demMinM) / SPAN_M), 0.90) * MAX_ELEV);
+  slabGeo.computeVertexNormals();
+
+  let curEra = mapEntries[0]?.label || '2026', prevEra = curEra, eraMix = 1.0;
+  const xfadeUniforms = {
+    uMapA: { value: mapTexByLabel.get(curEra) },
+    uMapB: { value: mapTexByLabel.get(curEra) },
+    uMix:  { value: 1.0 },
+  };
+  const slabMat = new THREE.MeshStandardMaterial({ map: mapTexByLabel.get(curEra), roughness: 0.88, metalness: 0.0 });
+  slabMat.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, xfadeUniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vSlabUv;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvSlabUv = uv;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vSlabUv;\nuniform sampler2D uMapA;\nuniform sampler2D uMapB;\nuniform float uMix;')
+      .replace('#include <map_fragment>', 'diffuseColor *= mix(texture2D(uMapA, vSlabUv), texture2D(uMapB, vSlabUv), uMix);');
+  };
+  const slabMesh = new THREE.Mesh(slabGeo, slabMat);
+  slabMesh.castShadow = true; slabMesh.receiveShadow = true;
+  scene.add(slabMesh);
+
+  const sideBox = new THREE.Mesh(new THREE.BoxGeometry(SLAB_SIZE, SLAB_THICK, SLAB_SIZE), new THREE.MeshStandardMaterial({ color: 0x7A6D5D, roughness: 0.95 }));
+  sideBox.position.y = -SLAB_THICK * 0.5 - 0.015; sideBox.castShadow = true; sideBox.receiveShadow = true;
+  scene.add(sideBox);
+
+  const sun = new THREE.DirectionalLight(0xFFF6E6, 2.20);
+  sun.position.set(-13.5, 7.6, 5.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -10; sun.shadow.camera.right = 10; sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -10;
+  sun.shadow.bias = -0.0005; scene.add(sun);
+  const fill = new THREE.HemisphereLight(0xFAF4EA, 0x8A7F70, 0.72); scene.add(fill);
+  const amb = new THREE.AmbientLight(0xFFF8EE, 0.28); scene.add(amb);
+  const pinLight = new THREE.PointLight(0xFFFBF2, 0.0, 2.2, 2.0); scene.add(pinLight);
+
+  // Borderless 3D Smoked-Glass Caption Panel
+  const holoGroup = new THREE.Group(); holoGroup.visible = false; scene.add(holoGroup);
+  const holoCanvas = document.createElement('canvas'); holoCanvas.width = 1024; holoCanvas.height = 128;
+  const holoCtx = holoCanvas.getContext('2d');
+  let holoTex = new THREE.CanvasTexture(holoCanvas); holoTex.colorSpace = THREE.SRGBColorSpace;
+  const holoMat = new THREE.MeshBasicMaterial({ map: holoTex, transparent: true, side: THREE.DoubleSide, depthWrite: true });
+  const holoPanel = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), holoMat); holoGroup.add(holoPanel);
+  const holoStemH = 0.28;
+  const holoStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, holoStemH, 8), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.88 }));
+  holoStem.position.set(0, holoStemH * 0.5, 0); holoGroup.add(holoStem);
+  const pinCore = new THREE.Mesh(new THREE.SphereGeometry(0.020, 20, 20), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+  pinCore.position.set(0, 0.015, 0); holoGroup.add(pinCore);
+
+  let lastHoloKey = '';
+  function renderHoloPanel(text, xKm, zKm, yawDeg, prog = 1.0) {
+    const key = `${text}|${Math.round(prog * 40)}`;
+    if (key !== lastHoloKey) {
+      lastHoloKey = key;
+      const fSz = 36, padX = 28, padY = 18;
+      holoCtx.font = `500 ${fSz}px GS, sans-serif`;
+      const cw = Math.min(1600, Math.ceil(holoCtx.measureText(text).width + padX * 2));
+      const ch = Math.ceil(padY * 2 + fSz * 1.32);
+      if (holoCanvas.width !== cw || holoCanvas.height !== ch) {
+        holoCanvas.width = cw; holoCanvas.height = ch;
+        holoTex.dispose(); holoTex = new THREE.CanvasTexture(holoCanvas); holoTex.colorSpace = THREE.SRGBColorSpace; holoTex.anisotropy = 16;
+        holoMat.map = holoTex; holoMat.needsUpdate = true;
+      }
+      holoCtx.clearRect(0, 0, cw, ch);
+      const g = holoCtx.createLinearGradient(0, 0, 0, ch);
+      g.addColorStop(0.0, 'rgba(14, 14, 16, 0.54)'); g.addColorStop(1.0, 'rgba(16, 15, 14, 0.58)');
+      holoCtx.fillStyle = g; holoCtx.fillRect(0, 0, cw, ch);
+      const sub = text.slice(0, Math.max(0, Math.round(text.length * prog)));
+      if (sub) {
+        holoCtx.font = `500 ${fSz}px GS, sans-serif`; holoCtx.textAlign = 'left'; holoCtx.textBaseline = 'middle';
+        holoCtx.fillStyle = '#FFFFFF'; holoCtx.fillText(sub, padX, ch * 0.5);
+      }
+      holoTex.needsUpdate = true;
+      const pxToW = 0.00150;
+      holoPanel.scale.set(cw * pxToW, ch * pxToW, 1);
+      holoPanel.position.set(0, holoStemH + (ch * pxToW) * 0.5, 0);
+    }
+    const xW = xKm * KM_TO_WORLD, zW = zKm * KM_TO_WORLD, yG = elevAtKm(xKm, zKm);
+    holoGroup.position.set(xW, yG, zW);
+    holoGroup.rotation.y = yawDeg * Math.PI / 180;
+    holoGroup.visible = true;
+    pinLight.position.set(xW, yG + 0.24, zW);
+  }
+
+  const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.12, 140);
+  const cam = { lx: 0, lz: 0, ly: 0.05, dist: 19.5, elev: 48, azim: 0 };
+  const tgt = { ...cam };
+  let activePlace = null, dimAlpha = 0, targetDim = 0;
+
+  function setEraExplorer(label) {
+    const clean = label === 'Today' ? '2026' : String(label);
+    if (!mapTexByLabel.has(clean) || clean === curEra) return;
+    prevEra = curEra; curEra = clean; eraMix = 0.0;
+    xfadeUniforms.uMapA.value = mapTexByLabel.get(prevEra);
+    xfadeUniforms.uMapB.value = mapTexByLabel.get(curEra);
+    document.querySelectorAll('.map-node').forEach(b => b.classList.toggle('active', b.dataset.era === curEra));
+  }
+
+  // Chronological events (pure caption-only UX — zero separate title vs subtitle!)
+  const places = (story.explorePlaces || story.historicalEvents || []).map(p => ({
+    year: p.year || '', caption: p.caption || '', xKm: p.xKm, zKm: p.zKm,
+    era: p.era === 'Today' ? '2026' : (p.era || mapEntries[0]?.label || '2026'),
+    elev: p.elev, azim: p.azim, yearNum: parseYearNum(p.year),
+  })).sort((a, b) => a.yearNum - b.yearNum);
+
+  let beforePlaceFocusHook = null;
+  let tourPlaying = false, tourTimer = null;
+  const TOUR_PLAY_SVG = '<svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>';
+  const TOUR_PAUSE_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  function setTourPlaying(flag) {
+    tourPlaying = flag;
+    clearInterval(tourTimer);
+    const btn = document.getElementById('tourBtn');
+    btn.innerHTML = tourPlaying ? TOUR_PAUSE_SVG : TOUR_PLAY_SVG;
+    btn.classList.toggle('playing', tourPlaying);
+    if (tourPlaying && places.length) {
+      const stepNext = () => {
+        const idx = activePlace ? places.indexOf(activePlace) : -1;
+        focusPlace(places[(idx + 1) % places.length], true);
+      };
+      if (!activePlace) stepNext();
+      tourTimer = setInterval(stepNext, 3400);
+    }
+  }
+  document.getElementById('tourBtn').onclick = () => setTourPlaying(!tourPlaying);
+
+  function clearPlacePin() {
+    if (tourPlaying) setTourPlaying(false);
+    activePlace = null; targetDim = 0; holoGroup.visible = false;
+    document.querySelectorAll('.ev-dot-hit').forEach(x => x.classList.remove('active'));
+  }
+
+  function focusPlace(pl, fromTour = false) {
+    if (!fromTour && tourPlaying) setTourPlaying(false);
+    if (beforePlaceFocusHook) beforePlaceFocusHook();
+    activePlace = pl; targetDim = 1.0;
+    document.querySelectorAll('.ev-dot-hit').forEach(d => d.classList.toggle('active', d._place === pl));
+    const targetEra = mapTexByLabel.has(pl.era) ? pl.era : (mapEntries.find(m => m.yearNum >= pl.yearNum)?.label || mapEntries[mapEntries.length - 1]?.label);
+    if (targetEra) setEraExplorer(targetEra);
+    tgt.lx = pl.xKm * KM_TO_WORLD; tgt.lz = pl.zKm * KM_TO_WORLD; tgt.ly = elevAtKm(pl.xKm, pl.zKm) + 0.24;
+    tgt.dist = 4.5; tgt.elev = pl.elev ?? 26; tgt.azim = pl.azim ?? 0;
+    renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, pl.azim ?? 0, 1.0);
+  }
+
+  // Build Unified Horizontal Map + Event Dot Timeline along bottom
+  function renderHorizonTimeline() {
+    const rail = document.getElementById('horizonRail');
+    const tip = document.getElementById('evTip');
+    rail.querySelectorAll('.map-node, .ev-dot-hit').forEach(n => n.remove());
+    if (!mapEntries.length) return;
+
+    const firstYr = mapEntries[0].yearNum;
+    const preEvents = places.filter(p => p.yearNum < firstYr);
+    const hasPre = preEvents.length > 0;
+    const padL = 3, padR = 97;
+    const firstMapPct = hasPre ? 22 : padL;
+    const nMaps = mapEntries.length;
+    const mapPcts = mapEntries.map((_, i) => nMaps === 1 ? 50 : firstMapPct + (i / (nMaps - 1)) * (padR - firstMapPct));
+
+    // Subtle dashed pre-map rail segment for events older than the first USGS survey
+    const railLine = document.getElementById('railLine');
+    const railPre = document.getElementById('railPre');
+    if (hasPre) {
+      railPre.style.display = 'block';
+      railPre.style.left = `${padL}%`;
+      railPre.style.width = `${firstMapPct - padL}%`;
+      railLine.style.left = `${firstMapPct}%`;
+      railLine.style.right = `${100 - padR}%`;
+    } else {
+      railPre.style.display = 'none';
+      railLine.style.left = `${padL}%`;
+      railLine.style.right = `${100 - padR}%`;
+    }
+
+    const addDot = (pl, pct, isPre) => {
+      const btn = document.createElement('button');
+      btn.className = `ev-dot-hit ${isPre ? 'pre' : ''} ${activePlace === pl ? 'active' : ''}`;
+      btn.style.left = `${pct}%`;
+      btn._place = pl;
+      btn.innerHTML = '<span class="ev-dot"></span>';
+      const fullCap = `${pl.year ? pl.year + ' ' : ''}${pl.caption}`;
+      btn.onmouseenter = () => {
+        tip.textContent = fullCap;
+        tip.classList.add('show');
+        const dock = document.getElementById('horizonDock');
+        const dockW = dock.clientWidth, tipW = tip.offsetWidth;
+        const railRect = rail.getBoundingClientRect(), dockRect = dock.getBoundingClientRect();
+        const dotX = (railRect.left - dockRect.left) + (pct / 100) * railRect.width;
+        const pad = 10;
+        const clampedX = Math.max(tipW * 0.5 + pad, Math.min(dockW - tipW * 0.5 - pad, dotX));
+        tip.style.left = `${clampedX}px`;
+      };
+      btn.onmouseleave = () => tip.classList.remove('show');
+      btn.onclick = () => focusPlace(pl);
+      rail.appendChild(btn);
+    };
+
+    // Place pre-map event dots evenly along dashed left segment
+    preEvents.forEach((pl, i) => {
+      const pct = padL + ((i + 0.6) / (preEvents.length + 0.8)) * (firstMapPct - padL - 3.5);
+      addDot(pl, pct, true);
+    });
+
+    // Place in-era event dots evenly inside each map span
+    for (let mi = 0; mi < nMaps; mi++) {
+      const yrA = mapEntries[mi].yearNum;
+      const yrB = mi < nMaps - 1 ? mapEntries[mi + 1].yearNum : 9999;
+      const spanEvs = places.filter(p => p.yearNum >= yrA && p.yearNum < yrB);
+      if (mi < nMaps - 1 && spanEvs.length) {
+        const pA = mapPcts[mi] + 3.2, pB = mapPcts[mi + 1] - 3.2;
+        spanEvs.forEach((pl, i) => {
+          const pct = pA + ((i + 0.5) / spanEvs.length) * Math.max(1, pB - pA);
+          addDot(pl, pct, false);
+        });
+      }
+    }
+
+    // Place larger labeled Map Edition Nodes
+    mapEntries.forEach((m, i) => {
+      const b = document.createElement('button');
+      b.className = `map-node ${m.label === curEra ? 'active' : ''}`;
+      b.dataset.era = m.label;
+      b.textContent = m.label;
+      b.style.left = `${mapPcts[i]}%`;
+      b.title = `Switch to ${m.label} map`;
+      b.onclick = () => setEraExplorer(m.label);
+      rail.appendChild(b);
+    });
+  }
+  renderHorizonTimeline();
+
+  function syncViewSeg(isTop) {
+    document.getElementById('overheadBtn').classList.toggle('active', isTop);
+    document.getElementById('view3dBtn').classList.toggle('active', !isTop);
+  }
+  document.getElementById('overheadBtn').onclick = () => { clearPlacePin(); syncViewSeg(true); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0; tgt.dist = 25.5; tgt.elev = 89.4; tgt.azim = 0; };
+  document.getElementById('view3dBtn').onclick = () => { clearPlacePin(); syncViewSeg(false); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48; tgt.azim = 0; };
+
+  // Keyboard navigation along the timeline (Left/Right arrows step events, Space toggles auto-tour, Esc dismisses)
+  window.addEventListener('keydown', e => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
+    if (e.key === 'Escape' && (activePlace || tourPlaying)) { clearPlacePin(); return; }
+    if (e.code === 'Space' && !document.getElementById('horizonDock').classList.contains('hidden')) {
+      e.preventDefault(); setTourPlaying(!tourPlaying); return;
+    }
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && places.length) {
+      e.preventDefault();
+      const idx = activePlace ? places.indexOf(activePlace) : -1;
+      const nextIdx = e.key === 'ArrowRight'
+        ? (idx < 0 ? 0 : (idx + 1) % places.length)
+        : (idx <= 0 ? places.length - 1 : idx - 1);
+      focusPlace(places[nextIdx]);
+    }
+  });
+
+  // Smooth 60fps Free-Explore Pan / Orbit / Zoom (grabbing the model pauses auto-tour; single click dismisses caption!)
+  let drag = null, dragHook = null, wheelHook = null, animateHook = null;
+  canvas.oncontextmenu = e => e.preventDefault();
+  canvas.onmousedown = e => {
+    if (tourPlaying) setTourPlaying(false);
+    if (dragHook && dragHook.onDown(e)) return;
+    drag = { x: e.clientX, y: e.clientY, moved: false, orbit: e.shiftKey || e.button === 2, lx0: tgt.lx, lz0: tgt.lz, az0: tgt.azim, el0: tgt.elev };
+  };
+  window.onmousemove = e => {
+    if (dragHook && dragHook.onMove(e)) return;
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 4) drag.moved = true;
+    if (drag.orbit) { tgt.azim = drag.az0 - dx * 0.35; tgt.elev = clamp(drag.el0 + dy * 0.28, 14, 89.4); }
+    else {
+      const az = cam.azim * Math.PI / 180, sc = cam.dist * 0.0014;
+      const rx = -dx * sc, rz = -dy * sc;
+      tgt.lx = clamp(drag.lx0 + rx * Math.cos(az) + rz * Math.sin(az), -SLAB_SIZE * 0.52, SLAB_SIZE * 0.52);
+      tgt.lz = clamp(drag.lz0 - rx * Math.sin(az) + rz * Math.cos(az), -SLAB_SIZE * 0.52, SLAB_SIZE * 0.52);
+    }
+  };
+  window.onmouseup = () => {
+    if (dragHook) dragHook.onUp();
+    if (drag && !drag.moved && activePlace) clearPlacePin();
+    drag = null;
+  };
+  canvas.onwheel = e => {
+    e.preventDefault();
+    const factor = Math.exp(e.deltaY * 0.0012);
+    if (wheelHook && wheelHook(factor)) return;
+    tgt.dist = clamp(tgt.dist * factor, 3.2, 34.0);
+  };
+
+  const syncViewportSize = () => {
+    const w = Math.max(1, viewportEl.clientWidth), h = Math.max(1, viewportEl.clientHeight);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  };
+  new ResizeObserver(syncViewportSize).observe(viewportEl);
+  syncViewportSize();
+
+  // Optional modular Studio Editor (loaded ONLY when ?edit=1 on local studio.mjs!)
+  if (editMode && isLocalServer) {
+    try {
+      const { mountEditor } = await import('./editor.js');
+      mountEditor({
+        getStory: () => story, setStory: s => { story = s; },
+        places, cam, tgt, KM_TO_WORLD, mapTexByFile, xfadeUniforms, holoGroup, renderHoloPanel,
+        clearPlacePin, renderHorizonTimeline,
+        setTargetDim: v => { targetDim = v; },
+        setBeforePlaceFocusHook: fn => { beforePlaceFocusHook = fn; },
+        setDragHook: h => { dragHook = h; },
+        setWheelHook: h => { wheelHook = h; },
+        setAnimateHook: h => { animateHook = h; },
+        pq,
+      });
+    } catch (e) { console.error('Editor module failed:', e); }
+  }
+
+  let last = performance.now();
+  function animate(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const handled = animateHook && animateHook(dt);
+    if (!handled) {
+      const k = 1 - Math.exp(-9.0 * dt);
+      cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
+      cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
+      if (eraMix < 1.0) { eraMix = Math.min(1.0, eraMix + dt * 1.25); xfadeUniforms.uMix.value = smoothstep(0, 1, eraMix); }
+    }
+    dimAlpha = lerp(dimAlpha, targetDim, 1 - Math.exp(-7 * dt));
+    const gDim = 1.0 - 0.62 * dimAlpha;
+    sun.intensity = 2.20 * gDim; fill.intensity = 0.72 * gDim; amb.intensity = 0.28 * gDim;
+    pinLight.intensity = 0.28 * dimAlpha;
+    if (!handled && activePlace) holoGroup.rotation.y = cam.azim * Math.PI / 180;
+
+    const eR = cam.elev * Math.PI / 180, aR = cam.azim * Math.PI / 180, hr = cam.dist * Math.cos(eR);
+    camera.position.set(cam.lx + Math.sin(aR)*hr, cam.ly + cam.dist*Math.sin(eR), cam.lz + Math.cos(aR)*hr);
+    camera.lookAt(cam.lx, cam.ly, cam.lz);
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
+init().catch(console.error);
+</script>
+</body>
+</html>

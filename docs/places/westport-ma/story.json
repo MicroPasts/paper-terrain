@@ -1,0 +1,815 @@
+{
+  "title": "Westport, MA",
+  "lat": 41.55,
+  "lon": -71.066,
+  "halfKm": 5.4,
+  "duration": 76,
+  "maxElevScale": 0.68,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": true,
+  "todayLabel": false,
+  "liveOverlayStart": 66.8,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1888,
+    1910,
+    1930,
+    1950,
+    1970,
+    1990,
+    2010,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1888.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 18.6,
+      "file": "layers/historical/usgs_1918.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 31.6,
+      "file": "layers/historical/usgs_1943.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 44.2,
+      "file": "layers/historical/usgs_1985.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 66.8,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.8
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1888
+    ],
+    [
+      18.6,
+      1918
+    ],
+    [
+      31.6,
+      1943
+    ],
+    [
+      44.2,
+      1985
+    ],
+    [
+      66.8,
+      2026
+    ],
+    [
+      76,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1714:",
+      "caption": "Handy House built near Hix Bridge.",
+      "xKm": 0.37,
+      "zKm": -1.72,
+      "panelYawDeg": 14,
+      "isAreaWide": false,
+      "tStart": 7.05,
+      "tEnd": 10.6,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1780:",
+      "caption": "Paul Cuffe builds his farm on the Westport River.",
+      "xKm": 0.25,
+      "zKm": 0.33,
+      "panelYawDeg": 18,
+      "isAreaWide": false,
+      "tStart": 14.85,
+      "tEnd": 18.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1858:",
+      "caption": "Whaling peaks at Westport Point.",
+      "xKm": -0.58,
+      "zKm": 3.44,
+      "panelYawDeg": -16,
+      "isAreaWide": false,
+      "tStart": 23.25,
+      "tEnd": 26.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1938:",
+      "caption": "The Great Hurricane levels Horseneck Beach.",
+      "xKm": 1.17,
+      "zKm": 4.67,
+      "panelYawDeg": 10,
+      "isAreaWide": false,
+      "tStart": 36.05,
+      "tEnd": 39.6,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1958:",
+      "caption": "Route 88 bridge opens to Horseneck Beach.",
+      "xKm": 0.12,
+      "zKm": 3.89,
+      "panelYawDeg": -14,
+      "isAreaWide": false,
+      "tStart": 48.85,
+      "tEnd": 52.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1963:",
+      "caption": "Osprey nesting platforms launch on the Westport River.",
+      "xKm": 1.08,
+      "zKm": 1.22,
+      "panelYawDeg": 16,
+      "isAreaWide": false,
+      "tStart": 56.65,
+      "tEnd": 60.2,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1986:",
+      "caption": "Westport Rivers Vineyard plants its first vines.",
+      "xKm": 1.04,
+      "zKm": -2.11,
+      "panelYawDeg": -12,
+      "isAreaWide": false,
+      "tStart": 60.45,
+      "tEnd": 64,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "Pre-1652:",
+      "name": "Coaksett / Westport River",
+      "caption": "Wampanoag homeland along the tidal East and West Branches.",
+      "xKm": 0.5,
+      "zKm": 1.1,
+      "era": "1888"
+    },
+    {
+      "year": "1652:",
+      "name": "Acoaxet Purchase",
+      "caption": "Plymouth colonists purchase Acoaxet from the Wampanoag.",
+      "xKm": -3.1,
+      "zKm": 4.05,
+      "era": "1888"
+    },
+    {
+      "year": "1714:",
+      "name": "Handy House",
+      "caption": "Handy House built near Hix Bridge.",
+      "xKm": 0.37,
+      "zKm": -1.72,
+      "era": "1888",
+      "azim": 14
+    },
+    {
+      "year": "1716:",
+      "name": "First Meeting House",
+      "caption": "First meeting house built in central Westport on Cadman land.",
+      "xKm": -0.35,
+      "zKm": -2.75,
+      "era": "1888"
+    },
+    {
+      "year": "1775:",
+      "name": "Devil's Pocket-Hole",
+      "caption": "Hidden harbor mouth shelters Revolutionary blockade-runners.",
+      "xKm": -1.45,
+      "zKm": 4.25,
+      "era": "1888"
+    },
+    {
+      "year": "1780:",
+      "name": "Paul Cuffe Farm",
+      "caption": "Paul Cuffe builds his farm on the Westport River.",
+      "xKm": 0.25,
+      "zKm": 0.33,
+      "era": "1888",
+      "azim": 18
+    },
+    {
+      "year": "1787:",
+      "name": "Westport Incorporated",
+      "caption": "Westport separates from Dartmouth as Massachusetts' western port.",
+      "xKm": -0.37,
+      "zKm": -2.94,
+      "era": "1888"
+    },
+    {
+      "year": "1814:",
+      "name": "Friends Meeting House",
+      "caption": "Paul Cuffe helps finance and build the Central Village meetinghouse.",
+      "xKm": -0.46,
+      "zKm": -2.78,
+      "era": "1888"
+    },
+    {
+      "year": "1858:",
+      "name": "Westport Point Whaling",
+      "caption": "Whaling peaks at Westport Point.",
+      "xKm": -0.58,
+      "zKm": 3.44,
+      "era": "1918",
+      "azim": -16
+    },
+    {
+      "year": "1882:",
+      "name": "Long Acres Farm",
+      "caption": "Smith family establishes 110-acre dairy and potato farm.",
+      "xKm": 1.04,
+      "zKm": -2.11,
+      "era": "1888"
+    },
+    {
+      "year": "1913:",
+      "name": "Gooseberry Causeway",
+      "caption": "Stone causeway connects Gooseberry Neck to Horseneck Beach.",
+      "xKm": 2.75,
+      "zKm": 5.1,
+      "era": "1918"
+    },
+    {
+      "year": "1919:",
+      "name": "Acoaxet Club",
+      "caption": "Coastal golf and tennis club opens overlooking Westport Harbor.",
+      "xKm": -3.33,
+      "zKm": 4.11,
+      "era": "1918"
+    },
+    {
+      "year": "1938:",
+      "name": "The Great Hurricane",
+      "caption": "The Great Hurricane levels Horseneck Beach.",
+      "xKm": 1.17,
+      "zKm": 4.67,
+      "era": "1943",
+      "azim": 10
+    },
+    {
+      "year": "1949:",
+      "name": "Lees Market",
+      "caption": "Al Lees opens a general store on Main Road in Central Village.",
+      "xKm": -0.21,
+      "zKm": -2.89,
+      "era": "1943"
+    },
+    {
+      "year": "1956:",
+      "name": "Westport Town Farm",
+      "caption": "Century-old riverfront town poor farm closes on Drift Road.",
+      "xKm": 0.5,
+      "zKm": -2.89,
+      "era": "1985"
+    },
+    {
+      "year": "1958:",
+      "name": "Route 88 Bridge",
+      "caption": "Route 88 bridge opens to Horseneck Beach.",
+      "xKm": 0.12,
+      "zKm": 3.89,
+      "era": "1985",
+      "azim": -14
+    },
+    {
+      "year": "1963:",
+      "name": "Westport River Ospreys",
+      "caption": "Osprey nesting platforms launch on the Westport River.",
+      "xKm": 1.08,
+      "zKm": 1.22,
+      "era": "1985",
+      "azim": 16
+    },
+    {
+      "year": "1972:",
+      "name": "Westport Land Trust",
+      "caption": "Westport Land Conservation Trust founded to protect coastal farms.",
+      "xKm": -0.37,
+      "zKm": -2.94,
+      "era": "1985"
+    },
+    {
+      "year": "1979:",
+      "name": "Partners Village Store",
+      "caption": "Partners Village Store opens on Main Road.",
+      "xKm": -0.12,
+      "zKm": -2.44,
+      "era": "1985"
+    },
+    {
+      "year": "1986:",
+      "name": "Westport Rivers Vineyard",
+      "caption": "Westport Rivers Vineyard plants its first vines.",
+      "xKm": 1.04,
+      "zKm": -2.11,
+      "era": "1985",
+      "azim": -12
+    },
+    {
+      "year": "1986:",
+      "name": "Allens Pond Sanctuary",
+      "caption": "Mass Audubon protects coastal marshes at Allens Pond.",
+      "xKm": 4.4,
+      "zKm": 3.89,
+      "era": "2026"
+    }
+  ],
+  "camShots": [
+    {
+      "t0": 0,
+      "t1": 3,
+      "ease": true,
+      "oscElev": 0,
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 26.8,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
+        "fov": 33.5
+      },
+      "b": {
+        "elevDeg": 46,
+        "azimDeg": 0,
+        "dist": 16.5,
+        "lxKm": 0.2,
+        "ly": 0.06,
+        "lzKm": -0.4,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 3,
+      "t1": 6.8,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "orbit",
+      "a": {
+        "elevDeg": 32,
+        "azimDeg": 6,
+        "dist": 7.4,
+        "lxKm": -0.84,
+        "ly": 0.16,
+        "lzKm": 2.32,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 32,
+        "azimDeg": 34,
+        "dist": 7.4,
+        "lxKm": -0.84,
+        "ly": 0.16,
+        "lzKm": 2.44,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 6.8,
+      "t1": 10.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 17,
+        "dist": 4.2,
+        "lxKm": 0.27,
+        "ly": 0.24,
+        "lzKm": -1.67,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 11,
+        "dist": 4.1,
+        "lxKm": 0.47,
+        "ly": 0.24,
+        "lzKm": -1.77,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 10.6,
+      "t1": 14.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": 12,
+        "dist": 5.8,
+        "lxKm": 0.52,
+        "ly": 0.14,
+        "lzKm": -1.02,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20,
+        "azimDeg": 14,
+        "dist": 5.8,
+        "lxKm": 0.37,
+        "ly": 0.14,
+        "lzKm": 0.88,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 14.6,
+      "t1": 18.4,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 21,
+        "dist": 4.2,
+        "lxKm": 0.15,
+        "ly": 0.24,
+        "lzKm": 0.38,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 15,
+        "dist": 4.1,
+        "lxKm": 0.35,
+        "ly": 0.24,
+        "lzKm": 0.28,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 18.4,
+      "t1": 23,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 12.2,
+        "lxKm": 0.1,
+        "ly": 0,
+        "lzKm": 0.6,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 12.2,
+        "lxKm": -0.3,
+        "ly": 0,
+        "lzKm": 2.4,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 23,
+      "t1": 26.8,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -13,
+        "dist": 4.2,
+        "lxKm": -0.68,
+        "ly": 0.24,
+        "lzKm": 3.48,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -19,
+        "dist": 4.1,
+        "lxKm": -0.48,
+        "ly": 0.24,
+        "lzKm": 3.4,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 26.8,
+      "t1": 31.4,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "orbit",
+      "a": {
+        "elevDeg": 32,
+        "azimDeg": -18,
+        "dist": 7.4,
+        "lxKm": -0.51,
+        "ly": 0.16,
+        "lzKm": 3.41,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 32,
+        "azimDeg": 10,
+        "dist": 7.4,
+        "lxKm": -0.41,
+        "ly": 0.16,
+        "lzKm": 3.34,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 31.4,
+      "t1": 35.8,
+      "ease": false,
+      "oscElev": 1,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 50,
+        "azimDeg": 4,
+        "dist": 14.2,
+        "lxKm": -0.2,
+        "ly": 0.05,
+        "lzKm": 3.4,
+        "fov": 32.5
+      },
+      "b": {
+        "elevDeg": 50,
+        "azimDeg": 8,
+        "dist": 14.2,
+        "lxKm": 1,
+        "ly": 0.05,
+        "lzKm": 3.8,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 35.8,
+      "t1": 39.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 25,
+        "azimDeg": 13,
+        "dist": 4.3,
+        "lxKm": 1.05,
+        "ly": 0.24,
+        "lzKm": 4.65,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 25,
+        "azimDeg": 7,
+        "dist": 4.2,
+        "lxKm": 1.29,
+        "ly": 0.24,
+        "lzKm": 4.69,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 39.6,
+      "t1": 44,
+      "ease": false,
+      "oscElev": 0.6,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 27,
+        "azimDeg": -12,
+        "dist": 7.2,
+        "lxKm": -2.4,
+        "ly": 0.15,
+        "lzKm": 4.1,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 27,
+        "azimDeg": -10,
+        "dist": 7.2,
+        "lxKm": -0.6,
+        "ly": 0.15,
+        "lzKm": 3.8,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 44,
+      "t1": 48.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 2.4,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": 0.3,
+        "ly": 0,
+        "lzKm": 3.8,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 48.6,
+      "t1": 52.4,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -11,
+        "dist": 4.2,
+        "lxKm": 0.02,
+        "ly": 0.24,
+        "lzKm": 3.93,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -17,
+        "dist": 4.1,
+        "lxKm": 0.22,
+        "ly": 0.24,
+        "lzKm": 3.85,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 52.4,
+      "t1": 56.4,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": 10,
+        "dist": 5.8,
+        "lxKm": 0.65,
+        "ly": 0.14,
+        "lzKm": 3,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20,
+        "azimDeg": 12,
+        "dist": 5.8,
+        "lxKm": 1,
+        "ly": 0.14,
+        "lzKm": 1.2,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 56.4,
+      "t1": 60.2,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 19,
+        "dist": 4.2,
+        "lxKm": 0.98,
+        "ly": 0.24,
+        "lzKm": 1.26,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 13,
+        "dist": 4.1,
+        "lxKm": 1.18,
+        "ly": 0.24,
+        "lzKm": 1.18,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 60.2,
+      "t1": 64,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -9,
+        "dist": 4.2,
+        "lxKm": 0.94,
+        "ly": 0.24,
+        "lzKm": -2.07,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -15,
+        "dist": 4.1,
+        "lxKm": 1.14,
+        "ly": 0.24,
+        "lzKm": -2.15,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 64,
+      "t1": 68,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "crane_up",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 6,
+        "dist": 5.6,
+        "lxKm": 0.3,
+        "ly": 0.16,
+        "lzKm": -1.6,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 64,
+        "azimDeg": 10,
+        "dist": 12.2,
+        "lxKm": 0.2,
+        "ly": 0.04,
+        "lzKm": -1.2,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 68,
+      "t1": 71.2,
+      "ease": false,
+      "oscElev": 0.6,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 29,
+        "azimDeg": 4,
+        "dist": 7.4,
+        "lxKm": 0.35,
+        "ly": 0.14,
+        "lzKm": 1.4,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 29,
+        "azimDeg": 2,
+        "dist": 7.6,
+        "lxKm": 0.2,
+        "ly": 0.14,
+        "lzKm": 0.1,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 71.2,
+      "t1": 76,
+      "ease": true,
+      "oscElev": 0,
+      "a": {
+        "elevDeg": 29,
+        "azimDeg": 2,
+        "dist": 7.6,
+        "lxKm": 0.2,
+        "ly": 0.14,
+        "lzKm": 0.1,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 28.8,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
+        "fov": 33.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "carlisle-ma",
+  "name": "Carlisle, Massachusetts",
+  "lat0": 42.529,
+  "lon0": -71.351,
+  "zoom": 13,
+  "xt": 2472,
+  "yt": 3024,
+  "pinPx": 322.55,
+  "pinPy": 490.07,
+  "mPerPx": 14.076,
+  "kmPerLat": 111.08,
+  "kmPerLon": 82.0356
+}

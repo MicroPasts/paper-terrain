@@ -1,0 +1,777 @@
+{
+  "title": "East Brunswick, NJ",
+  "lat": 40.4279,
+  "lon": -74.4158,
+  "halfKm": 5,
+  "duration": 73.2,
+  "maxElevScale": 0.68,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": true,
+  "todayLabel": false,
+  "liveOverlayStart": 64,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1888,
+    1910,
+    1930,
+    1950,
+    1970,
+    1990,
+    2010,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1888.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 10.8,
+      "file": "layers/historical/usgs_1901.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 23,
+      "file": "layers/historical/usgs_1942.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 30.8,
+      "file": "layers/historical/usgs_1954.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 46.2,
+      "file": "layers/historical/usgs_1995.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 64,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.8
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1888
+    ],
+    [
+      10.8,
+      1901
+    ],
+    [
+      23,
+      1942
+    ],
+    [
+      30.8,
+      1954
+    ],
+    [
+      46.2,
+      1995
+    ],
+    [
+      64,
+      2026
+    ],
+    [
+      73.2,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1860:",
+      "caption": "East Brunswick Township incorporated.",
+      "xKm": 4.33,
+      "zKm": 1.32,
+      "panelYawDeg": 14,
+      "isAreaWide": false,
+      "tStart": 7.05,
+      "tEnd": 10.6,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1888:",
+      "caption": "Raritan River Railroad links farms and kilns.",
+      "xKm": 1.64,
+      "zKm": -2.37,
+      "panelYawDeg": -14,
+      "isAreaWide": false,
+      "tStart": 15.05,
+      "tEnd": 18.6,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1926:",
+      "caption": "Lawrence Brook dammed for Farrington Lake.",
+      "xKm": -3.34,
+      "zKm": -1.43,
+      "panelYawDeg": 16,
+      "isAreaWide": false,
+      "tStart": 27.05,
+      "tEnd": 30.6,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1951:",
+      "caption": "NJ Turnpike Exit 9 opens.",
+      "xKm": 1.13,
+      "zKm": -3.99,
+      "panelYawDeg": -12,
+      "isAreaWide": false,
+      "tStart": 35.05,
+      "tEnd": 38.6,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1958:",
+      "caption": "East Brunswick High School opens.",
+      "xKm": 1.97,
+      "zKm": -1.2,
+      "panelYawDeg": 14,
+      "isAreaWide": false,
+      "tStart": 42.45,
+      "tEnd": 46,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1970:",
+      "caption": "Brunswick Square Mall opens on Route 18.",
+      "xKm": 3.05,
+      "zKm": 0.38,
+      "panelYawDeg": -14,
+      "isAreaWide": false,
+      "tStart": 50.25,
+      "tEnd": 53.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1992:",
+      "caption": "Tamarack Hollow Preserve established.",
+      "xKm": -1.42,
+      "zKm": 1.43,
+      "panelYawDeg": 12,
+      "isAreaWide": false,
+      "tStart": 57.65,
+      "tEnd": 61.2,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1677:",
+      "name": "Lawrence Brook / Piscopeek",
+      "caption": "Lenape territory along Lawrence Brook.",
+      "xKm": -0.86,
+      "zKm": -2.84,
+      "era": "1888"
+    },
+    {
+      "year": "1750s:",
+      "name": "Old Bridge Village",
+      "caption": "Riverfront trade hub grows along South River.",
+      "xKm": 4.33,
+      "zKm": 1.32,
+      "era": "1888"
+    },
+    {
+      "year": "1860:",
+      "name": "East Brunswick Incorporated",
+      "caption": "East Brunswick Township incorporated.",
+      "xKm": 4.33,
+      "zKm": 1.32,
+      "era": "1888"
+    },
+    {
+      "year": "1880s:",
+      "name": "Middlesex Clay Pits",
+      "caption": "Clay beds supply South River brickworks.",
+      "xKm": 3.97,
+      "zKm": 1.6,
+      "era": "1888"
+    },
+    {
+      "year": "1888:",
+      "name": "Raritan River Railroad",
+      "caption": "Raritan River Railroad links farms and kilns.",
+      "xKm": 1.64,
+      "zKm": -2.37,
+      "era": "1901"
+    },
+    {
+      "year": "1926:",
+      "name": "Farrington Lake",
+      "caption": "Lawrence Brook dammed for Farrington Lake.",
+      "xKm": -3.34,
+      "zKm": -1.43,
+      "era": "1942"
+    },
+    {
+      "year": "1941:",
+      "name": "Giamarese Farm",
+      "caption": "Giamarese Farm and orchards founded.",
+      "xKm": -3.45,
+      "zKm": 3.16,
+      "era": "1942"
+    },
+    {
+      "year": "1951:",
+      "name": "NJ Turnpike Exit 9",
+      "caption": "NJ Turnpike Exit 9 opens.",
+      "xKm": 1.13,
+      "zKm": -3.99,
+      "era": "1954"
+    },
+    {
+      "year": "1958:",
+      "name": "East Brunswick High School",
+      "caption": "East Brunswick High School opens.",
+      "xKm": 1.97,
+      "zKm": -1.2,
+      "era": "1954"
+    },
+    {
+      "year": "1959:",
+      "name": "Playhouse 22",
+      "caption": "Playhouse 22 community theater founded.",
+      "xKm": -1.84,
+      "zKm": 4.04,
+      "era": "1954"
+    },
+    {
+      "year": "1967:",
+      "name": "Civic Center & Library",
+      "caption": "East Brunswick Public Library opens.",
+      "xKm": 0.07,
+      "zKm": 0.04,
+      "era": "1995"
+    },
+    {
+      "year": "1970:",
+      "name": "Brunswick Square Mall",
+      "caption": "Brunswick Square Mall opens on Route 18.",
+      "xKm": 3.05,
+      "zKm": 0.38,
+      "era": "1995"
+    },
+    {
+      "year": "1978:",
+      "name": "East Brunswick Museum",
+      "caption": "East Brunswick Museum opens in Old Bridge Village.",
+      "xKm": 4.33,
+      "zKm": 1.32,
+      "era": "1995"
+    },
+    {
+      "year": "1992:",
+      "name": "Tamarack Hollow Preserve",
+      "caption": "Tamarack Hollow Preserve established.",
+      "xKm": -1.42,
+      "zKm": 1.43,
+      "era": "1995"
+    },
+    {
+      "year": "1994:",
+      "name": "Crystal Springs Waterpark",
+      "caption": "Crystal Springs Family Waterpark opens.",
+      "xKm": -2.57,
+      "zKm": 1.77,
+      "era": "2026"
+    },
+    {
+      "year": "2005:",
+      "name": "Heavenly Farms Park",
+      "caption": "Heavenly Farms Park opens on Dunhams Corner Rd.",
+      "xKm": -2.39,
+      "zKm": 2.78,
+      "era": "2026"
+    }
+  ],
+  "camShots": [
+    {
+      "t0": 0,
+      "t1": 3,
+      "ease": true,
+      "oscElev": 0,
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 26.8,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
+        "fov": 33.5
+      },
+      "b": {
+        "elevDeg": 46,
+        "azimDeg": 0,
+        "dist": 16.5,
+        "lxKm": 0,
+        "ly": 0.06,
+        "lzKm": 0,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 3,
+      "t1": 6.8,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "swoop_in",
+      "a": {
+        "elevDeg": 46,
+        "azimDeg": 4,
+        "dist": 13,
+        "lxKm": 3.83,
+        "ly": 0.06,
+        "lzKm": 2.22,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 21,
+        "azimDeg": 8,
+        "dist": 5.8,
+        "lxKm": 4.33,
+        "ly": 0.16,
+        "lzKm": 1.32,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 6.8,
+      "t1": 10.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 17,
+        "dist": 4.2,
+        "lxKm": 4.25,
+        "ly": 0.24,
+        "lzKm": 1.36,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 11,
+        "dist": 4.1,
+        "lxKm": 4.41,
+        "ly": 0.24,
+        "lzKm": 1.28,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 10.6,
+      "t1": 14.8,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": -1.25,
+        "ly": 0,
+        "lzKm": 0.75,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": 1,
+        "ly": 0,
+        "lzKm": -0.75,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 14.8,
+      "t1": 18.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -11,
+        "dist": 4.2,
+        "lxKm": 1.56,
+        "ly": 0.24,
+        "lzKm": -2.33,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -17,
+        "dist": 4.1,
+        "lxKm": 1.72,
+        "ly": 0.24,
+        "lzKm": -2.41,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 18.6,
+      "t1": 22.8,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "orbit",
+      "a": {
+        "elevDeg": 31,
+        "azimDeg": -16,
+        "dist": 7.6,
+        "lxKm": 0,
+        "ly": 0.16,
+        "lzKm": 0,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 31,
+        "azimDeg": 12,
+        "dist": 7.6,
+        "lxKm": 0,
+        "ly": 0.16,
+        "lzKm": 0,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 22.8,
+      "t1": 26.8,
+      "ease": false,
+      "oscElev": 1,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 50,
+        "azimDeg": -6,
+        "dist": 14,
+        "lxKm": -0.9,
+        "ly": 0.05,
+        "lzKm": -0.5,
+        "fov": 32.5
+      },
+      "b": {
+        "elevDeg": 50,
+        "azimDeg": -2,
+        "dist": 14,
+        "lxKm": 0.9,
+        "ly": 0.05,
+        "lzKm": 0.6,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 26.8,
+      "t1": 30.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 19,
+        "dist": 4.2,
+        "lxKm": -3.42,
+        "ly": 0.24,
+        "lzKm": -1.39,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 13,
+        "dist": 4.1,
+        "lxKm": -3.26,
+        "ly": 0.24,
+        "lzKm": -1.47,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 30.6,
+      "t1": 34.8,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": -1.25,
+        "ly": 0,
+        "lzKm": 0.75,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 11.4,
+        "lxKm": 1,
+        "ly": 0,
+        "lzKm": -0.75,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 34.8,
+      "t1": 38.6,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -9,
+        "dist": 4.2,
+        "lxKm": 1.05,
+        "ly": 0.24,
+        "lzKm": -3.95,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -15,
+        "dist": 4.1,
+        "lxKm": 1.21,
+        "ly": 0.24,
+        "lzKm": -4.03,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 38.6,
+      "t1": 42.2,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": 8,
+        "dist": 5.8,
+        "lxKm": 1.13,
+        "ly": 0.14,
+        "lzKm": -3.99,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20,
+        "azimDeg": 10,
+        "dist": 5.8,
+        "lxKm": 1.93,
+        "ly": 0.14,
+        "lzKm": -4.79,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 42.2,
+      "t1": 46,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 17,
+        "dist": 4.2,
+        "lxKm": 1.89,
+        "ly": 0.24,
+        "lzKm": -1.16,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 11,
+        "dist": 4.1,
+        "lxKm": 2.05,
+        "ly": 0.24,
+        "lzKm": -1.24,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 46,
+      "t1": 50,
+      "ease": false,
+      "oscElev": 1,
+      "preset": "wide_sweep",
+      "a": {
+        "elevDeg": 50,
+        "azimDeg": -6,
+        "dist": 14,
+        "lxKm": -0.9,
+        "ly": 0.05,
+        "lzKm": -0.5,
+        "fov": 32.5
+      },
+      "b": {
+        "elevDeg": 50,
+        "azimDeg": -2,
+        "dist": 14,
+        "lxKm": 0.9,
+        "ly": 0.05,
+        "lzKm": 0.6,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 50,
+      "t1": 53.8,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": -11,
+        "dist": 4.2,
+        "lxKm": 2.97,
+        "ly": 0.24,
+        "lzKm": 0.42,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": -17,
+        "dist": 4.1,
+        "lxKm": 3.13,
+        "ly": 0.24,
+        "lzKm": 0.34,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 53.8,
+      "t1": 57.4,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": 8,
+        "dist": 5.8,
+        "lxKm": 3.05,
+        "ly": 0.14,
+        "lzKm": 0.38,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20,
+        "azimDeg": 10,
+        "dist": 5.8,
+        "lxKm": 3.85,
+        "ly": 0.14,
+        "lzKm": -0.42,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 57.4,
+      "t1": 61.2,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 15,
+        "dist": 4.2,
+        "lxKm": -1.5,
+        "ly": 0.24,
+        "lzKm": 1.47,
+        "fov": 31
+      },
+      "b": {
+        "elevDeg": 24,
+        "azimDeg": 9,
+        "dist": 4.1,
+        "lxKm": -1.34,
+        "ly": 0.24,
+        "lzKm": 1.39,
+        "fov": 31
+      }
+    },
+    {
+      "t0": 61.2,
+      "t1": 65,
+      "ease": false,
+      "oscElev": 0,
+      "preset": "crane_up",
+      "a": {
+        "elevDeg": 24,
+        "azimDeg": 6,
+        "dist": 5.6,
+        "lxKm": 0,
+        "ly": 0.16,
+        "lzKm": 0,
+        "fov": 32
+      },
+      "b": {
+        "elevDeg": 62,
+        "azimDeg": 10,
+        "dist": 12,
+        "lxKm": 0,
+        "ly": 0.04,
+        "lzKm": 0,
+        "fov": 32
+      }
+    },
+    {
+      "t0": 65,
+      "t1": 68.4,
+      "ease": false,
+      "oscElev": 0.6,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 29,
+        "azimDeg": 4,
+        "dist": 7.4,
+        "lxKm": -0.5,
+        "ly": 0.14,
+        "lzKm": 0.5,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 29,
+        "azimDeg": 2,
+        "dist": 7.6,
+        "lxKm": 0,
+        "ly": 0.14,
+        "lzKm": 0,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 68.4,
+      "t1": 73.2,
+      "ease": true,
+      "oscElev": 0,
+      "a": {
+        "elevDeg": 29,
+        "azimDeg": 2,
+        "dist": 7.6,
+        "lxKm": 0,
+        "ly": 0.14,
+        "lzKm": 0,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0,
+        "dist": 28.8,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
+        "fov": 33.5
+      }
+    }
+  ]
+}
