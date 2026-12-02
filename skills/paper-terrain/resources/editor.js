@@ -223,7 +223,7 @@ export function mountEditor(ctx) {
       });
       const tEnd = pts[pts.length - 1].t;
       const edgeFade = smoothstep(0.0, 1.8, t) * smoothstep(tEnd, tEnd - 1.8, t);
-      const span = 0.75 * edgeFade;
+      const span = 0.52 * edgeFade;
       if (span < 0.02) return raw(t);
       const offs = [-1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0];
       const wts  = [0.06,  0.12,  0.19, 0.26, 0.19, 0.12, 0.06];
@@ -414,10 +414,16 @@ export function mountEditor(ctx) {
 
     const ev = (story.historicalEvents || []).find(e => curT >= e.tStart && curT < e.tEnd);
     if (ev && !pathOverview) {
-      ctx.renderHoloPanel(`${ev.year ? ev.year + ' ' : ''}${ev.caption}`, ev.xKm, ev.zKm, ev.panelYawDeg ?? c.azim, smoothstep(0.12, 0.70, curT - ev.tStart));
-      ctx.setTargetDim(smoothstep(ev.tStart, ev.tStart + 0.25, curT));
+      const aIn = smoothstep(ev.tStart, ev.tStart + 0.28, curT);
+      const aOut = (story.captionHardCutOut === true) ? 1.0 : smoothstep(ev.tEnd, ev.tEnd - 0.55, curT);
+      const alpha = aIn * aOut;
+      ctx.renderHoloPanel(`${ev.year ? ev.year + ' ' : ''}${ev.caption}`, ev.xKm, ev.zKm, ev.panelYawDeg ?? c.azim, smoothstep(0.10, 0.65, curT - ev.tStart));
+      if (ctx.setHoloOpacity) ctx.setHoloOpacity(alpha);
+      ctx.setTargetDim(alpha);
     } else {
-      ctx.holoGroup.visible = false; ctx.setTargetDim(0);
+      ctx.holoGroup.visible = false;
+      if (ctx.setHoloOpacity) ctx.setHoloOpacity(1.0);
+      ctx.setTargetDim(0);
     }
 
     document.getElementById('timecode').textContent = `${curT.toFixed(1)}s / ${dur.toFixed(1)}s`;

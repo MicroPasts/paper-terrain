@@ -6,10 +6,10 @@
   "todayLabel": false,
   "halfKm": 5.4,
   "maxElevScale": 0.68,
-  "duration": 133.6,
+  "duration": 90.27,
   "fps": 30,
   "railAppearT": 1,
-  "liveOverlayStart": 123.6,
+  "liveOverlayStart": 83.61,
   "fadeOutSec": 1.8,
   "waterStyle": "concord_flood",
   "railTicks": [
@@ -28,39 +28,39 @@
       "fadeDur": 0.0
     },
     {
-      "t": 21.2,
+      "t": 14.28,
       "file": "layers/historical/usgs_1894.webp",
-      "fadeDur": 2.2
+      "fadeDur": 1.72
     },
     {
-      "t": 38.0,
+      "t": 25.63,
       "file": "layers/historical/usgs_1918.webp",
-      "fadeDur": 2.2
+      "fadeDur": 1.72
     },
     {
-      "t": 51.5,
+      "t": 34.79,
       "file": "layers/historical/usgs_1943.webp",
-      "fadeDur": 2.2
+      "fadeDur": 1.72
     },
     {
-      "t": 65.4,
+      "t": 44.2,
       "file": "layers/historical/usgs_1958.webp",
-      "fadeDur": 2.2
+      "fadeDur": 1.72
     },
     {
-      "t": 79.2,
+      "t": 53.55,
       "file": "layers/historical/usgs_1970.webp",
-      "fadeDur": 2.2
+      "fadeDur": 1.72
     },
     {
-      "t": 97.9,
+      "t": 66.18,
       "file": "layers/historical/usgs_1979.webp",
-      "fadeDur": 2.2
+      "fadeDur": 1.72
     },
     {
-      "t": 123.6,
+      "t": 83.61,
       "file": "layers/historical/usgs_modern_topo.webp",
-      "fadeDur": 2.4
+      "fadeDur": 1.87
     }
   ],
   "timings": {
@@ -660,111 +660,111 @@
       1845
     ],
     [
-      15.69,
+      10.59,
       1845
     ],
     [
-      16.03,
+      10.83,
       1868
     ],
     [
-      21.71,
+      14.62,
       1868
     ],
     [
-      22.04,
+      14.84,
       1886
     ],
     [
-      27.72,
+      18.63,
       1886
     ],
     [
-      30.05,
+      20.19,
       1894
     ],
     [
-      39.08,
+      26.35,
       1894
     ],
     [
-      39.4,
+      26.57,
       1911
     ],
     [
-      45.09,
+      30.44,
       1911
     ],
     [
-      47.43,
+      32.07,
       1918
     ],
     [
-      57.79,
+      38.98,
       1918
     ],
     [
-      60.11,
+      40.58,
       1940
     ],
     [
-      69.47,
+      46.92,
       1940
     ],
     [
-      70.47,
+      47.58,
       1943
     ],
     [
-      73.8,
+      49.94,
       1943
     ],
     [
-      76.15,
+      51.52,
       1958
     ],
     [
-      83.49,
+      56.41,
       1958
     ],
     [
-      84.17,
+      56.87,
       1965
     ],
     [
-      89.85,
+      60.67,
       1965
     ],
     [
-      92.18,
+      62.32,
       1967
     ],
     [
-      101.2,
+      68.38,
       1967
     ],
     [
-      102.2,
+      69.05,
       1970
     ],
     [
-      105.2,
+      71.05,
       1970
     ],
     [
-      107.56,
+      72.71,
       1979
     ],
     [
-      117.91,
+      79.7,
       1979
     ],
     [
-      120.92,
+      81.82,
       2026
     ],
     [
-      133.6,
+      90.27,
       2026
     ]
   ],
@@ -776,8 +776,8 @@
       "zKm": 1.92,
       "panelYawDeg": 31.0,
       "isAreaWide": false,
-      "tStart": 12.75,
-      "tEnd": 16.15,
+      "tStart": 8.48,
+      "tEnd": 11.3,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -788,8 +788,8 @@
       "zKm": 0.03,
       "panelYawDeg": 30.5,
       "isAreaWide": false,
-      "tStart": 31.75,
-      "tEnd": 35.15,
+      "tStart": 21.3,
+      "tEnd": 24.12,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -800,8 +800,8 @@
       "zKm": 0.16,
       "panelYawDeg": 68.5,
       "isAreaWide": false,
-      "tStart": 43.35,
-      "tEnd": 46.75,
+      "tStart": 29.18,
+      "tEnd": 32.0,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -812,8 +812,8 @@
       "zKm": 0.34,
       "panelYawDeg": 18.5,
       "isAreaWide": false,
-      "tStart": 59.15,
-      "tEnd": 62.55,
+      "tStart": 39.87,
+      "tEnd": 42.69,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -824,8 +824,8 @@
       "zKm": 0.62,
       "panelYawDeg": 56.5,
       "isAreaWide": false,
-      "tStart": 70.75,
-      "tEnd": 74.15,
+      "tStart": 47.75,
+      "tEnd": 50.57,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -836,8 +836,8 @@
       "zKm": -0.06,
       "panelYawDeg": 36.9,
       "isAreaWide": false,
-      "tStart": 89.75,
-      "tEnd": 93.15,
+      "tStart": 60.57,
+      "tEnd": 63.39,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -848,8 +848,8 @@
       "zKm": -3.45,
       "panelYawDeg": -13.1,
       "isAreaWide": false,
-      "tStart": 105.55,
-      "tEnd": 108.95,
+      "tStart": 71.26,
+      "tEnd": 74.08,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -860,8 +860,8 @@
       "zKm": -0.07,
       "panelYawDeg": 24.9,
       "isAreaWide": false,
-      "tStart": 117.15,
-      "tEnd": 120.55,
+      "tStart": 79.14,
+      "tEnd": 81.96,
       "highlightWords": [],
       "accentKind": 0
     }
@@ -1090,7 +1090,7 @@
       "hold": true
     },
     {
-      "t": 4.2,
+      "t": 2.8,
       "elevDeg": 52.0,
       "azimDeg": 0.0,
       "dist": 15.6,
@@ -1101,7 +1101,7 @@
       "hold": false
     },
     {
-      "t": 8.0,
+      "t": 5.33,
       "elevDeg": 48.0,
       "azimDeg": 14.0,
       "dist": 13.8,
@@ -1112,7 +1112,7 @@
       "hold": false
     },
     {
-      "t": 12.6,
+      "t": 8.4,
       "elevDeg": 26.0,
       "azimDeg": 24.0,
       "dist": 4.9,
@@ -1123,7 +1123,7 @@
       "hold": true
     },
     {
-      "t": 16.2,
+      "t": 10.95,
       "elevDeg": 25.5,
       "azimDeg": 38.0,
       "dist": 4.8,
@@ -1134,7 +1134,7 @@
       "hold": true
     },
     {
-      "t": 19.8,
+      "t": 13.35,
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
@@ -1145,7 +1145,7 @@
       "hold": false
     },
     {
-      "t": 24.6,
+      "t": 16.55,
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
@@ -1156,7 +1156,7 @@
       "hold": false
     },
     {
-      "t": 28.2,
+      "t": 18.95,
       "elevDeg": 48.0,
       "azimDeg": 27.5,
       "dist": 10.2,
@@ -1167,7 +1167,7 @@
       "hold": false
     },
     {
-      "t": 31.6,
+      "t": 21.22,
       "elevDeg": 26.0,
       "azimDeg": 37.5,
       "dist": 4.9,
@@ -1178,7 +1178,7 @@
       "hold": true
     },
     {
-      "t": 35.2,
+      "t": 23.77,
       "elevDeg": 25.5,
       "azimDeg": 23.5,
       "dist": 4.8,
@@ -1189,7 +1189,7 @@
       "hold": true
     },
     {
-      "t": 39.0,
+      "t": 26.3,
       "elevDeg": 24.0,
       "azimDeg": 45.5,
       "dist": 6.4,
@@ -1200,7 +1200,7 @@
       "hold": false
     },
     {
-      "t": 43.2,
+      "t": 29.1,
       "elevDeg": 26.0,
       "azimDeg": 61.5,
       "dist": 4.9,
@@ -1211,7 +1211,7 @@
       "hold": true
     },
     {
-      "t": 46.8,
+      "t": 31.65,
       "elevDeg": 25.5,
       "azimDeg": 75.5,
       "dist": 4.8,
@@ -1222,7 +1222,7 @@
       "hold": true
     },
     {
-      "t": 50.2,
+      "t": 33.92,
       "elevDeg": 54.0,
       "azimDeg": 63.5,
       "dist": 14.8,
@@ -1233,7 +1233,7 @@
       "hold": false
     },
     {
-      "t": 54.8,
+      "t": 36.99,
       "elevDeg": 50.0,
       "azimDeg": 35.5,
       "dist": 14.2,
@@ -1244,7 +1244,7 @@
       "hold": false
     },
     {
-      "t": 59.0,
+      "t": 39.79,
       "elevDeg": 26.0,
       "azimDeg": 25.5,
       "dist": 4.9,
@@ -1255,7 +1255,7 @@
       "hold": true
     },
     {
-      "t": 62.6,
+      "t": 42.34,
       "elevDeg": 25.5,
       "azimDeg": 11.5,
       "dist": 4.8,
@@ -1266,7 +1266,7 @@
       "hold": true
     },
     {
-      "t": 66.4,
+      "t": 44.87,
       "elevDeg": 24.0,
       "azimDeg": 33.5,
       "dist": 6.4,
@@ -1277,7 +1277,7 @@
       "hold": false
     },
     {
-      "t": 70.6,
+      "t": 47.67,
       "elevDeg": 26.0,
       "azimDeg": 49.5,
       "dist": 4.9,
@@ -1288,7 +1288,7 @@
       "hold": true
     },
     {
-      "t": 74.2,
+      "t": 50.22,
       "elevDeg": 25.5,
       "azimDeg": 63.5,
       "dist": 4.8,
@@ -1299,7 +1299,7 @@
       "hold": true
     },
     {
-      "t": 77.8,
+      "t": 52.62,
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
@@ -1310,7 +1310,7 @@
       "hold": false
     },
     {
-      "t": 82.6,
+      "t": 55.82,
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
@@ -1321,7 +1321,7 @@
       "hold": false
     },
     {
-      "t": 86.2,
+      "t": 58.22,
       "elevDeg": 48.0,
       "azimDeg": 33.9,
       "dist": 10.2,
@@ -1332,7 +1332,7 @@
       "hold": false
     },
     {
-      "t": 89.6,
+      "t": 60.49,
       "elevDeg": 26.0,
       "azimDeg": 43.9,
       "dist": 4.9,
@@ -1343,7 +1343,7 @@
       "hold": true
     },
     {
-      "t": 93.2,
+      "t": 63.04,
       "elevDeg": 25.5,
       "azimDeg": 29.9,
       "dist": 4.8,
@@ -1354,7 +1354,7 @@
       "hold": true
     },
     {
-      "t": 96.6,
+      "t": 65.31,
       "elevDeg": 54.0,
       "azimDeg": 17.9,
       "dist": 14.8,
@@ -1365,7 +1365,7 @@
       "hold": false
     },
     {
-      "t": 101.2,
+      "t": 68.38,
       "elevDeg": 50.0,
       "azimDeg": -10.1,
       "dist": 14.2,
@@ -1376,7 +1376,7 @@
       "hold": false
     },
     {
-      "t": 105.4,
+      "t": 71.18,
       "elevDeg": 26.0,
       "azimDeg": -20.1,
       "dist": 4.9,
@@ -1387,7 +1387,7 @@
       "hold": true
     },
     {
-      "t": 109.0,
+      "t": 73.73,
       "elevDeg": 25.5,
       "azimDeg": -6.1,
       "dist": 4.8,
@@ -1398,7 +1398,7 @@
       "hold": true
     },
     {
-      "t": 112.8,
+      "t": 76.26,
       "elevDeg": 24.0,
       "azimDeg": 15.9,
       "dist": 6.4,
@@ -1409,7 +1409,7 @@
       "hold": false
     },
     {
-      "t": 117.0,
+      "t": 79.06,
       "elevDeg": 26.0,
       "azimDeg": 31.9,
       "dist": 4.9,
@@ -1420,7 +1420,7 @@
       "hold": true
     },
     {
-      "t": 120.6,
+      "t": 81.61,
       "elevDeg": 25.5,
       "azimDeg": 17.9,
       "dist": 4.8,
@@ -1431,7 +1431,7 @@
       "hold": true
     },
     {
-      "t": 124.4,
+      "t": 84.14,
       "elevDeg": 52.0,
       "azimDeg": 7.2,
       "dist": 14.6,
@@ -1442,7 +1442,7 @@
       "hold": false
     },
     {
-      "t": 128.8,
+      "t": 87.07,
       "elevDeg": 58.0,
       "azimDeg": 0.0,
       "dist": 16.4,
@@ -1453,7 +1453,7 @@
       "hold": false
     },
     {
-      "t": 133.6,
+      "t": 90.27,
       "elevDeg": 89.4,
       "azimDeg": 0.0,
       "dist": 28.8,
