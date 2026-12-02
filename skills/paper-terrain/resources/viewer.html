@@ -33,6 +33,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smoothstep = (e0, e1, x) => { const t = clamp01((x - e0) / Math.max(1e-9, e1 - e0)); return t * t * (3 - 2 * t); };
 const easeInOut = t => { const u = clamp01(t); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3) / 2; };
+const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
 const hashN = n => { let x = (Math.imul(n | 0, 0x45d9f3b) ^ 0x9e3779b9) >>> 0; x = Math.imul(x ^ (x >>> 16), 0x45d9f3b) >>> 0; x = (x ^ (x >>> 16)) >>> 0; return (x / 2147483647.5) - 1.0; };
 const loadImage = url => new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = url; });
 
@@ -184,7 +185,8 @@ async function init() {
   topGeo.computeVertexNormals();
 
   const xfadeUniforms = {
-    uMapA: { value: fallbackTex }, uMapB: { value: fallbackTex }, uMix: { value: 1.0 },
+    uMapA: { value: fallbackTex }, uMapB: { value: fallbackTex },
+    uModA: { value: 0.0 }, uModB: { value: 0.0 }, uMix: { value: 1.0 },
     uTime: { value: 0.0 }, uLiveAmt: { value: 0.0 },
   };
   const topMat = new THREE.MeshStandardMaterial({
@@ -200,14 +202,25 @@ async function init() {
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec2 vSlabUv;
-        uniform sampler2D uMapA; uniform sampler2D uMapB; uniform float uMix;
+        uniform sampler2D uMapA; uniform sampler2D uMapB;
+        uniform float uModA; uniform float uModB; uniform float uMix;
         uniform float uTime; uniform float uLiveAmt;
+        vec3 gradeModern(vec3 c) {
+          c *= vec3(0.84, 0.82, 0.76);
+          c = pow(max(c, vec3(0.0)), vec3(1.24));
+          float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
+          return clamp(mix(vec3(luma), c, 1.38), 0.0, 1.0);
+        }
         float h21L(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         float vnL(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h21L(i),h21L(i+vec2(1,0)),f.x),mix(h21L(i+vec2(0,1)),h21L(i+vec2(1,1)),f.x),f.y); }
         float fbmL(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<4;i++){ v+=a*vnL(p); p*=2.03; a*=0.5; } return v; }
       `)
       .replace('#include <map_fragment>', `
-        vec4 mixedCol = mix(texture2D(uMapA, vSlabUv), texture2D(uMapB, vSlabUv), uMix);
+        vec4 colA = texture2D(uMapA, vSlabUv);
+        vec4 colB = texture2D(uMapB, vSlabUv);
+        if (uModA > 0.5) colA.rgb = gradeModern(colA.rgb);
+        if (uModB > 0.5) colB.rgb = gradeModern(colB.rgb);
+        vec4 mixedCol = mix(colA, colB, uMix);
         if (uLiveAmt > 0.005) {
           float cl = fbmL(vSlabUv * 2.8 + vec2(-uTime * 0.052, uTime * 0.026));
           mixedCol.rgb *= mix(1.0, 0.82, smoothstep(0.46, 0.74, cl) * 0.58 * uLiveAmt);
@@ -311,14 +324,17 @@ async function init() {
     return { ...ev, xW, zW };
   });
 
+  const THUMB_MODE = params.get('thumb') === '1';
   function sampleCam(t) {
+    if (THUMB_MODE) return { elevDeg: 56.0, azimDeg: 0.0, dist: 24.2, lxW: 0.0, ly: 0.04, lzW: 0.0, fov: 32.5 };
     const sh = camShots.find(s => t >= s.t0 && t < s.t1) || camShots[camShots.length - 1];
     const rawU = clamp01((t - sh.t0) / Math.max(1e-6, sh.t1 - sh.t0));
-    const u = sh.ease ? easeInOut(rawU) : rawU;
+    const u = sh.ease === 'out' ? easeOutCubic(rawU) : (sh.ease ? easeInOut(rawU) : rawU);
+    const uAz = sh.ease === 'out' ? rawU : u;
     const osc = Math.sin(u * Math.PI) * (sh.oscElev || 0);
     return {
       elevDeg: Math.min(89.5, lerp(sh.a.elevDeg, sh.b.elevDeg, u) + osc),
-      azimDeg: lerp(sh.a.azimDeg || 0, sh.b.azimDeg || 0, u),
+      azimDeg: lerp(sh.a.azimDeg || 0, sh.b.azimDeg || 0, uAz),
       dist: lerp(sh.a.dist, sh.b.dist, u),
       lxW: lerp(sh.a.lxW, sh.b.lxW, u), ly: lerp(sh.a.ly || 0, sh.b.ly || 0, u), lzW: lerp(sh.a.lzW, sh.b.lzW, u),
       fov: lerp(sh.a.fov || 32, sh.b.fov || 32, u),
@@ -348,6 +364,8 @@ async function init() {
       const curM = histSchedule[ci], prevM = ci > 0 ? histSchedule[ci - 1] : curM;
       xfadeUniforms.uMapA.value = prevM.tex;
       xfadeUniforms.uMapB.value = curM.tex;
+      xfadeUniforms.uModA.value = (prevM.isModern || String(prevM.file || '').includes('modern')) ? 1.0 : 0.0;
+      xfadeUniforms.uModB.value = (curM.isModern || String(curM.file || '').includes('modern')) ? 1.0 : 0.0;
       xfadeUniforms.uMix.value = (ci === 0 || !(curM.fadeDur > 0)) ? 1.0 : easeInOut(clamp01((t - curM.t) / curM.fadeDur));
     }
     xfadeUniforms.uTime.value = t;
@@ -404,7 +422,7 @@ async function init() {
     pinLight.intensity = 0.26 * dimA;
 
     dofMat.uniforms.uFocusDist.value = cam.dist;
-    dofMat.uniforms.uBlurScale.value = smoothstep(88.0, 58.0, cam.elevDeg);
+    dofMat.uniforms.uBlurScale.value = THUMB_MODE ? 0.0 : smoothstep(88.0, 58.0, cam.elevDeg);
     dofMat.uniforms.uTime.value = t;
 
     renderer.setRenderTarget(rt); renderer.render(scene, camera);
@@ -413,6 +431,7 @@ async function init() {
     // 2D Composite: WebGL + Bottom Timeline Rail + Fade Out
     octx.setTransform(1, 0, 0, 1, 0, 0);
     octx.drawImage(glCanvas, 0, 0, PW, PH);
+    if (THUMB_MODE) return;
     octx.setTransform(S, 0, 0, S, 0, 0);
 
     const railA = smoothstep(story.railAppearT ?? 2.8, (story.railAppearT ?? 2.8) + 0.6, t);

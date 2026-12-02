@@ -33,6 +33,7 @@ function parseArgs(argv) {
     else if (k === '--qa-dir') out.qaDir = path.resolve(argv[++i]);
     else if (k === '--qa-frames') out.qaFrames = argv[++i].split(',').map(s => parseInt(s.trim(), 10)).filter(Number.isFinite);
     else if (k === '--qa-only') out.qaOnly = true;
+    else if (k === '--thumb') out.thumb = true;
   }
   const even = n => Math.round(n / 2) * 2;
   const r = out.res;
@@ -179,7 +180,7 @@ async function main() {
   if (args.out) fs.mkdirSync(path.dirname(args.out), { recursive: true });
 
   const { server, port } = await startStaticServer(args.story, args.assets);
-  const pageUrl = `http://127.0.0.1:${port}/?res=${args.res}&w=${args.w}&h=${args.h}&railStyle=${args.railStyle}&theme=${args.theme}&placard=${args.placard}&signGlow=${args.signGlow}&debug=${args.debug}`;
+  const pageUrl = `http://127.0.0.1:${port}/?res=${args.res}&w=${args.w}&h=${args.h}&railStyle=${args.railStyle}&theme=${args.theme}&placard=${args.placard}&signGlow=${args.signGlow}&debug=${args.debug}${args.thumb ? '&thumb=1' : ''}`;
 
   const chromeArgs = [
     '--headless=new',

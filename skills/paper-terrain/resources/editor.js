@@ -9,6 +9,7 @@ const clamp01 = x => clamp(x, 0, 1);
 const lerp = (a, b, t) => a + (b - a) * t;
 const smoothstep = (e0, e1, x) => { const t = clamp01((x - e0) / Math.max(1e-9, e1 - e0)); return t * t * (3 - 2 * t); };
 const easeInOut = t => { const u = clamp01(t); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3) / 2; };
+const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
 
 const PLAY_SVG = '<svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>';
 const PAUSE_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
@@ -19,8 +20,9 @@ const PRESETS = {
   wide_sweep:    { label: 'Wide Sweep',  elevA: 52.0, elevB: 52.0, distA: 14.6, distB: 14.6, lyA: 0.05, lyB: 0.05, fov: 32.5, defaultTravel: 1.2,  yawDrift:  4.0, oscElev: 1.0 },
   river_glide:   { label: 'River Glide', elevA: 28.0, elevB: 28.0, distA:  7.4, distB:  7.4, lyA: 0.15, lyB: 0.15, fov: 31.5, defaultTravel: 1.5,  yawDrift:  2.0, oscElev: 0.5 },
   low_skim:      { label: 'Low Skim',    elevA: 20.0, elevB: 20.5, distA:  5.8, distB:  5.8, lyA: 0.14, lyB: 0.14, fov: 31.2, defaultTravel: 1.7,  yawDrift:  1.5, oscElev: 0.0 },
-  orbit:         { label: 'Wide Orbit',  elevA: 34.0, elevB: 34.0, distA:  8.2, distB:  8.2, lyA: 0.14, lyB: 0.14, fov: 31.5, defaultTravel: 0.0,  yawDrift: 24.0, oscElev: 0.0 },
-  caption_orbit: { label: 'Slow Orbit',  elevA: 26.0, elevB: 26.0, distA:  4.6, distB:  4.5, lyA: 0.24, lyB: 0.24, fov: 31.0, defaultTravel: 0.0,  yawDrift: 14.0, oscElev: 0.0 },
+  orbit:         { label: 'Wide Orbit',    elevA: 34.0, elevB: 34.0, distA:  8.2, distB:  8.2, lyA: 0.14, lyB: 0.14, fov: 31.5, defaultTravel: 0.0,  yawDrift: 24.0, oscElev: 0.0 },
+  push_orbit:    { label: 'Push-In Orbit', elevA: 48.0, elevB: 26.0, distA: 11.2, distB:  4.9, lyA: 0.10, lyB: 0.24, fov: 31.5, defaultTravel: 0.0,  yawDrift: 16.0, oscElev: 0.0, ease: 'out' },
+  caption_orbit: { label: 'Slow Orbit',    elevA: 26.0, elevB: 26.0, distA:  4.6, distB:  4.5, lyA: 0.24, lyB: 0.24, fov: 31.0, defaultTravel: 0.0,  yawDrift: 14.0, oscElev: 0.0 },
   closeup_pan:   { label: 'Close-Up',    elevA: 24.0, elevB: 24.0, distA:  4.3, distB:  4.2, lyA: 0.24, lyB: 0.24, fov: 31.0, defaultTravel: 0.24, yawDrift: -5.0, oscElev: 0.0 },
 };
 
@@ -331,7 +333,7 @@ export function mountEditor(ctx) {
 
   function applyPreset(sh, key, travelKm, headDeg) {
     const p = PRESETS[key]; if (!p) return;
-    sh.preset = key; sh.ease = false; sh.oscElev = p.oscElev ?? 0.0;
+    sh.preset = key; sh.ease = p.ease ?? false; sh.oscElev = p.oscElev ?? 0.0;
     const rad = headDeg * Math.PI / 180;
     const midX = ((sh.a.lxKm || 0) + (sh.b.lxKm || 0)) * 0.5, midZ = ((sh.a.lzKm || 0) + (sh.b.lzKm || 0)) * 0.5;
     const azA = (key === 'aerial_pan') ? 0.0 : (sh.a.azimDeg || 0);
@@ -363,10 +365,11 @@ export function mountEditor(ctx) {
     const shIdx = story.camShots.findIndex(s => curT >= s.t0 && curT < s.t1);
     const sh = story.camShots[shIdx >= 0 ? shIdx : story.camShots.length - 1];
     const rawU = clamp01((curT - sh.t0) / Math.max(1e-6, sh.t1 - sh.t0));
-    const u = sh.ease ? easeInOut(rawU) : rawU;
+    const u = sh.ease === 'out' ? easeOutCubic(rawU) : (sh.ease ? easeInOut(rawU) : rawU);
+    const uAz = sh.ease === 'out' ? rawU : u;
     const osc = Math.sin(u * Math.PI) * (sh.oscElev || 0);
     ctx.tgt.elev = Math.min(89.5, lerp(sh.a.elevDeg, sh.b.elevDeg, u) + osc);
-    ctx.tgt.azim = lerp(sh.a.azimDeg || 0, sh.b.azimDeg || 0, u);
+    ctx.tgt.azim = lerp(sh.a.azimDeg || 0, sh.b.azimDeg || 0, uAz);
     ctx.tgt.dist = lerp(sh.a.dist, sh.b.dist, u);
     ctx.tgt.lx = lerp(sh.a.lxKm || 0, sh.b.lxKm || 0, u) * ctx.KM_TO_WORLD;
     ctx.tgt.ly = lerp(sh.a.ly || 0, sh.b.ly || 0, u);
@@ -383,6 +386,8 @@ export function mountEditor(ctx) {
       const curM = hms[ci], prevM = ci > 0 ? hms[ci - 1] : curM;
       ctx.xfadeUniforms.uMapA.value = ctx.mapTexByFile.get(prevM.file) || ctx.xfadeUniforms.uMapA.value;
       ctx.xfadeUniforms.uMapB.value = ctx.mapTexByFile.get(curM.file) || ctx.xfadeUniforms.uMapB.value;
+      if (ctx.xfadeUniforms.uModA) ctx.xfadeUniforms.uModA.value = (prevM.isModern || String(prevM.file || '').includes('modern')) ? 1.0 : 0.0;
+      if (ctx.xfadeUniforms.uModB) ctx.xfadeUniforms.uModB.value = (curM.isModern || String(curM.file || '').includes('modern')) ? 1.0 : 0.0;
       ctx.xfadeUniforms.uMix.value = (ci === 0 || !(curM.fadeDur > 0)) ? 1.0 : easeInOut(clamp01((curT - curM.t) / curM.fadeDur));
     }
 
