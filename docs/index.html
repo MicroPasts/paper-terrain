@@ -337,8 +337,8 @@ async function init() {
   const holoStemH = 0.28;
   const holoStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, holoStemH, 8), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.88 }));
   holoStem.position.set(0, holoStemH * 0.5, 0); holoGroup.add(holoStem);
-  const pinCore = new THREE.Mesh(new THREE.SphereGeometry(0.020, 20, 20), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 1.0 }));
-  pinCore.position.set(0, 0.015, 0); holoGroup.add(pinCore);
+  const pinCore = new THREE.Mesh(new THREE.SphereGeometry(0.010, 20, 20), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 1.0 }));
+  pinCore.position.set(0, 0.010, 0); holoGroup.add(pinCore);
   const setHoloOpacity = a => {
     holoMat.opacity = a;
     holoStem.material.opacity = 0.88 * a;

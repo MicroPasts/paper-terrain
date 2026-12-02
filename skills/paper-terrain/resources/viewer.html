@@ -262,8 +262,8 @@ async function init() {
   const holoStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, holoStemH, 8), holoStemMat);
   holoStem.position.set(0, holoStemH * 0.5, 0); holoGroup.add(holoStem);
   const holoPinCoreMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.0, depthWrite: false });
-  const holoPinCore = new THREE.Mesh(new THREE.SphereGeometry(0.020, 20, 20), holoPinCoreMat);
-  holoPinCore.position.set(0, 0.015, 0); holoGroup.add(holoPinCore);
+  const holoPinCore = new THREE.Mesh(new THREE.SphereGeometry(0.010, 20, 20), holoPinCoreMat);
+  holoPinCore.position.set(0, 0.010, 0); holoGroup.add(holoPinCore);
   const holoPinC = document.createElement('canvas'); holoPinC.width = 128; holoPinC.height = 128;
   const hpctx = holoPinC.getContext('2d');
   const hpg = hpctx.createRadialGradient(64, 64, 4, 64, 64, 60);

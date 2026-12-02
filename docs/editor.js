@@ -273,15 +273,17 @@ export function mountEditor(ctx) {
       camPts.push(camPoseToPos(c));
       tgtPts.push(new THREE.Vector3(c.lx, c.ly + 0.08, c.lz));
     }
-    // Glowing coral flight spline in the air
-    const curveGeo = new THREE.BufferGeometry().setFromPoints(camPts);
-    const curveMat = new THREE.LineBasicMaterial({ color: 0xDA623E, transparent: true, opacity: 0.92 });
-    vizGroup.add(new THREE.Line(curveGeo, curveMat));
+    // Thick, opaque 3D coral flight tube in the air (replaces 1px WebGL line!)
+    const camCurve = new THREE.CatmullRomCurve3(camPts);
+    const curveGeo = new THREE.TubeGeometry(camCurve, 280, 0.068, 8, false);
+    const curveMat = new THREE.MeshBasicMaterial({ color: 0xFF6B42 });
+    vizGroup.add(new THREE.Mesh(curveGeo, curveMat));
 
-    // Subtle cream ground-track curve showing where the camera is looking
-    const tgtGeo = new THREE.BufferGeometry().setFromPoints(tgtPts);
-    const tgtMat = new THREE.LineBasicMaterial({ color: 0xF5F2EC, transparent: true, opacity: 0.35 });
-    vizGroup.add(new THREE.Line(tgtGeo, tgtMat));
+    // Crisp cream ground-track tube showing where the camera is looking
+    const tgtCurve = new THREE.CatmullRomCurve3(tgtPts);
+    const tgtGeo = new THREE.TubeGeometry(tgtCurve, 200, 0.024, 6, false);
+    const tgtMat = new THREE.MeshBasicMaterial({ color: 0xF5F2EC, transparent: true, opacity: 0.55 });
+    vizGroup.add(new THREE.Mesh(tgtGeo, tgtMat));
 
     // All caption landmarks laid out on the terrain simultaneously
     const pinMat = new THREE.MeshBasicMaterial({ color: 0xDA623E });
@@ -374,7 +376,7 @@ export function mountEditor(ctx) {
         tip.style.left = `${clamp(x, tw * 0.5 + 10, dock.clientWidth - tw * 0.5 - 10)}px`;
       };
       btn.onmouseleave = () => tip.classList.remove('show');
-      btn.onclick = e => { e.stopPropagation(); setPlaying(false); syncCameraToTime(ev.tStart, true); };
+      btn.onclick = e => { e.stopPropagation(); setPlaying(false); syncCameraToTime(Math.min(ev.tEnd - 0.6, ev.tStart + 0.85), true); };
       rail.appendChild(btn);
     }
   }
