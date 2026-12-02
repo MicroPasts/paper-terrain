@@ -19,12 +19,16 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
 ## Core Visual & Editorial Rules
 1. **Pure Terrain + Authentic Maps**: Sculpt `200×200` terrain (`maxElevScale: 0.68`) from **hydro-flattened USGS 3DEP Bare-Earth LiDAR** (or AWS Terrarium with `colorSpaceConversion: 'none'` outside the US). Crossfade seamless `2048×2048` **`EPSG:3857`** historical USGS topographic sheets straight into untouched official modern **USGS *US Topo*** (convert to `WebP q=88` for static hosting). Always display real publication/current years (e.g. `2026`), never `"Today"`.
 2. **HDR Tilt-Shift & Living Finale**: Linear HDR → 16-tap optical tilt-shift bokeh (`uMaxBlurPx: 7.5`) → ACES filmic tone mapping + subtle grain. Add soft drifting cloud shadows (`liveOverlayStart`) on the modern sheet before the overhead pullback and `1.8s` fade to black.
-3. **Borderless 3D Smoked-Glass Captions (`holo3d`)**: Short, standalone, single-line factual captions (`1940: Concord Bookshop opens.`) on translucent dark glass (`rgba(14,14,16,0.52)`, no outline) with an ultra-thin hairline stem (`r=0.0022`) and pinpoint dot. Hold lit right into hard cuts (`captionHardCutOut: true`).
+3. **Borderless 3D Smoked-Glass Captions (`holo3d`) & Editorial Standard**:
+   - **Counts**: Curate **15–22 verified Explorer dots** (`explorePlaces`) and **6–8 standout video milestones** (`historicalEvents`) per place.
+   - **Voice & Length**: Always standalone (never depend on a separate title), crisp factual sentence — target **4–8 words** (up to **10–12 words** when a specific detail is genuinely compelling), e.g. `1940: Concord Bookshop opens.`
+   - **Visual**: Borderless translucent dark glass (`rgba(14,14,16,0.52)`, no outline) with an ultra-thin hairline stem (`r=0.0022`) and pinpoint dot. Hold lit right into hard cuts (`captionHardCutOut: true`).
+   - **Research**: Keep `story.json` as the single source of truth paired with one concise, fact-checked `dossier.md` (covering only the verified landmarks used on the map — no separate `script.md`).
 4. **Camera & Audio**: Symmetrical overhead-to-3D Intro/Outro bookends; constant-velocity (`ease: false`) mid-film shots across 7 presets (`Low Skim`, `River Glide`, `Aerial Pan`, `Wide Sweep`, `Close-Up`, `Orbit`, `Crane Up`); balanced screen time per map era; evenly spaced decade ticks (`timelineYears`). Analog-tape drone starts immediately at `0.05s`.
 
 ## Workflow
-1. **Research**: Author `dossier.md`, `script.md`, and `story.json` (`historicalMaps`, `historicalEvents`, `explorePlaces`, `camShots`).
-2. **Fetch Open Data**: Export 3×3 hydro-flattened USGS 3DEP LiDAR DEM tiles (`elevation.nationalmap.gov`) + `meta.json` + seamless `EPSG:3857` historical USGS (`historical1.arcgis.com`) & modern *US Topo* (`basemap.nationalmap.gov`).
+1. **Research**: Author a concise verified `dossier.md` and `story.json` (`historicalMaps`, `historicalEvents`, `explorePlaces`, `camShots`).
+2. **Fetch Open Data**: Frame the square cleanly inside a single USGS 7.5-min quad whenever possible (avoiding quad-boundary seams!). Export 3×3 hydro-flattened USGS 3DEP LiDAR DEM tiles (`elevation.nationalmap.gov`) + `meta.json` + seamless `EPSG:3857` historical USGS (`historical1.arcgis.com`) & modern *US Topo* (`basemap.nationalmap.gov`).
 3. **Explore & Direct (`localhost:4173`)**:
    ```bash
    node <skillDir>/scripts/studio.mjs --places-dir docs/places --port 4173

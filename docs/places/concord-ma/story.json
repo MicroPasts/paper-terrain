@@ -1,5 +1,5 @@
 {
-  "title": "Concord, Massachusetts",
+  "title": "Concord, MA",
   "captionStyle": "holo3d",
   "captionHardCutOut": true,
   "showPlaceSign": false,
@@ -886,7 +886,7 @@
     {
       "year": "1716:",
       "name": "Colonial Inn",
-      "caption": "Core structure built on Monument Square.",
+      "caption": "Colonial Inn built on Monument Square.",
       "xKm": 1.18,
       "zKm": -0.3,
       "era": "1886"
@@ -894,7 +894,7 @@
     {
       "year": "1747:",
       "name": "Wright Tavern",
-      "caption": "Built on the town green; British HQ on April 19, 1775.",
+      "caption": "Wright Tavern built on the town green.",
       "xKm": 1.25,
       "zKm": -0.16,
       "era": "1886"
@@ -902,7 +902,7 @@
     {
       "year": "1770:",
       "name": "The Old Manse",
-      "caption": "Georgian home overlooking Old North Bridge.",
+      "caption": "The Old Manse built overlooking Old North Bridge.",
       "xKm": 1.29,
       "zKm": -1.05,
       "era": "1886"
@@ -952,7 +952,7 @@
     {
       "year": "1855:",
       "name": "Sleepy Hollow Cemetery",
-      "caption": "Consecrated by Emerson; Author's Ridge overlooks town.",
+      "caption": "Sleepy Hollow Cemetery consecrated by Emerson.",
       "xKm": 1.35,
       "zKm": -0.26,
       "era": "1886"
@@ -960,7 +960,7 @@
     {
       "year": "1862:",
       "name": "Damon Mill",
-      "caption": "Weaves 50,000 yards of Union cloth on the Assabet River.",
+      "caption": "Damon Mill weaves Union cloth on the Assabet River.",
       "xKm": -3.69,
       "zKm": 0.64,
       "era": "1886"
@@ -1071,7 +1071,7 @@
     {
       "year": "2019:",
       "name": "Bruce Freeman Rail Trail",
-      "caption": "1872 railroad corridor reopens as a paved bikeway in West Concord.",
+      "caption": "Bruce Freeman Rail Trail opens in West Concord.",
       "xKm": -2.42,
       "zKm": -0.05,
       "era": "2026"

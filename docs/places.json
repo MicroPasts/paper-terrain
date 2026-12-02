@@ -7,7 +7,7 @@
     },
     {
       "id": "concord-ma",
-      "title": "Concord, Massachusetts"
+      "title": "Concord, MA"
     },
     {
       "id": "carlisle-ma",
@@ -18,8 +18,12 @@
       "title": "East Brunswick, NJ"
     },
     {
-      "id": "chelsea-111-8th-nyc",
-      "title": "8th\u20139th Ave \u00b7 W 15th\u201316th St"
+      "id": "chelsea-nyc",
+      "title": "Chelsea, NYC"
+    },
+    {
+      "id": "red-hook-brooklyn",
+      "title": "Red Hook, Brooklyn"
     }
   ]
 }

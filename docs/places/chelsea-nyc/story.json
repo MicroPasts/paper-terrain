@@ -1,0 +1,756 @@
+{
+  "title": "Chelsea, NYC",
+  "lat": 40.737,
+  "lon": -74.011,
+  "halfKm": 1.05,
+  "duration": 72.0,
+  "maxElevScale": 0.68,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": true,
+  "todayLabel": false,
+  "liveOverlayStart": 63.0,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1947,
+    1960,
+    1980,
+    2000,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0.0,
+      "file": "layers/historical/usgs_1947.webp",
+      "fadeDur": 0.0
+    },
+    {
+      "t": 18.2,
+      "file": "layers/historical/usgs_1955.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 37.6,
+      "file": "layers/historical/usgs_1967.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 45.4,
+      "file": "layers/historical/usgs_1982.webp",
+      "fadeDur": 1.4
+    },
+    {
+      "t": 63.0,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.8
+    }
+  ],
+  "yearKeys": [
+    [
+      0.0,
+      1947
+    ],
+    [
+      18.2,
+      1955
+    ],
+    [
+      37.6,
+      1967
+    ],
+    [
+      45.4,
+      1982
+    ],
+    [
+      63.0,
+      2026
+    ],
+    [
+      72.0,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1898:",
+      "caption": "Nabisco opens its 9th Ave brick bakery.",
+      "xKm": 0.52,
+      "zKm": -0.54,
+      "panelYawDeg": 14,
+      "isAreaWide": false,
+      "tStart": 7.25,
+      "tEnd": 10.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1912:",
+      "caption": "Titanic survivors land at Pier 54.",
+      "xKm": 0.07,
+      "zKm": -0.41,
+      "panelYawDeg": -14,
+      "isAreaWide": false,
+      "tStart": 14.45,
+      "tEnd": 18.0,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1932:",
+      "caption": "111 Eighth Ave opens as a freight terminal.",
+      "xKm": 0.78,
+      "zKm": -0.43,
+      "panelYawDeg": 12,
+      "isAreaWide": false,
+      "tStart": 22.45,
+      "tEnd": 26.0,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1934:",
+      "caption": "The High Line runs trains through Nabisco.",
+      "xKm": 0.26,
+      "zKm": -0.58,
+      "panelYawDeg": -12,
+      "isAreaWide": false,
+      "tStart": 29.65,
+      "tEnd": 33.2,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1970:",
+      "caption": "Bell Labs complex becomes Westbeth artists housing.",
+      "xKm": 0.21,
+      "zKm": 0.01,
+      "panelYawDeg": 14,
+      "isAreaWide": false,
+      "tStart": 41.65,
+      "tEnd": 45.2,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1997:",
+      "caption": "Nabisco factory reopens as Chelsea Market.",
+      "xKm": 0.52,
+      "zKm": -0.54,
+      "panelYawDeg": -14,
+      "isAreaWide": false,
+      "tStart": 49.65,
+      "tEnd": 53.2,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "2010:",
+      "caption": "111 Eighth Ave becomes Google's NYC headquarters.",
+      "xKm": 0.78,
+      "zKm": -0.43,
+      "panelYawDeg": 12,
+      "isAreaWide": false,
+      "tStart": 56.85,
+      "tEnd": 60.4,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1630s:",
+      "caption": "Lenape trade along Sapokanikan cove on the Hudson.",
+      "xKm": 0.24,
+      "zKm": -0.24,
+      "era": "1947"
+    },
+    {
+      "year": "1827:",
+      "caption": "General Theological Seminary opens on 9th Avenue.",
+      "xKm": 0.63,
+      "zKm": -0.96,
+      "era": "1947"
+    },
+    {
+      "year": "1840:",
+      "caption": "Cushman Row townhouses built on W 20th Street.",
+      "xKm": 0.67,
+      "zKm": -0.86,
+      "era": "1947"
+    },
+    {
+      "year": "1868:",
+      "caption": "Bell Labs headquarters rises on Bethune Street.",
+      "xKm": 0.21,
+      "zKm": 0.01,
+      "era": "1947"
+    },
+    {
+      "year": "1884:",
+      "caption": "Meatpacking District wholesale markets open on Gansevoort St.",
+      "xKm": 0.35,
+      "zKm": -0.31,
+      "era": "1947"
+    },
+    {
+      "year": "1898:",
+      "caption": "Nabisco opens its 9th Ave brick bakery.",
+      "xKm": 0.52,
+      "zKm": -0.54,
+      "era": "1947"
+    },
+    {
+      "year": "1910:",
+      "caption": "Chelsea Piers ocean-liner terminals open.",
+      "xKm": 0.21,
+      "zKm": -0.98,
+      "era": "1947"
+    },
+    {
+      "year": "1912:",
+      "caption": "Titanic survivors land at Pier 54.",
+      "xKm": 0.07,
+      "zKm": -0.41,
+      "era": "1947"
+    },
+    {
+      "year": "1932:",
+      "caption": "111 Eighth Ave opens as a freight terminal.",
+      "xKm": 0.78,
+      "zKm": -0.43,
+      "era": "1947"
+    },
+    {
+      "year": "1934:",
+      "caption": "The High Line runs trains through Nabisco.",
+      "xKm": 0.26,
+      "zKm": -0.58,
+      "era": "1955"
+    },
+    {
+      "year": "1970:",
+      "caption": "Bell Labs complex becomes Westbeth artists housing.",
+      "xKm": 0.21,
+      "zKm": 0.01,
+      "era": "1967"
+    },
+    {
+      "year": "1982:",
+      "caption": "The Joyce Theater opens on 8th Avenue.",
+      "xKm": 0.89,
+      "zKm": -0.64,
+      "era": "1982"
+    },
+    {
+      "year": "1997:",
+      "caption": "Nabisco factory reopens as Chelsea Market.",
+      "xKm": 0.52,
+      "zKm": -0.54,
+      "era": "1982"
+    },
+    {
+      "year": "2009:",
+      "caption": "The High Line reopens as an elevated park.",
+      "xKm": 0.26,
+      "zKm": -0.58,
+      "era": "2026"
+    },
+    {
+      "year": "2010:",
+      "caption": "111 Eighth Ave becomes Google's NYC headquarters.",
+      "xKm": 0.78,
+      "zKm": -0.43,
+      "era": "2026"
+    },
+    {
+      "year": "2015:",
+      "caption": "Whitney Museum opens on Gansevoort Street.",
+      "xKm": 0.24,
+      "zKm": -0.27,
+      "era": "2026"
+    },
+    {
+      "year": "2021:",
+      "caption": "Little Island opens over Pier 55.",
+      "xKm": 0.06,
+      "zKm": -0.57,
+      "era": "2026"
+    }
+  ],
+  "camShots": [
+    {
+      "t0": 0.0,
+      "t1": 3.0,
+      "ease": true,
+      "oscElev": 0.0,
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 26.8,
+        "lxKm": 0.0,
+        "ly": 0.0,
+        "lzKm": 0.0,
+        "fov": 33.5
+      },
+      "b": {
+        "elevDeg": 46.0,
+        "azimDeg": 0.0,
+        "dist": 16.5,
+        "lxKm": 0.0,
+        "ly": 0.06,
+        "lzKm": 0.0,
+        "fov": 32.5
+      }
+    },
+    {
+      "t0": 3.0,
+      "t1": 7.0,
+      "ease": false,
+      "oscElev": 0.6,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 28.0,
+        "azimDeg": 4.0,
+        "dist": 7.2,
+        "lxKm": -0.19,
+        "ly": 0.15,
+        "lzKm": 0.19,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 28.0,
+        "azimDeg": 6.0,
+        "dist": 7.2,
+        "lxKm": 0.13,
+        "ly": 0.15,
+        "lzKm": -0.15,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 7.0,
+      "t1": 10.8,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24.0,
+        "azimDeg": 17,
+        "dist": 4.2,
+        "lxKm": 0.46,
+        "ly": 0.24,
+        "lzKm": -0.51,
+        "fov": 31.0
+      },
+      "b": {
+        "elevDeg": 24.0,
+        "azimDeg": 11,
+        "dist": 4.1,
+        "lxKm": 0.58,
+        "ly": 0.24,
+        "lzKm": -0.57,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 10.8,
+      "t1": 14.2,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": 8.0,
+        "dist": 5.8,
+        "lxKm": 0.52,
+        "ly": 0.14,
+        "lzKm": -0.54,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20.0,
+        "azimDeg": 10.0,
+        "dist": 5.8,
+        "lxKm": 0.65,
+        "ly": 0.14,
+        "lzKm": -0.67,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 14.2,
+      "t1": 18.0,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24.0,
+        "azimDeg": -11,
+        "dist": 4.2,
+        "lxKm": 0.01,
+        "ly": 0.24,
+        "lzKm": -0.38,
+        "fov": 31.0
+      },
+      "b": {
+        "elevDeg": 24.0,
+        "azimDeg": -17,
+        "dist": 4.1,
+        "lxKm": 0.13,
+        "ly": 0.24,
+        "lzKm": -0.44,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 18.0,
+      "t1": 22.2,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 11.4,
+        "lxKm": -0.16,
+        "ly": 0.0,
+        "lzKm": 0.13,
+        "fov": 32.0
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 11.4,
+        "lxKm": 0.16,
+        "ly": 0.0,
+        "lzKm": -0.13,
+        "fov": 32.0
+      }
+    },
+    {
+      "t0": 22.2,
+      "t1": 26.0,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24.0,
+        "azimDeg": 15,
+        "dist": 4.2,
+        "lxKm": 0.72,
+        "ly": 0.24,
+        "lzKm": -0.4,
+        "fov": 31.0
+      },
+      "b": {
+        "elevDeg": 24.0,
+        "azimDeg": 9,
+        "dist": 4.1,
+        "lxKm": 0.84,
+        "ly": 0.24,
+        "lzKm": -0.46,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 26.0,
+      "t1": 29.4,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": 8.0,
+        "dist": 5.8,
+        "lxKm": 0.78,
+        "ly": 0.14,
+        "lzKm": -0.43,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20.0,
+        "azimDeg": 10.0,
+        "dist": 5.8,
+        "lxKm": 0.91,
+        "ly": 0.14,
+        "lzKm": -0.56,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 29.4,
+      "t1": 33.2,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24.0,
+        "azimDeg": -9,
+        "dist": 4.2,
+        "lxKm": 0.2,
+        "ly": 0.24,
+        "lzKm": -0.55,
+        "fov": 31.0
+      },
+      "b": {
+        "elevDeg": 24.0,
+        "azimDeg": -15,
+        "dist": 4.1,
+        "lxKm": 0.32,
+        "ly": 0.24,
+        "lzKm": -0.61,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 33.2,
+      "t1": 37.4,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "orbit",
+      "a": {
+        "elevDeg": 31.0,
+        "azimDeg": -16.0,
+        "dist": 7.6,
+        "lxKm": 0.0,
+        "ly": 0.16,
+        "lzKm": 0.0,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 31.0,
+        "azimDeg": 12.0,
+        "dist": 7.6,
+        "lxKm": 0.0,
+        "ly": 0.16,
+        "lzKm": 0.0,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 37.4,
+      "t1": 41.4,
+      "ease": false,
+      "oscElev": 0.6,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 28.0,
+        "azimDeg": 4.0,
+        "dist": 7.2,
+        "lxKm": -0.19,
+        "ly": 0.15,
+        "lzKm": 0.19,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 28.0,
+        "azimDeg": 6.0,
+        "dist": 7.2,
+        "lxKm": 0.13,
+        "ly": 0.15,
+        "lzKm": -0.15,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 41.4,
+      "t1": 45.2,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24.0,
+        "azimDeg": 17,
+        "dist": 4.2,
+        "lxKm": 0.15,
+        "ly": 0.24,
+        "lzKm": 0.04,
+        "fov": 31.0
+      },
+      "b": {
+        "elevDeg": 24.0,
+        "azimDeg": 11,
+        "dist": 4.1,
+        "lxKm": 0.27,
+        "ly": 0.24,
+        "lzKm": -0.02,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 45.2,
+      "t1": 49.4,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "aerial_pan",
+      "a": {
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 11.4,
+        "lxKm": -0.16,
+        "ly": 0.0,
+        "lzKm": 0.13,
+        "fov": 32.0
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 11.4,
+        "lxKm": 0.16,
+        "ly": 0.0,
+        "lzKm": -0.13,
+        "fov": 32.0
+      }
+    },
+    {
+      "t0": 49.4,
+      "t1": 53.2,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24.0,
+        "azimDeg": -11,
+        "dist": 4.2,
+        "lxKm": 0.46,
+        "ly": 0.24,
+        "lzKm": -0.51,
+        "fov": 31.0
+      },
+      "b": {
+        "elevDeg": 24.0,
+        "azimDeg": -17,
+        "dist": 4.1,
+        "lxKm": 0.58,
+        "ly": 0.24,
+        "lzKm": -0.57,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 53.2,
+      "t1": 56.6,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "low_skim",
+      "a": {
+        "elevDeg": 19.5,
+        "azimDeg": 8.0,
+        "dist": 5.8,
+        "lxKm": 0.52,
+        "ly": 0.14,
+        "lzKm": -0.54,
+        "fov": 31.2
+      },
+      "b": {
+        "elevDeg": 20.0,
+        "azimDeg": 10.0,
+        "dist": 5.8,
+        "lxKm": 0.65,
+        "ly": 0.14,
+        "lzKm": -0.67,
+        "fov": 31.2
+      }
+    },
+    {
+      "t0": 56.6,
+      "t1": 60.4,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "closeup_pan",
+      "a": {
+        "elevDeg": 24.0,
+        "azimDeg": 15,
+        "dist": 4.2,
+        "lxKm": 0.72,
+        "ly": 0.24,
+        "lzKm": -0.4,
+        "fov": 31.0
+      },
+      "b": {
+        "elevDeg": 24.0,
+        "azimDeg": 9,
+        "dist": 4.1,
+        "lxKm": 0.84,
+        "ly": 0.24,
+        "lzKm": -0.46,
+        "fov": 31.0
+      }
+    },
+    {
+      "t0": 60.4,
+      "t1": 64.0,
+      "ease": false,
+      "oscElev": 0.0,
+      "preset": "crane_up",
+      "a": {
+        "elevDeg": 24.0,
+        "azimDeg": 6.0,
+        "dist": 5.6,
+        "lxKm": 0.0,
+        "ly": 0.16,
+        "lzKm": 0.0,
+        "fov": 32.0
+      },
+      "b": {
+        "elevDeg": 62.0,
+        "azimDeg": 10.0,
+        "dist": 12.0,
+        "lxKm": 0.0,
+        "ly": 0.04,
+        "lzKm": 0.0,
+        "fov": 32.0
+      }
+    },
+    {
+      "t0": 64.0,
+      "t1": 67.2,
+      "ease": false,
+      "oscElev": 0.6,
+      "preset": "river_glide",
+      "a": {
+        "elevDeg": 29.0,
+        "azimDeg": 4.0,
+        "dist": 7.4,
+        "lxKm": 0.0,
+        "ly": 0.14,
+        "lzKm": 0.08,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 29.0,
+        "azimDeg": 2.0,
+        "dist": 7.6,
+        "lxKm": 0.0,
+        "ly": 0.14,
+        "lzKm": 0.0,
+        "fov": 31.5
+      }
+    },
+    {
+      "t0": 67.2,
+      "t1": 72.0,
+      "ease": true,
+      "oscElev": 0.0,
+      "a": {
+        "elevDeg": 29.0,
+        "azimDeg": 2.0,
+        "dist": 7.6,
+        "lxKm": 0.0,
+        "ly": 0.14,
+        "lzKm": 0.0,
+        "fov": 31.5
+      },
+      "b": {
+        "elevDeg": 89.4,
+        "azimDeg": 0.0,
+        "dist": 28.8,
+        "lxKm": 0.0,
+        "ly": 0.0,
+        "lzKm": 0.0,
+        "fov": 33.5
+      }
+    }
+  ]
+}
