@@ -29,6 +29,15 @@ const PROGRESSIONS = [
   ['IV -> I -> ii -> V',  ['IV',  'I',   'ii',  'V']],
 ];
 
+const CONTOURS = [
+  [0, 1, 2, 3, 4], // ascending
+  [0, 2, 3, 2, 1], // arch
+  [4, 3, 2, 1, 0], // cascade
+  [0, 2, 1, 3, 4], // skip-rise
+  [2, 3, 1, 4, 2], // pendulum
+  [2, 4, 3, 5, 4], // airy upper sparkle
+];
+
 async function musicIdentity(lat, lon) {
   const keyStr = `${Number(lat).toFixed(4)},${Number(lon).toFixed(4)}`;
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(keyStr));
@@ -43,7 +52,10 @@ async function musicIdentity(lat, lon) {
   const finalVoicing = CHORD_INTERVALS.I9.map(iv => rootHz * Math.pow(2, iv / 12));
   const pentSemis = [12, 14, 16, 19, 21, 24, 26, 28, 31];
   const scaleHz = pentSemis.map(s => rootHz * Math.pow(2, s / 12));
-  return { keyName, rootHz, progLabel, voicings, finalVoicing, scaleHz };
+  const contour = CONTOURS[bytes[2] % CONTOURS.length];
+  const motifOffset = bytes[3] % 4;
+  const motifStride = 1 + (bytes[4] % 2);
+  return { keyName, rootHz, progLabel, voicings, finalVoicing, scaleHz, contour, motifOffset, motifStride };
 }
 
 function makeTanhCurve(amount = 2.2) {
@@ -65,12 +77,16 @@ export async function createPaperAudio(lat, lon) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     ac = new AC();
+    const limiter = ac.createDynamicsCompressor();
+    limiter.threshold.value = -4.0; limiter.knee.value = 8.0; limiter.ratio.value = 6.0;
+    limiter.attack.value = 0.004; limiter.release.value = 0.12;
     masterGain = ac.createGain();
-    masterGain.gain.value = muted ? 0.0 : 0.85;
-    masterGain.connect(ac.destination);
+    masterGain.gain.value = muted ? 0.0 : 1.15;
+    masterGain.connect(limiter);
+    limiter.connect(ac.destination);
 
-    // Foreground wooden/kalimba bus with very subtle, dampened room slapback (0.13s / 0.19s at 4.5%)
-    sfxBus = ac.createGain(); sfxBus.gain.value = 0.86;
+    // Foreground wooden/kalimba bus (present & crisp above drone) with very subtle dampened room slapback (4.5%)
+    sfxBus = ac.createGain(); sfxBus.gain.value = 1.25;
     sfxBus.connect(masterGain);
     const sdL = ac.createDelay(0.4); sdL.delayTime.value = 0.13;
     const sdR = ac.createDelay(0.4); sdR.delayTime.value = 0.19;
@@ -132,12 +148,15 @@ export async function createPaperAudio(lat, lon) {
 
   function playCaptionTyping(text, idx = 0) {
     if (muted) return;
-    const evFreqs = [id.scaleHz[3], id.scaleHz[5], id.scaleHz[4], id.scaleHz[6], id.scaleHz[7], id.scaleHz[3], id.scaleHz[5]];
-    const shimmer = [id.scaleHz[5], id.scaleHz[6], id.scaleHz[7], id.scaleHz[8]];
-    playTonalNote(evFreqs[idx % evFreqs.length], 0.0, 0.12, 0.24, 0.0);
+    // Deterministic (lat, lon)-seeded diatonic melodic contour for this town + caption index
+    const baseDeg = (id.motifOffset + idx * id.motifStride) % 4;
+    const onsetFreq = id.scaleHz[Math.min(id.scaleHz.length - 1, 2 + baseDeg)];
+    playTonalNote(onsetFreq, 0.0, 0.22, 0.24, 0.0);
     const words = String(text || '').trim().split(/\s+/).filter(Boolean);
     words.forEach((_, wi) => {
-      playTonalNote(shimmer[wi % shimmer.length], 0.09 + wi * 0.064, 0.032, 0.075, ((wi % 3) - 1) * 0.10);
+      const stepDeg = 3 + ((baseDeg + id.contour[wi % id.contour.length]) % (id.scaleHz.length - 3));
+      const freq = id.scaleHz[Math.min(id.scaleHz.length - 1, stepDeg)];
+      playTonalNote(freq, 0.085 + wi * 0.062, 0.072, 0.080, ((wi % 3) - 1) * 0.12);
     });
   }
 
@@ -215,7 +234,7 @@ export async function createPaperAudio(lat, lon) {
     const ctx = ensureCtx(); if (!ctx) return;
     if (!dronePlaying) {
       dronePlaying = true;
-      droneGain.gain.setTargetAtTime(0.40, ctx.currentTime, 0.25);
+      droneGain.gain.setTargetAtTime(0.30, ctx.currentTime, 0.25);
     }
     const droneEnd = Math.max(6.0, dur - 1.6);
     if (curT >= droneEnd) {
@@ -233,7 +252,7 @@ export async function createPaperAudio(lat, lon) {
 
   function setMuted(flag) {
     muted = Boolean(flag);
-    if (ac && masterGain) masterGain.gain.setTargetAtTime(muted ? 0.0 : 0.85, ac.currentTime, 0.05);
+    if (ac && masterGain) masterGain.gain.setTargetAtTime(muted ? 0.0 : 1.15, ac.currentTime, 0.05);
   }
 
   function playHomeNote() {

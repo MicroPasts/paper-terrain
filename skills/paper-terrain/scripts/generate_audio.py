@@ -40,8 +40,17 @@ PROGRESSIONS = [
     ("IV -> I -> ii -> V",   ["IV",  "I",   "ii",  "V"]),
 ]
 
+CONTOURS = [
+    [0, 1, 2, 3, 4],  # ascending
+    [0, 2, 3, 2, 1],  # arch
+    [4, 3, 2, 1, 0],  # cascade
+    [0, 2, 1, 3, 4],  # skip-rise
+    [2, 3, 1, 4, 2],  # pendulum
+    [2, 4, 3, 5, 4],  # airy upper sparkle
+]
+
 def music_identity_for_coords(lat, lon):
-    """Deterministically map (lat, lon) -> (key_name, root_hz, prog_label, voicings_hz, scale_hz)."""
+    """Deterministically map (lat, lon) -> (key_name, root_hz, prog_label, voicings_hz, scale_hz, contour, motif_offset, motif_stride)."""
     key_str = f"{float(lat):.4f},{float(lon):.4f}"
     digest = hashlib.sha256(key_str.encode("utf-8")).digest()
 
@@ -57,14 +66,17 @@ def music_identity_for_coords(lat, lon):
     voicings = []
     for sym in chord_syms:
         ivs = CHORD_INTERVALS[sym]
-        # Keep highest voice gently under ~600 Hz so every key sits cleanly under the 820 Hz tape LPF
+        # Keep highest voice gently under ~600 Hz so every key sits cleanly under the 760 Hz tape LPF
         freqs = [root_hz * (2.0 ** (semi / 12.0)) for semi in ivs]
         voicings.append(freqs)
 
     # Major pentatonic foreground chime frequencies (1-2 octaves above root)
     pent_semis = [12, 14, 16, 19, 21, 24, 26, 28, 31]
     scale_hz = [root_hz * (2.0 ** (s / 12.0)) for s in pent_semis]
-    return key_name, root_hz, prog_label, voicings, scale_hz
+    contour = CONTOURS[digest[2] % len(CONTOURS)]
+    motif_offset = digest[3] % 4
+    motif_stride = 1 + (digest[4] % 2)
+    return key_name, root_hz, prog_label, voicings, scale_hz, contour, motif_offset, motif_stride
 
 
 def main():
@@ -76,7 +88,7 @@ def main():
     dur = float(cues.get("duration", 40.5))
     lat = float(cues.get("lat", 42.4604))
     lon = float(cues.get("lon", -71.3489))
-    key_name, root_hz, prog_label, voicings, scale_hz = music_identity_for_coords(lat, lon)
+    key_name, root_hz, prog_label, voicings, scale_hz, contour, motif_offset, motif_stride = music_identity_for_coords(lat, lon)
     print(f"Music seed ({lat:.4f}, {lon:.4f}) -> Key of {key_name} major ({root_hz:.1f} Hz) | {prog_label}")
 
     N = int(round(dur * SR))
@@ -156,10 +168,12 @@ def main():
             sl[idx] += v * gl
             sr[idx] += v * gr
 
-    shimmer_freqs = (scale_hz[5], scale_hz[6], scale_hz[7], scale_hz[8])
-    def add_word_notes(text, t0, step=0.068):
+    def add_word_notes(text, t0, ev_idx=0, step=0.062):
+        base_deg = (motif_offset + ev_idx * motif_stride) % 4
         for i, _ in enumerate(text.split()):
-            add_tonal_note(t0 + i * step, shimmer_freqs[i % len(shimmer_freqs)], amp=0.022, dur_s=0.070, pan=((i % 3) - 1) * 0.07, ring=6.0)
+            step_deg = 3 + ((base_deg + contour[i % len(contour)]) % (len(scale_hz) - 3))
+            freq = scale_hz[min(len(scale_hz) - 1, step_deg)]
+            add_tonal_note(t0 + i * step, freq, amp=0.048, dur_s=0.080, pan=((i % 3) - 1) * 0.12, ring=5.6)
 
     # Layer onsets (mellow & restrained; cleanly skipped if disabled via < 0)
     t_riv = float(cues.get("riverStart", 0.30))
@@ -202,32 +216,33 @@ def main():
         add_tonal_note(t_title,        scale_hz[2], amp=0.068, dur_s=0.28, pan=-0.10, ring=3.6)
         add_tonal_note(t_title + 0.07, scale_hz[3], amp=0.072, dur_s=0.32, pan= 0.10, ring=3.4)
 
-    # Historical Events: warm onset note + subtle per-word shimmer in the town's key
-    ev_freqs = [scale_hz[3], scale_hz[5], scale_hz[4], scale_hz[6], scale_hz[7], scale_hz[3], scale_hz[5]]
+    # Historical Events: warm onset note + deterministic (lat, lon) melodic contour typing notes
     for idx, ev in enumerate(cues.get("eventCues", [])):
         t0 = float(ev["tStart"])
-        add_tonal_note(t0, ev_freqs[idx % len(ev_freqs)], amp=0.095, dur_s=0.34, pan=0.0, ring=3.3)
-        add_word_notes(str(ev.get("caption", "")), t0 + 0.10, step=0.068)
+        base_deg = (motif_offset + idx * motif_stride) % 4
+        onset_freq = scale_hz[min(len(scale_hz) - 1, 2 + base_deg)]
+        add_tonal_note(t0, onset_freq, amp=0.155, dur_s=0.24, pan=0.0, ring=3.8)
+        add_word_notes(str(ev.get("caption", "")), t0 + 0.085, ev_idx=idx, step=0.062)
 
-    # Very subtle dampened stereo slapback on foreground SFX (0.13s / 0.19s at 4.5%) + gentler drone mix (0.40 gain)
+    # Very subtle dampened stereo slapback on foreground SFX (4.5%) + gentler drone mix (0.26 gain)
     sdL, sdR = int(0.13 * SR), int(0.19 * SR)
     outL, outR = [0.0] * N, [0.0] * N
     mx = 1e-9
     for i in range(N):
         el = sl[i] + (sr[i - sdL] * 0.045 if i >= sdL else 0.0)
         er = sr[i] + (sl[i - sdR] * 0.045 if i >= sdR else 0.0)
-        ol = dl[i] * 0.40 + el
-        or_ = dr[i] * 0.40 + er
+        ol = dl[i] * 0.26 + el
+        or_ = dr[i] * 0.26 + er
         outL[i], outR[i] = ol, or_
         if abs(ol) > mx: mx = abs(ol)
         if abs(or_) > mx: mx = abs(or_)
 
-    # Full -1.5 dBFS headroom normalization
-    gain = 0.84 / mx
+    # Warm master soft-limiter + -1.0 dBFS loudness normalization (fuller, more present overall level!)
+    drive = 1.65 / mx
     buf = bytearray(N * 4)
     for i in range(N):
-        il = int(max(-32767, min(32767, round(outL[i] * gain * 32767.0))))
-        ir = int(max(-32767, min(32767, round(outR[i] * gain * 32767.0))))
+        il = int(max(-32767, min(32767, round(math.tanh(outL[i] * drive) * 0.89 * 32767.0))))
+        ir = int(max(-32767, min(32767, round(math.tanh(outR[i] * drive) * 0.89 * 32767.0))))
         struct.pack_into("<hh", buf, i * 4, il, ir)
 
     with wave.open(wav_path, "wb") as wf:
