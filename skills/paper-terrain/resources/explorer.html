@@ -725,7 +725,7 @@ async function init() {
 
   // Unified chronological timeline stops (Map Edition nodes + Event Dots in exact rail order!)
   let timelineStops = [];
-  let activeStopIdx = 0;
+  let activeStopIdx = -1;
   function rebuildTimelineStops() {
     timelineStops = [];
     if (!mapEntries.length) return;
@@ -742,8 +742,6 @@ async function init() {
         timelineStops.push({ kind: 'event', place: pl, yearNum: pl.yearNum });
       }
     }
-    const curIdx = timelineStops.findIndex(s => s.kind === 'map' && s.label === curEra);
-    if (curIdx >= 0) activeStopIdx = curIdx;
   }
 
   let beforePlaceFocusHook = null;
@@ -911,8 +909,16 @@ async function init() {
     }
     if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && timelineStops.length) {
       e.preventDefault();
-      const delta = e.key === 'ArrowRight' ? 1 : -1;
-      focusStop(activeStopIdx + delta);
+      if (activeStopIdx < 0) {
+        if (e.key === 'ArrowRight') {
+          const firstEv = timelineStops.findIndex(s => s.kind === 'event');
+          focusStop(firstEv >= 0 ? firstEv : 0);
+        } else {
+          focusStop(timelineStops.length - 1);
+        }
+      } else {
+        focusStop(activeStopIdx + (e.key === 'ArrowRight' ? 1 : -1));
+      }
     }
   }, { signal });
 
