@@ -28,21 +28,24 @@
   button.bare:hover { background: rgba(255,255,255,0.08); color: #FFF; }
 
   /* Quiet viewport-corner chrome */
-  .top-left { position: absolute; top: 16px; left: 16px; z-index: 30; display: flex; align-items: center; gap: 12px; }
-  .brand-mark { font-family: 'GSM', monospace; font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; color: rgba(28, 26, 24, 0.56); padding: 6px 4px; transition: color 0.16s, opacity 0.16s; white-space: nowrap; }
-  .brand-mark:hover { color: rgba(18, 16, 14, 0.92); }
-  .brand-mark.on-home { color: rgba(24, 22, 20, 0.64); }
-  .viewport.studio-matte .brand-mark { color: rgba(245, 242, 236, 0.48); }
-  .viewport.studio-matte .brand-mark:hover { color: rgba(245, 242, 236, 0.92); }
+  .top-left { position: absolute; top: 16px; left: 16px; z-index: 30; }
+  .nav-pill { display: inline-flex; align-items: center; height: 34px; padding: 0 4px; gap: 2px; transition: background 0.18s, border-color 0.18s; }
+  .nav-pill.on-home { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-color: transparent; padding: 0; }
+  .brand-mark { font-family: 'GSM', monospace; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: rgba(245, 242, 236, 0.64); padding: 0 10px; height: 26px; display: inline-flex; align-items: center; border-radius: 4px; transition: background 0.14s, color 0.14s; white-space: nowrap; }
+  .brand-mark:hover { background: rgba(255,255,255,0.08); color: #FFF; }
+  .nav-pill.on-home .brand-mark { font-size: 10.5px; letter-spacing: 0.24em; color: rgba(24, 22, 20, 0.62); padding: 6px 4px; height: auto; }
+  .nav-pill.on-home .brand-mark:hover { background: transparent; color: rgba(18, 16, 14, 0.92); }
+  .nav-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.16); flex-shrink: 0; margin: 0 2px; }
   .top-center { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 30; }
   .top-right { position: absolute; top: 16px; right: 16px; z-index: 30; display: flex; align-items: center; gap: 6px; }
 
-  /* Standalone City Selector Pill + Dropdown */
+  /* Integrated City Selector inside Unified Breadcrumb Pill */
   .city-wrap { position: relative; }
-  .city-btn { padding: 7px 12px; font-size: 12.5px; gap: 6px; color: #F5F2EC; }
+  .city-btn { border: 0; border-radius: 4px; padding: 0 9px 0 10px; height: 26px; font-size: 12.5px; gap: 5px; color: #F5F2EC; background: transparent; }
+  .city-btn:hover { background: rgba(255,255,255,0.08); color: #FFF; }
   .city-btn.static { cursor: default; }
-  .city-btn.static:hover { background: rgba(16, 15, 14, 0.74); }
-  .city-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 220px; padding: 4px; display: none; flex-direction: column; gap: 2px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+  .city-btn.static:hover { background: transparent; }
+  .city-menu { position: absolute; top: calc(100% + 10px); left: 0; min-width: 220px; padding: 4px; display: none; flex-direction: column; gap: 2px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
   .city-menu.open { display: flex; }
   .city-item { width: 100%; justify-content: space-between; border: 0; border-radius: 4px; padding: 7px 10px; font-size: 12px; color: #CBC5BB; text-align: left; }
   .city-item:hover { background: rgba(255,255,255,0.09); color: #FFF; }
@@ -105,15 +108,18 @@
   <main id="viewport" class="viewport">
     <canvas id="glCanvas"></canvas>
 
-    <!-- Discrete Top-Left Wordmark + Standalone City Selector -->
+    <!-- Unified Top-Left Smoked-Glass Breadcrumb Pill -->
     <div class="top-left">
-      <a id="brandMark" class="brand-mark" href="./" title="All Paper Terrain Locations">PAPER TERRAIN</a>
-      <div class="city-wrap">
-        <button id="cityBtn" class="glass city-btn static">
-          <span id="placeTitle">Paper Terrain</span>
-          <svg id="cityCaret" class="ico ico-sm" viewBox="0 0 24 24" style="display:none;"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-        </button>
-        <div id="cityMenu" class="glass city-menu"></div>
+      <div id="navPill" class="glass nav-pill">
+        <a id="brandMark" class="brand-mark" href="./" title="All Paper Terrain Locations">PAPER TERRAIN</a>
+        <span id="navSep" class="nav-sep"></span>
+        <div class="city-wrap">
+          <button id="cityBtn" class="city-btn static">
+            <span id="placeTitle">Paper Terrain</span>
+            <svg id="cityCaret" class="ico ico-sm" viewBox="0 0 24 24" style="display:none;"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div id="cityMenu" class="glass city-menu"></div>
+        </div>
       </div>
     </div>
 
@@ -385,6 +391,10 @@ async function init() {
     document.title = 'Paper Terrain — 3D Historical Map Gallery';
     const cityWrap = document.querySelector('.city-wrap');
     if (cityWrap) cityWrap.style.display = 'none';
+    const navSep = document.getElementById('navSep');
+    if (navSep) navSep.style.display = 'none';
+    const navPill = document.getElementById('navPill');
+    if (navPill) navPill.classList.add('on-home');
     const viewSeg = document.getElementById('viewSeg');
     if (viewSeg) viewSeg.style.display = 'none';
     const setWrap = document.querySelector('.settings-wrap');
@@ -432,6 +442,10 @@ async function init() {
   // Restore single-place UI chrome cleanly
   const cityWrap = document.querySelector('.city-wrap');
   if (cityWrap && !thumbMode) cityWrap.style.display = '';
+  const navSep = document.getElementById('navSep');
+  if (navSep && !thumbMode) navSep.style.display = '';
+  const navPill = document.getElementById('navPill');
+  if (navPill) navPill.classList.remove('on-home');
   const viewSeg = document.getElementById('viewSeg');
   if (viewSeg && !thumbMode) viewSeg.style.display = '';
   const setWrap = document.querySelector('.settings-wrap');
