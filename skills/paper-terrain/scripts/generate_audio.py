@@ -96,18 +96,18 @@ def main():
     sl, sr = [0.0] * N, [0.0] * N
     two_pi = 2.0 * math.pi
 
-    # 1. Distant Analog-Tape Open Drone Bed with natural breathing room (~1.8s open air between chords!)
+    # 1. Distant Analog-Tape Open Drone Bed with spacious ~2.8s breathing room between chords
     drone_start, drone_end = 0.05, max(6.0, dur - 1.6)
-    n_seg = max(4, int(round((drone_end - drone_start) / 16.5)))
+    n_seg = max(4, int(round((drone_end - drone_start) / 17.5)))
     seg_len = (drone_end - drone_start) / float(n_seg)
     chords = []
     for si in range(n_seg):
-        # Leave ~1.8s of open breathing space between chords so each long release decays into quiet air
-        gap_in  = 1.15 if si > 0 else 0.0
-        gap_out = 0.75 if si < n_seg - 1 else 0.0
+        # Leave ~2.8s of open breathing space between chords so each long release decays into quiet air
+        gap_in  = 1.65 if si > 0 else 0.0
+        gap_out = 1.15 if si < n_seg - 1 else 0.0
         t0 = drone_start + si * seg_len + gap_in
         t1 = drone_start + (si + 1) * seg_len - gap_out
-        if t1 - t0 < 3.2:
+        if t1 - t0 < 3.4:
             t0 = drone_start + si * seg_len
             t1 = drone_start + (si + 1) * seg_len
         # Resolve gently to the tonic I chord on the final segment for a warm homecoming
@@ -120,14 +120,17 @@ def main():
         for fi, base_f in enumerate(freqs):
             pan = (fi - (len(freqs) - 1) * 0.5) * 0.22
             gl, gr = math.sqrt(0.5 * (1.0 - pan)), math.sqrt(0.5 * (1.0 + pan))
-            voice_amp = 0.015 if fi < 2 else 0.0105
+            voice_amp = 0.0155 if fi < 2 else 0.0108
+            # Higher voices gently release earlier than the lower bass notes (natural orchestral/tape decay!)
+            v_end = max(i0 + int(2.2 * SR), i1 - int(fi * 0.42 * SR))
+            rel_s = max(2.2, 3.8 - fi * 0.28)
             phase = fi * 1.13
             drift_rate, flutter_rate = 0.09 + fi * 0.025, 1.05 + fi * 0.14
             trem_rate = 0.08 + fi * 0.022
             base_detune = 2.0 ** (detune_cents[fi % len(detune_cents)] / 1200.0)
-            for idx in range(i0, i1):
-                t_rel, t_rem = (idx - i0) / SR, (i1 - idx) / SR
-                env = min(1.0, t_rel / 2.0) * min(1.0, t_rem / 3.4)
+            for idx in range(i0, v_end):
+                t_rel, t_rem = (idx - i0) / SR, (v_end - idx) / SR
+                env = min(1.0, t_rel / 2.0) * min(1.0, t_rem / rel_s)
                 env = env * env * (3.0 - 2.0 * env)
                 voice_trem = 0.86 + 0.14 * math.sin(two_pi * trem_rate * t_rel + fi * 1.4)
                 mod = base_detune * (1.0 + 0.0028 * math.sin(two_pi * drift_rate * t_rel + fi) + 0.0005 * math.sin(two_pi * flutter_rate * t_rel))
@@ -154,8 +157,8 @@ def main():
         fl += fb_alpha * (in_l - fl)
         fr += fb_alpha * (in_r - fr)
         tap_l[i], tap_r[i] = fl, fr
-        # Very slow ~11.8s breathing swell (±3.5 dB ramp up & fall down)
-        breath = 0.78 + 0.18 * math.sin(two_pi * 0.085 * (i / SR))
+        # Very slow ~11.8s breathing swell (~8 dB organic ramp up & fall down)
+        breath = 0.68 + 0.30 * math.sin(two_pi * 0.085 * (i / SR))
         dl[i] = (dl[i] * 0.54 + tap_l[i] * 0.46) * breath
         dr[i] = (dr[i] * 0.54 + tap_r[i] * 0.46) * breath
 

@@ -110,10 +110,10 @@ export async function createPaperAudio(lat, lon) {
     const dryGain = ac.createGain(); dryGain.gain.value = 0.54;
 
     droneGain = ac.createGain(); droneGain.gain.value = 0.0;
-    // Very slow ~11.8s breathing swell (±3.5 dB ramp up & fall down, never a fast tremolo!)
-    const breathGain = ac.createGain(); breathGain.gain.value = 0.78;
+    // Very slow ~11.8s breathing swell (~8 dB organic ramp up & fall down)
+    const breathGain = ac.createGain(); breathGain.gain.value = 0.68;
     const lfo = ac.createOscillator(); lfo.frequency.value = 0.085;
-    const lfoAmp = ac.createGain(); lfoAmp.gain.value = 0.18;
+    const lfoAmp = ac.createGain(); lfoAmp.gain.value = 0.30;
     lfo.connect(lfoAmp); lfoAmp.connect(breathGain.gain); lfo.start();
 
     droneBus.connect(shaper); shaper.connect(lpf);
@@ -176,18 +176,21 @@ export async function createPaperAudio(lat, lon) {
     }
   }
 
-  function stopDroneVoices(fadeSec = 0.45) {
+  function stopDroneVoices(fadeSec = 0.45, staggerUpper = false) {
     if (!ac) return;
     const now = ac.currentTime;
-    for (const n of droneNodes) {
+    const total = Math.max(1, droneNodes.length);
+    droneNodes.forEach((n, idx) => {
       try {
+        // Higher voices (larger idx) release earlier than lower bass notes for an organic orchestral tail
+        const vFade = staggerUpper ? Math.max(0.55, fadeSec * (1.15 - (idx / total) * 0.65)) : fadeSec;
         n.gain.gain.cancelScheduledValues(now);
-        n.gain.gain.setTargetAtTime(0.0001, now, fadeSec * 0.3);
-        n.osc1.stop(now + fadeSec + 0.1);
-        n.osc2.stop(now + fadeSec + 0.1);
-        if (n.pLfo) n.pLfo.stop(now + fadeSec + 0.1);
+        n.gain.gain.setTargetAtTime(0.0001, now, vFade * 0.32);
+        n.osc1.stop(now + vFade + 0.25);
+        n.osc2.stop(now + vFade + 0.25);
+        if (n.pLfo) n.pLfo.stop(now + vFade + 0.25);
       } catch {}
-    }
+    });
     droneNodes = [];
   }
 
@@ -242,19 +245,19 @@ export async function createPaperAudio(lat, lon) {
       droneGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.45);
       return;
     }
-    const nSeg = Math.max(4, Math.round((droneEnd - 0.05) / 16.5));
+    const nSeg = Math.max(4, Math.round((droneEnd - 0.05) / 17.5));
     const segLen = (droneEnd - 0.05) / nSeg;
     const segIdx = Math.min(nSeg - 1, Math.max(0, Math.floor((curT / droneEnd) * nSeg)));
     const segRel = curT - (0.05 + segIdx * segLen);
-    // Natural ~1.8s breathing gap between chords: release voices gently before next chord swells in
+    // Spacious ~2.8s breathing gap between chords with staggered upper-voice release
     if (segIdx !== curChordIdx) {
-      if (segIdx > 0 && segRel < 1.15) return; // stay in quiet air until next chord blooms
+      if (segIdx > 0 && segRel < 1.65) return; // stay in quiet air until next chord blooms
       curChordIdx = segIdx; chordReleased = false;
       const freqs = segIdx < nSeg - 1 ? id.voicings[segIdx % id.voicings.length] : id.finalVoicing;
       setDroneChord(freqs);
-    } else if (!chordReleased && segIdx < nSeg - 1 && segRel > Math.max(3.0, segLen - 1.4)) {
+    } else if (!chordReleased && segIdx < nSeg - 1 && segRel > Math.max(3.0, segLen - 2.15)) {
       chordReleased = true;
-      stopDroneVoices(2.2);
+      stopDroneVoices(2.6, true);
     }
   }
 
