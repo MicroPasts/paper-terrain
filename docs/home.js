@@ -39,7 +39,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   const SLAB_SIZE = 10.8, EDGE_H = 0.26, Y_TABLE = -EDGE_H - 0.004;
   const COLS = Math.min(3, placesList.length);
   const ROWS = Math.ceil(placesList.length / COLS);
-  const STRIDE_X = 14.2, STRIDE_Z = 14.2;
+  const STRIDE_X = 14.4, STRIDE_Z = 15.4;
   const ac = new AbortController();
   const { signal } = ac;
 
@@ -114,16 +114,33 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   keylineGroup.visible = false;
   scene.add(keylineGroup);
 
-  // Ethereal translucent smoked-glass floating label (soft rim sheen, diffused drop shadow, staggered typewriter reveal!)
-  function createPlaceSign(title) {
+  // Physical 3D Archival Museum Placard Card resting flush on the floor directly below each tile!
+  function createMuseumCard(title) {
+    const label = String(title || '').toUpperCase();
     const g = new THREE.Group();
     const c = document.createElement('canvas');
     const ctx = c.getContext('2d');
-    const fSz = 44, padX = 34, padY = 19, shPad = 36;
-    ctx.font = `500 ${fSz}px GS, sans-serif`;
-    const bw = Math.min(1100, Math.ceil(ctx.measureText(title).width + padX * 2));
-    const bh = Math.ceil(padY * 2 + fSz * 1.28);
-    const cw = bw + shPad * 2, ch = bh + shPad * 2;
+    const fSz = 34, padX = 40, padY = 26, tracking = 4.2;
+
+    const measureTracked = str => {
+      ctx.font = `500 ${fSz}px GSM, monospace`;
+      let w = 0;
+      for (let i = 0; i < str.length; i++) w += ctx.measureText(str[i]).width + (i < str.length - 1 ? tracking : 0);
+      return w;
+    };
+    const drawTracked = (str, startX, midY) => {
+      ctx.font = `500 ${fSz}px GSM, monospace`;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      let x = startX;
+      for (let i = 0; i < str.length; i++) {
+        ctx.fillText(str[i], x, midY);
+        x += ctx.measureText(str[i]).width + tracking;
+      }
+    };
+
+    const fullTextW = measureTracked(label);
+    const cw = Math.max(360, Math.min(1024, Math.ceil(fullTextW + padX * 2)));
+    const ch = Math.ceil(padY * 2 + fSz * 1.25);
     c.width = cw; c.height = ch;
 
     const tx = track(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 16;
@@ -132,64 +149,37 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     function drawTyped(nChars) {
       if (nChars === lastChars) return;
       lastChars = nChars;
-      ctx.clearRect(0, 0, cw, ch);
-      if (nChars <= 0) { tx.needsUpdate = true; return; }
-
-      const r = 10, x0 = shPad, y0 = shPad;
-      const tracePill = () => {
-        ctx.beginPath();
-        ctx.moveTo(x0 + r, y0); ctx.lineTo(x0 + bw - r, y0); ctx.quadraticCurveTo(x0 + bw, y0, x0 + bw, y0 + r);
-        ctx.lineTo(x0 + bw, y0 + bh - r); ctx.quadraticCurveTo(x0 + bw, y0 + bh, x0 + bw - r, y0 + bh);
-        ctx.lineTo(x0 + r, y0 + bh); ctx.quadraticCurveTo(x0, y0 + bh, x0, y0 + bh - r);
-        ctx.lineTo(x0, y0 + r); ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
-        ctx.closePath();
-      };
-
-      // Soft floating drop shadow + lighter ethereal smoked-glass fill
-      ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
-      ctx.shadowBlur = 24;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 9;
-      const grad = ctx.createLinearGradient(x0, y0, x0, y0 + bh);
-      grad.addColorStop(0.0, 'rgba(22, 21, 20, 0.36)');
-      grad.addColorStop(1.0, 'rgba(14, 14, 16, 0.46)');
-      ctx.fillStyle = grad;
-      tracePill(); ctx.fill();
-      ctx.restore();
-
-      // Whisper-thin frosted glass rim sheen
-      ctx.save();
-      const rimGrad = ctx.createLinearGradient(x0, y0, x0, y0 + bh);
-      rimGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.30)');
-      rimGrad.addColorStop(1.0, 'rgba(255, 255, 255, 0.08)');
-      ctx.strokeStyle = rimGrad;
-      ctx.lineWidth = 1.6;
-      tracePill(); ctx.stroke();
-      ctx.restore();
-
-      // Crisp left-aligned typed text inside fixed-width glass plaque (zero horizontal jitter!)
-      const sub = title.slice(0, nChars);
-      ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
-      ctx.shadowBlur = 6;
-      ctx.shadowOffsetY = 1;
-      ctx.font = `500 ${fSz}px GS, sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(255,255,255,0.97)';
-      ctx.fillText(sub, x0 + padX, ch * 0.5);
-      ctx.restore();
+      // Warm matte cotton museum-board face
+      ctx.fillStyle = '#F5F2EC';
+      ctx.fillRect(0, 0, cw, ch);
+      // Subtle paper fiber grain
+      ctx.fillStyle = 'rgba(120, 112, 100, 0.035)';
+      for (let y = 0; y < ch; y += 4) ctx.fillRect(0, y, cw, 1);
+      if (nChars > 0) {
+        const sub = label.slice(0, nChars);
+        const startX = (cw - fullTextW) * 0.5;
+        ctx.fillStyle = '#242220';
+        drawTracked(sub, startX, ch * 0.5 + 1);
+      }
       tx.needsUpdate = true;
     }
 
     drawTyped(0);
-    const pxToW = 0.0094;
-    const panelMat = track(new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false }));
-    const panel = new THREE.Mesh(track(new THREE.PlaneGeometry(cw * pxToW, ch * pxToW)), panelMat);
-    panel.rotation.x = -(Math.PI / 2 - 0.30);
-    panel.position.set(0, 1.05, 0);
-    panel.renderOrder = 5;
-    g.add(panel);
-    return { group: g, panel, panelMat, title, drawTyped, sfxFired: false };
+    const pxToW = 0.0086;
+    const cardW = cw * pxToW;
+    const cardD = ch * pxToW;
+    const cardH = 0.11; // Shorter archival paper-board stack (~42% of main tile height)
+
+    const topMat = track(new THREE.MeshStandardMaterial({ map: tx, roughness: 0.90, metalness: 0.0, transparent: true, opacity: 1.0 }));
+    const edgeMat = track(new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88, metalness: 0.0, transparent: true, opacity: 1.0 }));
+    const cardGeo = track(new THREE.BoxGeometry(cardW, cardH, cardD));
+    // BoxGeometry material order: +x, -x, +y (top), -y (bottom), +z, -z
+    const cardMesh = new THREE.Mesh(cardGeo, [edgeMat, edgeMat, topMat, edgeMat, edgeMat, edgeMat]);
+    cardMesh.position.set(0, Y_TABLE + cardH * 0.5, 0);
+    cardMesh.castShadow = true;
+    cardMesh.receiveShadow = true;
+    g.add(cardMesh);
+    return { group: g, mesh: cardMesh, topMat, edgeMat, title: label, drawTyped };
   }
 
   async function loadTilePreview(p, idx) {
@@ -260,15 +250,16 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     sideMesh.userData.tileIdx = idx;
     tileGroup.add(sideMesh);
 
-    const sign = createPlaceSign(story.title || p.title || p.id);
-    sign.group.position.set(0, MAX_ELEV * 0.45 + 0.1, 0);
+    const sign = createMuseumCard(story.title || p.title || p.id);
+    sign.group.position.set(0, 0, SLAB_SIZE * 0.5 + 1.18);
+    sign.mesh.userData.tileIdx = idx;
     tileGroup.add(sign.group);
 
     scene.add(tileGroup);
     return {
       idx, id: p.id, title: story.title || p.title,
       lat: story.lat ?? meta.lat ?? 42.4604, lon: story.lon ?? meta.lon ?? -71.3489,
-      gx, gz, group: tileGroup, hitMeshes: [topMesh, sideMesh], topMat, sideMat, sign,
+      gx, gz, group: tileGroup, hitMeshes: [topMesh, sideMesh, sign.mesh], topMat, sideMat, sign,
     };
   }
 
@@ -444,7 +435,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       fill.intensity = lerp(BASE_FILL, 0.72, 1 - fade);
       amb.intensity = lerp(BASE_AMB, 0.28, 1 - fade);
       for (const t of tiles) {
-        t.sign.panelMat.opacity = signFade;
+        t.sign.topMat.opacity = signFade;
+        t.sign.edgeMat.opacity = signFade;
         t.sign.group.visible = signFade > 0.005;
         if (t !== enterTile) {
           t.topMat.opacity = fade;
@@ -464,16 +456,11 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       keyGlowMat.opacity = 0.22 * keyVis;
       keylineGroup.visible = keyVis > 0.005;
       for (const t of tiles) {
-        // Clean left-to-right grid cascade (visual only — zero atonal note cluster!)
+        // Clean left-to-right grid cascade printing onto each physical 3D museum card!
         const startT = 0.08 + t.idx * 0.085;
         const typeProg = clamp01((introElapsed - startT) / 0.26);
         const nChars = Math.round(typeProg * t.sign.title.length);
         t.sign.drawTyped(nChars);
-        const introAlpha = smoothstep(0, 0.14, introElapsed - startT);
-        const isSel = (t.idx === activeIdx);
-        const targetOp = (isSel ? 1.0 : 0.88) * introAlpha;
-        t.sign.panelMat.opacity = lerp(t.sign.panelMat.opacity, targetOp, 1 - Math.exp(-12 * dt));
-        t.sign.panel.position.y = lerp(t.sign.panel.position.y, isSel ? 1.38 : 1.05, 1 - Math.exp(-10 * dt));
       }
     }
 
