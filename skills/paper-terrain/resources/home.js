@@ -114,37 +114,49 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   keylineGroup.visible = false;
   scene.add(keylineGroup);
 
+  // Clean floating smoked-glass label hovering gently above the tile (no stem, soft drop shadow!)
   function createPlaceSign(title) {
     const g = new THREE.Group();
     const c = document.createElement('canvas');
     const ctx = c.getContext('2d');
-    const fSz = 50, padX = 38, padY = 22;
+    const fSz = 44, padX = 34, padY = 20, shPad = 36;
     ctx.font = `500 ${fSz}px GS, sans-serif`;
-    const cw = Math.min(1200, Math.ceil(ctx.measureText(title).width + padX * 2));
-    const ch = Math.ceil(padY * 2 + fSz * 1.32);
+    const bw = Math.min(1100, Math.ceil(ctx.measureText(title).width + padX * 2));
+    const bh = Math.ceil(padY * 2 + fSz * 1.28);
+    const cw = bw + shPad * 2, ch = bh + shPad * 2;
     c.width = cw; c.height = ch;
-    const grad = ctx.createLinearGradient(0, 0, 0, ch);
-    grad.addColorStop(0.0, 'rgba(14, 14, 16, 0.62)');
-    grad.addColorStop(1.0, 'rgba(16, 15, 14, 0.68)');
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, cw, ch);
-    ctx.font = `500 ${fSz}px GS, sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(255,255,255,0.96)'; ctx.fillText(title, padX, ch * 0.5);
+
+    // Soft floating drop shadow underneath the smoked-glass plaque
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
+    ctx.shadowBlur = 26;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 10;
+    const grad = ctx.createLinearGradient(shPad, shPad, shPad, shPad + bh);
+    grad.addColorStop(0.0, 'rgba(16, 15, 14, 0.72)');
+    grad.addColorStop(1.0, 'rgba(14, 14, 16, 0.78)');
+    ctx.fillStyle = grad;
+    const r = 10, x0 = shPad, y0 = shPad;
+    ctx.beginPath();
+    ctx.moveTo(x0 + r, y0); ctx.lineTo(x0 + bw - r, y0); ctx.quadraticCurveTo(x0 + bw, y0, x0 + bw, y0 + r);
+    ctx.lineTo(x0 + bw, y0 + bh - r); ctx.quadraticCurveTo(x0 + bw, y0 + bh, x0 + bw - r, y0 + bh);
+    ctx.lineTo(x0 + r, y0 + bh); ctx.quadraticCurveTo(x0, y0 + bh, x0, y0 + bh - r);
+    ctx.lineTo(x0, y0 + r); ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    ctx.font = `500 ${fSz}px GS, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(255,255,255,0.96)'; ctx.fillText(title, cw * 0.5, ch * 0.5);
     const tx = track(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 16;
-    const pxToW = 0.0106;
-    const panelMat = track(new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0.78, side: THREE.DoubleSide, depthWrite: false }));
+    const pxToW = 0.0094;
+    const panelMat = track(new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0.84, side: THREE.DoubleSide, depthWrite: false }));
     const panel = new THREE.Mesh(track(new THREE.PlaneGeometry(cw * pxToW, ch * pxToW)), panelMat);
-    const stemH = 1.55;
-    panel.position.set(0, stemH + (ch * pxToW) * 0.5, 0);
+    // Tilt flat-ish so it reads cleanly from the near-aerial gallery camera while feeling suspended above the tile
+    panel.rotation.x = -(Math.PI / 2 - 0.30);
+    panel.position.set(0, 1.05, 0);
+    panel.renderOrder = 5;
     g.add(panel);
-    const stemMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.56 }));
-    const stem = new THREE.Mesh(track(new THREE.CylinderGeometry(0.015, 0.015, stemH, 8)), stemMat);
-    stem.position.set(0, stemH * 0.5, 0);
-    g.add(stem);
-    const dotMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.74 }));
-    const dot = new THREE.Mesh(track(new THREE.SphereGeometry(0.06, 14, 14)), dotMat);
-    dot.position.set(0, 0.04, 0);
-    g.add(dot);
-    return { group: g, panelMat, stemMat, dotMat };
+    return { group: g, panel, panelMat };
   }
 
   async function loadTilePreview(p, idx) {
@@ -223,12 +235,17 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
 
   const tiles = await Promise.all(placesList.map((p, idx) => loadTilePreview(p, idx)));
 
+  // Scalable near-aerial camera (~74 deg — just off pure overhead!) so any grid size reads cleanly without 3D orbit friction
   const getBaseDist = () => {
     const aspect = Math.max(0.65, viewportEl.clientWidth / Math.max(1, viewportEl.clientHeight));
-    return 54.0 * Math.max(1.0, 1.56 / aspect);
+    const gridW = COLS * STRIDE_X, gridH = ROWS * STRIDE_Z;
+    const fovRad = 33.5 * Math.PI / 180;
+    const needH = (gridH * 1.18) / (2 * Math.tan(fovRad * 0.5));
+    const needW = (gridW * 1.14) / (2 * Math.tan(fovRad * 0.5) * aspect);
+    return Math.max(54.0, needH, needW);
   };
-  const BASE_CAM = { lx: 0, ly: 0.2, lz: 0.55, dist: getBaseDist(), elev: 45.5, azim: 0.0 };
-  const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 260);
+  const BASE_CAM = { lx: 0, ly: 0.1, lz: 0.0, dist: getBaseDist(), elev: 74.0, azim: 0.0 };
+  const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 280);
   const cam = { ...BASE_CAM };
   const tgt = { ...BASE_CAM };
 
@@ -240,8 +257,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     const baseDist = getBaseDist();
     if (activeIdx >= 0 && tiles[activeIdx]) {
       const sel = tiles[activeIdx];
-      tgt.lx = sel.gx * 0.14;
-      tgt.lz = BASE_CAM.lz + sel.gz * 0.12;
+      tgt.lx = sel.gx * 0.12;
+      tgt.lz = BASE_CAM.lz + sel.gz * 0.10;
       tgt.dist = baseDist - 1.2;
       tgt.elev = BASE_CAM.elev;
     } else {
@@ -377,8 +394,6 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       amb.intensity = lerp(BASE_AMB, 0.28, 1 - fade);
       for (const t of tiles) {
         t.sign.panelMat.opacity = 0.85 * fade;
-        t.sign.stemMat.opacity = 0.65 * fade;
-        t.sign.dotMat.opacity = 0.75 * fade;
         if (t !== enterTile) {
           t.topMat.opacity = fade;
           t.sideMat.opacity = fade;
@@ -398,8 +413,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       keylineGroup.visible = keyVis > 0.005;
       for (const t of tiles) {
         const isSel = (t.idx === activeIdx);
-        t.sign.panelMat.opacity = lerp(t.sign.panelMat.opacity, isSel ? 0.94 : 0.60, 1 - Math.exp(-10 * dt));
-        t.sign.stemMat.opacity = lerp(t.sign.stemMat.opacity, isSel ? 0.88 : 0.42, 1 - Math.exp(-10 * dt));
+        t.sign.panelMat.opacity = lerp(t.sign.panelMat.opacity, isSel ? 0.98 : 0.74, 1 - Math.exp(-10 * dt));
+        t.sign.panel.position.y = lerp(t.sign.panel.position.y, isSel ? 1.38 : 1.05, 1 - Math.exp(-10 * dt));
       }
     }
 

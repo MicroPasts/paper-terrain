@@ -61,3 +61,4 @@ Chronological creative log of **Paper Terrain** (`2026-11-25` → present), form
 - Built the 3×2 sculpted gallery on the same Dove Grey floor. `[img](screenshots/2026-12-03/02_home_gallery_3d.jpg)`
 - Added a projected white floor keyline on hover and arrows. `[img](screenshots/2026-12-03/03_home_gallery_hover_keyline.jpg)`
 - Added a discrete About popover and MIT open-source license. `[img](screenshots/2026-12-03/04_home_gallery_about.jpg)`
+- Shifted gallery to a scalable near-aerial view with floating labels. `[img](screenshots/2026-12-03/05_home_gallery_near_aerial.jpg)`
