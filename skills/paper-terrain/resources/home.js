@@ -277,8 +277,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   };
   const BASE_CAM = { lx: 0, ly: 0.1, lz: 0.0, dist: getBaseDist(), elev: 74.0, azim: 0.0 };
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 280);
-  // Start further back on a gentle diagonal coast-in (1.48x dist, 46 deg elev, -10 deg azim) and glide smoothly into the 74-deg gallery view!
-  const cam = { ...BASE_CAM, dist: BASE_CAM.dist * 1.48, elev: 46.0, azim: -10.0, lx: -3.2, lz: 5.5 };
+  // Start further back on a symmetrical forward coast-in (1.48x dist, 52->74 deg elev, azim & lx locked at 0!)
+  const cam = { ...BASE_CAM, dist: BASE_CAM.dist * 1.48, elev: 52.0, azim: 0.0, lx: 0.0, lz: 6.0 };
   const tgt = { ...BASE_CAM };
 
   let activeIdx = -1, keyMode = false, entering = false, enterT = 0, enterTile = null, keyVis = 0;
