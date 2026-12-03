@@ -164,7 +164,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       tx.needsUpdate = true;
     }
 
-    drawTyped(0);
+    drawTyped(label.length);
     const pxToW = 0.0086;
     const cardW = cw * pxToW;
     const cardD = ch * pxToW;
@@ -277,7 +277,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   };
   const BASE_CAM = { lx: 0, ly: 0.1, lz: 0.0, dist: getBaseDist(), elev: 74.0, azim: 0.0 };
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 280);
-  const cam = { ...BASE_CAM };
+  // Start slightly wider and more tilted so the camera gently settles over ~1.8s, establishing 3D depth on every visit!
+  const cam = { ...BASE_CAM, dist: BASE_CAM.dist * 1.13, elev: 63.5, lz: 1.8 };
   const tgt = { ...BASE_CAM };
 
   let activeIdx = -1, keyMode = false, entering = false, enterT = 0, enterTile = null, keyVis = 0;
@@ -288,10 +289,11 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     const baseDist = getBaseDist();
     if (activeIdx >= 0 && tiles[activeIdx]) {
       const sel = tiles[activeIdx];
-      tgt.lx = sel.gx * 0.12;
-      tgt.lz = BASE_CAM.lz + sel.gz * 0.10;
-      tgt.dist = baseDist - 1.2;
-      tgt.elev = BASE_CAM.elev;
+      // Subtle ~6.5% zoom-in + whisper tilt + gentle pan toward the hovered tile
+      tgt.lx = sel.gx * 0.11;
+      tgt.lz = BASE_CAM.lz + sel.gz * 0.09;
+      tgt.dist = baseDist * 0.935;
+      tgt.elev = BASE_CAM.elev - 1.5;
     } else {
       tgt.lx = BASE_CAM.lx;
       tgt.lz = BASE_CAM.lz;
@@ -403,7 +405,9 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     introElapsed += dt;
-    const k = 1 - Math.exp(-(entering ? 6.2 : 5.2) * dt);
+    // Smooth, organic camera damping (snappy yet never jolty; gentle ~1.8s settle on entry)
+    const damp = entering ? 6.2 : (introElapsed < 1.8 && activeIdx < 0 ? 3.1 : 3.9);
+    const k = 1 - Math.exp(-damp * dt);
     cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
     cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
 
@@ -423,14 +427,13 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       enterElapsed += dt;
       enterT = Math.min(1, enterT + dt / 0.50);
       const fade = 1.0 - smoothstep(0, 1, enterT);
-      // Dissolve all floating place labels almost immediately (0.11s) so they NEVER blow up during zoom-in!
       const signFade = 1.0 - smoothstep(0, 0.11, enterElapsed);
       keyMat.opacity = 0.88 * fade * keyVis;
       keyGlowMat.opacity = 0.22 * fade * keyVis;
       keylineGroup.visible = keyMat.opacity > 0.005;
-      haloMat.opacity = 0.65 * fade * keyVis;
+      haloMat.opacity = 0.45 * fade * keyVis;
       haloMesh.visible = haloMat.opacity > 0.005;
-      hoverSpot.intensity = 52 * fade * keyVis;
+      hoverSpot.intensity = 36 * fade * keyVis;
       sun.intensity = lerp(BASE_SUN, 2.20, 1 - fade);
       fill.intensity = lerp(BASE_FILL, 0.72, 1 - fade);
       amb.intensity = lerp(BASE_AMB, 0.28, 1 - fade);
@@ -444,24 +447,17 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
         }
       }
     } else {
-      // Subtle gallery room dim (~26%) + loose overhead spotlight halo on the hovered tile!
-      const roomDim = 1.0 - 0.26 * keyVis;
+      // Subtle gallery room dim (~20%) + softer (-30%) overhead spotlight halo on the hovered tile
+      const roomDim = 1.0 - 0.20 * keyVis;
       sun.intensity = BASE_SUN * roomDim;
       fill.intensity = BASE_FILL * roomDim;
       amb.intensity = BASE_AMB * roomDim;
-      hoverSpot.intensity = 52 * keyVis;
-      haloMat.opacity = 0.65 * keyVis;
+      hoverSpot.intensity = 36 * keyVis;
+      haloMat.opacity = 0.45 * keyVis;
       haloMesh.visible = keyVis > 0.005;
       keyMat.opacity = 0.88 * keyVis;
       keyGlowMat.opacity = 0.22 * keyVis;
       keylineGroup.visible = keyVis > 0.005;
-      for (const t of tiles) {
-        // Clean left-to-right grid cascade printing onto each physical 3D museum card!
-        const startT = 0.08 + t.idx * 0.085;
-        const typeProg = clamp01((introElapsed - startT) / 0.26);
-        const nChars = Math.round(typeProg * t.sign.title.length);
-        t.sign.drawTyped(nChars);
-      }
     }
 
     const eR = cam.elev * Math.PI / 180, aR = cam.azim * Math.PI / 180, hr = cam.dist * Math.cos(eR);
