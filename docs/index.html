@@ -93,8 +93,9 @@
     <!-- Reserved slot for optional Studio [Explore | Timeline] switch (empty in public Explorer!) -->
     <div id="topCenterSlot" class="top-center"></div>
 
-    <!-- Top-Right View Toggle -->
+    <!-- Top-Right View Controls -->
     <div class="top-right">
+      <button id="dofBtn" class="glass seg-btn" title="Toggle Tilt-Shift optical depth-of-field blur" style="padding:7px 11px;border:1px solid rgba(255,255,255,0.12);">Tilt-Shift</button>
       <div id="viewSeg" class="glass seg">
         <button id="overheadBtn" class="seg-btn" title="Top-down map view">Top</button>
         <button id="view3dBtn" class="seg-btn active" title="3D perspective view">3D</button>
@@ -652,6 +653,65 @@ async function init() {
 
   let forcedAspect = null;
   let stageRect = { w: 1, h: 1 };
+  let dofEnabled = false;
+  const dofBtn = document.getElementById('dofBtn');
+  if (dofBtn) {
+    dofBtn.onclick = () => {
+      dofEnabled = !dofEnabled;
+      dofBtn.classList.toggle('active', dofEnabled);
+    };
+  }
+
+  // Optional 16-tap HDR Tilt-Shift Optical Bokeh Post-Pass (identical to viewer.html!)
+  let dofRT = null;
+  const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const dofMat = new THREE.ShaderMaterial({
+    uniforms: {
+      tColor: { value: null }, tDepth: { value: null },
+      uRes: { value: new THREE.Vector2(1, 1) }, uNear: { value: 0.12 }, uFar: { value: 140.0 },
+      uFocusDist: { value: 10.0 }, uBlurScale: { value: 1.0 }, uMaxBlurPx: { value: 7.5 }, uTime: { value: 0.0 },
+    },
+    vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: `
+      uniform sampler2D tColor; uniform sampler2D tDepth; uniform vec2 uRes;
+      uniform float uNear, uFar, uFocusDist, uBlurScale, uMaxBlurPx, uTime; varying vec2 vUv;
+      float getLinearDepth(vec2 uv) { float z = texture2D(tDepth, uv).r * 2.0 - 1.0; return (2.0 * uNear * uFar) / (uFar + uNear - z * (uFar - uNear)); }
+      void main() {
+        float d = getLinearDepth(vUv);
+        float coc = smoothstep(0.085, 0.48, abs(d - uFocusDist) / max(1.0, uFocusDist)) * uBlurScale;
+        vec2 texel = 1.0 / uRes; vec3 col = texture2D(tColor, vUv).rgb;
+        if (coc > 0.015) {
+          float rad = coc * uMaxBlurPx; vec3 acc = col; float wSum = 1.0;
+          for (int i = 1; i <= 16; i++) {
+            float fi = float(i); vec2 off = vec2(cos(fi * 2.39996323), sin(fi * 2.39996323)) * (sqrt(fi / 16.0) * rad) * texel;
+            vec2 suv = clamp(vUv + off, vec2(0.001), vec2(0.999));
+            float sd = getLinearDepth(suv);
+            float sCoc = smoothstep(0.085, 0.48, abs(sd - uFocusDist) / max(1.0, uFocusDist)) * uBlurScale;
+            float w = (sd < d) ? 1.0 : smoothstep(0.0, 0.12, sCoc + 0.04);
+            acc += texture2D(tColor, suv).rgb * w; wSum += w;
+          }
+          col = acc / wSum;
+        }
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+  postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), dofMat));
+
+  const rebuildDofRT = (w, h) => {
+    const dpr = renderer.getPixelRatio();
+    const rw = Math.max(1, Math.round(w * dpr)), rh = Math.max(1, Math.round(h * dpr));
+    if (dofRT) { dofRT.depthTexture?.dispose(); dofRT.dispose(); }
+    dofRT = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType, samples: 0 });
+    dofRT.depthTexture = new THREE.DepthTexture(rw, rh, THREE.UnsignedIntType);
+    dofMat.uniforms.tColor.value = dofRT.texture;
+    dofMat.uniforms.tDepth.value = dofRT.depthTexture;
+    dofMat.uniforms.uRes.value.set(rw, rh);
+    dofMat.uniforms.uMaxBlurPx.value = 7.5 * (Math.min(rw, rh) / 1080);
+  };
+
   const syncViewportSize = () => {
     const vw = Math.max(1, viewportEl.clientWidth), vh = Math.max(1, viewportEl.clientHeight);
     if (forcedAspect) {
@@ -666,12 +726,14 @@ async function init() {
       stageRect = { w: fw, h: fh };
       camera.aspect = fw / fh; camera.updateProjectionMatrix();
       renderer.setSize(fw, fh, false);
+      rebuildDofRT(fw, fh);
     } else {
       viewportEl.classList.remove('studio-matte');
       canvas.style.width = '100%'; canvas.style.height = '100%';
       stageRect = { w: vw, h: vh };
       camera.aspect = vw / vh; camera.updateProjectionMatrix();
       renderer.setSize(vw, vh, false);
+      rebuildDofRT(vw, vh);
     }
     window.dispatchEvent(new CustomEvent('stage-resize', { detail: stageRect }));
   };
@@ -730,7 +792,15 @@ async function init() {
     const eR = cam.elev * Math.PI / 180, aR = cam.azim * Math.PI / 180, hr = cam.dist * Math.cos(eR);
     camera.position.set(cam.lx + Math.sin(aR)*hr, cam.ly + cam.dist*Math.sin(eR), cam.lz + Math.cos(aR)*hr);
     camera.lookAt(cam.lx, cam.ly, cam.lz);
-    renderer.render(scene, camera);
+    if (dofEnabled && dofRT) {
+      dofMat.uniforms.uFocusDist.value = cam.dist;
+      dofMat.uniforms.uBlurScale.value = smoothstep(88.0, 58.0, cam.elev);
+      dofMat.uniforms.uTime.value = now * 0.001;
+      renderer.setRenderTarget(dofRT); renderer.render(scene, camera);
+      renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+    } else {
+      renderer.render(scene, camera);
+    }
     requestAnimationFrame(animate);
   }
   requestAnimationFrame(animate);
