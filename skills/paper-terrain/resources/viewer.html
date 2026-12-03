@@ -533,6 +533,9 @@ async function init() {
       }
       const yG = elevAtW(ev.xW, ev.zW);
       holoGroup.position.set(ev.xW, yG, ev.zW);
+      // Distance-normalize 3D caption scale so captions stay identically readable across 5km, 10km, and 15km tiles!
+      const camToPin = camera.position.distanceTo(holoGroup.position);
+      holoGroup.scale.setScalar(clamp(camToPin / 4.75, 0.72, 3.6));
       holoGroup.rotation.y = (ev.panelYawDeg ?? cam.azimDeg) * Math.PI / 180;
       holoMat.opacity = dimA; holoStemMat.opacity = 0.90 * dimA; holoPinCoreMat.opacity = dimA; holoPinGlowMat.opacity = 0.65 * dimA;
       holoGroup.visible = true;

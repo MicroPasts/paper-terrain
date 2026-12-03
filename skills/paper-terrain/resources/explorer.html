@@ -1124,6 +1124,11 @@ async function init() {
     const eR = cam.elev * Math.PI / 180, aR = cam.azim * Math.PI / 180, hr = cam.dist * Math.cos(eR);
     camera.position.set(cam.lx + Math.sin(aR)*hr, cam.ly + cam.dist*Math.sin(eR), cam.lz + Math.cos(aR)*hr);
     camera.lookAt(cam.lx, cam.ly, cam.lz);
+    // Distance-normalize 3D caption scale so captions stay identically readable at any camera distance or tile scale!
+    if (holoGroup.visible) {
+      const camToPin = camera.position.distanceTo(holoGroup.position);
+      holoGroup.scale.setScalar(clamp(camToPin / 4.75, 0.72, 3.6));
+    }
     if (dofEnabled && dofRT) {
       dofMat.uniforms.uFocusDist.value = cam.dist;
       dofMat.uniforms.uBlurScale.value = smoothstep(88.0, 58.0, cam.elev);
