@@ -96,29 +96,29 @@ def main():
         freqs = voicings[si % len(voicings)] if si < n_seg - 1 else [root_hz * (2.0 ** (s / 12.0)) for s in CHORD_INTERVALS["I9"]]
         chords.append((max(drone_start, t0), min(drone_end, t1), freqs))
 
-    detune_cents = [-2.5, 1.8, -1.2, 2.8, -2.0]
+    detune_cents = [-3.8, 2.6, -1.9, 3.6, -3.0]
     for t0, t1, freqs in chords:
         i0, i1 = max(0, int(round(t0 * SR))), min(N, int(round(t1 * SR)))
         for fi, base_f in enumerate(freqs):
             pan = (fi - (len(freqs) - 1) * 0.5) * 0.22
             gl, gr = math.sqrt(0.5 * (1.0 - pan)), math.sqrt(0.5 * (1.0 + pan))
-            voice_amp = 0.015 if fi < 2 else 0.0105
+            voice_amp = 0.0115 if fi < 2 else 0.0080
             phase = fi * 1.13
-            drift_rate, flutter_rate = 0.17 + fi * 0.05, 1.25 + fi * 0.17
-            trem_rate = 0.14 + fi * 0.035
+            drift_rate, flutter_rate = 0.09 + fi * 0.025, 1.05 + fi * 0.14
+            trem_rate = 0.08 + fi * 0.022
             base_detune = 2.0 ** (detune_cents[fi % len(detune_cents)] / 1200.0)
             for idx in range(i0, i1):
                 t_rel, t_rem = (idx - i0) / SR, (i1 - idx) / SR
                 env = min(1.0, t_rel / 1.6) * min(1.0, t_rem / 3.2)
                 env = env * env * (3.0 - 2.0 * env)
-                voice_trem = 0.84 + 0.16 * math.sin(two_pi * trem_rate * t_rel + fi * 1.4)
-                mod = base_detune * (1.0 + 0.0026 * math.sin(two_pi * drift_rate * t_rel + fi) + 0.0006 * math.sin(two_pi * flutter_rate * t_rel))
+                voice_trem = 0.86 + 0.14 * math.sin(two_pi * trem_rate * t_rel + fi * 1.4)
+                mod = base_detune * (1.0 + 0.0028 * math.sin(two_pi * drift_rate * t_rel + fi) + 0.0005 * math.sin(two_pi * flutter_rate * t_rel))
                 phase += two_pi * (base_f * mod) / SR
                 v = (0.86 * math.sin(phase) + 0.14 * math.sin(2.0 * phase)) * env * voice_amp * voice_trem
                 dl[idx] += v * gl
                 dr[idx] += v * gr
 
-    alpha = 1.0 - math.exp(-two_pi * 820.0 / SR)
+    alpha = 1.0 - math.exp(-two_pi * 760.0 / SR)
     lpl, lpr = 0.0, 0.0
     for i in range(N):
         xl, xr = math.tanh(dl[i] * 2.2) * 0.52, math.tanh(dr[i] * 2.2) * 0.52
@@ -126,19 +126,20 @@ def main():
         lpr += alpha * (xr - lpr)
         dl[i], dr[i] = lpl, lpr
 
-    dL_samp, dR_samp = int(0.39 * SR), int(0.57 * SR)
+    dL_samp, dR_samp = int(0.41 * SR), int(0.59 * SR)
     tap_l, tap_r = [0.0] * N, [0.0] * N
-    fb_alpha = 1.0 - math.exp(-two_pi * 650.0 / SR)
+    fb_alpha = 1.0 - math.exp(-two_pi * 620.0 / SR)
     fl, fr = 0.0, 0.0
     for i in range(N):
-        in_l = dl[i] + (tap_r[i - dL_samp] * 0.44 if i >= dL_samp else 0.0)
-        in_r = dr[i] + (tap_l[i - dR_samp] * 0.44 if i >= dR_samp else 0.0)
+        in_l = dl[i] + (tap_r[i - dL_samp] * 0.48 if i >= dL_samp else 0.0)
+        in_r = dr[i] + (tap_l[i - dR_samp] * 0.48 if i >= dR_samp else 0.0)
         fl += fb_alpha * (in_l - fl)
         fr += fb_alpha * (in_r - fr)
         tap_l[i], tap_r[i] = fl, fr
-        breath = 0.78 + 0.22 * math.sin(two_pi * 0.16 * (i / SR))
-        dl[i] = (dl[i] * 0.58 + tap_l[i] * 0.42) * breath
-        dr[i] = (dr[i] * 0.58 + tap_r[i] * 0.42) * breath
+        # Very slow ~11.8s breathing swell (±3.5 dB ramp up & fall down)
+        breath = 0.78 + 0.18 * math.sin(two_pi * 0.085 * (i / SR))
+        dl[i] = (dl[i] * 0.54 + tap_l[i] * 0.46) * breath
+        dr[i] = (dr[i] * 0.54 + tap_r[i] * 0.46) * breath
 
     # 2. Foreground Wooden/Kalimba Tonal Notes (transposed into this town's key!)
     def add_tonal_note(t0, freq, amp=0.095, dur_s=0.22, pan=0.0, ring=4.2):
@@ -208,15 +209,15 @@ def main():
         add_tonal_note(t0, ev_freqs[idx % len(ev_freqs)], amp=0.095, dur_s=0.34, pan=0.0, ring=3.3)
         add_word_notes(str(ev.get("caption", "")), t0 + 0.10, step=0.068)
 
-    # Light stereo slapback on foreground SFX (0.19s / 0.27s at 14%) + mix with drone (0.56 gain)
-    sdL, sdR = int(0.19 * SR), int(0.27 * SR)
+    # Very subtle dampened stereo slapback on foreground SFX (0.13s / 0.19s at 4.5%) + gentler drone mix (0.40 gain)
+    sdL, sdR = int(0.13 * SR), int(0.19 * SR)
     outL, outR = [0.0] * N, [0.0] * N
     mx = 1e-9
     for i in range(N):
-        el = sl[i] + (sr[i - sdL] * 0.14 if i >= sdL else 0.0)
-        er = sr[i] + (sl[i - sdR] * 0.14 if i >= sdR else 0.0)
-        ol = dl[i] * 0.56 + el
-        or_ = dr[i] * 0.56 + er
+        el = sl[i] + (sr[i - sdL] * 0.045 if i >= sdL else 0.0)
+        er = sr[i] + (sl[i - sdR] * 0.045 if i >= sdR else 0.0)
+        ol = dl[i] * 0.40 + el
+        or_ = dr[i] * 0.40 + er
         outL[i], outR[i] = ol, or_
         if abs(ol) > mx: mx = abs(ol)
         if abs(or_) > mx: mx = abs(or_)

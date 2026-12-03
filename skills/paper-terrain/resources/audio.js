@@ -69,37 +69,40 @@ export async function createPaperAudio(lat, lon) {
     masterGain.gain.value = muted ? 0.0 : 0.85;
     masterGain.connect(ac.destination);
 
-    // Foreground wooden/kalimba bus with light stereo slapback (0.19s / 0.27s at 14%)
-    sfxBus = ac.createGain(); sfxBus.gain.value = 0.88;
+    // Foreground wooden/kalimba bus with very subtle, dampened room slapback (0.13s / 0.19s at 4.5%)
+    sfxBus = ac.createGain(); sfxBus.gain.value = 0.86;
     sfxBus.connect(masterGain);
-    const sdL = ac.createDelay(0.5); sdL.delayTime.value = 0.19;
-    const sdR = ac.createDelay(0.5); sdR.delayTime.value = 0.27;
-    const sg = ac.createGain(); sg.gain.value = 0.14;
-    sfxBus.connect(sdL); sdL.connect(sg);
-    sfxBus.connect(sdR); sdR.connect(sg);
-    sg.connect(masterGain);
+    const sdL = ac.createDelay(0.4); sdL.delayTime.value = 0.13;
+    const sdR = ac.createDelay(0.4); sdR.delayTime.value = 0.19;
+    const sfxLpf = ac.createBiquadFilter(); sfxLpf.type = 'lowpass'; sfxLpf.frequency.value = 1400;
+    const sg = ac.createGain(); sg.gain.value = 0.045;
+    sfxBus.connect(sdL); sdL.connect(sfxLpf);
+    sfxBus.connect(sdR); sdR.connect(sfxLpf);
+    sfxLpf.connect(sg); sg.connect(masterGain);
 
-    // Analog-tape drone bus: tanh shaper -> 820 Hz LPF -> ping-pong tape delay -> 0.16 Hz breath LFO
+    // Analog-tape drone bus: tanh shaper -> 760 Hz LPF -> warm low-passed ping-pong feedback -> slow 0.085 Hz (~12s) swell LFO
     droneBus = ac.createGain(); droneBus.gain.value = 1.0;
     const shaper = ac.createWaveShaper(); shaper.curve = makeTanhCurve(2.2);
-    const lpf = ac.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 820; lpf.Q.value = 0.6;
+    const lpf = ac.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 760; lpf.Q.value = 0.6;
 
-    const dL = ac.createDelay(1.0); dL.delayTime.value = 0.39;
-    const dR = ac.createDelay(1.0); dR.delayTime.value = 0.57;
-    const fbL = ac.createGain(); fbL.gain.value = 0.40;
-    const fbR = ac.createGain(); fbR.gain.value = 0.40;
-    const wetGain = ac.createGain(); wetGain.gain.value = 0.42;
-    const dryGain = ac.createGain(); dryGain.gain.value = 0.58;
+    const dL = ac.createDelay(1.0); dL.delayTime.value = 0.41;
+    const dR = ac.createDelay(1.0); dR.delayTime.value = 0.59;
+    const fbLpf = ac.createBiquadFilter(); fbLpf.type = 'lowpass'; fbLpf.frequency.value = 620;
+    const fbL = ac.createGain(); fbL.gain.value = 0.48;
+    const fbR = ac.createGain(); fbR.gain.value = 0.48;
+    const wetGain = ac.createGain(); wetGain.gain.value = 0.46;
+    const dryGain = ac.createGain(); dryGain.gain.value = 0.54;
 
     droneGain = ac.createGain(); droneGain.gain.value = 0.0;
+    // Very slow ~11.8s breathing swell (±3.5 dB ramp up & fall down, never a fast tremolo!)
     const breathGain = ac.createGain(); breathGain.gain.value = 0.78;
-    const lfo = ac.createOscillator(); lfo.frequency.value = 0.16;
-    const lfoAmp = ac.createGain(); lfoAmp.gain.value = 0.20;
+    const lfo = ac.createOscillator(); lfo.frequency.value = 0.085;
+    const lfoAmp = ac.createGain(); lfoAmp.gain.value = 0.18;
     lfo.connect(lfoAmp); lfoAmp.connect(breathGain.gain); lfo.start();
 
     droneBus.connect(shaper); shaper.connect(lpf);
     lpf.connect(dryGain); dryGain.connect(breathGain);
-    lpf.connect(dL); dL.connect(fbL); fbL.connect(dR); dR.connect(fbR); fbR.connect(dL);
+    lpf.connect(dL); dL.connect(fbL); fbL.connect(fbLpf); fbLpf.connect(dR); dR.connect(fbR); fbR.connect(dL);
     dL.connect(wetGain); dR.connect(wetGain); wetGain.connect(breathGain);
     breathGain.connect(droneGain); droneGain.connect(masterGain);
     return ac;
@@ -131,11 +134,27 @@ export async function createPaperAudio(lat, lon) {
     if (muted) return;
     const evFreqs = [id.scaleHz[3], id.scaleHz[5], id.scaleHz[4], id.scaleHz[6], id.scaleHz[7], id.scaleHz[3], id.scaleHz[5]];
     const shimmer = [id.scaleHz[5], id.scaleHz[6], id.scaleHz[7], id.scaleHz[8]];
-    playTonalNote(evFreqs[idx % evFreqs.length], 0.0, 0.13, 0.34, 0.0);
+    playTonalNote(evFreqs[idx % evFreqs.length], 0.0, 0.12, 0.24, 0.0);
     const words = String(text || '').trim().split(/\s+/).filter(Boolean);
     words.forEach((_, wi) => {
-      playTonalNote(shimmer[wi % shimmer.length], 0.10 + wi * 0.068, 0.036, 0.085, ((wi % 3) - 1) * 0.10);
+      playTonalNote(shimmer[wi % shimmer.length], 0.09 + wi * 0.064, 0.032, 0.075, ((wi % 3) - 1) * 0.10);
     });
+  }
+
+  // Play a click/hover cue tuned to ANY town's exact (lat, lon) key signature!
+  const placeIdCache = new Map();
+  async function playPlaceCue(pLat, pLon, isEnter = false) {
+    if (muted) return;
+    const k = `${Number(pLat).toFixed(4)},${Number(pLon).toFixed(4)}`;
+    let pId = placeIdCache.get(k);
+    if (!pId) { pId = await musicIdentity(pLat, pLon); placeIdCache.set(k, pId); }
+    if (isEnter) {
+      // Warm tonic + fifth dyad in that town's exact key signature
+      playTonalNote(pId.scaleHz[0], 0.0,  0.11, 0.26, -0.08);
+      playTonalNote(pId.scaleHz[3], 0.06, 0.09, 0.28,  0.08);
+    } else {
+      playTonalNote(pId.scaleHz[2], 0.0, 0.075, 0.16, 0.0);
+    }
   }
 
   function stopDroneVoices(fadeSec = 0.45) {
@@ -147,6 +166,7 @@ export async function createPaperAudio(lat, lon) {
         n.gain.gain.setTargetAtTime(0.0001, now, fadeSec * 0.3);
         n.osc1.stop(now + fadeSec + 0.1);
         n.osc2.stop(now + fadeSec + 0.1);
+        if (n.pLfo) n.pLfo.stop(now + fadeSec + 0.1);
       } catch {}
     }
     droneNodes = [];
@@ -156,17 +176,21 @@ export async function createPaperAudio(lat, lon) {
     const ctx = ensureCtx(); if (!ctx) return;
     const now = ctx.currentTime;
     stopDroneVoices(0.9);
-    const detuneCents = [-2.5, 1.8, -1.2, 2.8, -2.0];
+    const detuneCents = [-3.8, 2.6, -1.9, 3.6, -3.0];
     freqs.forEach((f, fi) => {
       const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator();
       osc1.type = 'sine'; osc2.type = 'sine';
       const det = Math.pow(2, detuneCents[fi % detuneCents.length] / 1200);
       osc1.frequency.setValueAtTime(f * det, now);
       osc2.frequency.setValueAtTime(f * det * 2.0, now);
+      // Subtle slow organic tape-pitch drift (±2.2 cents, ultra-lightweight single LFO per voice)
+      const pLfo = ctx.createOscillator(); pLfo.frequency.value = 0.09 + fi * 0.023;
+      const pAmt = ctx.createGain(); pAmt.gain.value = 2.2;
+      pLfo.connect(pAmt); pAmt.connect(osc1.detune); pAmt.connect(osc2.detune); pLfo.start(now);
       const g1 = ctx.createGain(); g1.gain.value = 0.86;
       const g2 = ctx.createGain(); g2.gain.value = 0.14;
       const vGain = ctx.createGain();
-      const targetAmp = fi < 2 ? 0.095 : 0.068;
+      const targetAmp = fi < 2 ? 0.082 : 0.058;
       vGain.gain.setValueAtTime(0.0001, now);
       vGain.gain.linearRampToValueAtTime(targetAmp, now + 1.2);
       const pan = ctx.createStereoPanner();
@@ -175,7 +199,7 @@ export async function createPaperAudio(lat, lon) {
       osc2.connect(g2); g2.connect(vGain);
       vGain.connect(pan); pan.connect(droneBus);
       osc1.start(now); osc2.start(now);
-      droneNodes.push({ osc1, osc2, gain: vGain });
+      droneNodes.push({ osc1, osc2, pLfo, gain: vGain });
     });
   }
 
@@ -191,7 +215,7 @@ export async function createPaperAudio(lat, lon) {
     const ctx = ensureCtx(); if (!ctx) return;
     if (!dronePlaying) {
       dronePlaying = true;
-      droneGain.gain.setTargetAtTime(0.56, ctx.currentTime, 0.25);
+      droneGain.gain.setTargetAtTime(0.40, ctx.currentTime, 0.25);
     }
     const droneEnd = Math.max(6.0, dur - 1.6);
     if (curT >= droneEnd) {
@@ -215,6 +239,7 @@ export async function createPaperAudio(lat, lon) {
   return {
     identity: id,
     playCaptionTyping,
+    playPlaceCue,
     syncDrone,
     setMuted,
     isMuted: () => muted,

@@ -265,7 +265,11 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     tileGroup.add(sign.group);
 
     scene.add(tileGroup);
-    return { idx, id: p.id, title: story.title || p.title, gx, gz, group: tileGroup, hitMeshes: [topMesh, sideMesh], topMat, sideMat, sign };
+    return {
+      idx, id: p.id, title: story.title || p.title,
+      lat: story.lat ?? meta.lat ?? 42.4604, lon: story.lon ?? meta.lon ?? -71.3489,
+      gx, gz, group: tileGroup, hitMeshes: [topMesh, sideMesh], topMat, sideMat, sign,
+    };
   }
 
   const tiles = await Promise.all(placesList.map((p, idx) => loadTilePreview(p, idx)));
@@ -321,7 +325,11 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       keylineGroup.position.set(keyPos.x, Y_TABLE + 0.014, keyPos.z);
     }
     updateCameraTarget();
-    if (playTick && paperAudio) paperAudio.playCaptionTyping('·', activeIdx);
+    if (playTick && paperAudio && tiles[activeIdx]) {
+      const sel = tiles[activeIdx];
+      if (paperAudio.playPlaceCue) paperAudio.playPlaceCue(sel.lat, sel.lon, false);
+      else paperAudio.playCaptionTyping('·', activeIdx);
+    }
   }
 
   function enterPlace(idx) {
@@ -329,7 +337,10 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     entering = true; enterT = 0; enterTile = tiles[idx];
     tgt.lx = enterTile.gx; tgt.lz = enterTile.gz; tgt.ly = 0.05;
     tgt.dist = 16.453; tgt.elev = 48.0; tgt.azim = 0.0;
-    if (paperAudio) paperAudio.playCaptionTyping(enterTile.title, idx);
+    if (paperAudio) {
+      if (paperAudio.playPlaceCue) paperAudio.playPlaceCue(enterTile.lat, enterTile.lon, true);
+      else paperAudio.playCaptionTyping(enterTile.title, idx);
+    }
     if (onEnterPlace) {
       onEnterPlace(enterTile.id, 620);
     } else {
