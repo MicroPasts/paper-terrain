@@ -236,10 +236,17 @@ export async function createPaperAudio(lat, lon) {
     if (ac && masterGain) masterGain.gain.setTargetAtTime(muted ? 0.0 : 0.85, ac.currentTime, 0.05);
   }
 
+  function playHomeNote() {
+    if (muted) return;
+    // Single calm, grounded C note when returning to the Home Gallery
+    playTonalNote(523.25, 0.0, 0.085, 0.22, 0.0);
+  }
+
   return {
     identity: id,
     playCaptionTyping,
     playPlaceCue,
+    playHomeNote,
     syncDrone,
     setMuted,
     isMuted: () => muted,
