@@ -4,18 +4,13 @@ Chronological creative log of **Paper Terrain** (`2026-11-25` → present), form
 
 ---
 
-## 2026-11-25 — Core Samples & Dark Wireframe Slabs
+## 2026-11-25 — Core Samples & Dark Wireframe Contours
 
-- I started with a dark topographic wireframe map of one road. `[img](screenshots/2026-11-25/01_core_sample_globe.jpg)`
-- Sliced into the ground with stacked white contour lines. `[img](screenshots/2026-11-25/02_core_sample_contours.jpg)`
-- Extruded real elevation into a cyan wireframe 3D slab. `[img](screenshots/2026-11-25/03_wireframe_slab_cyan.jpg)`
-- Visualized a mile-thick glacial ice sheet over the valley. `[img](screenshots/2026-11-25/04_wireframe_slab_glacial.jpg)`
-- Cleaned up the slab into crisp amber contour lines. `[img](screenshots/2026-11-25/05_place_story_292_curve_st_v5_vector.jpg)`
+- I started by slicing into the ground with stacked white contour lines. `[img](screenshots/2026-11-25/02_core_sample_contours.jpg)`
 
 ## 2026-11-26 — Editorial Field Guides & Chronologies
 
-- What if it felt like a printed field guide instead? `[img](screenshots/2026-11-26/01_dark_field_guide_ochre.jpg)`
-- Tested warm beige vector maps with watershed callouts. `[img](screenshots/2026-11-26/02_beige_field_guide_12.jpg)`
+- What if it felt like a printed field guide with watershed callouts? `[img](screenshots/2026-11-26/02_beige_field_guide_12.jpg)`
 - Tested low-angle 3D road corridor glides across cream hills. `[img](screenshots/2026-11-26/03_roadtrip_corridor_glide.jpg)`
 - Tried a quiet monochrome line-art flyover of the valley. `[img](screenshots/2026-11-26/04_carlisle_monochrome_flyover.jpg)`
 - Built full chronological timelines along the bottom rail. `[img](screenshots/2026-11-26/05_carlisle_complete_chronology.jpg)`
@@ -63,3 +58,21 @@ Chronological creative log of **Paper Terrain** (`2026-11-25` → present), form
 - Added a discrete About popover and MIT open-source license. `[img](screenshots/2026-12-03/04_home_gallery_about.jpg)`
 - Shifted gallery to a scalable near-aerial view with floating labels. `[img](screenshots/2026-12-03/05_home_gallery_near_aerial.jpg)`
 - Replaced floating labels with physical 3D archival museum placard cards. `[img](screenshots/2026-12-03/06_home_gallery_museum_cards.jpg)`
+- Laid all tiles into a unified close-up 3D horizontal gallery row. `[img](screenshots/2026-12-03/07_home_horizontal_row.jpg)`
+
+## 2026-12-03 — Scouting High-Relief Locations & Historical Map Archives
+
+- Audited historical USGS maps and 3DEP terrain to expand into a 3×3 grid. `[img](screenshots/2026-12-03/07_research_berkeley_1899_topo.png)`
+- Checked 1950s Berkeley street grids pushing up against Tilden Park. `[img](screenshots/2026-12-03/08_research_berkeley_1959_topo.png)`
+- Inspected the 580-meter Berkeley Hills wall in raw 3DEP hillshade. `[img](screenshots/2026-12-03/09_research_berkeley_3dep_hillshade.png)`
+- Pulled pre-1906 San Francisco topo sheets with dunes west of Twin Peaks. `[img](screenshots/2026-12-03/10_research_sf_1899_topo.png)`
+- Compared mid-century San Francisco completely filled to the ocean. `[img](screenshots/2026-12-03/11_research_sf_1956_topo.png)`
+- Examined François Matthes’s 1906 Bright Angel Grand Canyon contour sheet. `[img](screenshots/2026-12-03/12_research_grand_canyon_1906_matthes.png)`
+- Looked at 1962 shaded-relief canyon maps over the Inner Gorge. `[img](screenshots/2026-12-03/13_research_grand_canyon_1962_shaded.png)`
+- Audited 5,100 feet of raw sculpted Grand Canyon 3DEP relief. `[img](screenshots/2026-12-03/14_research_grand_canyon_3dep_hillshade.png)`
+- Pulled 1903 sepia Yosemite Valley contours around El Capitan and Half Dome. `[img](screenshots/2026-12-03/15_research_yosemite_1903_topo.png)`
+- Tested Yosemite’s glacial granite valley in bare-earth 3DEP hillshade. `[img](screenshots/2026-12-03/16_research_yosemite_3dep_hillshade.png)`
+- Explored 1953 Honolulu and Diamond Head where city grids meet volcanic craters. `[img](screenshots/2026-12-03/17_research_honolulu_1953_topo.png)`
+- Checked Diamond Head, Punchbowl, and Koʻolau ridges in 3DEP relief. `[img](screenshots/2026-12-03/18_research_honolulu_3dep_hillshade.png)`
+- Pulled 1904 Mount Desert Island showing Sieur de Monts National Monument. `[img](screenshots/2026-12-03/19_research_acadia_1904_topo.png)`
+- Audited Crater Lake’s volcanic caldera bowl and Wizard Island in 3DEP. `[img](screenshots/2026-12-03/20_research_crater_lake_3dep_hillshade.png)`
