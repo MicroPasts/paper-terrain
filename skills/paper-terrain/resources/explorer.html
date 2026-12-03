@@ -11,7 +11,7 @@
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #101010; font-family: 'GS', -apple-system, sans-serif; color: #F5F2EC; user-select: none; }
 
   .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; overflow: hidden; }
-  .viewport { flex: 1; min-width: 0; min-height: 0; position: relative; background: #887C6D; overflow: hidden; }
+  .viewport { flex: 1; min-width: 0; min-height: 0; position: relative; background: #B8B5AF; overflow: hidden; }
   .viewport.studio-matte { background: #0E0D0C; }
   #glCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
   .viewport.studio-matte #glCanvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(255,255,255,0.18), 0 18px 60px rgba(0,0,0,0.65); }
@@ -263,11 +263,51 @@ async function init() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.96;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x887C6D);
-  scene.fog = new THREE.Fog(0x887C6D, 24, 62);
+  const G3_BG = 0xB8B5AF, EDGE_H = 0.26, Y_TABLE = -EDGE_H - 0.004;
+  scene.background = new THREE.Color(G3_BG);
+  scene.fog = new THREE.Fog(G3_BG, 32, 84);
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), new THREE.MeshStandardMaterial({ color: 0xA29584, roughness: 0.96 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -SLAB_THICK - 0.002; floor.receiveShadow = true;
+  const makeCanvasTex = (w, h, drawFn, rx = 1, ry = 1) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    drawFn(c.getContext('2d'), w, h);
+    const tx = new THREE.CanvasTexture(c);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    tx.wrapS = THREE.RepeatWrapping; tx.wrapT = THREE.RepeatWrapping;
+    tx.repeat.set(rx, ry); tx.anisotropy = 16;
+    return tx;
+  };
+  const floorTex = makeCanvasTex(1024, 1024, (g, w, h) => {
+    const rg = g.createRadialGradient(w * 0.42, h * 0.40, w * 0.03, w * 0.50, h * 0.50, w * 0.50);
+    rg.addColorStop(0.0, '#D4D1CB'); rg.addColorStop(0.55, '#C2BFBA'); rg.addColorStop(1.0, '#B8B5AF');
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    const img = g.getImageData(0, 0, w, h), d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const n = (Math.random() - 0.5) * 6;
+      d[i] = clamp(d[i] + n, 0, 255); d[i+1] = clamp(d[i+1] + n, 0, 255); d[i+2] = clamp(d[i+2] + n, 0, 255);
+    }
+    g.putImageData(img, 0, 0);
+  });
+  const paperEdgeTex = makeCanvasTex(512, 256, (g, w, h) => {
+    g.fillStyle = '#E6E0D6'; g.fillRect(0, 0, w, h);
+    const nL = 18;
+    for (let i = 0; i < nL; i++) {
+      const y = (i / nL) * h;
+      g.fillStyle = (i % 2 === 0) ? 'rgba(255,253,248,0.28)' : 'rgba(70,60,48,0.09)';
+      g.fillRect(0, y, w, h / nL);
+      g.fillStyle = 'rgba(85,76,65,0.22)';
+      g.fillRect(0, y, w, 1.4);
+    }
+    const tg = g.createLinearGradient(0, 0, 0, 24);
+    tg.addColorStop(0, 'rgba(30,24,18,0.25)'); tg.addColorStop(1, 'rgba(30,24,18,0)');
+    g.fillStyle = tg; g.fillRect(0, 0, w, 24);
+  }, 2, 1);
+
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(180, 180),
+    new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.22, metalness: 0.04, transparent: true, opacity: 0.62, depthWrite: false })
+  );
+  floor.renderOrder = 1;
+  floor.rotation.x = -Math.PI / 2; floor.position.y = Y_TABLE; floor.receiveShadow = true;
   scene.add(floor);
 
   const slabGeo = new THREE.PlaneGeometry(SLAB_SIZE, SLAB_SIZE, GRID - 1, GRID - 1);
@@ -315,9 +355,25 @@ async function init() {
   slabMesh.castShadow = true; slabMesh.receiveShadow = true;
   scene.add(slabMesh);
 
-  const sideBox = new THREE.Mesh(new THREE.BoxGeometry(SLAB_SIZE, SLAB_THICK, SLAB_SIZE), new THREE.MeshStandardMaterial({ color: 0x7A6D5D, roughness: 0.95 }));
-  sideBox.position.y = -SLAB_THICK * 0.5 - 0.015; sideBox.castShadow = true; sideBox.receiveShadow = true;
+  // Thin 18-sheet archival cotton-rag paper stack edge + real planar glass reflection (BackSide fixes negative-scale winding!)
+  const sideBox = new THREE.Mesh(new THREE.BoxGeometry(SLAB_SIZE, EDGE_H, SLAB_SIZE), new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88 }));
+  sideBox.position.y = -EDGE_H * 0.5 - 0.015; sideBox.castShadow = true; sideBox.receiveShadow = true;
   scene.add(sideBox);
+
+  const reflEdge = new THREE.Mesh(
+    new THREE.BoxGeometry(SLAB_SIZE, EDGE_H, SLAB_SIZE),
+    new THREE.MeshBasicMaterial({ map: paperEdgeTex, color: 0xFFFFFF, transparent: true, opacity: 0.62, side: THREE.BackSide, depthWrite: false })
+  );
+  reflEdge.scale.set(1, -1, 1); reflEdge.position.y = Y_TABLE - EDGE_H * 0.5 - 0.015; reflEdge.renderOrder = 0;
+  scene.add(reflEdge);
+
+  const reflTop = new THREE.Mesh(
+    slabGeo,
+    new THREE.MeshBasicMaterial({ map: mapTexByLabel.get(curEra), color: 0xF2EFEA, transparent: true, opacity: 0.52, side: THREE.BackSide, depthWrite: false })
+  );
+  reflTop.scale.set(1, -1, 1); reflTop.position.y = Y_TABLE * 2.0; reflTop.renderOrder = 0;
+  reflTop.onBeforeRender = () => { reflTop.material.map = xfadeUniforms.uMapB.value; };
+  scene.add(reflTop);
 
   const sun = new THREE.DirectionalLight(0xFFF6E6, 2.20);
   sun.position.set(-13.5, 7.6, 5.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
