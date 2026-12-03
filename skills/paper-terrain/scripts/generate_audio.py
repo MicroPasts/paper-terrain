@@ -96,14 +96,20 @@ def main():
     sl, sr = [0.0] * N, [0.0] * N
     two_pi = 2.0 * math.pi
 
-    # 1. Distant Analog-Tape Open Drone Bed (dynamically scales across ANY video duration!)
+    # 1. Distant Analog-Tape Open Drone Bed with natural breathing room (~1.8s open air between chords!)
     drone_start, drone_end = 0.05, max(6.0, dur - 1.6)
-    n_seg = max(4, int(round((drone_end - drone_start) / 18.0)))
+    n_seg = max(4, int(round((drone_end - drone_start) / 16.5)))
     seg_len = (drone_end - drone_start) / float(n_seg)
     chords = []
     for si in range(n_seg):
-        t0 = drone_start + si * seg_len - (2.8 if si > 0 else 0.0)
-        t1 = drone_start + (si + 1) * seg_len + (2.8 if si < n_seg - 1 else 0.0)
+        # Leave ~1.8s of open breathing space between chords so each long release decays into quiet air
+        gap_in  = 1.15 if si > 0 else 0.0
+        gap_out = 0.75 if si < n_seg - 1 else 0.0
+        t0 = drone_start + si * seg_len + gap_in
+        t1 = drone_start + (si + 1) * seg_len - gap_out
+        if t1 - t0 < 3.2:
+            t0 = drone_start + si * seg_len
+            t1 = drone_start + (si + 1) * seg_len
         # Resolve gently to the tonic I chord on the final segment for a warm homecoming
         freqs = voicings[si % len(voicings)] if si < n_seg - 1 else [root_hz * (2.0 ** (s / 12.0)) for s in CHORD_INTERVALS["I9"]]
         chords.append((max(drone_start, t0), min(drone_end, t1), freqs))
@@ -114,14 +120,14 @@ def main():
         for fi, base_f in enumerate(freqs):
             pan = (fi - (len(freqs) - 1) * 0.5) * 0.22
             gl, gr = math.sqrt(0.5 * (1.0 - pan)), math.sqrt(0.5 * (1.0 + pan))
-            voice_amp = 0.0115 if fi < 2 else 0.0080
+            voice_amp = 0.015 if fi < 2 else 0.0105
             phase = fi * 1.13
             drift_rate, flutter_rate = 0.09 + fi * 0.025, 1.05 + fi * 0.14
             trem_rate = 0.08 + fi * 0.022
             base_detune = 2.0 ** (detune_cents[fi % len(detune_cents)] / 1200.0)
             for idx in range(i0, i1):
                 t_rel, t_rem = (idx - i0) / SR, (i1 - idx) / SR
-                env = min(1.0, t_rel / 1.6) * min(1.0, t_rem / 3.2)
+                env = min(1.0, t_rel / 2.0) * min(1.0, t_rem / 3.4)
                 env = env * env * (3.0 - 2.0 * env)
                 voice_trem = 0.86 + 0.14 * math.sin(two_pi * trem_rate * t_rel + fi * 1.4)
                 mod = base_detune * (1.0 + 0.0028 * math.sin(two_pi * drift_rate * t_rel + fi) + 0.0005 * math.sin(two_pi * flutter_rate * t_rel))
@@ -224,21 +230,23 @@ def main():
         add_tonal_note(t0, onset_freq, amp=0.155, dur_s=0.24, pan=0.0, ring=3.8)
         add_word_notes(str(ev.get("caption", "")), t0 + 0.085, ev_idx=idx, step=0.062)
 
-    # Very subtle dampened stereo slapback on foreground SFX (4.5%) + gentler drone mix (0.26 gain)
+    # Soft-limit foreground chime transients before mixing so they don't steal 12 dB of headroom from the drone
     sdL, sdR = int(0.13 * SR), int(0.19 * SR)
     outL, outR = [0.0] * N, [0.0] * N
     mx = 1e-9
     for i in range(N):
-        el = sl[i] + (sr[i - sdL] * 0.045 if i >= sdL else 0.0)
-        er = sr[i] + (sl[i - sdR] * 0.045 if i >= sdR else 0.0)
-        ol = dl[i] * 0.26 + el
-        or_ = dr[i] * 0.26 + er
+        raw_el = sl[i] + (sr[i - sdL] * 0.045 if i >= sdL else 0.0)
+        raw_er = sr[i] + (sl[i - sdR] * 0.045 if i >= sdR else 0.0)
+        el = math.tanh(raw_el * 2.8) * 0.36
+        er = math.tanh(raw_er * 2.8) * 0.36
+        ol = dl[i] * 0.85 + el
+        or_ = dr[i] * 0.85 + er
         outL[i], outR[i] = ol, or_
         if abs(ol) > mx: mx = abs(ol)
         if abs(or_) > mx: mx = abs(or_)
 
-    # Warm master soft-limiter + -1.0 dBFS loudness normalization (fuller, more present overall level!)
-    drive = 1.65 / mx
+    # Warm master soft-limiter + -1.0 dBFS loudness normalization (~-18 to -19 dB mean, ~-20.5 dB drone, ~-13.5 dB chimes)
+    drive = 2.15 / mx
     buf = bytearray(N * 4)
     for i in range(N):
         il = int(max(-32767, min(32767, round(math.tanh(outL[i] * drive) * 0.89 * 32767.0))))

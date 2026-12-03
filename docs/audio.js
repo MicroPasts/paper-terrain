@@ -81,12 +81,12 @@ export async function createPaperAudio(lat, lon) {
     limiter.threshold.value = -4.0; limiter.knee.value = 8.0; limiter.ratio.value = 6.0;
     limiter.attack.value = 0.004; limiter.release.value = 0.12;
     masterGain = ac.createGain();
-    masterGain.gain.value = muted ? 0.0 : 1.15;
+    masterGain.gain.value = muted ? 0.0 : 1.45;
     masterGain.connect(limiter);
     limiter.connect(ac.destination);
 
     // Foreground wooden/kalimba bus (present & crisp above drone) with very subtle dampened room slapback (4.5%)
-    sfxBus = ac.createGain(); sfxBus.gain.value = 1.25;
+    sfxBus = ac.createGain(); sfxBus.gain.value = 1.45;
     sfxBus.connect(masterGain);
     const sdL = ac.createDelay(0.4); sdL.delayTime.value = 0.13;
     const sdR = ac.createDelay(0.4); sdR.delayTime.value = 0.19;
@@ -222,10 +222,11 @@ export async function createPaperAudio(lat, lon) {
     });
   }
 
+  let chordReleased = false;
   function syncDrone(playing, curT, dur) {
     if (!playing) {
       if (dronePlaying) {
-        dronePlaying = false; curChordIdx = -1;
+        dronePlaying = false; curChordIdx = -1; chordReleased = false;
         if (ac && droneGain) droneGain.gain.setTargetAtTime(0.0, ac.currentTime, 0.18);
         stopDroneVoices(0.45);
       }
@@ -234,25 +235,32 @@ export async function createPaperAudio(lat, lon) {
     const ctx = ensureCtx(); if (!ctx) return;
     if (!dronePlaying) {
       dronePlaying = true;
-      droneGain.gain.setTargetAtTime(0.30, ctx.currentTime, 0.25);
+      droneGain.gain.setTargetAtTime(0.46, ctx.currentTime, 0.25);
     }
     const droneEnd = Math.max(6.0, dur - 1.6);
     if (curT >= droneEnd) {
-      droneGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.35);
+      droneGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.45);
       return;
     }
-    const nSeg = Math.max(4, Math.round((droneEnd - 0.05) / 18.0));
+    const nSeg = Math.max(4, Math.round((droneEnd - 0.05) / 16.5));
+    const segLen = (droneEnd - 0.05) / nSeg;
     const segIdx = Math.min(nSeg - 1, Math.max(0, Math.floor((curT / droneEnd) * nSeg)));
+    const segRel = curT - (0.05 + segIdx * segLen);
+    // Natural ~1.8s breathing gap between chords: release voices gently before next chord swells in
     if (segIdx !== curChordIdx) {
-      curChordIdx = segIdx;
+      if (segIdx > 0 && segRel < 1.15) return; // stay in quiet air until next chord blooms
+      curChordIdx = segIdx; chordReleased = false;
       const freqs = segIdx < nSeg - 1 ? id.voicings[segIdx % id.voicings.length] : id.finalVoicing;
       setDroneChord(freqs);
+    } else if (!chordReleased && segIdx < nSeg - 1 && segRel > Math.max(3.0, segLen - 1.4)) {
+      chordReleased = true;
+      stopDroneVoices(2.2);
     }
   }
 
   function setMuted(flag) {
     muted = Boolean(flag);
-    if (ac && masterGain) masterGain.gain.setTargetAtTime(muted ? 0.0 : 1.15, ac.currentTime, 0.05);
+    if (ac && masterGain) masterGain.gain.setTargetAtTime(muted ? 0.0 : 1.45, ac.currentTime, 0.05);
   }
 
   function playHomeNote() {
