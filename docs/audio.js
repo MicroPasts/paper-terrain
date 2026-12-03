@@ -85,16 +85,20 @@ export async function createPaperAudio(lat, lon) {
     masterGain.connect(limiter);
     limiter.connect(ac.destination);
 
-    // Foreground wooden/kalimba bus (present & crisp above drone) with very subtle dampened room slapback (4.5%)
+    // Foreground wooden/kalimba bus with warm, quiet ethereal stereo feedback halo (0.31s / 0.43s, 28% LPF feedback @ 9.5% wet)
     sfxBus = ac.createGain(); sfxBus.gain.value = 1.45;
     sfxBus.connect(masterGain);
-    const sdL = ac.createDelay(0.4); sdL.delayTime.value = 0.13;
-    const sdR = ac.createDelay(0.4); sdR.delayTime.value = 0.19;
-    const sfxLpf = ac.createBiquadFilter(); sfxLpf.type = 'lowpass'; sfxLpf.frequency.value = 1400;
-    const sg = ac.createGain(); sg.gain.value = 0.045;
-    sfxBus.connect(sdL); sdL.connect(sfxLpf);
-    sfxBus.connect(sdR); sdR.connect(sfxLpf);
-    sfxLpf.connect(sg); sg.connect(masterGain);
+    const sdL = ac.createDelay(1.0); sdL.delayTime.value = 0.31;
+    const sdR = ac.createDelay(1.0); sdR.delayTime.value = 0.43;
+    const sfxFbLpf = ac.createBiquadFilter(); sfxFbLpf.type = 'lowpass'; sfxFbLpf.frequency.value = 1100;
+    const sfxFbL = ac.createGain(); sfxFbL.gain.value = 0.28;
+    const sfxFbR = ac.createGain(); sfxFbR.gain.value = 0.28;
+    const sg = ac.createGain(); sg.gain.value = 0.095;
+    sfxBus.connect(sdL);
+    sdL.connect(sfxFbL); sfxFbL.connect(sfxFbLpf); sfxFbLpf.connect(sdR);
+    sdR.connect(sfxFbR); sfxFbR.connect(sdL);
+    sdL.connect(sg); sdR.connect(sg);
+    sg.connect(masterGain);
 
     // Analog-tape drone bus: tanh shaper -> 760 Hz LPF -> warm low-passed ping-pong feedback -> slow 0.085 Hz (~12s) swell LFO
     droneBus = ac.createGain(); droneBus.gain.value = 1.0;

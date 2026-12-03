@@ -233,13 +233,21 @@ def main():
         add_tonal_note(t0, onset_freq, amp=0.155, dur_s=0.24, pan=0.0, ring=3.8)
         add_word_notes(str(ev.get("caption", "")), t0 + 0.085, ev_idx=idx, step=0.062)
 
-    # Soft-limit foreground chime transients before mixing so they don't steal 12 dB of headroom from the drone
-    sdL, sdR = int(0.13 * SR), int(0.19 * SR)
+    # Warm, quiet ethereal stereo feedback halo on foreground SFX (0.31s / 0.43s, 28% 1100 Hz LPF feedback @ 9.5% wet)
+    sdL, sdR = int(0.31 * SR), int(0.43 * SR)
+    sfx_tap_l, sfx_tap_r = [0.0] * N, [0.0] * N
+    sfx_fb_a = 1.0 - math.exp(-two_pi * 1100.0 / SR)
+    sfl, sfr = 0.0, 0.0
     outL, outR = [0.0] * N, [0.0] * N
     mx = 1e-9
     for i in range(N):
-        raw_el = sl[i] + (sr[i - sdL] * 0.045 if i >= sdL else 0.0)
-        raw_er = sr[i] + (sl[i - sdR] * 0.045 if i >= sdR else 0.0)
+        in_sl = sl[i] + (sfx_tap_r[i - sdL] * 0.28 if i >= sdL else 0.0)
+        in_sr = sr[i] + (sfx_tap_l[i - sdR] * 0.28 if i >= sdR else 0.0)
+        sfl += sfx_fb_a * (in_sl - sfl)
+        sfr += sfx_fb_a * (in_sr - sfr)
+        sfx_tap_l[i], sfx_tap_r[i] = sfl, sfr
+        raw_el = sl[i] + (sfx_tap_l[i - sdL] * 0.095 if i >= sdL else 0.0)
+        raw_er = sr[i] + (sfx_tap_r[i - sdR] * 0.095 if i >= sdR else 0.0)
         el = math.tanh(raw_el * 2.8) * 0.36
         er = math.tanh(raw_er * 2.8) * 0.36
         ol = dl[i] * 0.85 + el
