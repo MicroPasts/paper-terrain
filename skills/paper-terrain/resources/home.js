@@ -118,30 +118,30 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     const g = new THREE.Group();
     const c = document.createElement('canvas');
     const ctx = c.getContext('2d');
-    const fSz = 42, padX = 34, padY = 20;
+    const fSz = 50, padX = 38, padY = 22;
     ctx.font = `500 ${fSz}px GS, sans-serif`;
-    const cw = Math.min(1024, Math.ceil(ctx.measureText(title).width + padX * 2));
+    const cw = Math.min(1200, Math.ceil(ctx.measureText(title).width + padX * 2));
     const ch = Math.ceil(padY * 2 + fSz * 1.32);
     c.width = cw; c.height = ch;
     const grad = ctx.createLinearGradient(0, 0, 0, ch);
-    grad.addColorStop(0.0, 'rgba(14, 14, 16, 0.46)');
-    grad.addColorStop(1.0, 'rgba(16, 15, 14, 0.52)');
+    grad.addColorStop(0.0, 'rgba(14, 14, 16, 0.62)');
+    grad.addColorStop(1.0, 'rgba(16, 15, 14, 0.68)');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, cw, ch);
     ctx.font = `500 ${fSz}px GS, sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillText(title, padX, ch * 0.5);
+    ctx.fillStyle = 'rgba(255,255,255,0.96)'; ctx.fillText(title, padX, ch * 0.5);
     const tx = track(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 16;
-    const pxToW = 0.0082;
-    const panelMat = track(new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0.66, side: THREE.DoubleSide, depthWrite: false }));
+    const pxToW = 0.0106;
+    const panelMat = track(new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0.78, side: THREE.DoubleSide, depthWrite: false }));
     const panel = new THREE.Mesh(track(new THREE.PlaneGeometry(cw * pxToW, ch * pxToW)), panelMat);
-    const stemH = 1.45;
+    const stemH = 1.55;
     panel.position.set(0, stemH + (ch * pxToW) * 0.5, 0);
     g.add(panel);
-    const stemMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.48 }));
-    const stem = new THREE.Mesh(track(new THREE.CylinderGeometry(0.014, 0.014, stemH, 8)), stemMat);
+    const stemMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.56 }));
+    const stem = new THREE.Mesh(track(new THREE.CylinderGeometry(0.015, 0.015, stemH, 8)), stemMat);
     stem.position.set(0, stemH * 0.5, 0);
     g.add(stem);
-    const dotMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.66 }));
-    const dot = new THREE.Mesh(track(new THREE.SphereGeometry(0.055, 14, 14)), dotMat);
+    const dotMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.74 }));
+    const dot = new THREE.Mesh(track(new THREE.SphereGeometry(0.06, 14, 14)), dotMat);
     dot.position.set(0, 0.04, 0);
     g.add(dot);
     return { group: g, panelMat, stemMat, dotMat };
@@ -223,8 +223,12 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
 
   const tiles = await Promise.all(placesList.map((p, idx) => loadTilePreview(p, idx)));
 
-  const BASE_CAM = { lx: 0, ly: 0.2, lz: 1.0, dist: 46.5, elev: 43.0, azim: 0.0 };
-  const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 240);
+  const getBaseDist = () => {
+    const aspect = Math.max(0.65, viewportEl.clientWidth / Math.max(1, viewportEl.clientHeight));
+    return 54.0 * Math.max(1.0, 1.56 / aspect);
+  };
+  const BASE_CAM = { lx: 0, ly: 0.2, lz: 0.55, dist: getBaseDist(), elev: 45.5, azim: 0.0 };
+  const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 260);
   const cam = { ...BASE_CAM };
   const tgt = { ...BASE_CAM };
 
@@ -233,16 +237,17 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
 
   function updateCameraTarget() {
     if (entering) return;
+    const baseDist = getBaseDist();
     if (activeIdx >= 0 && tiles[activeIdx]) {
       const sel = tiles[activeIdx];
-      tgt.lx = sel.gx * 0.20;
-      tgt.lz = BASE_CAM.lz + sel.gz * 0.18;
-      tgt.dist = BASE_CAM.dist - 1.3;
+      tgt.lx = sel.gx * 0.14;
+      tgt.lz = BASE_CAM.lz + sel.gz * 0.12;
+      tgt.dist = baseDist - 1.2;
       tgt.elev = BASE_CAM.elev;
     } else {
       tgt.lx = BASE_CAM.lx;
       tgt.lz = BASE_CAM.lz;
-      tgt.dist = BASE_CAM.dist;
+      tgt.dist = baseDist;
       tgt.elev = BASE_CAM.elev;
     }
   }
@@ -332,6 +337,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     const w = Math.max(1, viewportEl.clientWidth), h = Math.max(1, viewportEl.clientHeight);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
+    updateCameraTarget();
   };
   const ro = new ResizeObserver(syncSize);
   ro.observe(viewportEl);
