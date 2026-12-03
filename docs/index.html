@@ -72,6 +72,17 @@
   /* Whisper-quiet caption-only hover tooltip above the rail */
   .ev-tip { position: absolute; bottom: calc(100% + 10px); transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity 0.12s; background: rgba(14, 14, 16, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 5px; padding: 6px 11px; font-size: 12px; color: #FFFFFF; white-space: nowrap; max-width: min(86vw, 620px); overflow: hidden; text-overflow: ellipsis; z-index: 40; }
   .ev-tip.show { opacity: 1; }
+  /* Quiet Settings Popover (shared across Explore & Video Studio) */
+  .settings-wrap { position: relative; }
+  .settings-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 224px; padding: 10px 12px; display: none; flex-direction: column; gap: 10px; z-index: 45; box-shadow: 0 12px 32px rgba(0,0,0,0.48); }
+  .settings-pop.open { display: flex; }
+  .settings-hdr { font-family: 'GSM', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A857E; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: #E2DDD4; cursor: pointer; }
+  .set-sub { font-size: 10.5px; color: #8A857E; display: block; margin-top: 1px; }
+  .sw { appearance: none; -webkit-appearance: none; width: 30px; height: 17px; border-radius: 99px; background: rgba(255,255,255,0.16); position: relative; cursor: pointer; flex-shrink: 0; transition: background 0.16s; }
+  .sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #D8D2C8; transition: transform 0.16s, background 0.16s; }
+  .sw:checked { background: #DA623E; }
+  .sw:checked::after { transform: translateX(13px); background: #FFF; }
 </style>
 </head>
 <body>
@@ -97,7 +108,26 @@
     <!-- Top-Right View Controls -->
     <div class="top-right">
       <button id="muteBtn" class="glass icon-btn" title="Mute / Unmute audio" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);"></button>
-      <button id="dofBtn" class="glass seg-btn" title="Toggle Tilt-Shift optical depth-of-field blur" style="padding:7px 11px;border:1px solid rgba(255,255,255,0.12);">Tilt-Shift</button>
+      <div class="settings-wrap">
+        <button id="settingsBtn" class="glass icon-btn" title="Display & Performance Settings" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+        </button>
+        <div id="settingsPop" class="glass settings-pop">
+          <div class="settings-hdr">Display Settings</div>
+          <label class="set-row">
+            <span>Tilt-Shift Blur<span class="set-sub">Optical depth-of-field</span></span>
+            <input id="optDof" type="checkbox" class="sw" checked />
+          </label>
+          <label class="set-row">
+            <span>Glass Reflection<span class="set-sub">Tabletop mirror</span></span>
+            <input id="optRefl" type="checkbox" class="sw" checked />
+          </label>
+          <label class="set-row">
+            <span>High Resolution<span class="set-sub">Off = faster on slow GPUs</span></span>
+            <input id="optHiRes" type="checkbox" class="sw" checked />
+          </label>
+        </div>
+      </div>
       <div id="viewSeg" class="glass seg">
         <button id="overheadBtn" class="seg-btn" title="Top-down map view">Top</button>
         <button id="view3dBtn" class="seg-btn active" title="3D perspective view">3D</button>
@@ -714,13 +744,41 @@ async function init() {
 
   let forcedAspect = null;
   let stageRect = { w: 1, h: 1 };
-  let dofEnabled = false;
-  const dofBtn = document.getElementById('dofBtn');
-  if (dofBtn) {
-    dofBtn.onclick = () => {
-      dofEnabled = !dofEnabled;
-      dofBtn.classList.toggle('active', dofEnabled);
-    };
+
+  // Shared Display & Performance Settings (persisted across Explore & Video Studio via localStorage!)
+  const PREFS_KEY = 'paperTerrain.prefs';
+  let prefs = { dof: true, reflection: true, highRes: true };
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch {}
+  let dofEnabled = prefs.dof !== false;
+
+  const settingsBtn = document.getElementById('settingsBtn');
+  const settingsPop = document.getElementById('settingsPop');
+  const optDof = document.getElementById('optDof');
+  const optRefl = document.getElementById('optRefl');
+  const optHiRes = document.getElementById('optHiRes');
+  const applyPrefs = (resize = false) => {
+    dofEnabled = prefs.dof !== false;
+    const showRefl = prefs.reflection !== false;
+    reflEdge.visible = showRefl;
+    reflTop.visible = showRefl;
+    floor.material.opacity = showRefl ? 0.62 : 1.0;
+    floor.material.transparent = showRefl;
+    floor.material.needsUpdate = true;
+    renderer.setPixelRatio(prefs.highRes !== false ? Math.min(2, window.devicePixelRatio || 1) : 1);
+    if (optDof) optDof.checked = dofEnabled;
+    if (optRefl) optRefl.checked = showRefl;
+    if (optHiRes) optHiRes.checked = prefs.highRes !== false;
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+    if (resize) syncViewportSize();
+  };
+  if (settingsBtn && settingsPop) {
+    settingsBtn.onclick = e => { e.stopPropagation(); settingsPop.classList.toggle('open'); };
+    settingsPop.onclick = e => e.stopPropagation();
+    window.addEventListener('click', () => settingsPop.classList.remove('open'));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') settingsPop.classList.remove('open'); });
+    optDof.onchange = () => { prefs.dof = optDof.checked; applyPrefs(false); };
+    optRefl.onchange = () => { prefs.reflection = optRefl.checked; applyPrefs(false); };
+    optHiRes.onchange = () => { prefs.highRes = optHiRes.checked; applyPrefs(true); };
   }
 
   // Optional 16-tap HDR Tilt-Shift Optical Bokeh Post-Pass (identical to viewer.html!)
@@ -799,7 +857,7 @@ async function init() {
     window.dispatchEvent(new CustomEvent('stage-resize', { detail: stageRect }));
   };
   new ResizeObserver(syncViewportSize).observe(viewportEl);
-  syncViewportSize();
+  applyPrefs(true);
 
   // Local Studio toggle: ONLY appears when running local studio.mjs (NEVER on static GitHub Pages / Zipline!)
   if (isLocalServer) {
