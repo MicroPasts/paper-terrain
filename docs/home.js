@@ -114,49 +114,82 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   keylineGroup.visible = false;
   scene.add(keylineGroup);
 
-  // Clean floating smoked-glass label hovering gently above the tile (no stem, soft drop shadow!)
+  // Ethereal translucent smoked-glass floating label (soft rim sheen, diffused drop shadow, staggered typewriter reveal!)
   function createPlaceSign(title) {
     const g = new THREE.Group();
     const c = document.createElement('canvas');
     const ctx = c.getContext('2d');
-    const fSz = 44, padX = 34, padY = 20, shPad = 36;
+    const fSz = 44, padX = 34, padY = 19, shPad = 36;
     ctx.font = `500 ${fSz}px GS, sans-serif`;
     const bw = Math.min(1100, Math.ceil(ctx.measureText(title).width + padX * 2));
     const bh = Math.ceil(padY * 2 + fSz * 1.28);
     const cw = bw + shPad * 2, ch = bh + shPad * 2;
     c.width = cw; c.height = ch;
 
-    // Soft floating drop shadow underneath the smoked-glass plaque
-    ctx.save();
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
-    ctx.shadowBlur = 26;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 10;
-    const grad = ctx.createLinearGradient(shPad, shPad, shPad, shPad + bh);
-    grad.addColorStop(0.0, 'rgba(16, 15, 14, 0.72)');
-    grad.addColorStop(1.0, 'rgba(14, 14, 16, 0.78)');
-    ctx.fillStyle = grad;
-    const r = 10, x0 = shPad, y0 = shPad;
-    ctx.beginPath();
-    ctx.moveTo(x0 + r, y0); ctx.lineTo(x0 + bw - r, y0); ctx.quadraticCurveTo(x0 + bw, y0, x0 + bw, y0 + r);
-    ctx.lineTo(x0 + bw, y0 + bh - r); ctx.quadraticCurveTo(x0 + bw, y0 + bh, x0 + bw - r, y0 + bh);
-    ctx.lineTo(x0 + r, y0 + bh); ctx.quadraticCurveTo(x0, y0 + bh, x0, y0 + bh - r);
-    ctx.lineTo(x0, y0 + r); ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
-    ctx.closePath(); ctx.fill();
-    ctx.restore();
-
-    ctx.font = `500 ${fSz}px GS, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(255,255,255,0.96)'; ctx.fillText(title, cw * 0.5, ch * 0.5);
     const tx = track(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 16;
+    let lastChars = -1;
+
+    function drawTyped(nChars) {
+      if (nChars === lastChars) return;
+      lastChars = nChars;
+      ctx.clearRect(0, 0, cw, ch);
+      if (nChars <= 0) { tx.needsUpdate = true; return; }
+
+      const r = 10, x0 = shPad, y0 = shPad;
+      const tracePill = () => {
+        ctx.beginPath();
+        ctx.moveTo(x0 + r, y0); ctx.lineTo(x0 + bw - r, y0); ctx.quadraticCurveTo(x0 + bw, y0, x0 + bw, y0 + r);
+        ctx.lineTo(x0 + bw, y0 + bh - r); ctx.quadraticCurveTo(x0 + bw, y0 + bh, x0 + bw - r, y0 + bh);
+        ctx.lineTo(x0 + r, y0 + bh); ctx.quadraticCurveTo(x0, y0 + bh, x0, y0 + bh - r);
+        ctx.lineTo(x0, y0 + r); ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+        ctx.closePath();
+      };
+
+      // Soft floating drop shadow + lighter ethereal smoked-glass fill
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 9;
+      const grad = ctx.createLinearGradient(x0, y0, x0, y0 + bh);
+      grad.addColorStop(0.0, 'rgba(22, 21, 20, 0.36)');
+      grad.addColorStop(1.0, 'rgba(14, 14, 16, 0.46)');
+      ctx.fillStyle = grad;
+      tracePill(); ctx.fill();
+      ctx.restore();
+
+      // Whisper-thin frosted glass rim sheen
+      ctx.save();
+      const rimGrad = ctx.createLinearGradient(x0, y0, x0, y0 + bh);
+      rimGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.30)');
+      rimGrad.addColorStop(1.0, 'rgba(255, 255, 255, 0.08)');
+      ctx.strokeStyle = rimGrad;
+      ctx.lineWidth = 1.6;
+      tracePill(); ctx.stroke();
+      ctx.restore();
+
+      // Crisp left-aligned typed text inside fixed-width glass plaque (zero horizontal jitter!)
+      const sub = title.slice(0, nChars);
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetY = 1;
+      ctx.font = `500 ${fSz}px GS, sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(255,255,255,0.97)';
+      ctx.fillText(sub, x0 + padX, ch * 0.5);
+      ctx.restore();
+      tx.needsUpdate = true;
+    }
+
+    drawTyped(0);
     const pxToW = 0.0094;
-    const panelMat = track(new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0.84, side: THREE.DoubleSide, depthWrite: false }));
+    const panelMat = track(new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false }));
     const panel = new THREE.Mesh(track(new THREE.PlaneGeometry(cw * pxToW, ch * pxToW)), panelMat);
-    // Tilt flat-ish so it reads cleanly from the near-aerial gallery camera while feeling suspended above the tile
     panel.rotation.x = -(Math.PI / 2 - 0.30);
     panel.position.set(0, 1.05, 0);
     panel.renderOrder = 5;
     g.add(panel);
-    return { group: g, panel, panelMat };
+    return { group: g, panel, panelMat, title, drawTyped, sfxFired: false };
   }
 
   async function loadTilePreview(p, idx) {
@@ -362,10 +395,11 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   ro.observe(viewportEl);
   syncSize();
 
-  let rafId = 0, last = performance.now();
+  let rafId = 0, last = performance.now(), introElapsed = 0, enterElapsed = 0;
   function animate(now) {
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    introElapsed += dt;
     const k = 1 - Math.exp(-(entering ? 6.2 : 5.2) * dt);
     cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
     cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
@@ -383,8 +417,11 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     }
 
     if (entering) {
+      enterElapsed += dt;
       enterT = Math.min(1, enterT + dt / 0.50);
       const fade = 1.0 - smoothstep(0, 1, enterT);
+      // Dissolve all floating place labels almost immediately (0.11s) so they NEVER blow up during zoom-in!
+      const signFade = 1.0 - smoothstep(0, 0.11, enterElapsed);
       keyMat.opacity = 0.88 * fade * keyVis;
       keyGlowMat.opacity = 0.22 * fade * keyVis;
       keylineGroup.visible = keyMat.opacity > 0.005;
@@ -395,7 +432,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       fill.intensity = lerp(BASE_FILL, 0.72, 1 - fade);
       amb.intensity = lerp(BASE_AMB, 0.28, 1 - fade);
       for (const t of tiles) {
-        t.sign.panelMat.opacity = 0.85 * fade;
+        t.sign.panelMat.opacity = signFade;
+        t.sign.group.visible = signFade > 0.005;
         if (t !== enterTile) {
           t.topMat.opacity = fade;
           t.sideMat.opacity = fade;
@@ -414,8 +452,19 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       keyGlowMat.opacity = 0.22 * keyVis;
       keylineGroup.visible = keyVis > 0.005;
       for (const t of tiles) {
+        // Fast staggered intro typewriter across all tiles (0.09s offset, 0.28s brisk typeout)
+        const startT = 0.08 + t.idx * 0.09;
+        const typeProg = clamp01((introElapsed - startT) / 0.28);
+        const nChars = Math.round(typeProg * t.sign.title.length);
+        if (nChars > 0 && !t.sign.sfxFired) {
+          t.sign.sfxFired = true;
+          if (paperAudio) paperAudio.playCaptionTyping(t.sign.title.slice(0, 5), t.idx);
+        }
+        t.sign.drawTyped(nChars);
+        const introAlpha = smoothstep(0, 0.14, introElapsed - startT);
         const isSel = (t.idx === activeIdx);
-        t.sign.panelMat.opacity = lerp(t.sign.panelMat.opacity, isSel ? 0.98 : 0.74, 1 - Math.exp(-10 * dt));
+        const targetOp = (isSel ? 1.0 : 0.88) * introAlpha;
+        t.sign.panelMat.opacity = lerp(t.sign.panelMat.opacity, targetOp, 1 - Math.exp(-12 * dt));
         t.sign.panel.position.y = lerp(t.sign.panel.position.y, isSel ? 1.38 : 1.05, 1 - Math.exp(-10 * dt));
       }
     }
