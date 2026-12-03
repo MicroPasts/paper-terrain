@@ -260,8 +260,8 @@ async function main() {
     const rawVid = path.join(tmpDir, 'video_silent.mp4');
     const ff = spawn('ffmpeg', [
       '-y', '-f', 'image2pipe', '-vcodec', 'mjpeg', '-framerate', '30', '-i', '-',
-      '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p',
-      '-movflags', '+faststart', rawVid
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '12M', '-bufsize', '24M',
+      '-pix_fmt', 'yuv420p', '-movflags', '+faststart', rawVid
     ], { stdio: ['pipe', 'ignore', 'pipe'] });
 
     let ffErr = '';
