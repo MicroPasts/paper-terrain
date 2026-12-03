@@ -59,3 +59,11 @@ node skills/paper-terrain/scripts/render.mjs \
 ```
 
 Requires only system `node` (v18+), `google-chrome` / `chromium`, `ffmpeg`, `python3` (stdlib), and `curl`.
+
+---
+
+## Data & License
+
+- **Map & Elevation Data**: Public-domain elevation and historical topographic map archives from the [U.S. Geological Survey (USGS)](https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past).
+- **Code**: Released under the [MIT License](./LICENSE).
+- **Author**: Made by [@alexanderchen](https://x.com/alexanderchen).

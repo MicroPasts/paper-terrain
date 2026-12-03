@@ -88,6 +88,16 @@
   .sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #D8D2C8; transition: transform 0.16s, background 0.16s; }
   .sw:checked { background: #DA623E; }
   .sw:checked::after { transform: translateX(13px); background: #FFF; }
+
+  /* Discrete (?) About Popover */
+  .about-wrap { position: relative; }
+  .about-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 256px; padding: 12px 14px; display: none; flex-direction: column; gap: 8px; z-index: 46; box-shadow: 0 12px 32px rgba(0,0,0,0.48); font-size: 11.5px; line-height: 1.5; color: #CFC9BF; }
+  .about-pop.open { display: flex; }
+  .about-hdr { font-family: 'GSM', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #9A958E; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .about-pop p { margin: 0; }
+  .about-pop a { color: #F5F2EC; text-decoration: none; border-bottom: 1px solid rgba(245,242,236,0.32); transition: border-color 0.14s, color 0.14s; }
+  .about-pop a:hover { color: #FFF; border-bottom-color: #FFF; }
+  .about-by { padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.07); color: #9A958E; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -133,6 +143,17 @@
         <button id="overheadBtn" class="seg-btn" title="Top-down map view">Top</button>
         <button id="view3dBtn" class="seg-btn active" title="3D perspective view">3D</button>
       </div>
+      <div class="about-wrap">
+        <button id="aboutBtn" class="glass icon-btn" title="About Paper Terrain" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-4h2v2h-2v-2zm1.61-9.96c-2.06-.3-3.88.97-4.43 2.79-.18.58.26 1.17.87 1.17h.2c.41 0 .74-.29.88-.67.32-.89 1.27-1.5 2.3-1.28.95.2 1.65 1.13 1.57 2.1-.1 1.34-1.62 1.63-2.45 2.88-.18.29-.29.66-.29 1.07h2c0-.42.11-.77.28-1.07.17-.29.42-.56.66-.81.96-.91 2.26-1.65 1.99-3.56-.24-1.74-1.61-3.21-3.35-3.47z"/></svg>
+        </button>
+        <div id="aboutPop" class="glass about-pop">
+          <div class="about-hdr">Paper Terrain</div>
+          <p>Built with public elevation and historical topographic map data from the <a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">U.S. Geological Survey (USGS)</a>.</p>
+          <p>Code is open source on <a href="https://github.com/alexanderchen/paper-terrain" target="_blank" rel="noopener">GitHub</a> (MIT License).</p>
+          <p class="about-by">Made by <a href="https://x.com/alexanderchen" target="_blank" rel="noopener">@alexanderchen</a></p>
+        </div>
+      </div>
     </div>
 
     <!-- Unified Bottom Horizontal Map + Event Dot Timeline -->
@@ -160,13 +181,12 @@ const smoothstep = (e0, e1, x) => { const d = e1 - e0; const t = clamp01(Math.ab
 const loadImage = url => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = url; });
 const parseYearNum = s => { const m = String(s || '').match(/\d{4}/); return m ? parseInt(m[0], 10) : 1600; };
 
-async function resolveDataUrls() {
+async function discoverPlaces() {
   const urlParams = new URLSearchParams(window.location.search);
-  const hasExplicitPlace = Boolean(urlParams.get('place'));
   const editMode = urlParams.get('edit') === '1';
   const thumbMode = urlParams.get('thumb') === '1';
-  let placeId = urlParams.get('place') || '';
-  let placesList = [], isLocalServer = false;
+  const initialPlaceId = urlParams.get('place') || '';
+  let placesList = [], isLocalServer = false, defaultId = '';
 
   try {
     const r = await fetch('./api/places');
@@ -174,7 +194,7 @@ async function resolveDataUrls() {
       const pInfo = await r.json();
       isLocalServer = true;
       placesList = pInfo.places || [];
-      if (!placeId && pInfo.defaultId) placeId = pInfo.defaultId;
+      defaultId = pInfo.defaultId || (placesList[0]?.id || '');
     }
   } catch {}
   if (!isLocalServer) {
@@ -183,53 +203,43 @@ async function resolveDataUrls() {
       if (r.ok) {
         const pInfo = await r.json();
         placesList = pInfo.places || [];
-        if (!placeId) placeId = pInfo.defaultId || (placesList[0]?.id || '');
+        defaultId = pInfo.defaultId || (placesList[0]?.id || '');
       }
     } catch {}
   }
-
-  // Wire standalone top-left City Selector dropdown if 2+ places exist
-  if (placesList.length >= 2) {
-    const btn = document.getElementById('cityBtn');
-    const menu = document.getElementById('cityMenu');
-    document.getElementById('cityCaret').style.display = 'inline-block';
-    btn.classList.remove('static');
-    const homeItem = document.createElement('button');
-    homeItem.className = 'city-item';
-    homeItem.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
-    homeItem.style.marginBottom = '3px';
-    homeItem.style.paddingBottom = '8px';
-    homeItem.innerHTML = `<span style="color:#9A958E;font-family:'GSM',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;">All Locations</span>`;
-    homeItem.onclick = () => { window.location.href = './'; };
-    menu.appendChild(homeItem);
-    for (const p of placesList) {
-      const item = document.createElement('button');
-      item.className = `city-item ${p.id === placeId ? 'active' : ''}`;
-      item.innerHTML = `<span>${p.title}</span>${p.id === placeId ? '<span class="chk"></span>' : ''}`;
-      item.onclick = () => {
-        const next = new URL(window.location.href);
-        next.searchParams.set('place', p.id);
-        window.location.href = next.toString();
-      };
-      menu.appendChild(item);
-    }
-    btn.onclick = e => { e.stopPropagation(); menu.classList.toggle('open'); };
-    window.addEventListener('click', () => menu.classList.remove('open'));
-  }
-
-  const pq = placeId ? `?place=${encodeURIComponent(placeId)}` : '';
-  const storyUrl = isLocalServer ? `./story.json${pq}` : (placeId ? `./places/${placeId}/story.json` : './story.json');
-  const assetUrl = rel => isLocalServer ? `./assets/${rel}${pq}` : (placeId ? `./places/${placeId}/assets/${rel}` : `./assets/${rel}`);
-  return { storyUrl, assetUrl, pq, isLocalServer, editMode, thumbMode, hasExplicitPlace, placesList };
+  return { isLocalServer, placesList, defaultId, editMode, thumbMode, initialPlaceId };
 }
 
 async function init() {
   try { await document.fonts.load('500 36px GS'); } catch {}
   try { await document.fonts.load('500 12px GSM'); } catch {}
-  const { storyUrl, assetUrl, pq, isLocalServer, editMode, thumbMode, hasExplicitPlace, placesList } = await resolveDataUrls();
+  const { isLocalServer, placesList, defaultId, editMode, thumbMode, initialPlaceId } = await discoverPlaces();
 
   const viewportEl = document.getElementById('viewport');
   const canvas = document.getElementById('glCanvas');
+
+  // Shared single WebGLRenderer across Home Gallery <-> Place Explorer for zero-flash SPA handoffs!
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setSize(viewportEl.clientWidth, viewportEl.clientHeight, false);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.96;
+
+  // Wire discrete (?) About Popover once globally
+  const aboutBtn = document.getElementById('aboutBtn');
+  const aboutPop = document.getElementById('aboutPop');
+  if (aboutBtn && aboutPop) {
+    aboutBtn.onclick = e => {
+      e.stopPropagation();
+      document.getElementById('settingsPop')?.classList.remove('open');
+      document.getElementById('cityMenu')?.classList.remove('open');
+      aboutPop.classList.toggle('open');
+    };
+    aboutPop.onclick = e => e.stopPropagation();
+    window.addEventListener('click', () => aboutPop.classList.remove('open'));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') aboutPop.classList.remove('open'); });
+  }
+
   const makeCanvasTex = (w, h, drawFn, rx = 1, ry = 1) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     drawFn(c.getContext('2d'), w, h);
@@ -279,22 +289,158 @@ async function init() {
     syncMuteUI();
   };
 
-  // 3D Museum Gallery Home Screen when visiting `/` with no ?place= selected
-  if (!hasExplicitPlace && !editMode && !thumbMode && placesList.length >= 2) {
-    document.title = 'Paper Terrain — 3D Historical Map Gallery';
-    const setWrap = document.querySelector('.settings-wrap');
-    if (setWrap) setWrap.style.display = 'none';
-    const homeAudio = await createPaperAudio(42.4604, -71.3489);
-    bindMuteBtn(homeAudio);
-    const { mountHomeGallery } = await import('./home.js');
-    await mountHomeGallery({ THREE, placesList, isLocalServer, viewportEl, canvas, makeCanvasTex, floorTex, paperEdgeTex, paperAudio: homeAudio });
-    return;
+  let activeCleanup = null;
+  let navSeq = 0;
+
+  const cityBtn = document.getElementById('cityBtn');
+  const cityMenu = document.getElementById('cityMenu');
+  if (placesList.length >= 2) {
+    document.getElementById('cityCaret').style.display = 'inline-block';
+    cityBtn.classList.remove('static');
+    cityBtn.onclick = e => { e.stopPropagation(); aboutPop?.classList.remove('open'); cityMenu.classList.toggle('open'); };
+    window.addEventListener('click', () => cityMenu.classList.remove('open'));
   }
 
-  let [story, meta] = await Promise.all([
-    fetch(storyUrl).then(r => r.json()),
-    fetch(assetUrl('meta.json')).then(r => r.json()),
-  ]);
+  function renderCityMenu(activeId) {
+    if (placesList.length < 2) return;
+    cityMenu.innerHTML = '';
+    const homeItem = document.createElement('button');
+    homeItem.className = 'city-item';
+    homeItem.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
+    homeItem.style.marginBottom = '3px';
+    homeItem.style.paddingBottom = '8px';
+    homeItem.innerHTML = `<span style="color:#9A958E;font-family:'GSM',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;">All Locations</span>`;
+    homeItem.onclick = () => {
+      cityMenu.classList.remove('open');
+      if (editMode) window.location.href = './';
+      else openHome(true);
+    };
+    cityMenu.appendChild(homeItem);
+    for (const p of placesList) {
+      const item = document.createElement('button');
+      item.className = `city-item ${p.id === activeId ? 'active' : ''}`;
+      item.innerHTML = `<span>${p.title}</span>${p.id === activeId ? '<span class="chk"></span>' : ''}`;
+      item.onclick = () => {
+        cityMenu.classList.remove('open');
+        if (p.id === activeId) return;
+        if (editMode) {
+          const next = new URL(window.location.href);
+          next.searchParams.set('place', p.id);
+          window.location.href = next.toString();
+        } else {
+          openPlace(p.id, true, 0);
+        }
+      };
+      cityMenu.appendChild(item);
+    }
+  }
+
+  const brandMark = document.getElementById('brandMark');
+  if (brandMark && !editMode && placesList.length >= 2) {
+    brandMark.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      openHome(true);
+    });
+  }
+
+  const getPlaceUrls = placeId => {
+    const pq = placeId ? `?place=${encodeURIComponent(placeId)}` : '';
+    const storyUrl = isLocalServer ? `./story.json${pq}` : (placeId ? `./places/${placeId}/story.json` : './story.json');
+    const assetUrl = rel => isLocalServer ? `./assets/${rel}${pq}` : (placeId ? `./places/${placeId}/assets/${rel}` : `./assets/${rel}`);
+    return { pq, storyUrl, assetUrl };
+  };
+
+  async function preloadPlaceData(placeId) {
+    const { pq, storyUrl, assetUrl } = getPlaceUrls(placeId);
+    const [story, meta] = await Promise.all([
+      fetch(storyUrl).then(r => r.json()),
+      fetch(assetUrl('meta.json')).then(r => r.json()),
+    ]);
+    const loadDemTile = async url => {
+      const blob = await fetch(url).then(r => r.blob());
+      return createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    };
+    const mapEntries = (story.historicalMaps || []).filter(m => m.file && m.file !== '__plaster__').map(m => {
+      const match = m.file.match(/(\d{4})/);
+      const yearNum = m.file.includes('modern') ? 2026 : (match ? parseInt(match[1], 10) : 2026);
+      const label = String(yearNum);
+      return { label, yearNum, file: m.file, t: m.t, fadeDur: m.fadeDur ?? 1.2 };
+    }).sort((a, b) => a.yearNum - b.yearNum);
+
+    const [tileImgs, mapImgs] = await Promise.all([
+      Promise.all([0,1,2].flatMap(dy => [0,1,2].map(dx => loadDemTile(assetUrl(`terrarium_${dx}_${dy}.png`)).then(img => ({ dx, dy, img }))))),
+      Promise.all(mapEntries.map(async m => ({ m, img: await loadImage(assetUrl(m.file)) }))),
+    ]);
+    return { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs };
+  }
+
+  async function openHome(pushUrl = false) {
+    const seq = ++navSeq;
+    if (pushUrl) {
+      const u = new URL(window.location.href);
+      u.searchParams.delete('place'); u.searchParams.delete('edit');
+      history.pushState({ view: 'home' }, '', u.pathname + u.search);
+    }
+    document.title = 'Paper Terrain — 3D Historical Map Gallery';
+    const cityWrap = document.querySelector('.city-wrap');
+    if (cityWrap) cityWrap.style.display = 'none';
+    const viewSeg = document.getElementById('viewSeg');
+    if (viewSeg) viewSeg.style.display = 'none';
+    const setWrap = document.querySelector('.settings-wrap');
+    if (setWrap) setWrap.style.display = 'none';
+    const dock = document.getElementById('horizonDock');
+    if (dock) dock.classList.add('hidden');
+    const slot = document.getElementById('topCenterSlot');
+    if (slot) slot.innerHTML = '';
+    if (brandMark) brandMark.classList.add('on-home');
+    viewportEl.classList.remove('studio-matte');
+    canvas.style.width = '100%'; canvas.style.height = '100%';
+
+    const homeAudio = await createPaperAudio(42.4604, -71.3489);
+    if (seq !== navSeq) return;
+    bindMuteBtn(homeAudio);
+
+    const { mountHomeGallery } = await import('./home.js');
+    if (seq !== navSeq) return;
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    activeCleanup = await mountHomeGallery({
+      THREE, renderer, placesList, isLocalServer, viewportEl, canvas, floorTex, paperEdgeTex, paperAudio: homeAudio,
+      onEnterPlace: (id, minDelayMs) => openPlace(id, true, minDelayMs),
+    });
+  }
+
+  async function openPlace(placeId, pushUrl = false, minDelayMs = 0) {
+    const seq = ++navSeq;
+    const waitDelay = minDelayMs > 0 ? new Promise(r => setTimeout(r, minDelayMs)) : Promise.resolve();
+    const [preloaded] = await Promise.all([preloadPlaceData(placeId), waitDelay]);
+    if (seq !== navSeq) return;
+    if (pushUrl) {
+      const u = new URL(window.location.href);
+      u.searchParams.set('place', placeId);
+      history.pushState({ view: 'place', placeId }, '', u.pathname + u.search);
+    }
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    activeCleanup = await mountPlace(preloaded);
+  }
+
+  async function mountPlace(preloaded) {
+  let { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs } = preloaded;
+  const ac = new AbortController();
+  const { signal } = ac;
+
+  // Restore single-place UI chrome cleanly
+  const cityWrap = document.querySelector('.city-wrap');
+  if (cityWrap && !thumbMode) cityWrap.style.display = '';
+  const viewSeg = document.getElementById('viewSeg');
+  if (viewSeg && !thumbMode) viewSeg.style.display = '';
+  const setWrap = document.querySelector('.settings-wrap');
+  if (setWrap && !thumbMode) setWrap.style.display = '';
+  const dock = document.getElementById('horizonDock');
+  if (dock && !thumbMode) dock.classList.remove('hidden');
+  if (brandMark) brandMark.classList.remove('on-home');
+  canvas.style.cursor = 'grab';
+  renderCityMenu(placeId);
 
   document.title = `${story.title || 'Paper Terrain'} — 3D Historical Map Explorer`;
   document.getElementById('placeTitle').textContent = story.title || 'Paper Terrain';
@@ -306,11 +452,6 @@ async function init() {
   const tileCanvas = document.createElement('canvas'); tileCanvas.width = 768; tileCanvas.height = 768;
   const tctx = tileCanvas.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true });
   tctx.imageSmoothingEnabled = false;
-  const loadDemTile = async url => {
-    const blob = await fetch(url).then(r => r.blob());
-    return createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
-  };
-  const tileImgs = await Promise.all([0,1,2].flatMap(dy => [0,1,2].map(dx => loadDemTile(assetUrl(`terrarium_${dx}_${dy}.png`)).then(img => ({ dx, dy, img })))));
   for (const { dx, dy, img } of tileImgs) tctx.drawImage(img, dx * 256, dy * 256);
   const tData = tctx.getImageData(0, 0, 768, 768).data;
 
@@ -348,29 +489,14 @@ async function init() {
     return Math.pow(clamp01((e - demMinM) / SPAN_M), 0.90) * MAX_ELEV;
   };
 
-  // Load historical + modern USGS maps (always using real publication/current year, e.g. 2026)
-  const mapEntries = (story.historicalMaps || []).filter(m => m.file && m.file !== '__plaster__').map(m => {
-    const match = m.file.match(/(\d{4})/);
-    const yearNum = m.file.includes('modern') ? 2026 : (match ? parseInt(match[1], 10) : 2026);
-    const label = String(yearNum);
-    return { label, yearNum, file: m.file, t: m.t, fadeDur: m.fadeDur ?? 1.2 };
-  }).sort((a, b) => a.yearNum - b.yearNum);
-
   const mapTexByFile = new Map(), mapTexByLabel = new Map();
-  await Promise.all(mapEntries.map(async m => {
-    const img = await loadImage(assetUrl(m.file));
+  for (const { m, img } of mapImgs) {
     const tex = new THREE.Texture(img);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 16; tex.needsUpdate = true;
     mapTexByFile.set(m.file, tex); mapTexByLabel.set(m.label, tex);
-  }));
+  }
 
-  // Three.js Scene
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-  renderer.setSize(viewportEl.clientWidth, viewportEl.clientHeight, false);
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.96;
-
+  // Three.js Scene (reusing shared WebGLRenderer!)
   const scene = new THREE.Scene();
   const G3_BG = 0xB8B5AF, EDGE_H = 0.26, Y_TABLE = -EDGE_H - 0.004;
   scene.background = new THREE.Color(G3_BG);
@@ -768,7 +894,7 @@ async function init() {
       const delta = e.key === 'ArrowRight' ? 1 : -1;
       focusStop(activeStopIdx + delta);
     }
-  });
+  }, { signal });
 
   // Smooth 60fps Free-Explore Pan / Orbit / Zoom (grabbing the model pauses auto-tour; single click dismisses caption!)
   let drag = null, dragHook = null, wheelHook = null, animateHook = null;
@@ -825,10 +951,10 @@ async function init() {
     if (resize) syncViewportSize();
   };
   if (settingsBtn && settingsPop) {
-    settingsBtn.onclick = e => { e.stopPropagation(); settingsPop.classList.toggle('open'); };
+    settingsBtn.onclick = e => { e.stopPropagation(); aboutPop?.classList.remove('open'); settingsPop.classList.toggle('open'); };
     settingsPop.onclick = e => e.stopPropagation();
-    window.addEventListener('click', () => settingsPop.classList.remove('open'));
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') settingsPop.classList.remove('open'); });
+    window.addEventListener('click', () => settingsPop.classList.remove('open'), { signal });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') settingsPop.classList.remove('open'); }, { signal });
     optDof.onchange = () => { prefs.dof = optDof.checked; applyPrefs(false); };
     optHiRes.onchange = () => { prefs.highRes = optHiRes.checked; applyPrefs(true); };
   }
@@ -908,7 +1034,8 @@ async function init() {
     }
     window.dispatchEvent(new CustomEvent('stage-resize', { detail: stageRect }));
   };
-  new ResizeObserver(syncViewportSize).observe(viewportEl);
+  const ro = new ResizeObserver(syncViewportSize);
+  ro.observe(viewportEl);
   applyPrefs(true);
 
   // Local Studio toggle: ONLY appears when running local studio.mjs (NEVER on static GitHub Pages / Zipline!)
@@ -944,8 +1071,8 @@ async function init() {
     } catch (e) { console.error('Editor module failed:', e); }
   }
 
-  let last = performance.now();
-  function animate(now) {
+  let rafId = 0, last = performance.now();
+  function renderFrame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const handled = animateHook && animateHook(dt);
     if (!handled) {
@@ -972,9 +1099,47 @@ async function init() {
     } else {
       renderer.render(scene, camera);
     }
-    requestAnimationFrame(animate);
   }
-  requestAnimationFrame(animate);
+  function animate(now) {
+    rafId = requestAnimationFrame(animate);
+    renderFrame(now);
+  }
+  // Render frame 1 synchronously on mount so SPA handoff has ZERO blank frame!
+  renderFrame(performance.now());
+  rafId = requestAnimationFrame(animate);
+
+  return function cleanup() {
+    cancelAnimationFrame(rafId);
+    clearInterval(tourTimer);
+    ac.abort();
+    ro.disconnect();
+    canvas.onmousedown = null;
+    canvas.onwheel = null;
+    canvas.oncontextmenu = null;
+    window.onmousemove = null;
+    window.onmouseup = null;
+    if (dofRT) { dofRT.depthTexture?.dispose(); dofRT.dispose(); }
+    for (const tex of mapTexByFile.values()) { try { tex.dispose(); } catch {} }
+    try { holoTex.dispose(); slabGeo.dispose(); skirtGeo.dispose(); slabMat.dispose(); dofMat.dispose(); } catch {}
+    scene.clear();
+  };
+  } // end mountPlace
+
+  // Browser Back / Forward support for seamless Home <-> Place navigation
+  if (!editMode && placesList.length >= 2) {
+    window.addEventListener('popstate', () => {
+      const pid = new URLSearchParams(window.location.search).get('place');
+      if (pid) openPlace(pid, false, 0);
+      else openHome(false);
+    });
+  }
+
+  // Initial boot: 3D Museum Gallery Home Screen on `/` (unless ?place=, ?edit=1, or ?thumb=1)
+  if (!initialPlaceId && !editMode && !thumbMode && placesList.length >= 2) {
+    await openHome(false);
+  } else {
+    await openPlace(initialPlaceId || defaultId, false, 0);
+  }
 }
 init().catch(console.error);
 </script>
