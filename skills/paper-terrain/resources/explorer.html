@@ -705,15 +705,21 @@ async function init() {
   const paperAudio = await createPaperAudio(story.lat ?? meta.lat ?? 42.4604, story.lon ?? meta.lon ?? -71.3489);
   bindMuteBtn(paperAudio);
 
-  function setEraExplorer(label) {
+  function syncMapNodeHighlight(activeLabel = null) {
+    document.querySelectorAll('.map-node').forEach(b => b.classList.toggle('active', Boolean(activeLabel) && b.dataset.era === activeLabel));
+  }
+
+  function setEraExplorer(label, highlightNode = false) {
     const clean = label === 'Today' ? '2026' : String(label);
-    if (!mapTexByLabel.has(clean) || clean === curEra) return;
-    prevEra = curEra; curEra = clean; eraMix = 0.0;
-    xfadeUniforms.uMapA.value = mapTexByLabel.get(prevEra);
-    xfadeUniforms.uMapB.value = mapTexByLabel.get(curEra);
-    xfadeUniforms.uModA.value = isModernEra(prevEra) ? 1.0 : 0.0;
-    xfadeUniforms.uModB.value = isModernEra(curEra) ? 1.0 : 0.0;
-    document.querySelectorAll('.map-node').forEach(b => b.classList.toggle('active', b.dataset.era === curEra));
+    if (!mapTexByLabel.has(clean)) return;
+    if (clean !== curEra) {
+      prevEra = curEra; curEra = clean; eraMix = 0.0;
+      xfadeUniforms.uMapA.value = mapTexByLabel.get(prevEra);
+      xfadeUniforms.uMapB.value = mapTexByLabel.get(curEra);
+      xfadeUniforms.uModA.value = isModernEra(prevEra) ? 1.0 : 0.0;
+      xfadeUniforms.uModB.value = isModernEra(curEra) ? 1.0 : 0.0;
+    }
+    syncMapNodeHighlight(highlightNode ? curEra : null);
   }
 
   // Chronological events (pure caption-only UX — zero separate title vs subtitle!)
@@ -769,12 +775,13 @@ async function init() {
     if (!fromTour && tourPlaying) setTourPlaying(false);
     activePlace = null; targetDim = 0; holoGroup.visible = false;
     document.querySelectorAll('.ev-dot-hit').forEach(x => x.classList.remove('active'));
+    syncMapNodeHighlight(null);
   }
 
   function focusMapNode(label, fromTour = false) {
     if (!fromTour && tourPlaying) setTourPlaying(false);
     clearPlacePin(fromTour);
-    setEraExplorer(label);
+    setEraExplorer(label, true);
     const idx = timelineStops.findIndex(s => s.kind === 'map' && s.label === curEra);
     if (idx >= 0) activeStopIdx = idx;
     tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48; tgt.azim = 0;
@@ -789,7 +796,8 @@ async function init() {
     if (stopIdx >= 0) activeStopIdx = stopIdx;
     document.querySelectorAll('.ev-dot-hit').forEach(d => d.classList.toggle('active', d._place === pl));
     const targetEra = mapTexByLabel.has(pl.era) ? pl.era : (mapEntries.find(m => m.yearNum >= pl.yearNum)?.label || mapEntries[mapEntries.length - 1]?.label);
-    if (targetEra) setEraExplorer(targetEra);
+    if (targetEra) setEraExplorer(targetEra, false);
+    else syncMapNodeHighlight(null);
     tgt.lx = pl.xKm * KM_TO_WORLD; tgt.lz = pl.zKm * KM_TO_WORLD; tgt.ly = elevAtKm(pl.xKm, pl.zKm) + 0.24;
     tgt.dist = 4.5; tgt.elev = pl.elev ?? 26; tgt.azim = pl.azim ?? 0;
     renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, pl.azim ?? 0, 1.0);
@@ -877,10 +885,10 @@ async function init() {
       }
     }
 
-    // Place larger labeled Map Edition Nodes
+    // Place larger labeled Map Edition Nodes (starts neutral — only highlights orange when explicitly clicked/stepped!)
     mapEntries.forEach((m, i) => {
       const b = document.createElement('button');
-      b.className = `map-node ${m.label === curEra ? 'active' : ''}`;
+      b.className = 'map-node';
       b.dataset.era = m.label;
       b.textContent = m.label;
       b.style.left = `${mapPcts[i]}%`;
