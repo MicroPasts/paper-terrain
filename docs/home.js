@@ -1,14 +1,39 @@
 /**
  * Paper Terrain — 3D Museum Gallery Home Screen (loaded ONLY on `/` when no ?place= is selected).
  * Displays all curated places as lightweight sculpted 3D tiles in a 3x2 gallery grid on the exact same
- * G3 Dove Grey frosted studio floor, each with a borderless 3D smoked-glass title sign, hushed museum
- * lighting, a projected white floor keyline on mouse hover or Arrow-key navigation, subtle organic
- * camera parallax toward the hovered tile, and a zero-flash SPA zoom-in handoff into the chosen location.
+ * matte G3 Dove Grey museum studio floor, each with a closed sculpted paper-stack skirt (zero shadow gap!),
+ * a borderless 3D smoked-glass title sign, hushed museum lighting with a loose warm overhead spotlight halo
+ * on hover/arrow selection, a projected white floor keyline, subtle camera parallax, and a zero-flash SPA handoff.
  */
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const clamp01 = x => clamp(x, 0, 1);
 const lerp = (a, b, t) => a + (b - a) * t;
 const smoothstep = (e0, e1, x) => { const d = e1 - e0; const t = clamp01(Math.abs(d) < 1e-9 ? (x >= e0 ? 1 : 0) : (x - e0) / d); return t * t * (3 - 2 * t); };
+
+function buildSkirtGeo(geo, GRID, yBot, EDGE_H, THREE) {
+  const p = geo.attributes.position, verts = [], uvs = [];
+  const addSide = indices => {
+    const n = indices.length - 1;
+    for (let k = 0; k < n; k++) {
+      const a = indices[k], b = indices[k + 1];
+      const ax = p.getX(a), ay = p.getY(a), az = p.getZ(a);
+      const bx = p.getX(b), by = p.getY(b), bz = p.getZ(b);
+      const u0 = k / n, u1 = (k + 1) / n;
+      const va = Math.max(0.1, (ay - yBot) / EDGE_H), vb = Math.max(0.1, (by - yBot) / EDGE_H);
+      verts.push(ax, ay, az, ax, yBot, az, bx, by, bz,  bx, by, bz, ax, yBot, az, bx, yBot, bz);
+      uvs.push(u0, va, u0, 0, u1, vb,  u1, vb, u0, 0, u1, 0);
+    }
+  };
+  const south = [], north = [], east = [], west = [];
+  for (let i = 0; i < GRID; i++) { south.push((GRID - 1) * GRID + i); north.push(GRID - 1 - i); }
+  for (let j = 0; j < GRID; j++) { east.push((GRID - 1 - j) * GRID + (GRID - 1)); west.push(j * GRID); }
+  addSide(south); addSide(east); addSide(north); addSide(west);
+  const sg = new THREE.BufferGeometry();
+  sg.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  sg.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  sg.computeVertexNormals();
+  return sg;
+}
 
 export async function mountHomeGallery({ THREE, renderer, placesList, isLocalServer, viewportEl, canvas, floorTex, paperEdgeTex, paperAudio, onEnterPlace }) {
   const SLAB_SIZE = 10.8, EDGE_H = 0.26, Y_TABLE = -EDGE_H - 0.004;
@@ -26,27 +51,49 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   const disposables = [];
   const track = obj => { disposables.push(obj); return obj; };
 
+  // Clean matte G3 Dove Grey studio floor (matches single-place explorer 1:1 with crisp contact shadows)
   const floorGeo = track(new THREE.PlaneGeometry(280, 280));
-  const floorMat = track(new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.24, metalness: 0.04, transparent: true, opacity: 0.66, depthWrite: false }));
+  const floorMat = track(new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.92, metalness: 0.0 }));
   const floor = new THREE.Mesh(floorGeo, floorMat);
-  floor.renderOrder = 1;
   floor.rotation.x = -Math.PI / 2; floor.position.y = Y_TABLE; floor.receiveShadow = true;
   scene.add(floor);
 
-  // Slightly dimmer, hushed museum lighting
-  const sun = new THREE.DirectionalLight(0xFFF6E6, 1.62);
-  sun.position.set(-22, 16, 12); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.left = -32; sun.shadow.camera.right = 32; sun.shadow.camera.top = 32; sun.shadow.camera.bottom = -32;
-  sun.shadow.bias = -0.0005; scene.add(sun);
-  const fill = new THREE.HemisphereLight(0xFAF4EA, 0x8A7F70, 0.56); scene.add(fill);
-  const amb = new THREE.AmbientLight(0xFFF8EE, 0.22); scene.add(amb);
+  // Slightly dimmer, hushed museum lighting (zero shadow-gap bias/normalBias matching explorer.html!)
+  const BASE_SUN = 1.68, BASE_FILL = 0.58, BASE_AMB = 0.23;
+  const sun = new THREE.DirectionalLight(0xFFF6E6, BASE_SUN);
+  sun.position.set(-22, 14, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -28; sun.shadow.camera.right = 28; sun.shadow.camera.top = 24; sun.shadow.camera.bottom = -24;
+  sun.shadow.bias = 0.0; sun.shadow.normalBias = 0.02; scene.add(sun);
+  const fill = new THREE.HemisphereLight(0xFAF4EA, 0x8A7F70, BASE_FILL); scene.add(fill);
+  const amb = new THREE.AmbientLight(0xFFF8EE, BASE_AMB); scene.add(amb);
 
-  // Soft warm hover spotlight that fades in and glides over the hovered/selected tile
-  const hoverLight = new THREE.PointLight(0xFFFBF2, 0.0, 22, 1.4);
-  hoverLight.position.set(0, 5.2, 0);
-  scene.add(hoverLight);
+  // Loose warm museum overhead spotlight that follows the hovered/selected tile
+  const spotTarget = new THREE.Object3D();
+  scene.add(spotTarget);
+  const hoverSpot = new THREE.SpotLight(0xFFF9EE, 0.0, 48, 0.52, 0.88, 1.15);
+  hoverSpot.position.set(0, 14.5, 1.5);
+  hoverSpot.target = spotTarget;
+  scene.add(hoverSpot);
 
-  // Projected white keyline selection rectangle flat on the frosted floor (hidden until hover or arrow key!)
+  // Soft loose radial light-pool halo on the floor around the hovered tile
+  const haloCanvas = document.createElement('canvas'); haloCanvas.width = 512; haloCanvas.height = 512;
+  const hctx = haloCanvas.getContext('2d');
+  const hGrad = hctx.createRadialGradient(256, 256, 48, 256, 256, 256);
+  hGrad.addColorStop(0.0, 'rgba(255, 251, 242, 0.34)');
+  hGrad.addColorStop(0.46, 'rgba(255, 249, 238, 0.16)');
+  hGrad.addColorStop(0.76, 'rgba(255, 248, 236, 0.04)');
+  hGrad.addColorStop(1.0, 'rgba(255, 248, 236, 0.0)');
+  hctx.fillStyle = hGrad; hctx.fillRect(0, 0, 512, 512);
+  const haloTex = track(new THREE.CanvasTexture(haloCanvas)); haloTex.colorSpace = THREE.SRGBColorSpace;
+  const haloMat = track(new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const haloMesh = new THREE.Mesh(track(new THREE.PlaneGeometry(SLAB_SIZE * 2.05, SLAB_SIZE * 2.05)), haloMat);
+  haloMesh.rotation.x = -Math.PI / 2;
+  haloMesh.position.set(0, Y_TABLE + 0.008, 0);
+  haloMesh.renderOrder = 2;
+  haloMesh.visible = false;
+  scene.add(haloMesh);
+
+  // Projected white keyline selection rectangle flat on the floor (hidden until hover or arrow key!)
   const keylineGroup = new THREE.Group();
   const kSize = SLAB_SIZE + 0.95, kThick = 0.085;
   const keyMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.0, depthWrite: false }));
@@ -158,35 +205,29 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     topMesh.userData.tileIdx = idx;
     tileGroup.add(topMesh);
 
-    const boxGeo = track(new THREE.BoxGeometry(SLAB_SIZE, EDGE_H, SLAB_SIZE));
+    // Closed sculpted 18-sheet archival paper-stack skirt (connects raised terrain edges seamlessly down to Y_TABLE!)
+    const skirtGeo = track(buildSkirtGeo(slabGeo, GRID, Y_TABLE, EDGE_H, THREE));
     const sideMat = track(new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88, transparent: true, opacity: 1.0 }));
-    const sideMesh = new THREE.Mesh(boxGeo, sideMat);
-    sideMesh.position.y = -EDGE_H * 0.5 - 0.015; sideMesh.castShadow = true; sideMesh.receiveShadow = true;
+    const sideMesh = new THREE.Mesh(skirtGeo, sideMat);
+    sideMesh.castShadow = true; sideMesh.receiveShadow = true;
     sideMesh.userData.tileIdx = idx;
     tileGroup.add(sideMesh);
-
-    const reflMat = track(new THREE.MeshBasicMaterial({ map: paperEdgeTex, color: 0xFFFFFF, transparent: true, opacity: 0.55, side: THREE.BackSide, depthWrite: false }));
-    const reflEdge = new THREE.Mesh(boxGeo, reflMat);
-    reflEdge.scale.set(1, -1, 1); reflEdge.position.y = Y_TABLE - EDGE_H * 0.5 - 0.015; reflEdge.renderOrder = 0;
-    tileGroup.add(reflEdge);
 
     const sign = createPlaceSign(story.title || p.title || p.id);
     sign.group.position.set(0, MAX_ELEV * 0.45 + 0.1, 0);
     tileGroup.add(sign.group);
 
     scene.add(tileGroup);
-    return { idx, id: p.id, title: story.title || p.title, gx, gz, group: tileGroup, hitMeshes: [topMesh, sideMesh], topMat, sideMat, reflMat, sign };
+    return { idx, id: p.id, title: story.title || p.title, gx, gz, group: tileGroup, hitMeshes: [topMesh, sideMesh], topMat, sideMat, sign };
   }
 
   const tiles = await Promise.all(placesList.map((p, idx) => loadTilePreview(p, idx)));
 
-  // Slightly higher architectural museum perspective matching the sketch, with subtle parallax toward hovered tile
   const BASE_CAM = { lx: 0, ly: 0.2, lz: 1.0, dist: 46.5, elev: 43.0, azim: 0.0 };
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 240);
   const cam = { ...BASE_CAM };
   const tgt = { ...BASE_CAM };
 
-  // Start with NO highlight box until mouse hover or arrow-key press!
   let activeIdx = -1, keyMode = false, entering = false, enterT = 0, enterTile = null, keyVis = 0;
   const keyPos = { x: 0, z: 0 };
 
@@ -194,7 +235,6 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     if (entering) return;
     if (activeIdx >= 0 && tiles[activeIdx]) {
       const sel = tiles[activeIdx];
-      // Subtle organic pan toward the hovered/selected tile (~20% toward its grid position)
       tgt.lx = sel.gx * 0.20;
       tgt.lz = BASE_CAM.lz + sel.gz * 0.18;
       tgt.dist = BASE_CAM.dist - 1.3;
@@ -230,7 +270,6 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   function enterPlace(idx) {
     if (entering || idx < 0 || !tiles[idx]) return;
     entering = true; enterT = 0; enterTile = tiles[idx];
-    // Match the exact screen size of the 12.8-unit single-place tile at dist=19.5 (10.8/12.8 * 19.5 = 16.453)!
     tgt.lx = enterTile.gx; tgt.lz = enterTile.gz; tgt.ly = 0.05;
     tgt.dist = 16.453; tgt.elev = 48.0; tgt.azim = 0.0;
     if (paperAudio) paperAudio.playCaptionTyping(enterTile.title, idx);
@@ -307,13 +346,15 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
 
     const sel = activeIdx >= 0 ? tiles[activeIdx] : null;
-    keyVis = lerp(keyVis, (sel && !entering) ? 1.0 : 0.0, 1 - Math.exp(-12.0 * dt));
+    keyVis = lerp(keyVis, (sel && !entering) ? 1.0 : 0.0, 1 - Math.exp(-9.0 * dt));
     if (sel) {
-      const kp = 1 - Math.exp(-14.0 * dt);
+      const kp = 1 - Math.exp(-12.0 * dt);
       keyPos.x = lerp(keyPos.x, sel.gx, kp);
       keyPos.z = lerp(keyPos.z, sel.gz, kp);
       keylineGroup.position.set(keyPos.x, Y_TABLE + 0.014, keyPos.z);
-      hoverLight.position.set(keyPos.x, 5.2, keyPos.z);
+      haloMesh.position.set(keyPos.x, Y_TABLE + 0.008, keyPos.z);
+      hoverSpot.position.set(keyPos.x - 1.5, 14.5, keyPos.z + 1.5);
+      spotTarget.position.set(keyPos.x, 0, keyPos.z);
     }
 
     if (entering) {
@@ -322,9 +363,12 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       keyMat.opacity = 0.88 * fade * keyVis;
       keyGlowMat.opacity = 0.22 * fade * keyVis;
       keylineGroup.visible = keyMat.opacity > 0.005;
-      hoverLight.intensity = 1.35 * fade * keyVis;
-      sun.intensity = lerp(1.62, 2.20, 1 - fade);
-      fill.intensity = lerp(0.56, 0.72, 1 - fade);
+      haloMat.opacity = 0.65 * fade * keyVis;
+      haloMesh.visible = haloMat.opacity > 0.005;
+      hoverSpot.intensity = 52 * fade * keyVis;
+      sun.intensity = lerp(BASE_SUN, 2.20, 1 - fade);
+      fill.intensity = lerp(BASE_FILL, 0.72, 1 - fade);
+      amb.intensity = lerp(BASE_AMB, 0.28, 1 - fade);
       for (const t of tiles) {
         t.sign.panelMat.opacity = 0.85 * fade;
         t.sign.stemMat.opacity = 0.65 * fade;
@@ -332,18 +376,24 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
         if (t !== enterTile) {
           t.topMat.opacity = fade;
           t.sideMat.opacity = fade;
-          t.reflMat.opacity = 0.55 * fade;
         }
       }
     } else {
+      // Subtle gallery room dim (~26%) + loose overhead spotlight halo on the hovered tile!
+      const roomDim = 1.0 - 0.26 * keyVis;
+      sun.intensity = BASE_SUN * roomDim;
+      fill.intensity = BASE_FILL * roomDim;
+      amb.intensity = BASE_AMB * roomDim;
+      hoverSpot.intensity = 52 * keyVis;
+      haloMat.opacity = 0.65 * keyVis;
+      haloMesh.visible = keyVis > 0.005;
       keyMat.opacity = 0.88 * keyVis;
       keyGlowMat.opacity = 0.22 * keyVis;
       keylineGroup.visible = keyVis > 0.005;
-      hoverLight.intensity = 1.35 * keyVis;
       for (const t of tiles) {
         const isSel = (t.idx === activeIdx);
-        t.sign.panelMat.opacity = lerp(t.sign.panelMat.opacity, isSel ? 0.94 : 0.64, 1 - Math.exp(-10 * dt));
-        t.sign.stemMat.opacity = lerp(t.sign.stemMat.opacity, isSel ? 0.88 : 0.46, 1 - Math.exp(-10 * dt));
+        t.sign.panelMat.opacity = lerp(t.sign.panelMat.opacity, isSel ? 0.94 : 0.60, 1 - Math.exp(-10 * dt));
+        t.sign.stemMat.opacity = lerp(t.sign.stemMat.opacity, isSel ? 0.88 : 0.42, 1 - Math.exp(-10 * dt));
       }
     }
 

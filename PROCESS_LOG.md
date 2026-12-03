@@ -6,7 +6,7 @@ Chronological creative log of **Paper Terrain** (`2026-11-25` → present), form
 
 ## 2026-11-25 — Core Samples & Dark Wireframe Slabs
 
-- I started by locating one quiet point on a wireframe globe. `[img](screenshots/2026-11-25/01_core_sample_globe.jpg)`
+- I started with a dark topographic wireframe map of one road. `[img](screenshots/2026-11-25/01_core_sample_globe.jpg)`
 - Sliced into the ground with stacked white contour lines. `[img](screenshots/2026-11-25/02_core_sample_contours.jpg)`
 - Extruded real elevation into a cyan wireframe 3D slab. `[img](screenshots/2026-11-25/03_wireframe_slab_cyan.jpg)`
 - Visualized a mile-thick glacial ice sheet over the valley. `[img](screenshots/2026-11-25/04_wireframe_slab_glacial.jpg)`
