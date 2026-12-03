@@ -27,24 +27,28 @@
   button.bare { border-color: transparent; padding: 4px 8px; color: #B8B2A8; }
   button.bare:hover { background: rgba(255,255,255,0.08); color: #FFF; }
 
-  /* Quiet viewport-corner chrome */
-  .top-left { position: absolute; top: 16px; left: 16px; z-index: 30; }
-  .nav-pill { display: inline-flex; align-items: center; height: 34px; padding: 0 4px; gap: 2px; transition: background 0.22s, border-color 0.22s; }
-  .nav-pill.on-home { background: rgba(16, 15, 14, 0.26); border-color: rgba(255,255,255,0.14); }
-  .brand-mark { font-family: 'GSM', monospace; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: rgba(245, 242, 236, 0.68); padding: 0 10px; height: 26px; display: inline-flex; align-items: center; border-radius: 4px; transition: background 0.14s, color 0.14s; white-space: nowrap; }
-  .brand-mark:hover { background: rgba(255,255,255,0.08); color: #FFF; }
-  .nav-pill.on-home .brand-mark { color: rgba(245, 242, 236, 0.86); }
-  .nav-pill.on-home .brand-mark:hover { background: rgba(255,255,255,0.08); color: #FFF; }
-  .nav-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.16); flex-shrink: 0; margin: 0 2px; }
+  /* Quiet viewport-corner chrome (Unified Swiss Editorial Breadcrumb — zero-jump between Home & Place!) */
+  .top-left { position: absolute; top: 21px; left: 22px; z-index: 30; }
+  .nav-pill { display: inline-flex; align-items: center; gap: 10px; background: transparent; border: 0; padding: 0; }
+  .brand-mark { font-family: 'GSM', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; text-decoration: none; color: rgba(24, 22, 20, 0.54); padding: 3px 0; border-bottom: 1px solid transparent; transition: color 0.16s, border-color 0.16s; white-space: nowrap; line-height: 1.2; }
+  .brand-mark:hover { color: rgba(16, 15, 14, 0.96); border-bottom-color: rgba(24, 22, 20, 0.38); }
+  .nav-pill.on-home .brand-mark { color: rgba(24, 22, 20, 0.72); }
+  .nav-pill.on-home .brand-mark:hover { color: rgba(16, 15, 14, 0.96); border-bottom-color: transparent; }
+  .nav-sep { font-family: 'GSM', monospace; font-size: 12px; color: rgba(24, 22, 20, 0.28); user-select: none; line-height: 1.2; }
+  .viewport.studio-matte .brand-mark { color: rgba(245, 242, 236, 0.56); }
+  .viewport.studio-matte .brand-mark:hover { color: #FFF; border-bottom-color: rgba(245, 242, 236, 0.45); }
+  .viewport.studio-matte .nav-sep { color: rgba(245, 242, 236, 0.28); }
   .top-center { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 30; }
   .top-right { position: absolute; top: 16px; right: 16px; z-index: 30; display: flex; align-items: center; gap: 6px; }
 
-  /* Integrated City Selector inside Unified Breadcrumb Pill */
+  /* Integrated Underlined Editorial City Selector (unified GSM monospace) */
   .city-wrap { position: relative; }
-  .city-btn { border: 0; border-radius: 4px; padding: 0 9px 0 10px; height: 26px; font-size: 12.5px; gap: 5px; color: #F5F2EC; background: transparent; }
-  .city-btn:hover { background: rgba(255,255,255,0.08); color: #FFF; }
-  .city-btn.static { cursor: default; }
-  .city-btn.static:hover { background: transparent; }
+  .city-btn { border: 0; border-radius: 0; padding: 3px 0; font-family: 'GSM', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; gap: 5px; color: rgba(20, 18, 16, 0.90); background: transparent; border-bottom: 1px solid rgba(24, 22, 20, 0.34); line-height: 1.2; transition: color 0.14s, border-color 0.14s; }
+  .city-btn:hover { background: transparent; color: #0E0D0C; border-bottom-color: rgba(16, 15, 14, 0.82); }
+  .city-btn.static { cursor: default; border-bottom-color: transparent; }
+  .city-btn.static:hover { border-bottom-color: transparent; }
+  .viewport.studio-matte .city-btn { color: #F5F2EC; border-bottom-color: rgba(245, 242, 236, 0.36); }
+  .viewport.studio-matte .city-btn:hover { color: #FFF; border-bottom-color: rgba(255, 255, 255, 0.85); }
   .city-menu { position: absolute; top: calc(100% + 10px); left: 0; min-width: 220px; padding: 4px; display: none; flex-direction: column; gap: 2px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
   .city-menu.open { display: flex; }
   .city-item { width: 100%; justify-content: space-between; border: 0; border-radius: 4px; padding: 7px 10px; font-size: 12px; color: #CBC5BB; text-align: left; }
@@ -108,11 +112,11 @@
   <main id="viewport" class="viewport">
     <canvas id="glCanvas"></canvas>
 
-    <!-- Unified Top-Left Smoked-Glass Breadcrumb Pill -->
+    <!-- Unified Top-Left Editorial Breadcrumb (Option F) -->
     <div class="top-left">
-      <div id="navPill" class="glass nav-pill">
+      <div id="navPill" class="nav-pill">
         <a id="brandMark" class="brand-mark" href="./" title="All Paper Terrain Locations">PAPER TERRAIN</a>
-        <span id="navSep" class="nav-sep"></span>
+        <span id="navSep" class="nav-sep">/</span>
         <div class="city-wrap">
           <button id="cityBtn" class="city-btn static">
             <span id="placeTitle">Paper Terrain</span>
