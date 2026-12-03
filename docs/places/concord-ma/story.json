@@ -868,62 +868,6 @@
   ],
   "explorePlaces": [
     {
-      "year": "Pre-1635:",
-      "name": "Musketaquid / Egg Rock",
-      "caption": "Confluence of the Sudbury, Assabet, and Concord Rivers.",
-      "xKm": 0.12,
-      "zKm": -0.68,
-      "era": "1886"
-    },
-    {
-      "year": "1635:",
-      "name": "Concord Incorporated",
-      "caption": "First inland town in the Massachusetts Bay Colony.",
-      "xKm": 1.13,
-      "zKm": -0.13,
-      "era": "1886"
-    },
-    {
-      "year": "1716:",
-      "name": "Colonial Inn",
-      "caption": "Colonial Inn built on Monument Square.",
-      "xKm": 1.18,
-      "zKm": -0.3,
-      "era": "1886"
-    },
-    {
-      "year": "1747:",
-      "name": "Wright Tavern",
-      "caption": "Wright Tavern built on the town green.",
-      "xKm": 1.25,
-      "zKm": -0.16,
-      "era": "1886"
-    },
-    {
-      "year": "1770:",
-      "name": "The Old Manse",
-      "caption": "The Old Manse built overlooking Old North Bridge.",
-      "xKm": 1.29,
-      "zKm": -1.05,
-      "era": "1886"
-    },
-    {
-      "year": "1775:",
-      "name": "Old North Bridge",
-      "caption": "Battle of Old North Bridge, April 19.",
-      "xKm": 0.85,
-      "zKm": -1.35,
-      "era": "1886"
-    },
-    {
-      "year": "1834:",
-      "name": "Emerson House",
-      "caption": "Ralph Waldo Emerson moves to Concord.",
-      "xKm": 1.78,
-      "zKm": 0.12,
-      "era": "1886"
-    },
-    {
       "year": "1840:",
       "name": "Thoreau Pencil Factory",
       "caption": "Thoreau develops America's first graded pencils on Main St.",

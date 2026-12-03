@@ -3,13 +3,13 @@
   "lat": 42.529,
   "lon": -71.351,
   "halfKm": 5.0,
-  "duration": 89.39,
+  "duration": 77.7,
   "maxElevScale": 0.68,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
   "captionHardCutOut": false,
   "todayLabel": false,
-  "liveOverlayStart": 82.73,
+  "liveOverlayStart": 71.1,
   "fadeOutSec": 1.8,
   "timelineYears": [
     1886,
@@ -28,29 +28,29 @@
       "fadeDur": 0.0
     },
     {
-      "t": 15.28,
+      "t": 15.15,
       "file": "layers/historical/usgs_1918.webp",
-      "fadeDur": 1.72
+      "fadeDur": 1.7
     },
     {
-      "t": 27.63,
+      "t": 27.5,
       "file": "layers/historical/usgs_1941.webp",
-      "fadeDur": 1.72
+      "fadeDur": 1.7
     },
     {
-      "t": 48.2,
+      "t": 37.7,
       "file": "layers/historical/usgs_1965.webp",
-      "fadeDur": 1.72
+      "fadeDur": 1.7
     },
     {
-      "t": 58.55,
+      "t": 48.1,
       "file": "layers/historical/usgs_1987.webp",
-      "fadeDur": 1.72
+      "fadeDur": 1.7
     },
     {
-      "t": 82.73,
+      "t": 71.1,
       "file": "layers/historical/usgs_modern_topo.webp",
-      "fadeDur": 1.87
+      "fadeDur": 1.9
     }
   ],
   "yearKeys": [
@@ -59,36 +59,36 @@
       1886
     ],
     [
-      21.37,
+      18.58,
       1918
     ],
     [
-      46.6,
+      40.51,
       1941
     ],
     [
-      56.41,
+      49.03,
       1965
     ],
     [
-      65.32,
+      56.78,
       1987
     ],
     [
-      78.42,
+      68.16,
       2026
     ],
     [
-      89.39,
+      77.7,
       2026
     ]
   ],
   "historicalEvents": [
     {
-      "year": "1740:",
-      "caption": "Samuel Heald House built on Concord Street.",
-      "xKm": -1.21,
-      "zKm": 1.5,
+      "year": "1896:",
+      "caption": "Gleason Public Library opens at the center.",
+      "xKm": 0.2,
+      "zKm": -0.01,
       "panelYawDeg": 31.0,
       "isAreaWide": false,
       "tStart": 8.48,
@@ -97,22 +97,22 @@
       "accentKind": 0
     },
     {
-      "year": "1805:",
-      "caption": "Town of Carlisle incorporated.",
-      "xKm": 0,
-      "zKm": 0,
+      "year": "1903:",
+      "caption": "Curve Street Cranberry Bog opens.",
+      "xKm": -1.54,
+      "zKm": -2.43,
       "panelYawDeg": 30.5,
       "isAreaWide": false,
-      "tStart": 22.3,
-      "tEnd": 26.12,
+      "tStart": 22.33,
+      "tEnd": 26.15,
       "highlightWords": [],
       "accentKind": 0
     },
     {
-      "year": "1896:",
-      "caption": "Gleason Public Library opens at the center.",
-      "xKm": 0.2,
-      "zKm": -0.01,
+      "year": "1938:",
+      "caption": "Great Hurricane reshapes Estabrook Woods.",
+      "xKm": -0.62,
+      "zKm": 3.06,
       "panelYawDeg": 68.5,
       "isAreaWide": false,
       "tStart": 31.18,
@@ -121,26 +121,14 @@
       "accentKind": 0
     },
     {
-      "year": "1903:",
-      "caption": "Curve Street Cranberry Bog opens.",
-      "xKm": -1.54,
-      "zKm": -2.43,
-      "panelYawDeg": 18.5,
-      "isAreaWide": false,
-      "tStart": 42.87,
-      "tEnd": 46.69,
-      "highlightWords": [],
-      "accentKind": 0
-    },
-    {
       "year": "1951:",
       "caption": "Ferns Country Store opens at the rotary.",
       "xKm": 0.15,
       "zKm": 0,
-      "panelYawDeg": 56.5,
+      "panelYawDeg": 18.5,
       "isAreaWide": false,
-      "tStart": 51.75,
-      "tEnd": 55.57,
+      "tStart": 42.93,
+      "tEnd": 46.75,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -149,10 +137,10 @@
       "caption": "Great Brook Farm State Park established.",
       "xKm": 0.08,
       "zKm": -2.88,
-      "panelYawDeg": 36.9,
+      "panelYawDeg": 56.5,
       "isAreaWide": false,
-      "tStart": 65.57,
-      "tEnd": 69.39,
+      "tStart": 51.78,
+      "tEnd": 55.6,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -161,55 +149,15 @@
       "caption": "Kimball's Ice Cream opens on Bedford Road.",
       "xKm": 1.06,
       "zKm": 0.47,
-      "panelYawDeg": -13.1,
+      "panelYawDeg": 36.9,
       "isAreaWide": false,
-      "tStart": 77.26,
-      "tEnd": 81.08,
+      "tStart": 65.63,
+      "tEnd": 69.45,
       "highlightWords": [],
       "accentKind": 0
     }
   ],
   "explorePlaces": [
-    {
-      "year": "1651:",
-      "name": "First Farms",
-      "caption": "First farms settled across four town edges.",
-      "xKm": -0.16,
-      "zKm": 0.28,
-      "era": "1886"
-    },
-    {
-      "year": "1740:",
-      "name": "Heald House",
-      "caption": "Samuel Heald House built on Concord Street.",
-      "xKm": -1.21,
-      "zKm": 1.5,
-      "era": "1886"
-    },
-    {
-      "year": "1780:",
-      "name": "Second District of Carlisle",
-      "caption": "Carlisle splits from four neighboring towns.",
-      "xKm": 0,
-      "zKm": 0,
-      "era": "1886"
-    },
-    {
-      "year": "1805:",
-      "name": "Carlisle Incorporated",
-      "caption": "Town of Carlisle incorporated.",
-      "xKm": 0,
-      "zKm": 0,
-      "era": "1886"
-    },
-    {
-      "year": "1811:",
-      "name": "First Religious Society",
-      "caption": "Meetinghouse built on School Street.",
-      "xKm": 0.12,
-      "zKm": 0.05,
-      "era": "1886"
-    },
     {
       "year": "1896:",
       "name": "Gleason Public Library",
@@ -803,18 +751,18 @@
       "dist": 15.6,
       "lxKm": 0.0,
       "ly": 0.06,
-      "lzKm": -0.21,
+      "lzKm": -0.3,
       "fov": 32.4,
       "hold": false
     },
     {
-      "t": 5.33,
+      "t": 5.3,
       "elevDeg": 48.0,
       "azimDeg": 14.0,
       "dist": 13.8,
-      "lxKm": 0.56,
+      "lxKm": 0.8,
       "ly": 0.07,
-      "lzKm": -0.63,
+      "lzKm": -0.9,
       "fov": 32.2,
       "hold": false
     },
@@ -823,9 +771,9 @@
       "elevDeg": 26.0,
       "azimDeg": 24.0,
       "dist": 4.9,
-      "lxKm": -1.21,
+      "lxKm": 0.2,
       "ly": 0.24,
-      "lzKm": 1.5,
+      "lzKm": -0.01,
       "fov": 31.0,
       "hold": true
     },
@@ -834,9 +782,9 @@
       "elevDeg": 25.5,
       "azimDeg": 38.0,
       "dist": 4.8,
-      "lxKm": -1.21,
+      "lxKm": 0.2,
       "ly": 0.24,
-      "lzKm": 1.5,
+      "lzKm": -0.01,
       "fov": 31.0,
       "hold": true
     },
@@ -845,9 +793,9 @@
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
-      "lxKm": -0.637,
+      "lxKm": -0.91,
       "ly": 0.0,
-      "lzKm": -0.49,
+      "lzKm": -0.7,
       "fov": 32.8,
       "hold": false
     },
@@ -856,9 +804,9 @@
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
-      "lxKm": 0.539,
+      "lxKm": 0.77,
       "ly": 0.0,
-      "lzKm": -0.343,
+      "lzKm": -0.49,
       "fov": 32.8,
       "hold": false
     },
@@ -867,31 +815,31 @@
       "elevDeg": 48.0,
       "azimDeg": 27.5,
       "dist": 10.2,
-      "lxKm": 0.269,
+      "lxKm": -0.385,
       "ly": 0.12,
-      "lzKm": -0.172,
+      "lzKm": -1.46,
       "fov": 31.8,
       "hold": false
     },
     {
-      "t": 22.22,
+      "t": 22.25,
       "elevDeg": 26.0,
       "azimDeg": 37.5,
       "dist": 4.9,
-      "lxKm": 0,
+      "lxKm": -1.54,
       "ly": 0.24,
-      "lzKm": 0,
+      "lzKm": -2.43,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 25.77,
+      "t": 25.8,
       "elevDeg": 25.5,
       "azimDeg": 23.5,
       "dist": 4.8,
-      "lxKm": 0,
+      "lxKm": -1.54,
       "ly": 0.24,
-      "lzKm": 0,
+      "lzKm": -2.43,
       "fov": 31.0,
       "hold": true
     },
@@ -900,9 +848,9 @@
       "elevDeg": 24.0,
       "azimDeg": 45.5,
       "dist": 6.4,
-      "lxKm": 0.478,
+      "lxKm": -0.54,
       "ly": 0.18,
-      "lzKm": -0.163,
+      "lzKm": 0.09,
       "fov": 31.4,
       "hold": false
     },
@@ -911,9 +859,9 @@
       "elevDeg": 26.0,
       "azimDeg": 61.5,
       "dist": 4.9,
-      "lxKm": 0.2,
+      "lxKm": -0.62,
       "ly": 0.24,
-      "lzKm": -0.01,
+      "lzKm": 3.06,
       "fov": 31.0,
       "hold": true
     },
@@ -922,171 +870,138 @@
       "elevDeg": 25.5,
       "azimDeg": 75.5,
       "dist": 4.8,
-      "lxKm": 0.2,
+      "lxKm": -0.62,
       "ly": 0.24,
-      "lzKm": -0.01,
+      "lzKm": 3.06,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 36.92,
+      "t": 36.95,
       "elevDeg": 54.0,
       "azimDeg": 63.5,
       "dist": 14.8,
-      "lxKm": 0.63,
+      "lxKm": 0.9,
       "ly": 0.06,
-      "lzKm": 0.77,
+      "lzKm": 1.1,
       "fov": 32.4,
       "hold": false
     },
     {
-      "t": 39.99,
+      "t": 40.05,
       "elevDeg": 50.0,
       "azimDeg": 35.5,
       "dist": 14.2,
-      "lxKm": -0.77,
+      "lxKm": -1.1,
       "ly": 0.06,
-      "lzKm": 0.56,
+      "lzKm": 0.8,
       "fov": 32.2,
       "hold": false
     },
     {
-      "t": 42.79,
+      "t": 42.85,
       "elevDeg": 26.0,
       "azimDeg": 25.5,
       "dist": 4.9,
-      "lxKm": -1.54,
+      "lxKm": 0.15,
       "ly": 0.24,
-      "lzKm": -2.43,
+      "lzKm": 0,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 46.34,
+      "t": 46.4,
       "elevDeg": 25.5,
       "azimDeg": 11.5,
       "dist": 4.8,
-      "lxKm": -1.54,
+      "lxKm": 0.15,
       "ly": 0.24,
-      "lzKm": -2.43,
+      "lzKm": 0,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 48.87,
+      "t": 48.9,
       "elevDeg": 24.0,
       "azimDeg": 33.5,
       "dist": 6.4,
-      "lxKm": -1.073,
+      "lxKm": -0.425,
       "ly": 0.18,
-      "lzKm": -0.995,
+      "lzKm": -1.125,
       "fov": 31.4,
       "hold": false
     },
     {
-      "t": 51.67,
+      "t": 51.7,
       "elevDeg": 26.0,
       "azimDeg": 49.5,
       "dist": 4.9,
-      "lxKm": 0.15,
+      "lxKm": 0.08,
       "ly": 0.24,
-      "lzKm": 0,
+      "lzKm": -2.88,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 55.22,
+      "t": 55.25,
       "elevDeg": 25.5,
       "azimDeg": 63.5,
       "dist": 4.8,
-      "lxKm": 0.15,
+      "lxKm": 0.08,
       "ly": 0.24,
-      "lzKm": 0,
+      "lzKm": -2.88,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 57.62,
+      "t": 57.65,
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
-      "lxKm": -0.392,
+      "lxKm": -0.56,
       "ly": 0.0,
-      "lzKm": -0.539,
+      "lzKm": -0.77,
       "fov": 32.8,
       "hold": false
     },
     {
-      "t": 60.82,
+      "t": 60.85,
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
-      "lxKm": 0.539,
+      "lxKm": 0.77,
       "ly": 0.0,
-      "lzKm": 0.245,
+      "lzKm": 0.35,
       "fov": 32.8,
       "hold": false
     },
     {
-      "t": 63.22,
+      "t": 63.25,
       "elevDeg": 48.0,
       "azimDeg": 33.9,
       "dist": 10.2,
-      "lxKm": 0.309,
+      "lxKm": 0.915,
       "ly": 0.12,
-      "lzKm": -1.317,
+      "lzKm": 0.41,
       "fov": 31.8,
       "hold": false
     },
     {
-      "t": 65.49,
+      "t": 65.55,
       "elevDeg": 26.0,
       "azimDeg": 43.9,
       "dist": 4.9,
-      "lxKm": 0.08,
+      "lxKm": 1.06,
       "ly": 0.24,
-      "lzKm": -2.88,
+      "lzKm": 0.47,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 69.04,
+      "t": 69.1,
       "elevDeg": 25.5,
       "azimDeg": 29.9,
       "dist": 4.8,
-      "lxKm": 0.08,
-      "ly": 0.24,
-      "lzKm": -2.88,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 71.31,
-      "elevDeg": 54.0,
-      "azimDeg": 17.9,
-      "dist": 14.8,
-      "lxKm": 0.77,
-      "ly": 0.06,
-      "lzKm": 0.42,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 74.38,
-      "elevDeg": 50.0,
-      "azimDeg": -10.1,
-      "dist": 14.2,
-      "lxKm": -0.63,
-      "ly": 0.06,
-      "lzKm": -0.49,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 77.18,
-      "elevDeg": 26.0,
-      "azimDeg": -20.1,
-      "dist": 4.9,
       "lxKm": 1.06,
       "ly": 0.24,
       "lzKm": 0.47,
@@ -1094,29 +1009,18 @@
       "hold": true
     },
     {
-      "t": 80.73,
-      "elevDeg": 25.5,
-      "azimDeg": -6.1,
-      "dist": 4.8,
-      "lxKm": 1.06,
-      "ly": 0.24,
-      "lzKm": 0.47,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 83.26,
+      "t": 71.6,
       "elevDeg": 52.0,
-      "azimDeg": -2.4,
+      "azimDeg": 12.0,
       "dist": 14.6,
-      "lxKm": -0.35,
+      "lxKm": -0.5,
       "ly": 0.06,
-      "lzKm": 0.35,
+      "lzKm": 0.5,
       "fov": 32.2,
       "hold": false
     },
     {
-      "t": 86.19,
+      "t": 74.5,
       "elevDeg": 58.0,
       "azimDeg": 0.0,
       "dist": 16.4,
@@ -1127,7 +1031,7 @@
       "hold": false
     },
     {
-      "t": 89.39,
+      "t": 77.7,
       "elevDeg": 89.4,
       "azimDeg": 0.0,
       "dist": 28.8,

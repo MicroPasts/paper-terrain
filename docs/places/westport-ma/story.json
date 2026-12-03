@@ -3,13 +3,13 @@
   "lat": 41.55,
   "lon": -71.066,
   "halfKm": 5.0,
-  "duration": 98.3,
+  "duration": 77.7,
   "maxElevScale": 0.68,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
   "captionHardCutOut": false,
   "todayLabel": false,
-  "liveOverlayStart": 91.7,
+  "liveOverlayStart": 71.1,
   "fadeOutSec": 1.8,
   "timelineYears": [
     1888,
@@ -33,17 +33,17 @@
       "fadeDur": 1.7
     },
     {
-      "t": 48.1,
+      "t": 27.5,
       "file": "layers/historical/usgs_1943.webp",
       "fadeDur": 1.7
     },
     {
-      "t": 72.15,
+      "t": 48.1,
       "file": "layers/historical/usgs_1985.webp",
       "fadeDur": 1.7
     },
     {
-      "t": 91.7,
+      "t": 71.1,
       "file": "layers/historical/usgs_modern_topo.webp",
       "fadeDur": 1.9
     }
@@ -54,32 +54,32 @@
       1888
     ],
     [
-      23.25,
+      18.38,
       1918
     ],
     [
-      40.56,
+      32.06,
       1943
     ],
     [
-      57.52,
+      45.47,
       1985
     ],
     [
-      86.55,
+      68.41,
       2026
     ],
     [
-      98.3,
+      77.7,
       2026
     ]
   ],
   "historicalEvents": [
     {
-      "year": "1714:",
-      "caption": "Handy House built near Hix Bridge.",
-      "xKm": 0.37,
-      "zKm": -1.72,
+      "year": "1819\u20131882:",
+      "caption": "Over 30 whaling ships sail from Westport Point.",
+      "xKm": -0.58,
+      "zKm": 3.44,
       "panelYawDeg": 31.0,
       "isAreaWide": false,
       "tStart": 8.48,
@@ -88,10 +88,10 @@
       "accentKind": 0
     },
     {
-      "year": "1780:",
-      "caption": "Paul Cuffe builds his farm on the Westport River.",
-      "xKm": 0.25,
-      "zKm": 0.33,
+      "year": "1938:",
+      "caption": "The Great Hurricane levels Horseneck Beach.",
+      "xKm": 1.17,
+      "zKm": 4.67,
       "panelYawDeg": 30.5,
       "isAreaWide": false,
       "tStart": 22.33,
@@ -100,10 +100,10 @@
       "accentKind": 0
     },
     {
-      "year": "1819\u20131882:",
-      "caption": "Over 30 whaling ships sail from Westport Point.",
-      "xKm": -0.58,
-      "zKm": 3.44,
+      "year": "1949:",
+      "caption": "Lees Market opens on Main Road.",
+      "xKm": -0.21,
+      "zKm": -2.89,
       "panelYawDeg": 68.5,
       "isAreaWide": false,
       "tStart": 31.18,
@@ -112,10 +112,10 @@
       "accentKind": 0
     },
     {
-      "year": "1938:",
-      "caption": "The Great Hurricane levels Horseneck Beach.",
-      "xKm": 1.17,
-      "zKm": 4.67,
+      "year": "1958:",
+      "caption": "Route 88 bridge opens to Horseneck Beach.",
+      "xKm": 0.12,
+      "zKm": 3.89,
       "panelYawDeg": 18.5,
       "isAreaWide": false,
       "tStart": 42.93,
@@ -124,10 +124,10 @@
       "accentKind": 0
     },
     {
-      "year": "1949:",
-      "caption": "Lees Market opens on Main Road.",
-      "xKm": -0.21,
-      "zKm": -2.89,
+      "year": "1963:",
+      "caption": "Osprey nesting platforms launch on the Westport River.",
+      "xKm": 1.08,
+      "zKm": 1.22,
       "panelYawDeg": 56.5,
       "isAreaWide": false,
       "tStart": 51.78,
@@ -136,109 +136,19 @@
       "accentKind": 0
     },
     {
-      "year": "1958:",
-      "caption": "Route 88 bridge opens to Horseneck Beach.",
-      "xKm": 0.12,
-      "zKm": 3.89,
+      "year": "1979:",
+      "caption": "Partners Village Store opens on Main Road.",
+      "xKm": -0.12,
+      "zKm": -2.44,
       "panelYawDeg": 36.9,
       "isAreaWide": false,
       "tStart": 65.63,
       "tEnd": 69.45,
       "highlightWords": [],
       "accentKind": 0
-    },
-    {
-      "year": "1963:",
-      "caption": "Osprey nesting platforms launch on the Westport River.",
-      "xKm": 1.08,
-      "zKm": 1.22,
-      "panelYawDeg": -13.1,
-      "isAreaWide": false,
-      "tStart": 77.38,
-      "tEnd": 81.2,
-      "highlightWords": [],
-      "accentKind": 0
-    },
-    {
-      "year": "1979:",
-      "caption": "Partners Village Store opens on Main Road.",
-      "xKm": -0.12,
-      "zKm": -2.44,
-      "panelYawDeg": 24.9,
-      "isAreaWide": false,
-      "tStart": 86.23,
-      "tEnd": 90.05,
-      "highlightWords": [],
-      "accentKind": 0
     }
   ],
   "explorePlaces": [
-    {
-      "year": "Pre-1652:",
-      "name": "Coaksett / Westport River",
-      "caption": "Wampanoag homeland along the tidal East and West Branches.",
-      "xKm": 0.5,
-      "zKm": 1.1,
-      "era": "1888"
-    },
-    {
-      "year": "1652:",
-      "name": "Acoaxet Purchase",
-      "caption": "Plymouth colonists purchase Acoaxet from the Wampanoag.",
-      "xKm": -3.1,
-      "zKm": 4.05,
-      "era": "1888"
-    },
-    {
-      "year": "1714:",
-      "name": "Handy House",
-      "caption": "Handy House built near Hix Bridge.",
-      "xKm": 0.37,
-      "zKm": -1.72,
-      "era": "1888",
-      "azim": 14
-    },
-    {
-      "year": "1716:",
-      "name": "First Meeting House",
-      "caption": "First meeting house built in central Westport on Cadman land.",
-      "xKm": -0.35,
-      "zKm": -2.75,
-      "era": "1888"
-    },
-    {
-      "year": "1775:",
-      "name": "Devil's Pocket-Hole",
-      "caption": "Hidden harbor mouth shelters Revolutionary blockade-runners.",
-      "xKm": -1.45,
-      "zKm": 4.25,
-      "era": "1888"
-    },
-    {
-      "year": "1780:",
-      "name": "Paul Cuffe Farm",
-      "caption": "Paul Cuffe builds his farm on the Westport River.",
-      "xKm": 0.25,
-      "zKm": 0.33,
-      "era": "1888",
-      "azim": 18
-    },
-    {
-      "year": "1787:",
-      "name": "Westport Incorporated",
-      "caption": "Westport separates from Dartmouth as Massachusetts' western port.",
-      "xKm": -0.37,
-      "zKm": -2.94,
-      "era": "1888"
-    },
-    {
-      "year": "1814:",
-      "name": "Friends Meeting House",
-      "caption": "Paul Cuffe helps finance and build the Central Village meetinghouse.",
-      "xKm": -0.46,
-      "zKm": -2.78,
-      "era": "1888"
-    },
     {
       "year": "1819\u20131882:",
       "name": "Westport Point Whaling",
@@ -845,7 +755,7 @@
       "dist": 15.6,
       "lxKm": 0.0,
       "ly": 0.06,
-      "lzKm": -0.324,
+      "lzKm": -0.3,
       "fov": 32.4,
       "hold": false
     },
@@ -854,9 +764,9 @@
       "elevDeg": 48.0,
       "azimDeg": 14.0,
       "dist": 13.8,
-      "lxKm": 0.864,
+      "lxKm": 0.8,
       "ly": 0.07,
-      "lzKm": -0.972,
+      "lzKm": -0.9,
       "fov": 32.2,
       "hold": false
     },
@@ -865,9 +775,9 @@
       "elevDeg": 26.0,
       "azimDeg": 24.0,
       "dist": 4.9,
-      "lxKm": 0.37,
+      "lxKm": -0.58,
       "ly": 0.24,
-      "lzKm": -1.72,
+      "lzKm": 3.44,
       "fov": 31.0,
       "hold": true
     },
@@ -876,9 +786,9 @@
       "elevDeg": 25.5,
       "azimDeg": 38.0,
       "dist": 4.8,
-      "lxKm": 0.37,
+      "lxKm": -0.58,
       "ly": 0.24,
-      "lzKm": -1.72,
+      "lzKm": 3.44,
       "fov": 31.0,
       "hold": true
     },
@@ -887,9 +797,9 @@
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
-      "lxKm": -0.983,
+      "lxKm": -0.91,
       "ly": 0.0,
-      "lzKm": -0.756,
+      "lzKm": -0.7,
       "fov": 32.8,
       "hold": false
     },
@@ -898,9 +808,9 @@
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
-      "lxKm": 0.832,
+      "lxKm": 0.77,
       "ly": 0.0,
-      "lzKm": -0.529,
+      "lzKm": -0.49,
       "fov": 32.8,
       "hold": false
     },
@@ -909,9 +819,9 @@
       "elevDeg": 48.0,
       "azimDeg": 27.5,
       "dist": 10.2,
-      "lxKm": 0.541,
+      "lxKm": 0.97,
       "ly": 0.12,
-      "lzKm": -0.1,
+      "lzKm": 2.09,
       "fov": 31.8,
       "hold": false
     },
@@ -920,9 +830,9 @@
       "elevDeg": 26.0,
       "azimDeg": 37.5,
       "dist": 4.9,
-      "lxKm": 0.25,
+      "lxKm": 1.17,
       "ly": 0.24,
-      "lzKm": 0.33,
+      "lzKm": 4.67,
       "fov": 31.0,
       "hold": true
     },
@@ -931,9 +841,9 @@
       "elevDeg": 25.5,
       "azimDeg": 23.5,
       "dist": 4.8,
-      "lxKm": 0.25,
+      "lxKm": 1.17,
       "ly": 0.24,
-      "lzKm": 0.33,
+      "lzKm": 4.67,
       "fov": 31.0,
       "hold": true
     },
@@ -942,9 +852,9 @@
       "elevDeg": 24.0,
       "azimDeg": 45.5,
       "dist": 6.4,
-      "lxKm": 0.418,
+      "lxKm": 1.02,
       "ly": 0.18,
-      "lzKm": 1.642,
+      "lzKm": 0.665,
       "fov": 31.4,
       "hold": false
     },
@@ -953,9 +863,9 @@
       "elevDeg": 26.0,
       "azimDeg": 61.5,
       "dist": 4.9,
-      "lxKm": -0.58,
+      "lxKm": -0.21,
       "ly": 0.24,
-      "lzKm": 3.44,
+      "lzKm": -2.89,
       "fov": 31.0,
       "hold": true
     },
@@ -964,9 +874,9 @@
       "elevDeg": 25.5,
       "azimDeg": 75.5,
       "dist": 4.8,
-      "lxKm": -0.58,
+      "lxKm": -0.21,
       "ly": 0.24,
-      "lzKm": 3.44,
+      "lzKm": -2.89,
       "fov": 31.0,
       "hold": true
     },
@@ -975,9 +885,9 @@
       "elevDeg": 54.0,
       "azimDeg": 63.5,
       "dist": 14.8,
-      "lxKm": 0.972,
+      "lxKm": 0.9,
       "ly": 0.06,
-      "lzKm": 1.188,
+      "lzKm": 1.1,
       "fov": 32.4,
       "hold": false
     },
@@ -986,9 +896,9 @@
       "elevDeg": 50.0,
       "azimDeg": 35.5,
       "dist": 14.2,
-      "lxKm": -1.188,
+      "lxKm": -1.1,
       "ly": 0.06,
-      "lzKm": 0.864,
+      "lzKm": 0.8,
       "fov": 32.2,
       "hold": false
     },
@@ -997,9 +907,9 @@
       "elevDeg": 26.0,
       "azimDeg": 25.5,
       "dist": 4.9,
-      "lxKm": 1.17,
+      "lxKm": 0.12,
       "ly": 0.24,
-      "lzKm": 4.67,
+      "lzKm": 3.89,
       "fov": 31.0,
       "hold": true
     },
@@ -1008,9 +918,9 @@
       "elevDeg": 25.5,
       "azimDeg": 11.5,
       "dist": 4.8,
-      "lxKm": 1.17,
+      "lxKm": 0.12,
       "ly": 0.24,
-      "lzKm": 4.67,
+      "lzKm": 3.89,
       "fov": 31.0,
       "hold": true
     },
@@ -1019,9 +929,9 @@
       "elevDeg": 24.0,
       "azimDeg": 33.5,
       "dist": 6.4,
-      "lxKm": -0.103,
+      "lxKm": 0.06,
       "ly": 0.18,
-      "lzKm": 1.23,
+      "lzKm": 2.87,
       "fov": 31.4,
       "hold": false
     },
@@ -1030,9 +940,9 @@
       "elevDeg": 26.0,
       "azimDeg": 49.5,
       "dist": 4.9,
-      "lxKm": -0.21,
+      "lxKm": 1.08,
       "ly": 0.24,
-      "lzKm": -2.89,
+      "lzKm": 1.22,
       "fov": 31.0,
       "hold": true
     },
@@ -1041,9 +951,9 @@
       "elevDeg": 25.5,
       "azimDeg": 63.5,
       "dist": 4.8,
-      "lxKm": -0.21,
+      "lxKm": 1.08,
       "ly": 0.24,
-      "lzKm": -2.89,
+      "lzKm": 1.22,
       "fov": 31.0,
       "hold": true
     },
@@ -1052,9 +962,9 @@
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
-      "lxKm": -0.605,
+      "lxKm": -0.56,
       "ly": 0.0,
-      "lzKm": -0.832,
+      "lzKm": -0.77,
       "fov": 32.8,
       "hold": false
     },
@@ -1063,9 +973,9 @@
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
-      "lxKm": 0.832,
+      "lxKm": 0.77,
       "ly": 0.0,
-      "lzKm": 0.378,
+      "lzKm": 0.35,
       "fov": 32.8,
       "hold": false
     },
@@ -1074,9 +984,9 @@
       "elevDeg": 48.0,
       "azimDeg": 33.9,
       "dist": 10.2,
-      "lxKm": 0.476,
+      "lxKm": 0.325,
       "ly": 0.12,
-      "lzKm": 2.134,
+      "lzKm": -1.045,
       "fov": 31.8,
       "hold": false
     },
@@ -1085,9 +995,9 @@
       "elevDeg": 26.0,
       "azimDeg": 43.9,
       "dist": 4.9,
-      "lxKm": 0.12,
+      "lxKm": -0.12,
       "ly": 0.24,
-      "lzKm": 3.89,
+      "lzKm": -2.44,
       "fov": 31.0,
       "hold": true
     },
@@ -1096,102 +1006,25 @@
       "elevDeg": 25.5,
       "azimDeg": 29.9,
       "dist": 4.8,
-      "lxKm": 0.12,
+      "lxKm": -0.12,
       "ly": 0.24,
-      "lzKm": 3.89,
+      "lzKm": -2.44,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 71.4,
-      "elevDeg": 54.0,
-      "azimDeg": 17.9,
-      "dist": 14.8,
-      "lxKm": 1.188,
+      "t": 71.6,
+      "elevDeg": 52.0,
+      "azimDeg": 12.0,
+      "dist": 14.6,
+      "lxKm": -0.5,
       "ly": 0.06,
-      "lzKm": 0.648,
-      "fov": 32.4,
+      "lzKm": 0.5,
+      "fov": 32.2,
       "hold": false
     },
     {
       "t": 74.5,
-      "elevDeg": 50.0,
-      "azimDeg": -10.1,
-      "dist": 14.2,
-      "lxKm": -0.972,
-      "ly": 0.06,
-      "lzKm": -0.756,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 77.3,
-      "elevDeg": 26.0,
-      "azimDeg": -20.1,
-      "dist": 4.9,
-      "lxKm": 1.08,
-      "ly": 0.24,
-      "lzKm": 1.22,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 80.85,
-      "elevDeg": 25.5,
-      "azimDeg": -6.1,
-      "dist": 4.8,
-      "lxKm": 1.08,
-      "ly": 0.24,
-      "lzKm": 1.22,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 83.35,
-      "elevDeg": 24.0,
-      "azimDeg": 15.9,
-      "dist": 6.4,
-      "lxKm": -0.006,
-      "ly": 0.18,
-      "lzKm": -0.173,
-      "fov": 31.4,
-      "hold": false
-    },
-    {
-      "t": 86.15,
-      "elevDeg": 26.0,
-      "azimDeg": 31.9,
-      "dist": 4.9,
-      "lxKm": -0.12,
-      "ly": 0.24,
-      "lzKm": -2.44,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 89.7,
-      "elevDeg": 25.5,
-      "azimDeg": 17.9,
-      "dist": 4.8,
-      "lxKm": -0.12,
-      "ly": 0.24,
-      "lzKm": -2.44,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 92.2,
-      "elevDeg": 52.0,
-      "azimDeg": 7.2,
-      "dist": 14.6,
-      "lxKm": -0.54,
-      "ly": 0.06,
-      "lzKm": 0.54,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 95.1,
       "elevDeg": 58.0,
       "azimDeg": 0.0,
       "dist": 16.4,
@@ -1202,7 +1035,7 @@
       "hold": false
     },
     {
-      "t": 98.3,
+      "t": 77.7,
       "elevDeg": 89.4,
       "azimDeg": 0.0,
       "dist": 28.8,

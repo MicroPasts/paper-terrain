@@ -3,13 +3,13 @@
   "lat": 40.676,
   "lon": -74.019,
   "halfKm": 2.5,
-  "duration": 89.39,
+  "duration": 77.7,
   "maxElevScale": 0.68,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
   "captionHardCutOut": false,
   "todayLabel": false,
-  "liveOverlayStart": 82.73,
+  "liveOverlayStart": 71.1,
   "fadeOutSec": 1.8,
   "timelineYears": [
     1947,
@@ -25,24 +25,24 @@
       "fadeDur": 0.0
     },
     {
-      "t": 15.28,
+      "t": 15.15,
       "file": "layers/historical/usgs_1955.webp",
-      "fadeDur": 1.72
+      "fadeDur": 1.7
     },
     {
-      "t": 37.79,
+      "t": 27.5,
       "file": "layers/historical/usgs_1967.webp",
-      "fadeDur": 1.72
+      "fadeDur": 1.7
     },
     {
-      "t": 58.55,
+      "t": 48.1,
       "file": "layers/historical/usgs_1982.webp",
-      "fadeDur": 1.72
+      "fadeDur": 1.7
     },
     {
-      "t": 82.73,
+      "t": 71.1,
       "file": "layers/historical/usgs_modern_topo.webp",
-      "fadeDur": 1.87
+      "fadeDur": 1.9
     }
   ],
   "yearKeys": [
@@ -51,32 +51,32 @@
       1947
     ],
     [
-      21.71,
+      18.87,
       1955
     ],
     [
-      47.08,
+      40.92,
       1967
     ],
     [
-      57.03,
+      49.57,
       1982
     ],
     [
-      78.52,
+      68.25,
       2026
     ],
     [
-      89.39,
+      77.7,
       2026
     ]
   ],
   "historicalEvents": [
     {
-      "year": "1776:",
-      "caption": "Fort Defiance fires on British ships.",
-      "xKm": 0.13,
-      "zKm": -0.2,
+      "year": "1922:",
+      "caption": "Red Hook Grain Terminal opens.",
+      "xKm": 1.22,
+      "zKm": 0.87,
       "panelYawDeg": 31.0,
       "isAreaWide": false,
       "tStart": 8.48,
@@ -85,22 +85,22 @@
       "accentKind": 0
     },
     {
-      "year": "1841:",
-      "caption": "Atlantic Basin opens.",
-      "xKm": 0.8,
-      "zKm": -0.5,
+      "year": "1938:",
+      "caption": "Red Hook Houses opens.",
+      "xKm": 0.91,
+      "zKm": 0.17,
       "panelYawDeg": 30.5,
       "isAreaWide": false,
-      "tStart": 22.3,
-      "tEnd": 26.12,
+      "tStart": 22.33,
+      "tEnd": 26.15,
       "highlightWords": [],
       "accentKind": 0
     },
     {
-      "year": "1864:",
-      "caption": "Erie Basin opens.",
-      "xKm": 0.72,
-      "zKm": 0.83,
+      "year": "1941:",
+      "caption": "Gowanus Expressway cuts off Red Hook.",
+      "xKm": 1.44,
+      "zKm": 0.06,
       "panelYawDeg": 68.5,
       "isAreaWide": false,
       "tStart": 31.18,
@@ -109,26 +109,14 @@
       "accentKind": 0
     },
     {
-      "year": "1922:",
-      "caption": "Red Hook Grain Terminal opens.",
+      "year": "1965:",
+      "caption": "Red Hook Grain Terminal closes.",
       "xKm": 1.22,
       "zKm": 0.87,
       "panelYawDeg": 18.5,
       "isAreaWide": false,
-      "tStart": 42.87,
-      "tEnd": 46.69,
-      "highlightWords": [],
-      "accentKind": 0
-    },
-    {
-      "year": "1938:",
-      "caption": "Red Hook Houses opens.",
-      "xKm": 0.91,
-      "zKm": 0.17,
-      "panelYawDeg": 56.5,
-      "isAreaWide": false,
-      "tStart": 51.75,
-      "tEnd": 55.57,
+      "tStart": 42.93,
+      "tEnd": 46.75,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -137,10 +125,10 @@
       "caption": "Valentino Pier opens.",
       "xKm": 0.07,
       "zKm": -0.24,
-      "panelYawDeg": 36.9,
+      "panelYawDeg": 56.5,
       "isAreaWide": false,
-      "tStart": 65.57,
-      "tEnd": 69.39,
+      "tStart": 51.78,
+      "tEnd": 55.6,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -149,64 +137,15 @@
       "caption": "Hurricane Sandy floods Red Hook.",
       "xKm": 0.38,
       "zKm": 0.09,
-      "panelYawDeg": -13.1,
+      "panelYawDeg": 36.9,
       "isAreaWide": false,
-      "tStart": 77.26,
-      "tEnd": 81.08,
+      "tStart": 65.63,
+      "tEnd": 69.45,
       "highlightWords": [],
       "accentKind": 0
     }
   ],
   "explorePlaces": [
-    {
-      "year": "1636:",
-      "caption": "Dutch settlers name the red-clay peninsula Roode Hoek.",
-      "xKm": 0.38,
-      "zKm": -0.06,
-      "era": "1947"
-    },
-    {
-      "year": "1776:",
-      "caption": "Fort Defiance fires on British ships.",
-      "xKm": 0.13,
-      "zKm": -0.2,
-      "era": "1947"
-    },
-    {
-      "year": "1809:",
-      "caption": "Fort Jay completed across Buttermilk Channel on Governors Island.",
-      "xKm": 0.3,
-      "zKm": -1.58,
-      "era": "1947"
-    },
-    {
-      "year": "1841:",
-      "caption": "Atlantic Basin opens.",
-      "xKm": 0.8,
-      "zKm": -0.5,
-      "era": "1947"
-    },
-    {
-      "year": "1864:",
-      "caption": "Erie Basin opens.",
-      "xKm": 0.72,
-      "zKm": 0.83,
-      "era": "1947"
-    },
-    {
-      "year": "1870:",
-      "caption": "Beard Street brick warehouses rise along Erie Basin.",
-      "xKm": 0.32,
-      "zKm": 0.51,
-      "era": "1947"
-    },
-    {
-      "year": "1890:",
-      "caption": "Sunny's Bar serves waterfront sailors on Conover Street.",
-      "xKm": 0.19,
-      "zKm": 0.02,
-      "era": "1947"
-    },
     {
       "year": "1922:",
       "caption": "Red Hook Grain Terminal opens.",
@@ -767,18 +706,18 @@
       "dist": 15.6,
       "lxKm": 0.0,
       "ly": 0.06,
-      "lzKm": -0.096,
+      "lzKm": -0.15,
       "fov": 32.4,
       "hold": false
     },
     {
-      "t": 5.33,
+      "t": 5.3,
       "elevDeg": 48.0,
       "azimDeg": 14.0,
       "dist": 13.8,
-      "lxKm": 0.256,
+      "lxKm": 0.4,
       "ly": 0.07,
-      "lzKm": -0.288,
+      "lzKm": -0.45,
       "fov": 32.2,
       "hold": false
     },
@@ -787,9 +726,9 @@
       "elevDeg": 26.0,
       "azimDeg": 24.0,
       "dist": 4.9,
-      "lxKm": 0.13,
+      "lxKm": 1.22,
       "ly": 0.24,
-      "lzKm": -0.2,
+      "lzKm": 0.87,
       "fov": 31.0,
       "hold": true
     },
@@ -798,9 +737,9 @@
       "elevDeg": 25.5,
       "azimDeg": 38.0,
       "dist": 4.8,
-      "lxKm": 0.13,
+      "lxKm": 1.22,
       "ly": 0.24,
-      "lzKm": -0.2,
+      "lzKm": 0.87,
       "fov": 31.0,
       "hold": true
     },
@@ -809,9 +748,9 @@
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
-      "lxKm": -0.291,
+      "lxKm": -0.455,
       "ly": 0.0,
-      "lzKm": -0.224,
+      "lzKm": -0.35,
       "fov": 32.8,
       "hold": false
     },
@@ -820,9 +759,9 @@
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
-      "lxKm": 0.246,
+      "lxKm": 0.385,
       "ly": 0.0,
-      "lzKm": -0.157,
+      "lzKm": -0.245,
       "fov": 32.8,
       "hold": false
     },
@@ -831,31 +770,31 @@
       "elevDeg": 48.0,
       "azimDeg": 27.5,
       "dist": 10.2,
-      "lxKm": 0.523,
+      "lxKm": 0.647,
       "ly": 0.12,
-      "lzKm": -0.328,
+      "lzKm": -0.037,
       "fov": 31.8,
       "hold": false
     },
     {
-      "t": 22.22,
+      "t": 22.25,
       "elevDeg": 26.0,
       "azimDeg": 37.5,
       "dist": 4.9,
-      "lxKm": 0.8,
+      "lxKm": 0.91,
       "ly": 0.24,
-      "lzKm": -0.5,
+      "lzKm": 0.17,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 25.77,
+      "t": 25.8,
       "elevDeg": 25.5,
       "azimDeg": 23.5,
       "dist": 4.8,
-      "lxKm": 0.8,
+      "lxKm": 0.91,
       "ly": 0.24,
-      "lzKm": -0.5,
+      "lzKm": 0.17,
       "fov": 31.0,
       "hold": true
     },
@@ -864,9 +803,9 @@
       "elevDeg": 24.0,
       "azimDeg": 45.5,
       "dist": 6.4,
-      "lxKm": 0.933,
+      "lxKm": 1.445,
       "ly": 0.18,
-      "lzKm": 0.093,
+      "lzKm": 0.003,
       "fov": 31.4,
       "hold": false
     },
@@ -875,9 +814,9 @@
       "elevDeg": 26.0,
       "azimDeg": 61.5,
       "dist": 4.9,
-      "lxKm": 0.72,
+      "lxKm": 1.44,
       "ly": 0.24,
-      "lzKm": 0.83,
+      "lzKm": 0.06,
       "fov": 31.0,
       "hold": true
     },
@@ -886,36 +825,36 @@
       "elevDeg": 25.5,
       "azimDeg": 75.5,
       "dist": 4.8,
-      "lxKm": 0.72,
+      "lxKm": 1.44,
       "ly": 0.24,
-      "lzKm": 0.83,
+      "lzKm": 0.06,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 36.92,
+      "t": 36.95,
       "elevDeg": 54.0,
       "azimDeg": 63.5,
       "dist": 14.8,
-      "lxKm": 0.288,
+      "lxKm": 0.45,
       "ly": 0.06,
-      "lzKm": 0.352,
+      "lzKm": 0.55,
       "fov": 32.4,
       "hold": false
     },
     {
-      "t": 39.99,
+      "t": 40.05,
       "elevDeg": 50.0,
       "azimDeg": 35.5,
       "dist": 14.2,
-      "lxKm": -0.352,
+      "lxKm": -0.55,
       "ly": 0.06,
-      "lzKm": 0.256,
+      "lzKm": 0.4,
       "fov": 32.2,
       "hold": false
     },
     {
-      "t": 42.79,
+      "t": 42.85,
       "elevDeg": 26.0,
       "azimDeg": 25.5,
       "dist": 4.9,
@@ -926,7 +865,7 @@
       "hold": true
     },
     {
-      "t": 46.34,
+      "t": 46.4,
       "elevDeg": 25.5,
       "azimDeg": 11.5,
       "dist": 4.8,
@@ -937,120 +876,87 @@
       "hold": true
     },
     {
-      "t": 48.87,
+      "t": 48.9,
       "elevDeg": 24.0,
       "azimDeg": 33.5,
       "dist": 6.4,
-      "lxKm": 0.892,
+      "lxKm": 0.375,
       "ly": 0.18,
-      "lzKm": 0.621,
+      "lzKm": 0.473,
       "fov": 31.4,
       "hold": false
     },
     {
-      "t": 51.67,
+      "t": 51.7,
       "elevDeg": 26.0,
       "azimDeg": 49.5,
       "dist": 4.9,
-      "lxKm": 0.91,
+      "lxKm": 0.07,
       "ly": 0.24,
-      "lzKm": 0.17,
+      "lzKm": -0.24,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 55.22,
+      "t": 55.25,
       "elevDeg": 25.5,
       "azimDeg": 63.5,
       "dist": 4.8,
-      "lxKm": 0.91,
+      "lxKm": 0.07,
       "ly": 0.24,
-      "lzKm": 0.17,
+      "lzKm": -0.24,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 57.62,
+      "t": 57.65,
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
-      "lxKm": -0.179,
+      "lxKm": -0.28,
       "ly": 0.0,
-      "lzKm": -0.246,
+      "lzKm": -0.385,
       "fov": 32.8,
       "hold": false
     },
     {
-      "t": 60.82,
+      "t": 60.85,
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
-      "lxKm": 0.246,
+      "lxKm": 0.385,
       "ly": 0.0,
-      "lzKm": 0.112,
+      "lzKm": 0.175,
       "fov": 32.8,
       "hold": false
     },
     {
-      "t": 63.22,
+      "t": 63.25,
       "elevDeg": 48.0,
       "azimDeg": 33.9,
       "dist": 10.2,
-      "lxKm": 0.158,
+      "lxKm": 0.383,
       "ly": 0.12,
-      "lzKm": -0.064,
+      "lzKm": 0.133,
       "fov": 31.8,
       "hold": false
     },
     {
-      "t": 65.49,
+      "t": 65.55,
       "elevDeg": 26.0,
       "azimDeg": 43.9,
       "dist": 4.9,
-      "lxKm": 0.07,
+      "lxKm": 0.38,
       "ly": 0.24,
-      "lzKm": -0.24,
+      "lzKm": 0.09,
       "fov": 31.0,
       "hold": true
     },
     {
-      "t": 69.04,
+      "t": 69.1,
       "elevDeg": 25.5,
       "azimDeg": 29.9,
       "dist": 4.8,
-      "lxKm": 0.07,
-      "ly": 0.24,
-      "lzKm": -0.24,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 71.31,
-      "elevDeg": 54.0,
-      "azimDeg": 17.9,
-      "dist": 14.8,
-      "lxKm": 0.352,
-      "ly": 0.06,
-      "lzKm": 0.192,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 74.38,
-      "elevDeg": 50.0,
-      "azimDeg": -10.1,
-      "dist": 14.2,
-      "lxKm": -0.288,
-      "ly": 0.06,
-      "lzKm": -0.224,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 77.18,
-      "elevDeg": 26.0,
-      "azimDeg": -20.1,
-      "dist": 4.9,
       "lxKm": 0.38,
       "ly": 0.24,
       "lzKm": 0.09,
@@ -1058,29 +964,18 @@
       "hold": true
     },
     {
-      "t": 80.73,
-      "elevDeg": 25.5,
-      "azimDeg": -6.1,
-      "dist": 4.8,
-      "lxKm": 0.38,
-      "ly": 0.24,
-      "lzKm": 0.09,
-      "fov": 31.0,
-      "hold": true
-    },
-    {
-      "t": 83.26,
+      "t": 71.6,
       "elevDeg": 52.0,
-      "azimDeg": -2.4,
+      "azimDeg": 12.0,
       "dist": 14.6,
-      "lxKm": -0.16,
+      "lxKm": -0.25,
       "ly": 0.06,
-      "lzKm": 0.16,
+      "lzKm": 0.25,
       "fov": 32.2,
       "hold": false
     },
     {
-      "t": 86.19,
+      "t": 74.5,
       "elevDeg": 58.0,
       "azimDeg": 0.0,
       "dist": 16.4,
@@ -1091,7 +986,7 @@
       "hold": false
     },
     {
-      "t": 89.39,
+      "t": 77.7,
       "elevDeg": 89.4,
       "azimDeg": 0.0,
       "dist": 28.8,

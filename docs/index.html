@@ -28,7 +28,12 @@
   button.bare:hover { background: rgba(255,255,255,0.08); color: #FFF; }
 
   /* Quiet viewport-corner chrome */
-  .top-left { position: absolute; top: 16px; left: 16px; z-index: 30; }
+  .top-left { position: absolute; top: 16px; left: 16px; z-index: 30; display: flex; align-items: center; gap: 12px; }
+  .brand-mark { font-family: 'GSM', monospace; font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; color: rgba(28, 26, 24, 0.56); padding: 6px 4px; transition: color 0.16s, opacity 0.16s; white-space: nowrap; }
+  .brand-mark:hover { color: rgba(18, 16, 14, 0.92); }
+  .brand-mark.on-home { color: rgba(24, 22, 20, 0.64); }
+  .viewport.studio-matte .brand-mark { color: rgba(245, 242, 236, 0.48); }
+  .viewport.studio-matte .brand-mark:hover { color: rgba(245, 242, 236, 0.92); }
   .top-center { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 30; }
   .top-right { position: absolute; top: 16px; right: 16px; z-index: 30; display: flex; align-items: center; gap: 6px; }
 
@@ -90,12 +95,12 @@
   <main id="viewport" class="viewport">
     <canvas id="glCanvas"></canvas>
 
-    <!-- Standalone Top-Left City Selector -->
+    <!-- Discrete Top-Left Wordmark + Standalone City Selector -->
     <div class="top-left">
+      <a id="brandMark" class="brand-mark" href="./" title="All Paper Terrain Locations">PAPER TERRAIN</a>
       <div class="city-wrap">
         <button id="cityBtn" class="glass city-btn static">
           <span id="placeTitle">Paper Terrain</span>
-          <span id="scaleBadge" style="font-family:'GSM',monospace;font-size:10px;color:#9A958E;padding-left:4px;"></span>
           <svg id="cityCaret" class="ico ico-sm" viewBox="0 0 24 24" style="display:none;"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
         </button>
         <div id="cityMenu" class="glass city-menu"></div>
@@ -157,6 +162,9 @@ const parseYearNum = s => { const m = String(s || '').match(/\d{4}/); return m ?
 
 async function resolveDataUrls() {
   const urlParams = new URLSearchParams(window.location.search);
+  const hasExplicitPlace = Boolean(urlParams.get('place'));
+  const editMode = urlParams.get('edit') === '1';
+  const thumbMode = urlParams.get('thumb') === '1';
   let placeId = urlParams.get('place') || '';
   let placesList = [], isLocalServer = false;
 
@@ -186,6 +194,14 @@ async function resolveDataUrls() {
     const menu = document.getElementById('cityMenu');
     document.getElementById('cityCaret').style.display = 'inline-block';
     btn.classList.remove('static');
+    const homeItem = document.createElement('button');
+    homeItem.className = 'city-item';
+    homeItem.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
+    homeItem.style.marginBottom = '3px';
+    homeItem.style.paddingBottom = '8px';
+    homeItem.innerHTML = `<span style="color:#9A958E;font-family:'GSM',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;">All Locations</span>`;
+    homeItem.onclick = () => { window.location.href = './'; };
+    menu.appendChild(homeItem);
     for (const p of placesList) {
       const item = document.createElement('button');
       item.className = `city-item ${p.id === placeId ? 'active' : ''}`;
@@ -204,12 +220,77 @@ async function resolveDataUrls() {
   const pq = placeId ? `?place=${encodeURIComponent(placeId)}` : '';
   const storyUrl = isLocalServer ? `./story.json${pq}` : (placeId ? `./places/${placeId}/story.json` : './story.json');
   const assetUrl = rel => isLocalServer ? `./assets/${rel}${pq}` : (placeId ? `./places/${placeId}/assets/${rel}` : `./assets/${rel}`);
-  return { storyUrl, assetUrl, pq, isLocalServer, editMode: urlParams.get('edit') === '1' };
+  return { storyUrl, assetUrl, pq, isLocalServer, editMode, thumbMode, hasExplicitPlace, placesList };
 }
 
 async function init() {
   try { await document.fonts.load('500 36px GS'); } catch {}
-  const { storyUrl, assetUrl, pq, isLocalServer, editMode } = await resolveDataUrls();
+  try { await document.fonts.load('500 12px GSM'); } catch {}
+  const { storyUrl, assetUrl, pq, isLocalServer, editMode, thumbMode, hasExplicitPlace, placesList } = await resolveDataUrls();
+
+  const viewportEl = document.getElementById('viewport');
+  const canvas = document.getElementById('glCanvas');
+  const makeCanvasTex = (w, h, drawFn, rx = 1, ry = 1) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    drawFn(c.getContext('2d'), w, h);
+    const tx = new THREE.CanvasTexture(c);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    tx.wrapS = THREE.RepeatWrapping; tx.wrapT = THREE.RepeatWrapping;
+    tx.repeat.set(rx, ry); tx.anisotropy = 16;
+    return tx;
+  };
+  const floorTex = makeCanvasTex(1024, 1024, (g, w, h) => {
+    const rg = g.createRadialGradient(w * 0.42, h * 0.40, w * 0.03, w * 0.50, h * 0.50, w * 0.50);
+    rg.addColorStop(0.0, '#D4D1CB'); rg.addColorStop(0.55, '#C2BFBA'); rg.addColorStop(1.0, '#B8B5AF');
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    const img = g.getImageData(0, 0, w, h), d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const n = (Math.random() - 0.5) * 6;
+      d[i] = clamp(d[i] + n, 0, 255); d[i+1] = clamp(d[i+1] + n, 0, 255); d[i+2] = clamp(d[i+2] + n, 0, 255);
+    }
+    g.putImageData(img, 0, 0);
+  });
+  const paperEdgeTex = makeCanvasTex(512, 256, (g, w, h) => {
+    g.fillStyle = '#E6E0D6'; g.fillRect(0, 0, w, h);
+    const nL = 18;
+    for (let i = 0; i < nL; i++) {
+      const y = (i / nL) * h;
+      g.fillStyle = (i % 2 === 0) ? 'rgba(255,253,248,0.28)' : 'rgba(70,60,48,0.09)';
+      g.fillRect(0, y, w, h / nL);
+      g.fillStyle = 'rgba(85,76,65,0.22)';
+      g.fillRect(0, y, w, 1.4);
+    }
+    const tg = g.createLinearGradient(0, 0, 0, 24);
+    tg.addColorStop(0, 'rgba(30,24,18,0.25)'); tg.addColorStop(1, 'rgba(30,24,18,0)');
+    g.fillStyle = tg; g.fillRect(0, 0, w, 24);
+  }, 2, 1);
+
+  const SND_ON_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+  const SND_OFF_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>';
+  const bindMuteBtn = audio => {
+    const muteBtn = document.getElementById('muteBtn');
+    if (!muteBtn) return;
+    const syncMuteUI = () => {
+      const m = audio.isMuted();
+      muteBtn.innerHTML = m ? SND_OFF_SVG : SND_ON_SVG;
+      muteBtn.style.color = m ? '#7A756E' : '#F5F2EC';
+    };
+    muteBtn.onclick = () => { audio.setMuted(!audio.isMuted()); syncMuteUI(); };
+    syncMuteUI();
+  };
+
+  // 3D Museum Gallery Home Screen when visiting `/` with no ?place= selected
+  if (!hasExplicitPlace && !editMode && !thumbMode && placesList.length >= 2) {
+    document.title = 'Paper Terrain — 3D Historical Map Gallery';
+    const setWrap = document.querySelector('.settings-wrap');
+    if (setWrap) setWrap.style.display = 'none';
+    const homeAudio = await createPaperAudio(42.4604, -71.3489);
+    bindMuteBtn(homeAudio);
+    const { mountHomeGallery } = await import('./home.js');
+    await mountHomeGallery({ THREE, placesList, isLocalServer, viewportEl, canvas, makeCanvasTex, floorTex, paperEdgeTex, paperAudio: homeAudio });
+    return;
+  }
+
   let [story, meta] = await Promise.all([
     fetch(storyUrl).then(r => r.json()),
     fetch(assetUrl('meta.json')).then(r => r.json()),
@@ -284,8 +365,6 @@ async function init() {
   }));
 
   // Three.js Scene
-  const viewportEl = document.getElementById('viewport');
-  const canvas = document.getElementById('glCanvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.setSize(viewportEl.clientWidth, viewportEl.clientHeight, false);
@@ -296,41 +375,6 @@ async function init() {
   const G3_BG = 0xB8B5AF, EDGE_H = 0.26, Y_TABLE = -EDGE_H - 0.004;
   scene.background = new THREE.Color(G3_BG);
   scene.fog = new THREE.Fog(G3_BG, 32, 84);
-
-  const makeCanvasTex = (w, h, drawFn, rx = 1, ry = 1) => {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    drawFn(c.getContext('2d'), w, h);
-    const tx = new THREE.CanvasTexture(c);
-    tx.colorSpace = THREE.SRGBColorSpace;
-    tx.wrapS = THREE.RepeatWrapping; tx.wrapT = THREE.RepeatWrapping;
-    tx.repeat.set(rx, ry); tx.anisotropy = 16;
-    return tx;
-  };
-  const floorTex = makeCanvasTex(1024, 1024, (g, w, h) => {
-    const rg = g.createRadialGradient(w * 0.42, h * 0.40, w * 0.03, w * 0.50, h * 0.50, w * 0.50);
-    rg.addColorStop(0.0, '#D4D1CB'); rg.addColorStop(0.55, '#C2BFBA'); rg.addColorStop(1.0, '#B8B5AF');
-    g.fillStyle = rg; g.fillRect(0, 0, w, h);
-    const img = g.getImageData(0, 0, w, h), d = img.data;
-    for (let i = 0; i < d.length; i += 4) {
-      const n = (Math.random() - 0.5) * 6;
-      d[i] = clamp(d[i] + n, 0, 255); d[i+1] = clamp(d[i+1] + n, 0, 255); d[i+2] = clamp(d[i+2] + n, 0, 255);
-    }
-    g.putImageData(img, 0, 0);
-  });
-  const paperEdgeTex = makeCanvasTex(512, 256, (g, w, h) => {
-    g.fillStyle = '#E6E0D6'; g.fillRect(0, 0, w, h);
-    const nL = 18;
-    for (let i = 0; i < nL; i++) {
-      const y = (i / nL) * h;
-      g.fillStyle = (i % 2 === 0) ? 'rgba(255,253,248,0.28)' : 'rgba(70,60,48,0.09)';
-      g.fillRect(0, y, w, h / nL);
-      g.fillStyle = 'rgba(85,76,65,0.22)';
-      g.fillRect(0, y, w, 1.4);
-    }
-    const tg = g.createLinearGradient(0, 0, 0, 24);
-    tg.addColorStop(0, 'rgba(30,24,18,0.25)'); tg.addColorStop(1, 'rgba(30,24,18,0)');
-    g.fillStyle = tg; g.fillRect(0, 0, w, 24);
-  }, 2, 1);
 
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(180, 180),
@@ -414,6 +458,31 @@ async function init() {
   sideBox.castShadow = true; sideBox.receiveShadow = true;
   scene.add(sideBox);
 
+  // Discrete engraved grey floor scale bar flat on the lower-right floor beside the tile
+  {
+    const kmSpan = Math.round(HALF_KM * 2 * 10) / 10;
+    const kmStr = Number.isInteger(kmSpan) ? `${kmSpan}` : kmSpan.toFixed(1);
+    const sc = document.createElement('canvas'); sc.width = 512; sc.height = 96;
+    const sg = sc.getContext('2d');
+    const ink = 'rgba(46, 43, 39, 0.52)';
+    sg.strokeStyle = ink; sg.lineWidth = 2.2;
+    const barW = 144, barX0 = 16, barX1 = barX0 + barW, barY = 34;
+    sg.beginPath();
+    sg.moveTo(barX0, barY - 7); sg.lineTo(barX0, barY); sg.lineTo(barX1, barY); sg.lineTo(barX1, barY - 7);
+    sg.moveTo(barX0 + barW * 0.5, barY - 4); sg.lineTo(barX0 + barW * 0.5, barY);
+    sg.stroke();
+    sg.font = '500 21px GSM, monospace'; sg.fillStyle = ink; sg.textAlign = 'left'; sg.textBaseline = 'top';
+    sg.fillText(`${kmStr} × ${kmStr} KM`, barX0, barY + 12);
+    const scTex = new THREE.CanvasTexture(sc); scTex.colorSpace = THREE.SRGBColorSpace; scTex.anisotropy = 16;
+    const scMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.6, 0.49),
+      new THREE.MeshBasicMaterial({ map: scTex, transparent: true, depthWrite: false })
+    );
+    scMesh.rotation.x = -Math.PI / 2;
+    scMesh.position.set(SLAB_SIZE * 0.5 + 1.55, Y_TABLE + 0.008, SLAB_SIZE * 0.30);
+    scene.add(scMesh);
+  }
+
   const sun = new THREE.DirectionalLight(0xFFF6E6, 2.20);
   sun.position.set(-13.5, 7.6, 5.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.left = -12.5; sun.shadow.camera.right = 12.5; sun.shadow.camera.top = 12.5; sun.shadow.camera.bottom = -12.5;
@@ -476,7 +545,6 @@ async function init() {
   }
 
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.12, 140);
-  const thumbMode = new URLSearchParams(window.location.search).get('thumb') === '1';
   const cam = thumbMode
     ? { lx: 0, lz: 0, ly: 0.04, dist: 24.2, elev: 56, azim: 0 }
     : { lx: 0, lz: 0, ly: 0.05, dist: 19.5, elev: 48, azim: 0 };
@@ -487,27 +555,9 @@ async function init() {
   const tgt = { ...cam };
   let activePlace = null, dimAlpha = 0, targetDim = 0;
 
-  // Physical tile scale readout (e.g., 10 km or 5 km)
-  const scaleEl = document.getElementById('scaleBadge');
-  if (scaleEl) {
-    const kmSpan = Math.round(HALF_KM * 2 * 10) / 10;
-    scaleEl.textContent = `${Number.isInteger(kmSpan) ? kmSpan : kmSpan.toFixed(1)} km`;
-  }
-
   // Zero-dependency Web Audio engine (Explore = chimes only; Studio = live analog-tape drone + chimes)
   const paperAudio = await createPaperAudio(story.lat ?? meta.lat ?? 42.4604, story.lon ?? meta.lon ?? -71.3489);
-  const SND_ON_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
-  const SND_OFF_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>';
-  const muteBtn = document.getElementById('muteBtn');
-  if (muteBtn) {
-    const syncMuteUI = () => {
-      const m = paperAudio.isMuted();
-      muteBtn.innerHTML = m ? SND_OFF_SVG : SND_ON_SVG;
-      muteBtn.style.color = m ? '#7A756E' : '#F5F2EC';
-    };
-    muteBtn.onclick = () => { paperAudio.setMuted(!paperAudio.isMuted()); syncMuteUI(); };
-    syncMuteUI();
-  }
+  bindMuteBtn(paperAudio);
 
   function setEraExplorer(label) {
     const clean = label === 'Today' ? '2026' : String(label);
@@ -527,6 +577,29 @@ async function init() {
     elev: p.elev, azim: p.azim, yearNum: parseYearNum(p.year),
   })).sort((a, b) => a.yearNum - b.yearNum);
 
+  // Unified chronological timeline stops (Map Edition nodes + Event Dots in exact rail order!)
+  let timelineStops = [];
+  let activeStopIdx = 0;
+  function rebuildTimelineStops() {
+    timelineStops = [];
+    if (!mapEntries.length) return;
+    const firstYr = mapEntries[0].yearNum;
+    for (const pl of places.filter(p => p.yearNum < firstYr)) {
+      timelineStops.push({ kind: 'event', place: pl, yearNum: pl.yearNum });
+    }
+    for (let mi = 0; mi < mapEntries.length; mi++) {
+      const m = mapEntries[mi];
+      timelineStops.push({ kind: 'map', label: m.label, yearNum: m.yearNum });
+      const yrA = m.yearNum;
+      const yrB = mi < mapEntries.length - 1 ? mapEntries[mi + 1].yearNum : 9999;
+      for (const pl of places.filter(p => p.yearNum >= yrA && p.yearNum < yrB)) {
+        timelineStops.push({ kind: 'event', place: pl, yearNum: pl.yearNum });
+      }
+    }
+    const curIdx = timelineStops.findIndex(s => s.kind === 'map' && s.label === curEra);
+    if (curIdx >= 0) activeStopIdx = curIdx;
+  }
+
   let beforePlaceFocusHook = null;
   let tourPlaying = false, tourTimer = null;
   const TOUR_PLAY_SVG = '<svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>';
@@ -537,10 +610,10 @@ async function init() {
     const btn = document.getElementById('tourBtn');
     btn.innerHTML = tourPlaying ? TOUR_PAUSE_SVG : TOUR_PLAY_SVG;
     btn.classList.toggle('playing', tourPlaying);
-    if (tourPlaying && places.length) {
+    if (tourPlaying && timelineStops.length) {
       const stepNext = () => {
-        const idx = activePlace ? places.indexOf(activePlace) : -1;
-        focusPlace(places[(idx + 1) % places.length], true);
+        const nextIdx = (activeStopIdx + 1) % timelineStops.length;
+        focusStop(nextIdx, true);
       };
       if (!activePlace) stepNext();
       tourTimer = setInterval(stepNext, 3400);
@@ -548,16 +621,28 @@ async function init() {
   }
   document.getElementById('tourBtn').onclick = () => setTourPlaying(!tourPlaying);
 
-  function clearPlacePin() {
-    if (tourPlaying) setTourPlaying(false);
+  function clearPlacePin(fromTour = false) {
+    if (!fromTour && tourPlaying) setTourPlaying(false);
     activePlace = null; targetDim = 0; holoGroup.visible = false;
     document.querySelectorAll('.ev-dot-hit').forEach(x => x.classList.remove('active'));
+  }
+
+  function focusMapNode(label, fromTour = false) {
+    if (!fromTour && tourPlaying) setTourPlaying(false);
+    clearPlacePin(fromTour);
+    setEraExplorer(label);
+    const idx = timelineStops.findIndex(s => s.kind === 'map' && s.label === curEra);
+    if (idx >= 0) activeStopIdx = idx;
+    tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48; tgt.azim = 0;
+    syncViewSeg(false);
   }
 
   function focusPlace(pl, fromTour = false) {
     if (!fromTour && tourPlaying) setTourPlaying(false);
     if (beforePlaceFocusHook) beforePlaceFocusHook();
     activePlace = pl; targetDim = 1.0;
+    const stopIdx = timelineStops.findIndex(s => s.kind === 'event' && s.place === pl);
+    if (stopIdx >= 0) activeStopIdx = stopIdx;
     document.querySelectorAll('.ev-dot-hit').forEach(d => d.classList.toggle('active', d._place === pl));
     const targetEra = mapTexByLabel.has(pl.era) ? pl.era : (mapEntries.find(m => m.yearNum >= pl.yearNum)?.label || mapEntries[mapEntries.length - 1]?.label);
     if (targetEra) setEraExplorer(targetEra);
@@ -565,6 +650,14 @@ async function init() {
     tgt.dist = 4.5; tgt.elev = pl.elev ?? 26; tgt.azim = pl.azim ?? 0;
     renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, pl.azim ?? 0, 1.0);
     paperAudio.playCaptionTyping(pl.caption, Math.max(0, places.indexOf(pl)));
+  }
+
+  function focusStop(idx, fromTour = false) {
+    if (!timelineStops.length) return;
+    activeStopIdx = ((idx % timelineStops.length) + timelineStops.length) % timelineStops.length;
+    const stop = timelineStops[activeStopIdx];
+    if (stop.kind === 'map') focusMapNode(stop.label, fromTour);
+    else focusPlace(stop.place, fromTour);
   }
 
   // Build Unified Horizontal Map + Event Dot Timeline along bottom
@@ -648,9 +741,10 @@ async function init() {
       b.textContent = m.label;
       b.style.left = `${mapPcts[i]}%`;
       b.title = `Switch to ${m.label} map`;
-      b.onclick = () => setEraExplorer(m.label);
+      b.onclick = () => focusMapNode(m.label);
       rail.appendChild(b);
     });
+    rebuildTimelineStops();
   }
   renderHorizonTimeline();
 
@@ -661,7 +755,7 @@ async function init() {
   document.getElementById('overheadBtn').onclick = () => { clearPlacePin(); syncViewSeg(true); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0; tgt.dist = 25.5; tgt.elev = 89.4; tgt.azim = 0; };
   document.getElementById('view3dBtn').onclick = () => { clearPlacePin(); syncViewSeg(false); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48; tgt.azim = 0; };
 
-  // Keyboard navigation along the timeline (Left/Right arrows step events, Space toggles auto-tour, Esc dismisses)
+  // Keyboard navigation along the timeline (Left/Right arrows step BOTH Map Editions & Event Dots, Space toggles auto-tour, Esc dismisses)
   window.addEventListener('keydown', e => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
@@ -669,13 +763,10 @@ async function init() {
     if (e.code === 'Space' && !document.getElementById('horizonDock').classList.contains('hidden')) {
       e.preventDefault(); setTourPlaying(!tourPlaying); return;
     }
-    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && places.length) {
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && timelineStops.length) {
       e.preventDefault();
-      const idx = activePlace ? places.indexOf(activePlace) : -1;
-      const nextIdx = e.key === 'ArrowRight'
-        ? (idx < 0 ? 0 : (idx + 1) % places.length)
-        : (idx <= 0 ? places.length - 1 : idx - 1);
-      focusPlace(places[nextIdx]);
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      focusStop(activeStopIdx + delta);
     }
   });
 
