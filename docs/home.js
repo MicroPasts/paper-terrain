@@ -274,6 +274,16 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
 
   const tiles = await Promise.all(placesList.map((p, idx) => loadTilePreview(p, idx)));
 
+  // Randomize the staggered intro typing order on every Home visit so the little wooden notes never repeat verbatim!
+  const introOrder = tiles.map((_, i) => i);
+  for (let i = introOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [introOrder[i], introOrder[j]] = [introOrder[j], introOrder[i]];
+  }
+  introOrder.forEach((tileIdx, pos) => {
+    tiles[tileIdx].introStart = 0.08 + pos * 0.095 + Math.random() * 0.025;
+  });
+
   // Scalable near-aerial camera (~74 deg — just off pure overhead!) so any grid size reads cleanly without 3D orbit friction
   const getBaseDist = () => {
     const aspect = Math.max(0.65, viewportEl.clientWidth / Math.max(1, viewportEl.clientHeight));
@@ -463,13 +473,13 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       keyGlowMat.opacity = 0.22 * keyVis;
       keylineGroup.visible = keyVis > 0.005;
       for (const t of tiles) {
-        // Fast staggered intro typewriter across all tiles (0.09s offset, 0.28s brisk typeout)
-        const startT = 0.08 + t.idx * 0.09;
+        // Randomized staggered intro typewriter across all tiles + subtle single wooden note in each town's key
+        const startT = t.introStart ?? (0.08 + t.idx * 0.09);
         const typeProg = clamp01((introElapsed - startT) / 0.28);
         const nChars = Math.round(typeProg * t.sign.title.length);
         if (nChars > 0 && !t.sign.sfxFired) {
           t.sign.sfxFired = true;
-          if (paperAudio) paperAudio.playCaptionTyping(t.sign.title.slice(0, 5), t.idx);
+          if (paperAudio?.playPlaceCue) paperAudio.playPlaceCue(t.lat, t.lon, false);
         }
         t.sign.drawTyped(nChars);
         const introAlpha = smoothstep(0, 0.14, introElapsed - startT);
