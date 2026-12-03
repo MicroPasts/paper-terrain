@@ -320,9 +320,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     }
     updateCameraTarget();
     if (playTick && paperAudio && tiles[activeIdx]) {
-      const sel = tiles[activeIdx];
-      if (paperAudio.playPlaceCue) paperAudio.playPlaceCue(sel.lat, sel.lon, false);
-      else paperAudio.playCaptionTyping('·', activeIdx);
+      if (paperAudio.playHoverGlow) paperAudio.playHoverGlow();
     }
   }
 
@@ -361,7 +359,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     if (hits.length) {
       keyMode = false;
       canvas.style.cursor = 'pointer';
-      setActive(hits[0].object.userData.tileIdx, false);
+      setActive(hits[0].object.userData.tileIdx, true);
     } else {
       canvas.style.cursor = 'default';
       if (!keyMode) setActive(-1, false);

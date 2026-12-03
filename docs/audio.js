@@ -276,11 +276,34 @@ export async function createPaperAudio(lat, lon) {
     playTonalNote(523.25, 0.0, 0.085, 0.22, 0.0);
   }
 
+  function playHoverGlow() {
+    if (muted) return;
+    const ctx = ensureCtx(); if (!ctx) return;
+    const now = ctx.currentTime;
+    // Soft-attack warm glowing open fifth bloom (fixed C4 + G4 + whisper D5, 95ms attack -> 380ms release)
+    const lpf = ctx.createBiquadFilter();
+    lpf.type = 'lowpass'; lpf.frequency.value = 920;
+    lpf.connect(sfxBus);
+    const voices = [[261.63, 0.032], [392.00, 0.024], [587.33, 0.010]];
+    for (const [freq, amp] of voices) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(amp, now + 0.095);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+      osc.connect(g); g.connect(lpf);
+      osc.start(now); osc.stop(now + 0.52);
+    }
+  }
+
   return {
     identity: id,
     playCaptionTyping,
     playPlaceCue,
     playHomeNote,
+    playHoverGlow,
     syncDrone,
     setMuted,
     isMuted: () => muted,
