@@ -76,16 +76,31 @@ const EDITOR_CSS = `
   .rp-bar { width: 100%; height: 3px; background: rgba(255,255,255,0.14); border-radius: 2px; overflow: hidden; }
   .rp-fill { height: 100%; background: #DA623E; width: 0%; transition: width 0.25s; }
   .rp-status { font-family: 'GSM', monospace; font-size: 10.5px; color: #B8B2A8; }
+
+  /* Compact Pacing Popover (Camera Speed + Caption Hold) */
+  .pace-pop { position: absolute; bottom: calc(100% + 12px); right: 110px; width: 252px; padding: 12px 14px; display: none; flex-direction: column; gap: 12px; z-index: 52; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
+  .pace-pop.open { display: flex; }
+  .pace-row { display: flex; flex-direction: column; gap: 6px; }
+  .pace-lbl { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; color: #E2DDD4; }
+  .pace-val { font-family: 'GSM', monospace; font-size: 11px; color: #F5F2EC; }
+  .pace-rng { width: 100%; accent-color: #DA623E; cursor: pointer; height: 4px; }
+  .pace-scale { display: flex; justify-content: space-between; font-family: 'GSM', monospace; font-size: 9.5px; color: #7A756E; }
+  .ev-pop-list.dimmed { opacity: 0.36; pointer-events: none; }
 `;
 
 /**
  * 4-Rule Runtime Flight-Path Choreographer:
  * Dynamically computes a smooth, zero-cut continuous 3D flightPath + caption windows + map era crossfades
- * for ANY subset of checked places (0..N) in < 1 ms!
+ * for ANY subset of checked places (0..N), cameraSpeed (0.5x..4.0x), and captionHold (1.5s..6.0s) in < 1 ms!
  */
-function buildFlightPath(events, story) {
+function buildFlightPath(events, story, opts = {}) {
   const halfKm = story.halfKm || 5.4;
   const maps = story.historicalMaps || [];
+  const camSpd = clamp(Number(opts.cameraSpeed ?? story.studioSettings?.cameraSpeed ?? 1.0) || 1.0, 0.5, 4.0);
+  const capHold = clamp(Number(opts.captionHold ?? story.studioSettings?.captionHold ?? 3.55) || 3.55, 1.5, 6.0);
+  const showPlaces = (opts.showPlaces ?? story.studioSettings?.showPlaces) !== false;
+  const activeEvents = showPlaces ? events : [];
+  const leg = sec => sec / camSpd;
   const rnd = n => Number(n.toFixed(3));
   const rnd1 = n => Number(n.toFixed(1));
   const rnd2 = n => Number(n.toFixed(2));
@@ -101,22 +116,25 @@ function buildFlightPath(events, story) {
   ];
 
   // Symmetrical opening descent (azim locked to 0.0!) -> ambient panoramic sweep
+  const tOpen1 = rnd2(leg(2.8)), tOpen2 = rnd2(leg(5.3));
   const fp = [
-    { t: 0.0, elevDeg: 89.4, azimDeg: 0.0,  dist: 26.8, lxKm: 0.0, ly: 0.0,  lzKm: 0.0, fov: 33.5, hold: true },
-    { t: 2.8, elevDeg: 52.0, azimDeg: 0.0,  dist: 15.6, lxKm: 0.0, ly: 0.06, lzKm: rnd(-halfKm * 0.06), fov: 32.4, hold: false },
-    { t: 5.3, elevDeg: 48.0, azimDeg: 14.0, dist: 13.8, lxKm: rnd(halfKm * 0.16), ly: 0.07, lzKm: rnd(-halfKm * 0.18), fov: 32.2, hold: false },
+    { t: 0.0,    elevDeg: 89.4, azimDeg: 0.0,  dist: 26.8, lxKm: 0.0, ly: 0.0,  lzKm: 0.0, fov: 33.5, hold: true },
+    { t: tOpen1, elevDeg: 52.0, azimDeg: 0.0,  dist: 15.6, lxKm: 0.0, ly: 0.06, lzKm: rnd(-halfKm * 0.06), fov: 32.4, hold: false },
+    { t: tOpen2, elevDeg: 48.0, azimDeg: 14.0, dist: 13.8, lxKm: rnd(halfKm * 0.16), ly: 0.07, lzKm: rnd(-halfKm * 0.18), fov: 32.2, hold: false },
   ];
 
-  let t = 5.3, curAz = 14.0;
+  let t = tOpen2, curAz = 14.0;
   const aerialMids = [];
 
-  if (!events.length) {
-    // Rule 4: Pure serene landscape tour even when 0 places are checked
-    t += 3.6; aerialMids.push(rnd2(t));
-    fp.push({ t: rnd2(t), elevDeg: 89.4, azimDeg: 0.0, dist: 17.6, lxKm: rnd(-halfKm * 0.18), ly: 0.0, lzKm: rnd(-halfKm * 0.14), fov: 32.8, hold: false });
-    t += 4.2; aerialMids.push(rnd2(t));
-    fp.push({ t: rnd2(t), elevDeg: 89.4, azimDeg: 0.0, dist: 17.6, lxKm: rnd(halfKm * 0.18), ly: 0.0, lzKm: rnd(halfKm * 0.14), fov: 32.8, hold: false });
-    t += 3.8; aerialMids.push(rnd2(t));
+  if (!activeEvents.length) {
+    // Rule 4: Pure serene landscape tour when Places are toggled off or 0 places are checked
+    t += leg(4.2); aerialMids.push(rnd2(t));
+    fp.push({ t: rnd2(t), elevDeg: 89.4, azimDeg: 0.0, dist: 17.6, lxKm: rnd(-halfKm * 0.20), ly: 0.0, lzKm: rnd(-halfKm * 0.14), fov: 32.8, hold: false });
+    t += leg(4.8); aerialMids.push(rnd2(t));
+    fp.push({ t: rnd2(t), elevDeg: 46.0, azimDeg: 18.0, dist: 13.2, lxKm: rnd(halfKm * 0.16), ly: 0.08, lzKm: rnd(halfKm * 0.14), fov: 32.2, hold: false });
+    t += leg(4.6); aerialMids.push(rnd2(t));
+    fp.push({ t: rnd2(t), elevDeg: 89.4, azimDeg: 0.0, dist: 17.6, lxKm: rnd(halfKm * 0.18), ly: 0.0, lzKm: rnd(-halfKm * 0.12), fov: 32.8, hold: false });
+    t += leg(4.2); aerialMids.push(rnd2(t));
     fp.push({ t: rnd2(t), elevDeg: 48.0, azimDeg: 22.0, dist: 13.4, lxKm: 0.0, ly: 0.06, lzKm: 0.0, fov: 32.2, hold: false });
     curAz = 22.0;
   } else {
@@ -124,20 +142,20 @@ function buildFlightPath(events, story) {
     const nMidMaps = Math.max(0, maps.length - 2);
     // Determine which inter-event legs should anchor an elevated era crossfade (Rule 2)
     const eraLegs = new Set();
-    if (nMidMaps > 0 && events.length > 1) {
+    if (nMidMaps > 0 && activeEvents.length > 1) {
       for (let mi = 0; mi < nMidMaps; mi++) {
-        const legIdx = Math.max(1, Math.min(events.length - 1, Math.round(((mi + 0.5) * (events.length - 1)) / nMidMaps)));
+        const legIdx = Math.max(1, Math.min(activeEvents.length - 1, Math.round(((mi + 0.5) * (activeEvents.length - 1)) / nMidMaps)));
         eraLegs.add(legIdx);
       }
     }
 
     let lastPhrase = '';
-    for (let idx = 0; idx < events.length; idx++) {
-      const ev = events[idx];
+    for (let idx = 0; idx < activeEvents.length; idx++) {
+      const ev = activeEvents[idx];
       if (idx === 0) {
-        t += 3.1; curAz += 10.0;
+        t += leg(3.1); curAz += 10.0;
       } else {
-        const prev = events[idx - 1];
+        const prev = activeEvents[idx - 1];
         const distKm = Math.hypot((ev.xKm || 0) - (prev.xKm || 0), (ev.zKm || 0) - (prev.zKm || 0));
         const normDist = distKm / Math.max(0.1, halfKm);
         let phrase = baseCycle[(idx - 1) % baseCycle.length];
@@ -146,7 +164,6 @@ function buildFlightPath(events, story) {
         if (eraLegs.has(idx) && phrase === 'low_swerve') {
           phrase = (lastPhrase === 'high_overhead') ? 'mid_orbit' : 'high_overhead';
         } else if (normDist < 0.20) {
-          // Very close landmarks: lift overhead if an era fade is due, else brief intimate low glide
           phrase = eraLegs.has(idx) ? 'high_overhead' : 'short_glide';
         } else if (normDist > 0.50 && phrase === 'high_overhead' && !eraLegs.has(idx)) {
           phrase = 'low_swerve';
@@ -157,36 +174,36 @@ function buildFlightPath(events, story) {
         const dirSign = (idx % 3 !== 0) ? 1.0 : -1.0;
 
         if (phrase === 'short_glide') {
-          t += 2.2; curAz += 12.0 * dirSign;
-          aerialMids.push(rnd2(t - 1.1));
+          t += leg(2.2); curAz += 12.0 * dirSign;
+          aerialMids.push(rnd2(t - leg(1.1)));
         } else if (phrase === 'high_overhead') {
-          t += 2.4; curAz = rnd1(curAz * 0.25); const tA = rnd2(t);
+          t += leg(2.4); curAz = rnd1(curAz * 0.25); const tA = rnd2(t);
           fp.push({ t: tA, elevDeg: 89.4, azimDeg: curAz, dist: 17.6, lxKm: rnd(ax * halfKm * 0.7), ly: 0.0, lzKm: rnd(azK * halfKm * 0.7), fov: 32.8, hold: false });
-          t += 3.2; const tB = rnd2(t);
+          t += leg(3.2); const tB = rnd2(t);
           aerialMids.push(rnd2(0.5 * (tA + tB)));
           fp.push({ t: tB, elevDeg: 89.4, azimDeg: curAz, dist: 17.6, lxKm: rnd(bx * halfKm * 0.7), ly: 0.0, lzKm: rnd(bzK * halfKm * 0.7), fov: 32.8, hold: false });
-          t += 2.4; curAz += 18.0 * dirSign;
+          t += leg(2.4); curAz += 18.0 * dirSign;
           fp.push({ t: rnd2(t), elevDeg: 48.0, azimDeg: rnd1(curAz), dist: 10.2, lxKm: rnd(0.5 * (bx * halfKm * 0.7 + ev.xKm)), ly: 0.12, lzKm: rnd(0.5 * (bzK * halfKm * 0.7 + ev.zKm)), fov: 31.8, hold: false });
-          t += 2.3; curAz += 10.0 * dirSign;
+          t += leg(2.3); curAz += 10.0 * dirSign;
         } else if (phrase === 'low_swerve') {
           const mx = rnd(0.5 * (prev.xKm + ev.xKm) + ax * halfKm * 0.45);
           const mz = rnd(0.5 * (prev.zKm + ev.zKm) + azK * halfKm * 0.45);
-          t += 2.5; curAz += 22.0 * dirSign; const tM = rnd2(t);
+          t += leg(2.5); curAz += 22.0 * dirSign; const tM = rnd2(t);
           aerialMids.push(tM);
           fp.push({ t: tM, elevDeg: 24.0, azimDeg: rnd1(curAz), dist: 6.4, lxKm: mx, ly: 0.18, lzKm: mz, fov: 31.4, hold: false });
-          t += 2.8; curAz += 16.0 * dirSign;
+          t += leg(2.8); curAz += 16.0 * dirSign;
         } else {
-          // mid_orbit
-          t += 2.3; curAz += 12.0 * dirSign; const tA = rnd2(t);
+          t += leg(2.3); curAz += 12.0 * dirSign; const tA = rnd2(t);
           fp.push({ t: tA, elevDeg: 54.0, azimDeg: rnd1(curAz), dist: 14.8, lxKm: rnd(ax * halfKm), ly: 0.06, lzKm: rnd(azK * halfKm), fov: 32.4, hold: false });
-          t += 3.1; curAz += 28.0 * dirSign; const tB = rnd2(t);
+          t += leg(3.1); curAz += 28.0 * dirSign; const tB = rnd2(t);
           aerialMids.push(rnd2(0.5 * (tA + tB)));
           fp.push({ t: tB, elevDeg: 50.0, azimDeg: rnd1(curAz), dist: 14.2, lxKm: rnd(bx * halfKm), ly: 0.06, lzKm: rnd(bzK * halfKm), fov: 32.2, hold: false });
-          t += 2.8; curAz += 10.0 * dirSign;
+          t += leg(2.8); curAz += 10.0 * dirSign;
         }
       }
 
-      const arriveT = rnd2(t), departT = rnd2(t + 3.55);
+      // Caption linger time is ALWAYS respected independently of cameraSpeed!
+      const arriveT = rnd2(t), departT = rnd2(t + capHold);
       const orbitDelta = (idx % 2 === 0) ? 14.0 : -14.0;
       const endAz = rnd1(curAz + orbitDelta);
 
@@ -201,22 +218,23 @@ function buildFlightPath(events, story) {
   }
 
   // Final panoramic cruise as 2026 modern map crossfades in -> symmetrical climb to overhead
-  t += 2.5; const modernT = rnd2(t - 0.5);
+  t += leg(2.5); const modernT = rnd2(t - leg(0.5));
   fp.push({ t: rnd2(t), elevDeg: 52.0, azimDeg: rnd1(curAz * 0.4), dist: 14.6, lxKm: rnd(-halfKm * 0.10), ly: 0.06, lzKm: rnd(halfKm * 0.10), fov: 32.2, hold: false });
-  t += 2.9;
+  t += leg(2.9);
   fp.push({ t: rnd2(t), elevDeg: 58.0, azimDeg: 0.0, dist: 16.4, lxKm: 0.0, ly: 0.05, lzKm: 0.0, fov: 32.6, hold: false });
-  t += 3.2; const totalDur = rnd2(t);
+  t += leg(3.2); const totalDur = rnd2(t);
   fp.push({ t: totalDur, elevDeg: 89.4, azimDeg: 0.0, dist: 28.8, lxKm: 0.0, ly: 0.0, lzKm: 0.0, fov: 33.5, hold: true });
 
-  // Sync map crossfades
+  // Sync map crossfades (gently scaled with speed so fast cuts don't overlap)
+  const fadeScale = Math.sqrt(camSpd);
   if (maps.length >= 2) {
     maps[0].t = 0.0; maps[0].fadeDur = 0.0;
-    maps[maps.length - 1].t = modernT; maps[maps.length - 1].fadeDur = 1.9;
+    maps[maps.length - 1].t = modernT; maps[maps.length - 1].fadeDur = rnd2(1.9 / fadeScale);
     const midMaps = maps.slice(1, -1);
     midMaps.forEach((m, mi) => {
       const cIdx = aerialMids.length ? Math.max(0, Math.min(aerialMids.length - 1, Math.round(((mi + 0.5) * aerialMids.length) / midMaps.length) - 1)) : 0;
-      m.t = aerialMids.length ? rnd2(Math.max(4.0, aerialMids[cIdx] - 0.8)) : rnd2(((mi + 1) / (midMaps.length + 1)) * modernT);
-      m.fadeDur = 1.7;
+      m.t = aerialMids.length ? rnd2(Math.max(leg(3.6), aerialMids[cIdx] - leg(0.8))) : rnd2(((mi + 1) / (midMaps.length + 1)) * modernT);
+      m.fadeDur = rnd2(1.7 / fadeScale);
     });
   }
 
@@ -226,9 +244,10 @@ function buildFlightPath(events, story) {
   for (const yk of (story.yearKeys || [])) yk[0] = rnd2(yk[0] * scale);
   if (story.yearKeys?.length) story.yearKeys[story.yearKeys.length - 1][0] = totalDur;
 
+  story.studioSettings = { cameraSpeed: camSpd, captionHold: capHold, showPlaces };
   story.duration = totalDur;
   story.liveOverlayStart = modernT;
-  story.historicalEvents = events;
+  story.historicalEvents = activeEvents;
   story.flightPath = fp;
   story.captionHardCutOut = false;
 }
@@ -292,10 +311,26 @@ export function mountEditor(ctx) {
   dock.className = 'glass studio-dock';
   dock.innerHTML = `
     <div id="studioTip" class="studio-tip"></div>
+    <div id="pacePop" class="glass pace-pop">
+      <div class="sp-hdr"><span>Pacing</span><button id="paceResetBtn" class="bare" style="font-size:10.5px;padding:2px 6px;">Reset</button></div>
+      <div class="pace-row">
+        <div class="pace-lbl"><span>Camera Speed</span><span id="paceSpdVal" class="pace-val">1.0×</span></div>
+        <input id="paceSpdRng" class="pace-rng" type="range" min="0.5" max="4.0" step="0.25" value="1.0" />
+        <div class="pace-scale"><span>0.5×</span><span>1×</span><span>2×</span><span>3×</span><span>4×</span></div>
+      </div>
+      <div class="pace-row">
+        <div class="pace-lbl"><span>Caption Hold</span><span id="paceHoldVal" class="pace-val">3.6s</span></div>
+        <input id="paceHoldRng" class="pace-rng" type="range" min="1.5" max="6.0" step="0.25" value="3.55" />
+        <div class="pace-scale"><span>1.5s</span><span>3.6s</span><span>6.0s</span></div>
+      </div>
+    </div>
     <div id="evPop" class="glass ev-pop">
       <div class="ev-pop-hdr">
         <span id="evPopCount">Places in Video</span>
-        <button id="evPopClose" class="icon-btn"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input id="placesMasterSw" type="checkbox" class="sw" checked title="Temporarily hide all places for a pure map tour without losing your selections" />
+          <button id="evPopClose" class="icon-btn"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+        </div>
       </div>
       <div id="evPopList" class="ev-pop-list"></div>
     </div>
@@ -328,7 +363,8 @@ export function mountEditor(ctx) {
     </div>
     <div class="studio-actions">
       <span class="studio-sep"></span>
-      <button id="placesPopBtn" class="bare" title="Check/uncheck places — dynamically re-choreographs the flight path">Places</button>
+      <button id="pacePopBtn" class="bare" title="Camera speed & caption linger duration">Pacing</button>
+      <button id="placesPopBtn" class="bare" title="Check/uncheck places or toggle them off temporarily">Places</button>
       <button id="revertBtn" class="revert-btn" title="Discard unsaved changes">Revert</button>
       <button id="saveBtn" class="save-btn" title="Save to story.json (Cmd+S)"><span id="saveText">Save</span></button>
       <button id="renderBtn" class="render-btn" title="Render MP4 video">Render</button>
@@ -336,6 +372,7 @@ export function mountEditor(ctx) {
   `;
   document.getElementById('viewport').appendChild(dock);
 
+  const pacePop = document.getElementById('pacePop');
   const evPop = document.getElementById('evPop');
   const renderPop = document.getElementById('renderPop');
 
@@ -358,7 +395,7 @@ export function mountEditor(ctx) {
   function doRevert() {
     if (!isDirty()) return;
     ctx.setStory(JSON.parse(savedSnapshot));
-    rebuildPathViz(); renderTimelineMarkers(); renderPlacesPopover();
+    rebuildPathViz(); renderTimelineMarkers(); renderPlacesPopover(); syncPacingUI();
     syncCameraToTime(Math.min(curT, ctx.getStory().duration || 80), true);
     syncDirtyUI();
   }
@@ -382,7 +419,7 @@ export function mountEditor(ctx) {
     document.querySelectorAll('#rpRes .rp-opt').forEach(x => x.classList.toggle('active', x === b));
     updateCropGuide(); calcDimLabel();
   });
-  document.getElementById('renderBtn').onclick = e => { e.stopPropagation(); evPop.classList.remove('open'); renderPop.classList.toggle('open'); };
+  document.getElementById('renderBtn').onclick = e => { e.stopPropagation(); pacePop.classList.remove('open'); evPop.classList.remove('open'); renderPop.classList.toggle('open'); };
 
   let pollTimer = null;
   async function pollRenderStatus() {
@@ -555,16 +592,54 @@ export function mountEditor(ctx) {
   document.getElementById('vmCameraBtn').onclick = () => setViewMode(false);
   document.getElementById('vmPathBtn').onclick = () => setViewMode(true);
 
-  // --- Places Checklist Popover (dynamically re-choreographs the flightPath on every toggle!) ---
+  // --- Places Checklist & Pacing Controls (dynamically re-choreographs flightPath in <1ms!) ---
   const placeYrNum = p => { const m = String(p.year || '').match(/\d{4}/); return m ? parseInt(m[0], 10) : 1600; };
-  const matchEvent = pl => (ctx.getStory().historicalEvents || []).find(ev =>
+  const getSavedEventsList = () => {
+    const st = ctx.getStory();
+    if (st.studioSettings?.showPlaces === false && Array.isArray(st._savedEvents)) return st._savedEvents;
+    return st.historicalEvents || [];
+  };
+  const matchEvent = pl => getSavedEventsList().find(ev =>
     (Math.abs(ev.xKm - pl.xKm) < 0.08 && Math.abs(ev.zKm - pl.zKm) < 0.08 && placeYrNum(ev) === placeYrNum(pl)) ||
     ev.caption.toLowerCase() === pl.caption.toLowerCase()
   );
 
-  function togglePlace(pl, checked) {
+  function syncPacingUI() {
+    const st = ctx.getStory();
+    const spd = st.studioSettings?.cameraSpeed ?? 1.0;
+    const hold = st.studioSettings?.captionHold ?? 3.55;
+    const showP = st.studioSettings?.showPlaces !== false;
+    document.getElementById('paceSpdRng').value = String(spd);
+    document.getElementById('paceSpdVal').textContent = `${Number(spd).toFixed(spd % 1 === 0 ? 1 : 2)}×`;
+    document.getElementById('paceHoldRng').value = String(hold);
+    document.getElementById('paceHoldVal').textContent = `${Number(hold).toFixed(1)}s`;
+    document.getElementById('pacePopBtn').textContent = (spd !== 1.0 || Math.abs(hold - 3.55) > 0.05) ? `Pacing (${Number(spd).toFixed(1)}×)` : 'Pacing';
+    document.getElementById('placesPopBtn').textContent = showP ? 'Places' : 'Places (Off)';
+    const sw = document.getElementById('placesMasterSw');
+    if (sw) sw.checked = showP;
+  }
+
+  function applyChoreography(evs, opts = {}, jumpToEv = null) {
     const story = ctx.getStory();
-    let evs = [...(story.historicalEvents || [])];
+    const showP = (opts.showPlaces ?? story.studioSettings?.showPlaces) !== false;
+    if (!showP) story._savedEvents = evs;
+    else delete story._savedEvents;
+    buildFlightPath(evs, story, opts);
+    rebuildPathViz();
+    renderTimelineMarkers();
+    renderPlacesPopover();
+    syncPacingUI();
+    syncDirtyUI();
+    if (jumpToEv) {
+      setPlaying(false);
+      syncCameraToTime(Math.min(jumpToEv.tEnd - 0.6, jumpToEv.tStart + 0.85), true);
+    } else {
+      syncCameraToTime(Math.min(curT, story.duration || 60), true);
+    }
+  }
+
+  function togglePlace(pl, checked) {
+    let evs = [...getSavedEventsList()];
     const existing = matchEvent(pl);
     if (!checked && existing) {
       evs = evs.filter(x => x !== existing);
@@ -575,26 +650,22 @@ export function mountEditor(ctx) {
       });
       evs.sort((a, b) => placeYrNum(a) - placeYrNum(b));
     }
-    buildFlightPath(evs, story);
-    rebuildPathViz();
-    renderTimelineMarkers();
-    renderPlacesPopover();
-    syncDirtyUI();
-    // If just added, jump right to the new place's caption so user sees it immediately!
+    applyChoreography(evs, { showPlaces: true });
     const added = checked ? matchEvent(pl) : null;
     if (added) {
       setPlaying(false);
       syncCameraToTime(Math.min(added.tEnd - 0.6, added.tStart + 0.85), true);
-    } else {
-      syncCameraToTime(Math.min(curT, story.duration || 60), true);
     }
   }
 
   function renderPlacesPopover() {
     const list = document.getElementById('evPopList');
     list.innerHTML = '';
-    const activeCount = (ctx.getStory().historicalEvents || []).length;
-    document.getElementById('evPopCount').textContent = `Places in Video (${activeCount})`;
+    const st = ctx.getStory();
+    const showP = st.studioSettings?.showPlaces !== false;
+    const savedList = getSavedEventsList();
+    list.classList.toggle('dimmed', !showP);
+    document.getElementById('evPopCount').textContent = showP ? `Places in Video (${savedList.length})` : `Places Paused (${savedList.length} saved)`;
     for (const pl of ctx.places) {
       const ev = matchEvent(pl);
       const row = document.createElement('div');
@@ -611,10 +682,32 @@ export function mountEditor(ctx) {
       list.appendChild(row);
     }
   }
+
+  document.getElementById('placesMasterSw').onchange = e => {
+    const showPlaces = e.target.checked;
+    applyChoreography([...getSavedEventsList()], { showPlaces });
+  };
+  document.getElementById('paceSpdRng').oninput = e => {
+    const cameraSpeed = parseFloat(e.target.value);
+    applyChoreography([...getSavedEventsList()], { cameraSpeed });
+  };
+  document.getElementById('paceHoldRng').oninput = e => {
+    const captionHold = parseFloat(e.target.value);
+    applyChoreography([...getSavedEventsList()], { captionHold });
+  };
+  document.getElementById('paceResetBtn').onclick = () => {
+    applyChoreography([...getSavedEventsList()], { cameraSpeed: 1.0, captionHold: 3.55 });
+  };
+  document.getElementById('pacePopBtn').onclick = e => {
+    e.stopPropagation(); evPop.classList.remove('open'); renderPop.classList.remove('open'); syncPacingUI(); pacePop.classList.toggle('open');
+  };
+  pacePop.onclick = e => e.stopPropagation();
+  evPop.onclick = e => e.stopPropagation();
   document.getElementById('evPopClose').onclick = () => evPop.classList.remove('open');
   document.getElementById('placesPopBtn').onclick = e => {
-    e.stopPropagation(); renderPop.classList.remove('open'); renderPlacesPopover(); evPop.classList.toggle('open');
+    e.stopPropagation(); pacePop.classList.remove('open'); renderPop.classList.remove('open'); renderPlacesPopover(); syncPacingUI(); evPop.classList.toggle('open');
   };
+  syncPacingUI();
 
   // --- Playback & Timeline Scrubbing ---
   let playing = false, curT = 0, lastAudioEvKey = '';
@@ -744,11 +837,11 @@ export function mountEditor(ctx) {
     if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveStoryNow(); }
     if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
-    if (e.key === 'Escape') { renderPop.classList.remove('open'); evPop.classList.remove('open'); }
+    if (e.key === 'Escape') { pacePop.classList.remove('open'); renderPop.classList.remove('open'); evPop.classList.remove('open'); }
   });
 
   ctx.setDragHook({
-    onDown: () => { renderPop.classList.remove('open'); evPop.classList.remove('open'); return !pathOverview; },
+    onDown: () => { pacePop.classList.remove('open'); renderPop.classList.remove('open'); evPop.classList.remove('open'); return !pathOverview; },
     onMove: () => !pathOverview,
     onUp: () => { if (pathOverview) Object.assign(ovCam, ctx.tgt); },
   });
