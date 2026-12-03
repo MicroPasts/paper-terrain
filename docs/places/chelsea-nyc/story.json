@@ -189,6 +189,20 @@
       "era": "1947"
     },
     {
+      "year": "1902:",
+      "caption": "Flatiron Building opens at 23rd Street and Fifth Avenue.",
+      "xKm": 1.797,
+      "zKm": -0.456,
+      "era": "1947"
+    },
+    {
+      "year": "1907:",
+      "caption": "Hoboken Terminal opens along the New Jersey waterfront.",
+      "xKm": -1.417,
+      "zKm": 0.223,
+      "era": "1947"
+    },
+    {
       "year": "1910:",
       "caption": "Chelsea Piers ocean-liner terminals open.",
       "xKm": 0.21,
@@ -196,10 +210,45 @@
       "era": "1947"
     },
     {
+      "year": "1910:",
+      "caption": "Pennsylvania Station opens on Seventh Avenue.",
+      "xKm": 1.476,
+      "zKm": -1.514,
+      "era": "1947"
+    },
+    {
       "year": "1912:",
       "caption": "Titanic survivors land at Pier 54.",
       "xKm": 0.101,
       "zKm": -0.534,
+      "era": "1947"
+    },
+    {
+      "year": "1915:",
+      "caption": "Frank Sinatra is born on Monroe Street in Hoboken.",
+      "xKm": -2.067,
+      "zKm": -0.579,
+      "era": "1947"
+    },
+    {
+      "year": "1927:",
+      "caption": "Holland Tunnel opens beneath the Hudson River.",
+      "xKm": 0,
+      "zKm": 1.057,
+      "era": "1947"
+    },
+    {
+      "year": "1930:",
+      "caption": "London Terrace apartment complex opens on West 23rd Street.",
+      "xKm": 0.751,
+      "zKm": -1.18,
+      "era": "1947"
+    },
+    {
+      "year": "1931:",
+      "caption": "Empire State Building opens on Fifth Avenue.",
+      "xKm": 2.134,
+      "zKm": -1.269,
       "era": "1947"
     },
     {
@@ -217,11 +266,60 @@
       "era": "1955"
     },
     {
+      "year": "1935:",
+      "caption": "Village Vanguard jazz club opens on Seventh Avenue South.",
+      "xKm": 0.784,
+      "zKm": 0.111,
+      "era": "1955"
+    },
+    {
+      "year": "1939:",
+      "caption": "Maxwell House coffee roastery opens on the Hoboken waterfront.",
+      "xKm": -1.248,
+      "zKm": -1.392,
+      "era": "1955"
+    },
+    {
+      "year": "1959:",
+      "caption": "Washington Square Park closes permanently to car traffic.",
+      "xKm": 1.156,
+      "zKm": 0.69,
+      "era": "1967"
+    },
+    {
+      "year": "1967:",
+      "caption": "Jefferson Market Library opens in the 1877 Gothic courthouse.",
+      "xKm": 1.004,
+      "zKm": 0.256,
+      "era": "1967"
+    },
+    {
+      "year": "1969:",
+      "caption": "Stonewall Inn uprising sparks modern LGBTQ+ rights on Christopher St.",
+      "xKm": 0.742,
+      "zKm": 0.356,
+      "era": "1967"
+    },
+    {
       "year": "1970:",
       "caption": "Bell Labs complex becomes Westbeth artists housing.",
       "xKm": 0.21,
       "zKm": 0.01,
       "era": "1967"
+    },
+    {
+      "year": "1973:",
+      "caption": "SoHo-Cast Iron Historic District preserves 500 cast-iron buildings.",
+      "xKm": 0.886,
+      "zKm": 1.525,
+      "era": "1982"
+    },
+    {
+      "year": "1976:",
+      "caption": "Union Square Greenmarket launches on 14th Street.",
+      "xKm": 1.679,
+      "zKm": 0.122,
+      "era": "1982"
     },
     {
       "year": "1982:",
@@ -238,6 +336,13 @@
       "era": "1982"
     },
     {
+      "year": "1998:",
+      "caption": "Hudson River Park established along Manhattan's West Side piers.",
+      "xKm": -0.017,
+      "zKm": 0.891,
+      "era": "2026"
+    },
+    {
       "year": "2009:",
       "caption": "The High Line reopens as an elevated park.",
       "xKm": 0.26,
@@ -249,6 +354,13 @@
       "caption": "Whitney Museum opens on Gansevoort Street.",
       "xKm": 0.24,
       "zKm": -0.27,
+      "era": "2026"
+    },
+    {
+      "year": "2019:",
+      "caption": "Hudson Yards opens over the West Side Rail Yards.",
+      "xKm": 0.742,
+      "zKm": -1.87,
       "era": "2026"
     },
     {
