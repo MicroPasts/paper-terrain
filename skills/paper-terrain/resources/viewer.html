@@ -296,37 +296,12 @@ async function init() {
   sideBox.castShadow = true; sideBox.receiveShadow = true;
   scene.add(sideBox);
 
-  const reflEdge = new THREE.Mesh(
-    skirtGeo,
-    new THREE.MeshBasicMaterial({ map: paperEdgeTex, color: 0xFFFFFF, transparent: true, opacity: 0.58, side: THREE.BackSide, depthWrite: false })
-  );
-  reflEdge.scale.set(1, -1, 1); reflEdge.position.y = Y_TABLE * 2.0; reflEdge.renderOrder = 0;
-  scene.add(reflEdge);
-
-  const reflTop = new THREE.Mesh(
-    topGeo,
-    new THREE.MeshBasicMaterial({ map: fallbackTex, color: 0xF2EFEA, transparent: true, opacity: 0.50, side: THREE.BackSide, depthWrite: false })
-  );
-  reflTop.scale.set(1, -1, 1); reflTop.position.y = Y_TABLE * 2.0; reflTop.renderOrder = 0;
-  reflTop.onBeforeRender = () => { reflTop.material.map = xfadeUniforms.uMapB.value; };
-  scene.add(reflTop);
-
   const floorMesh = new THREE.Mesh(
     new THREE.PlaneGeometry(160, 160),
-    new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.22, metalness: 0.04, transparent: true, opacity: 0.62, depthWrite: false })
+    new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.92, metalness: 0.0 })
   );
-  floorMesh.renderOrder = 1;
-  floorMesh.rotation.x = -Math.PI / 2; floorMesh.position.y = Y_TABLE; floorMesh.receiveShadow = false;
+  floorMesh.rotation.x = -Math.PI / 2; floorMesh.position.y = Y_TABLE; floorMesh.receiveShadow = true;
   scene.add(floorMesh);
-
-  // Dedicated contact-shadow plane above the glass reflection so reflEdge never bleeds through the shadow!
-  const shadowFloor = new THREE.Mesh(
-    new THREE.PlaneGeometry(160, 160),
-    new THREE.ShadowMaterial({ color: 0x1A1816, opacity: 0.28, depthWrite: false })
-  );
-  shadowFloor.renderOrder = 2;
-  shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.position.y = Y_TABLE + 0.001; shadowFloor.receiveShadow = true;
-  scene.add(shadowFloor);
 
   // Museum Daylight + Pin Spotlight
   const sun = new THREE.DirectionalLight(0xFFF6E6, 2.25);
