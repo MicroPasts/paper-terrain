@@ -89,18 +89,18 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   hGrad.addColorStop(1.0, 'rgba(255, 248, 236, 0.0)');
   hctx.fillStyle = hGrad; hctx.fillRect(0, 0, 512, 512);
   const haloTex = track(new THREE.CanvasTexture(haloCanvas)); haloTex.colorSpace = THREE.SRGBColorSpace;
-  const haloMat = track(new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const haloMat = track(new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending }));
   const haloMesh = new THREE.Mesh(track(new THREE.PlaneGeometry(SLAB_SIZE * 2.0, SLAB_SIZE * 2.0)), haloMat);
   haloMesh.rotation.x = -Math.PI / 2;
   haloMesh.position.set(0, Y_TABLE + 0.008, 0);
-  haloMesh.renderOrder = 2; haloMesh.visible = false;
+  haloMesh.renderOrder = 2; haloMesh.visible = true;
   scene.add(haloMesh);
 
-  // Projected white keyline selection rectangle flat on the floor
+  // Projected white keyline selection rectangle flat on the floor (always active on the centered tile!)
   const keylineGroup = new THREE.Group();
   const kSize = SLAB_SIZE + 0.92, kThick = 0.08;
-  const keyMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.0, depthWrite: false }));
-  const keyGlowMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.0, depthWrite: false }));
+  const keyMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.88, depthWrite: false }));
+  const keyGlowMat = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.22, depthWrite: false }));
   const addBar = (w, d, x, z, mat) => {
     const m = new THREE.Mesh(track(new THREE.PlaneGeometry(w, d)), mat);
     m.rotation.x = -Math.PI / 2; m.position.set(x, 0, z); m.renderOrder = 3;
@@ -114,7 +114,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     addBar(th, kSize - th,  h, 0, mat);
   }
   keylineGroup.position.set(0, Y_TABLE + 0.014, 0);
-  keylineGroup.visible = false;
+  keylineGroup.visible = true;
   scene.add(keylineGroup);
 
   // Physical 3D Archival Museum Placard Card resting flush on the floor directly below each tile

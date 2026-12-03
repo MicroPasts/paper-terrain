@@ -645,7 +645,7 @@ async function init() {
   let holoTex = new THREE.CanvasTexture(holoCanvas); holoTex.colorSpace = THREE.SRGBColorSpace;
   const holoMat = new THREE.MeshBasicMaterial({ map: holoTex, transparent: true, side: THREE.DoubleSide, depthWrite: true });
   const holoPanel = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), holoMat); holoGroup.add(holoPanel);
-  const holoStemH = 0.28;
+  const holoStemH = 0.36;
   const holoStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, holoStemH, 8), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.88 }));
   holoStem.position.set(0, holoStemH * 0.5, 0); holoGroup.add(holoStem);
   const pinCore = new THREE.Mesh(new THREE.SphereGeometry(0.010, 20, 20), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 1.0 }));
@@ -656,15 +656,31 @@ async function init() {
     pinCore.material.opacity = a;
   };
 
+  function wrapBalancedLines(str, maxSingle = 28) {
+    const clean = String(str || '').trim();
+    if (clean.length <= maxSingle) return [clean];
+    const words = clean.split(/\s+/);
+    if (words.length < 2) return [clean];
+    let bestIdx = 1, bestDiff = 1e9;
+    for (let i = 1; i < words.length; i++) {
+      const l1 = words.slice(0, i).join(' '), l2 = words.slice(i).join(' ');
+      const diff = Math.abs(l1.length - l2.length);
+      if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+    }
+    return [words.slice(0, bestIdx).join(' '), words.slice(bestIdx).join(' ')];
+  }
+
   let lastHoloKey = '';
   function renderHoloPanel(text, xKm, zKm, yawDeg, prog = 1.0) {
     const key = `${text}|${Math.round(prog * 40)}`;
     if (key !== lastHoloKey) {
       lastHoloKey = key;
-      const fSz = 36, padX = 28, padY = 18;
+      const fSz = 36, padX = 28, padY = 18, lineH = Math.round(fSz * 1.28);
+      const lines = wrapBalancedLines(text, 28);
       holoCtx.font = `500 ${fSz}px GS, sans-serif`;
-      const cw = Math.min(1600, Math.ceil(holoCtx.measureText(text).width + padX * 2));
-      const ch = Math.ceil(padY * 2 + fSz * 1.32);
+      const maxW = Math.max(...lines.map(l => holoCtx.measureText(l).width));
+      const cw = Math.min(1200, Math.ceil(maxW + padX * 2));
+      const ch = Math.ceil(padY * 2 + lines.length * lineH);
       if (holoCanvas.width !== cw || holoCanvas.height !== ch) {
         holoCanvas.width = cw; holoCanvas.height = ch;
         holoTex.dispose(); holoTex = new THREE.CanvasTexture(holoCanvas); holoTex.colorSpace = THREE.SRGBColorSpace; holoTex.anisotropy = 16;
@@ -674,11 +690,16 @@ async function init() {
       const g = holoCtx.createLinearGradient(0, 0, 0, ch);
       g.addColorStop(0.0, 'rgba(14, 14, 16, 0.54)'); g.addColorStop(1.0, 'rgba(16, 15, 14, 0.58)');
       holoCtx.fillStyle = g; holoCtx.fillRect(0, 0, cw, ch);
-      const sub = text.slice(0, Math.max(0, Math.round(text.length * prog)));
-      if (sub) {
-        holoCtx.font = `500 ${fSz}px GS, sans-serif`; holoCtx.textAlign = 'left'; holoCtx.textBaseline = 'middle';
-        holoCtx.fillStyle = '#FFFFFF'; holoCtx.fillText(sub, padX, ch * 0.5);
-      }
+      const totalChars = lines.reduce((a, l) => a + l.length, 0);
+      let rem = Math.max(0, Math.round(totalChars * prog));
+      holoCtx.font = `500 ${fSz}px GS, sans-serif`; holoCtx.textAlign = 'left'; holoCtx.textBaseline = 'middle';
+      holoCtx.fillStyle = '#FFFFFF';
+      lines.forEach((ln, li) => {
+        if (rem <= 0) return;
+        const sub = ln.slice(0, rem);
+        rem -= ln.length;
+        holoCtx.fillText(sub, padX, padY + lineH * (li + 0.5));
+      });
       holoTex.needsUpdate = true;
       const pxToW = 0.00150;
       holoPanel.scale.set(cw * pxToW, ch * pxToW, 1);
