@@ -4,7 +4,6 @@
   "lon": -74.011,
   "halfKm": 2.5,
   "duration": 108.05,
-  "maxElevScale": 0.34,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
   "captionHardCutOut": false,

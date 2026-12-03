@@ -460,7 +460,6 @@ async function init() {
   document.getElementById('placeTitle').textContent = story.title || 'Paper Terrain';
   const HALF_KM = story.halfKm || 5.4, SLAB_SIZE = 12.8, SLAB_THICK = 0.56;
   const KM_TO_WORLD = (SLAB_SIZE * 0.5) / HALF_KM;
-  const MAX_ELEV = story.maxElevScale ?? 0.68;
 
   // Decode 3x3 DEM with colorSpaceConversion:'none' (prevents coastal R=127->128 spikes)
   const tileCanvas = document.createElement('canvas'); tileCanvas.width = 768; tileCanvas.height = 768;
@@ -492,7 +491,10 @@ async function init() {
     if (dem[j][i] < demMinM) demMinM = dem[j][i];
     if (dem[j][i] > demMaxM) demMaxM = dem[j][i];
   }
-  const SPAN_M = Math.max(20, demMaxM - demMinM);
+  const SPAN_M = Math.max(1.0, demMaxM - demMinM);
+  // Pure physical vertical exaggeration (5.0x) with smooth asymptotic cap for extreme alpine/canyon relief
+  const H_CAP = SLAB_SIZE * 0.135;
+  const MAX_ELEV = H_CAP * Math.tanh(((SPAN_M / (HALF_KM * 2000)) * SLAB_SIZE * 5.0) / H_CAP);
   const elevAtKm = (xKm, zKm) => {
     const fi = clamp01((xKm / HALF_KM) * 0.5 + 0.5) * (GRID - 1);
     const fj = clamp01((zKm / HALF_KM) * 0.5 + 0.5) * (GRID - 1);

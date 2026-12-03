@@ -178,7 +178,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
 
     const GRID = 48;
     const HALF_KM = story.halfKm || 5.0;
-    const MAX_ELEV = story.maxElevScale ?? 0.68;
+    let MAX_ELEV = 0.45;
     const PIN_PX = meta.pinPx || 384, PIN_PY = meta.pinPy || 384, M_PER_PX = meta.mPerPx || 28.2;
     const slabGeo = track(new THREE.PlaneGeometry(SLAB_SIZE, SLAB_SIZE, GRID - 1, GRID - 1));
     slabGeo.rotateX(-Math.PI / 2);
@@ -202,7 +202,9 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
         const m = g(cx, cy);
         vals[j * GRID + i] = m; if (m < dMin) dMin = m; if (m > dMax) dMax = m;
       }
-      const span = Math.max(story.minSpanM ?? 8.0, dMax - dMin);
+      const span = Math.max(1.0, dMax - dMin);
+      const hCap = SLAB_SIZE * 0.135;
+      MAX_ELEV = hCap * Math.tanh(((span / (HALF_KM * 2000)) * SLAB_SIZE * 5.0) / hCap);
       const pos = slabGeo.attributes.position;
       for (let k = 0; k < vals.length; k++) pos.setY(k, Math.pow(clamp01((vals[k] - dMin) / span), 0.90) * MAX_ELEV);
       slabGeo.computeVertexNormals();

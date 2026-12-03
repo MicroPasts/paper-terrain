@@ -57,7 +57,6 @@ async function init() {
   const HALF_KM = story.halfKm || 5.4;
   const HALF_WORLD = 5.4, SLAB_SIZE = 10.8, SLAB_THICK = 0.62;
   const KM_TO_WORLD = HALF_WORLD / HALF_KM;
-  const MAX_ELEV = story.maxElevScale ?? 0.68;
   const kmToW = (xKm, zKm) => [xKm * KM_TO_WORLD, zKm * KM_TO_WORLD];
 
   // 1. Decode 3x3 AWS Terrarium DEM with colorSpaceConversion:'none' (prevents +256m coastal R=127->128 spikes!)
@@ -95,7 +94,9 @@ async function init() {
       dem = sm;
     }
   }
-  const SPAN_M = Math.max(story.minSpanM ?? 8.0, demMaxM - demMinM);
+  const SPAN_M = Math.max(1.0, demMaxM - demMinM);
+  const H_CAP = SLAB_SIZE * 0.135;
+  const MAX_ELEV = H_CAP * Math.tanh(((SPAN_M / (HALF_KM * 2000)) * SLAB_SIZE * 5.0) / H_CAP);
   const elevAtW = (xW, zW) => {
     const fx = Math.max(0, Math.min(GRID - 1, (xW / HALF_WORLD + 1) * 0.5 * (GRID - 1)));
     const fz = Math.max(0, Math.min(GRID - 1, (zW / HALF_WORLD + 1) * 0.5 * (GRID - 1)));
