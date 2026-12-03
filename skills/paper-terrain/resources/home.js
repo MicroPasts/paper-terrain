@@ -277,8 +277,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   };
   const BASE_CAM = { lx: 0, ly: 0.1, lz: 0.0, dist: getBaseDist(), elev: 74.0, azim: 0.0 };
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 280);
-  // Start slightly wider and more tilted so the camera gently settles over ~1.8s, establishing 3D depth on every visit!
-  const cam = { ...BASE_CAM, dist: BASE_CAM.dist * 1.13, elev: 63.5, lz: 1.8 };
+  // Start further out at a low sculptural 38-deg angle and glide smoothly into the 74-deg gallery view over ~3.0s!
+  const cam = { ...BASE_CAM, dist: BASE_CAM.dist * 1.26, elev: 38.0, lz: 4.0 };
   const tgt = { ...BASE_CAM };
 
   let activeIdx = -1, keyMode = false, entering = false, enterT = 0, enterTile = null, keyVis = 0;
@@ -403,8 +403,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     introElapsed += dt;
-    // Smooth, organic camera damping (snappy yet never jolty; gentle ~1.8s settle on entry)
-    const damp = entering ? 6.2 : (introElapsed < 1.8 && activeIdx < 0 ? 3.1 : 3.9);
+    // Smooth, organic camera damping (~3.0s sculptural arrival settle on entry, snappy hover afterwards)
+    const damp = entering ? 6.2 : (introElapsed < 3.0 && activeIdx < 0 ? 1.85 : 3.9);
     const k = 1 - Math.exp(-damp * dt);
     cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
     cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);

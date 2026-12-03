@@ -9,46 +9,57 @@ description: >-
 
 # Paper Terrain (`paper-terrain`)
 
-Transform any place into a tactile **3D sculpted terrain + historical map crossfade** experience — a pure static **3D Web Explorer**, an optional local **Director Studio** (`/?edit=1`), and a **1440p documentary MP4** — portable across macOS and Linux with **zero `npm`/`pip` installs and zero API keys**.
+Transform any place into a tactile **3D sculpted terrain + historical map crossfade** experience — a pure static **3D Web Explorer** with a near-aerial **3D Museum Gallery Home Screen**, an optional local **Video Studio** (`/?edit=1`), and a **1440p documentary MP4** — portable across macOS and Linux with **zero `npm`/`pip` installs and zero API keys**.
 
 ## Requirements & Package
 - **System tools**: `node` (v18+), `google-chrome` / `chromium`, `ffmpeg`, `python3` (stdlib), `curl`.
-- **`resources/`**: `explorer.html` (static 3D Explorer with unified `[ PAPER TERRAIN | Place ]` breadcrumb, floor scale bar, `Tilt-Shift` toggle, `?` About popover), `home.js` (3D Museum Gallery Home Screen on `/` with hover spotlight halo & zero-flash SPA handoff), `editor.js` (local Director Preview + live `Places` choreographer + `3D Path` visualizer, loaded only on `?edit=1`), `audio.js` (native Web Audio engine mirroring `generate_audio.py` 1:1), `viewer.html` (1440p HDR tilt-shift MP4 renderer + `--thumb` hero mode), `vendor/` (Three.js r170), `fonts/` (Google Sans).
+- **Where places live**: `docs/places/<slug>/story.json` + `docs/places/<slug>/assets/` (`meta.json`, `terrarium_{0..2}_{0..2}.png`, `layers/historical/usgs_*.webp`), registered in `docs/places.json`.
+- **`resources/`**:
+  - `explorer.html`: Static 3D Explorer with unified Swiss monospace breadcrumb (`PAPER TERRAIN / CITY ⌄`), engraved floor scale bar, `Tilt-Shift` & `High Resolution` settings popover, `?` About popover, neutral initial timeline (`→` starts on first event dot), and zero-flash SPA navigation.
+  - `home.js`: Near-aerial (`74°`) 3D Museum Gallery on `/` with physical 3D archival museum placard cards below each tile, subtle hover spotlight halo + projected white floor keyline, and ~3.0s low-angle 3D arrival settle.
+  - `editor.js`: Local Video Studio (`?edit=1` only) with letterboxed `1:1 | 16:9 | 4:3 | 9:16` WYSIWYG stage, `[ Camera | 3D Path ]` visualizer, `Pacing` (`Camera Speed 0.5×–4.0×` + `Caption Hold 1.5s–6.0s`), non-destructive `Places` master toggle & checklist, `Save`/`Revert`, and 1-click **Render MP4**.
+  - `audio.js`: Native Web Audio engine mirroring `generate_audio.py` 1:1 (auto-unlocks on first gesture; never queues audio while suspended/hidden).
+  - `viewer.html`: 1440p HDR tilt-shift MP4 renderer + `--thumb` canonical hero still mode.
+  - `vendor/` (Three.js r170), `fonts/` (Google Sans + Google Sans Mono).
 - **`scripts/`**: `studio.mjs` (local Explorer + Studio + `/api/render` into `renders/YYYY-MM-DD/`), `render.mjs` (headless Chrome + `ffmpeg` multi-aspect renderer), `generate_audio.py` (`48 kHz` deterministic `(lat, lon)` analog-tape drone + wooden tonal SFX).
 
-## Core Visual, Scale & Editorial Rules
+## Core Visual, Scale, Elevation & Research Principles
 1. **3-Tier Canonical Scale Standard**: Always snap tiles to one of three architectural model scales (`halfKm` = `2.5 | 5.0 | 7.5`):
    - **Tier 1 — `5 × 5 km` (`halfKm: 2.5`)**: Dense urban harbors & neighborhoods (e.g., Red Hook, Chelsea).
    - **Tier 2 — `10 × 10 km` (`halfKm: 5.0`, Default)**: Towns & classic city cores (e.g., Westport, Concord, Carlisle, East Brunswick, San Francisco, Boston, Paris, Honolulu).
    - **Tier 3 — `15 × 15 km` (`halfKm: 7.5`)**: Epic geological landscapes & National Parks (e.g., Grand Canyon, Yosemite, Mt. St. Helens, Crater Lake, Acadia).
-2. **Pure Terrain + Authentic Maps + Studio Look**:
+2. **Pure Physical Elevation (Zero Per-City Fudging)**:
    - Sculpt `200×200` terrain from **hydro-flattened USGS 3DEP Bare-Earth LiDAR** (`colorSpaceConversion: 'none'`).
-   - Crossfade `2048×2048` `EPSG:3857` historical USGS topographic maps (`Map_Scale <= 65000` to capture pre-war 1:31,680 sheets) into **untouched raw modern USGS *US Topo*** (graded non-destructively at runtime in GLSL for archival paper contrast & chroma). Always display real years (e.g. `2026`), never `"Today"`.
-   - **Matte G3 Dove Grey Studio**: Seamless `#D4D1CB → #B8B5AF` matte tabletop, closed sculpted `0.26` 18-sheet archival paper-stack skirt (`shadow.bias = 0`, `normalBias = 0.02`), and a discrete grey engraved scale bar flat on the floor beside the lower-right edge.
+   - All renderers (`explorer.html`, `home.js`, `viewer.html`) compute height from a single pure **`5.0×` physical vertical-exaggeration formula** with a smooth `tanh` soft cap (`H_CAP = SLAB_SIZE * 0.135`) for future alpine/canyon terrains. **Never** add custom `maxElevScale` overrides in `story.json`.
+3. **Authentic Maps + Matte G3 Dove Grey Studio**:
+   - Crossfade `2048×2048` `EPSG:3857` historical USGS topographic maps (`Map_Scale <= 65000` so pre-war `1:31,680` New England sheets are captured) into **untouched raw modern USGS *US Topo*** (graded non-destructively at runtime in GLSL). Always display real years (e.g. `2026`), never `"Today"`.
+   - **Matte G3 Dove Grey Studio**: Seamless `#D4D1CB → #B8B5AF` matte tabletop, closed sculpted `0.26` 18-sheet archival paper-stack skirt (`shadow.bias = 0`, `normalBias = 0.02`, zero glass reflections), and a discrete grey engraved scale bar flat on the floor beside the lower-right edge.
    - **Canonical Hero Thumbnail Pose (`--thumb`)**: Symmetrical `elev: 56°`, `azim: 0°`, `dist: 24.2`, `fov: 32.5`, zero UI/captions.
-3. **Editorial Voice & Place Curation**:
-   - **50-Year Horizon**: Drop events older than `earliest_map_year - 50` (keep date ranges whose end year is within 50 years).
-   - **Spatial Coverage**: Center the tile on the named neighborhood/town and anchor the core story there, but spread pins across **all four quadrants** of the sculpted map so the tour explores the full geography rather than clustering in one small corner.
-   - **Dry, Place-Anchored, Action-First Captions**: Curate **12–25 Explorer dots** (`explorePlaces`) and **6–8 video milestones** (`historicalEvents`), each a concise 4–8 word present-tense sentence (`[Subject] [verb] [specific place].`) pinned accurately to a real spot on the map—never floating town-wide trivia.
+4. **Research, Editorial Voice & Place Curation**:
+   - **50-Year Horizon**: Drop events older than `earliest_map_year - 50` (keep date ranges whose end year is within 50 years, e.g., `1819–1882`).
+   - **Spatial Coverage & Accurate Pinning**: Center the tile on the named town/neighborhood and anchor the core story there, but spread pins across **all four quadrants** within `[-halfKm * 0.88, +halfKm * 0.88]` (keeping pins off the outer clipped edge). Every pin's `(xKm, zKm)` must correspond to a real, verified geographic coordinate on the map—never floating town-wide trivia.
+   - **Dry, Place-Anchored, Action-First Captions**: Curate **12–25 Explorer dots** (`explorePlaces`) and **6–8 video milestones** (`historicalEvents`), each a concise 4–8 word present-tense sentence (`[Subject] [verb] [specific place].`) with no separate title vs. subtitle.
    - **Tone & Selection**: Favor local institutions, craft, conservation, and adaptive reuse; describe infrastructure neutrally (never editorializing/negative); avoid recent big-box retailers or megacorp HQs (historical industrial factories like 1898 Nabisco are great); include natural disasters only when they notably reshaped the physical landscape (e.g., 1938 Hurricane).
-4. **Continuous Zero-Cut Flight Path & Captions**:
+5. **Continuous Zero-Cut Flight Path & Captions**:
    - **Flight Curve (`flightPath`)**: Monotone C¹ Hermite spline smoothed with a 7-tap C∞ Gaussian gimbal filter — symmetrical overhead-to-3D opening descent (`azim = 0°`), unpredictable 3-phrase organic flight (`high_overhead` `89.4°`, `low_swerve` `24°`, `mid_orbit` `52°`), era crossfades during elevated sweeps, and symmetrical finale pullback.
-   - **3D Captions (`holo3d`)**: Borderless smoked glass (`rgba(14,14,16,0.52)`), hairline stem (`r=0.0022`), small white dot (`r=0.010`), `~3.8s` total window with smooth `0.55s` fade-out & spotlight lift as the camera pulls away.
-5. **Deterministic `(lat, lon)` Generative Audio**:
-   - SHA-256 hash of `(lat, lon)` deterministically maps every place to 1 of 12 chromatic major keys and 1 of 8 diatonic progressions (`I, ii, iii, IV, V, vi`) in both `generate_audio.py` and browser `audio.js`. Explore plays chimes/typing only; Studio & MP4 renders play the full analog-tape drone + chimes.
+   - **3D Captions (`holo3d`)**: Borderless smoked glass (`rgba(14,14,16,0.52)`), hairline stem (`r=0.0022`), small white dot (`r=0.010`), `~3.8s` default window (`3.55s` linger, adjustable via Studio `Pacing`) with smooth `0.55s` fade-out & spotlight lift.
+6. **Deterministic `(lat, lon)` Generative Audio**:
+   - `SHA-256(lat, lon)` deterministically selects 1 of 12 chromatic major keys, 1 of 8 diatonic progressions (`I, ii, iii, IV, V, vi`), and 1 of 6 diatonic pentatonic melodic contours for caption typing chimes.
+   - **Drone Bed (Studio & MP4 only)**: 5-voice detuned analog-tape drone with `~2.8s` breathing gaps between chords, staggered upper-voice releases, slow `~11.8s` (`~8 dB`) breathing swell, and low-passed tape feedback.
+   - **Foreground Chimes (Explore, Studio & MP4)**: Warm wooden/kalimba chimes with a subtle `0.31s / 0.43s` (`28%` `1100 Hz` LPF feedback @ `9.5%` wet) ethereal room tail. Explore plays chimes/clicks only (no drone).
 
 ## Workflow
-1. **Research**: Author one concise verified `dossier.md` + `story.json`.
-2. **Fetch Open Data**: Export 3×3 hydro-flattened USGS 3DEP LiDAR DEM (`elevation.nationalmap.gov`) + `meta.json` + `EPSG:3857` historical USGS (`historical1.arcgis.com`) & modern *US Topo* (`basemap.nationalmap.gov`).
+1. **Research**: Verify real `(lat, lon)` coordinates and historical USGS map years; author `docs/places/<slug>/story.json` following the editorial & 50-year horizon rules above.
+2. **Fetch Open Data**: Export 3×3 hydro-flattened USGS 3DEP LiDAR DEM (`elevation.nationalmap.gov`) + `meta.json` + `EPSG:3857` historical USGS (`historical1.arcgis.com`, `Map_Scale <= 65000`) & modern *US Topo* (`basemap.nationalmap.gov`). Register `<slug>` in `docs/places.json`.
 3. **Explore & Direct (`localhost:4173`)**:
    ```bash
    node <skillDir>/scripts/studio.mjs --places-dir docs/places --port 4173
    ```
-   - `/` — Pure Explorer (city selector + scale badge, Mute, `Tilt-Shift`, `[ Top | 3D ]`, horizontal Map + Event Dot rail, Play/Pause auto-tour).
-   - `/?edit=1` — Local Director Studio (true letterboxed `1:1 | 16:9 | 4:3 | 9:16` WYSIWYG stage, `[ Camera | 3D Path ]` visualizer, live `Places` checklist choreographer, `Save`/`Revert`, 1-click **Render MP4**).
+   - `/` — 3D Museum Gallery Home Screen (clicking any tile or card transitions seamlessly to `/?place=<slug>`).
+   - `/?place=<slug>&edit=1` — Local Video Studio (`Pacing`, `Places` toggle & checklist, `3D Path` visualizer, `Save`/`Revert`, 1-click **Render MP4**).
 4. **CLI Render / Hero Still**:
    ```bash
-   node <skillDir>/scripts/render.mjs --story <place>/story.json --assets <place>/assets \
-     --res 1440 --aspect 1:1 --out renders/YYYY-MM-DD/<place>_1440p.mp4
+   node <skillDir>/scripts/render.mjs --story docs/places/<slug>/story.json --assets docs/places/<slug>/assets \
+     --res 1440 --aspect 1:1 --out renders/YYYY-MM-DD/<slug>_1440p.mp4
    # Canonical hero thumbnail: add --qa-only --qa-frames 0 --thumb --qa-dir /tmp/thumb
    ```
