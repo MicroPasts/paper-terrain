@@ -13,7 +13,7 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
 
 ## Requirements & Package
 - **System tools**: `node` (v18+), `google-chrome` / `chromium`, `ffmpeg`, `python3` (stdlib), `curl`.
-- **`resources/`**: `explorer.html` (static 3D Explorer with live `Tilt-Shift` toggle & scale badge), `editor.js` (local Director Preview + live `Places` choreographer + `3D Path` visualizer, loaded only on `?edit=1`), `audio.js` (native Web Audio engine mirroring `generate_audio.py` 1:1), `viewer.html` (1440p HDR tilt-shift MP4 renderer + `--thumb` hero mode), `vendor/` (Three.js r170), `fonts/` (Google Sans).
+- **`resources/`**: `explorer.html` (static 3D Explorer with unified `[ PAPER TERRAIN | Place ]` breadcrumb, floor scale bar, `Tilt-Shift` toggle, `?` About popover), `home.js` (3D Museum Gallery Home Screen on `/` with hover spotlight halo & zero-flash SPA handoff), `editor.js` (local Director Preview + live `Places` choreographer + `3D Path` visualizer, loaded only on `?edit=1`), `audio.js` (native Web Audio engine mirroring `generate_audio.py` 1:1), `viewer.html` (1440p HDR tilt-shift MP4 renderer + `--thumb` hero mode), `vendor/` (Three.js r170), `fonts/` (Google Sans).
 - **`scripts/`**: `studio.mjs` (local Explorer + Studio + `/api/render` into `renders/YYYY-MM-DD/`), `render.mjs` (headless Chrome + `ffmpeg` multi-aspect renderer), `generate_audio.py` (`48 kHz` deterministic `(lat, lon)` analog-tape drone + wooden tonal SFX).
 
 ## Core Visual, Scale & Editorial Rules
@@ -23,13 +23,17 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
    - **Tier 3 — `15 × 15 km` (`halfKm: 7.5`)**: Epic geological landscapes & National Parks (e.g., Grand Canyon, Yosemite, Mt. St. Helens, Crater Lake, Acadia).
 2. **Pure Terrain + Authentic Maps + Studio Look**:
    - Sculpt `200×200` terrain from **hydro-flattened USGS 3DEP Bare-Earth LiDAR** (`colorSpaceConversion: 'none'`).
-   - Crossfade `2048×2048` `EPSG:3857` historical USGS topographic maps into **untouched raw modern USGS *US Topo*** (graded non-destructively at runtime in GLSL for archival paper contrast & chroma). Always display real years (e.g. `2026`), never `"Today"`.
-   - **G3 Dove Grey Frosted Studio**: Seamless `#D4D1CB → #B8B5AF` frosted glass tabletop, thin `0.26` 18-sheet archival cotton-rag paper stack edge, and real planar glass reflection (`side: THREE.BackSide`).
+   - Crossfade `2048×2048` `EPSG:3857` historical USGS topographic maps (`Map_Scale <= 65000` to capture pre-war 1:31,680 sheets) into **untouched raw modern USGS *US Topo*** (graded non-destructively at runtime in GLSL for archival paper contrast & chroma). Always display real years (e.g. `2026`), never `"Today"`.
+   - **Matte G3 Dove Grey Studio**: Seamless `#D4D1CB → #B8B5AF` matte tabletop, closed sculpted `0.26` 18-sheet archival paper-stack skirt (`shadow.bias = 0`, `normalBias = 0.02`), and a discrete grey engraved scale bar flat on the floor beside the lower-right edge.
    - **Canonical Hero Thumbnail Pose (`--thumb`)**: Symmetrical `elev: 56°`, `azim: 0°`, `dist: 24.2`, `fov: 32.5`, zero UI/captions.
-3. **Continuous Zero-Cut Flight Path & Captions**:
+3. **Editorial Voice & Place Curation**:
+   - **50-Year Horizon**: Drop events older than `earliest_map_year - 50` (keep date ranges whose end year is within 50 years).
+   - **Dry, Place-Anchored, Action-First Captions**: Curate **10–18 Explorer dots** (`explorePlaces`) and **6–8 video milestones** (`historicalEvents`), each a concise 4–8 word present-tense sentence (`[Subject] [verb] [specific place].`) pinned accurately to a real spot on the map—never floating town-wide trivia.
+   - **Tone & Selection**: Favor local institutions, craft, conservation, and adaptive reuse; describe infrastructure neutrally (never editorializing/negative); avoid recent big-box retailers or megacorp HQs (historical industrial factories like 1898 Nabisco are great); include natural disasters only when they notably reshaped the physical landscape (e.g., 1938 Hurricane).
+4. **Continuous Zero-Cut Flight Path & Captions**:
    - **Flight Curve (`flightPath`)**: Monotone C¹ Hermite spline smoothed with a 7-tap C∞ Gaussian gimbal filter — symmetrical overhead-to-3D opening descent (`azim = 0°`), unpredictable 3-phrase organic flight (`high_overhead` `89.4°`, `low_swerve` `24°`, `mid_orbit` `52°`), era crossfades during elevated sweeps, and symmetrical finale pullback.
-   - **Captions (`holo3d`)**: Curate **15–22 Explorer dots** (`explorePlaces`) and **6–8 video milestones** (`historicalEvents`), concise 4–8 word standalone sentences. Borderless smoked glass (`rgba(14,14,16,0.52)`), hairline stem (`r=0.0022`), small white dot (`r=0.010`), `~3.8s` total window with smooth `0.55s` fade-out & spotlight lift as the camera pulls away.
-4. **Deterministic `(lat, lon)` Generative Audio**:
+   - **3D Captions (`holo3d`)**: Borderless smoked glass (`rgba(14,14,16,0.52)`), hairline stem (`r=0.0022`), small white dot (`r=0.010`), `~3.8s` total window with smooth `0.55s` fade-out & spotlight lift as the camera pulls away.
+5. **Deterministic `(lat, lon)` Generative Audio**:
    - SHA-256 hash of `(lat, lon)` deterministically maps every place to 1 of 12 chromatic major keys and 1 of 8 diatonic progressions (`I, ii, iii, IV, V, vi`) in both `generate_audio.py` and browser `audio.js`. Explore plays chimes/typing only; Studio & MP4 renders play the full analog-tape drone + chimes.
 
 ## Workflow

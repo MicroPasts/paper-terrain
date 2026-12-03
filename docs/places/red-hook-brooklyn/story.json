@@ -98,7 +98,7 @@
     },
     {
       "year": "1941:",
-      "caption": "Gowanus Parkway cuts off Red Hook.",
+      "caption": "Gowanus Parkway opens along Red Hook's eastern edge.",
       "xKm": 1.44,
       "zKm": 0.06,
       "panelYawDeg": 68.5,
@@ -134,9 +134,9 @@
     },
     {
       "year": "2012:",
-      "caption": "Hurricane Sandy floods Red Hook.",
-      "xKm": 0.38,
-      "zKm": 0.09,
+      "caption": "Pioneer Works opens in the 1866 Pioneer Iron Works factory.",
+      "xKm": 0.56,
+      "zKm": -0.37,
       "panelYawDeg": 36.9,
       "isAreaWide": false,
       "tStart": 65.63,
@@ -162,9 +162,16 @@
     },
     {
       "year": "1941:",
-      "caption": "Gowanus Parkway cuts off Red Hook.",
+      "caption": "Gowanus Parkway opens along Red Hook's eastern edge.",
       "xKm": 1.44,
       "zKm": 0.06,
+      "era": "1955"
+    },
+    {
+      "year": "1950:",
+      "caption": "Brooklyn-Battery Tunnel links Red Hook to Lower Manhattan.",
+      "xKm": 1.17,
+      "zKm": -0.48,
       "era": "1955"
     },
     {
@@ -175,18 +182,18 @@
       "era": "1967"
     },
     {
-      "year": "1996:",
-      "caption": "Coast Guard departs Governors Island.",
-      "xKm": 0.04,
-      "zKm": -1.39,
-      "era": "1982"
-    },
-    {
       "year": "1999:",
       "caption": "Valentino Pier opens.",
       "xKm": 0.07,
       "zKm": -0.24,
       "era": "1982"
+    },
+    {
+      "year": "2003:",
+      "caption": "Governors Island opens to the public as a harbor park.",
+      "xKm": 0.19,
+      "zKm": -1.5,
+      "era": "2026"
     },
     {
       "year": "2006:",
@@ -196,17 +203,10 @@
       "era": "2026"
     },
     {
-      "year": "2008:",
-      "caption": "IKEA opens on Erie Basin.",
-      "xKm": 0.69,
-      "zKm": 0.53,
-      "era": "2026"
-    },
-    {
       "year": "2012:",
-      "caption": "Hurricane Sandy floods Red Hook.",
-      "xKm": 0.38,
-      "zKm": 0.09,
+      "caption": "Pioneer Works opens in the 1866 Pioneer Iron Works factory.",
+      "xKm": 0.56,
+      "zKm": -0.37,
       "era": "2026"
     }
   ],
@@ -605,9 +605,9 @@
         "elevDeg": 26,
         "azimDeg": 21,
         "dist": 4.9,
-        "lxKm": 0.38,
+        "lxKm": 0.56,
         "ly": 0.24,
-        "lzKm": 0.09,
+        "lzKm": -0.37,
         "fov": 31
       }
     },
@@ -946,9 +946,9 @@
       "elevDeg": 26,
       "azimDeg": 43.9,
       "dist": 4.9,
-      "lxKm": 0.38,
+      "lxKm": 0.56,
       "ly": 0.24,
-      "lzKm": 0.09,
+      "lzKm": -0.37,
       "fov": 31,
       "hold": true
     },
@@ -957,9 +957,9 @@
       "elevDeg": 25.5,
       "azimDeg": 29.9,
       "dist": 4.8,
-      "lxKm": 0.38,
+      "lxKm": 0.56,
       "ly": 0.24,
-      "lzKm": 0.09,
+      "lzKm": -0.37,
       "fov": 31,
       "hold": true
     },
