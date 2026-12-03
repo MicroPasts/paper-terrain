@@ -291,18 +291,19 @@ export async function createPaperAudio(lat, lon) {
     playTonalNote(523.25, 0.0, 0.085, 0.22, 0.0);
   }
 
-  function playHoverGlow() {
-    // Drop hover sounds completely if muted, hidden tab, or AudioContext isn't already running (prevents queued bursts!)
+  function playHoverGlow(dir = 1) {
+    // Drop sounds completely if muted, hidden tab, or AudioContext isn't already running (prevents queued bursts!)
     if (muted || document.hidden || !ac || ac.state !== 'running') return;
     const nowMs = performance.now();
     if (nowMs - lastHoverAt < 90) return;
     lastHoverAt = nowMs;
     const now = ac.currentTime;
-    // Soft-attack warm glowing open fifth bloom (~4 dB quieter: fixed C4 + G4 + whisper D5, 95ms attack -> 380ms release)
+    // Soft-attack warm glowing open fifth bloom: right (+1) = C4+G4+D5, left (-1) = a fifth up (G4+D5+A5)!
+    const mult = dir < 0 ? 1.5 : 1.0;
     const lpf = ac.createBiquadFilter();
-    lpf.type = 'lowpass'; lpf.frequency.value = 920;
+    lpf.type = 'lowpass'; lpf.frequency.value = dir < 0 ? 1120 : 920;
     lpf.connect(sfxBus);
-    const voices = [[261.63, 0.019], [392.00, 0.014], [587.33, 0.006]];
+    const voices = [[261.63 * mult, 0.019], [392.00 * mult, 0.014], [587.33 * mult, 0.006]];
     for (const [freq, amp] of voices) {
       const osc = ac.createOscillator();
       const g = ac.createGain();

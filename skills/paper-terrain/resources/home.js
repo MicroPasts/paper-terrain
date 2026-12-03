@@ -283,8 +283,12 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   const cam = { lx: startX, ly: 0.08, lz: 3.6, dist: getBaseDist() * 1.34, elev: 50.0, azim: 0.0 };
   const tgt = { lx: startX, ly: 0.08, lz: 0.45, dist: getBaseDist(), elev: BASE_ELEV, azim: 0.0 };
 
-  let hoverIdx = -1, entering = false, enterT = 0, enterTile = null, keyVis = 0;
+  let entering = false, enterT = 0, enterTile = null, keyVis = 1.0;
   const keyPos = { x: startX, z: 0 };
+  keylineGroup.position.set(startX, Y_TABLE + 0.014, 0);
+  haloMesh.position.set(startX, Y_TABLE + 0.008, 0);
+  hoverSpot.position.set(startX - 1.5, 14.5, 1.5);
+  spotTarget.position.set(startX, 0, 0);
 
   const syncNavUI = () => {
     const pBtn = document.getElementById('rowPrev');
@@ -298,11 +302,10 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   function updateCameraTarget() {
     if (entering) return;
     const baseDist = getBaseDist();
-    const centerX = tiles[rowIdx]?.gx || 0;
-    tgt.lx = centerX + (hoverIdx >= 0 && tiles[hoverIdx] ? (tiles[hoverIdx].gx - centerX) * 0.08 : 0);
+    tgt.lx = tiles[rowIdx]?.gx || 0;
     tgt.lz = 0.45;
-    tgt.dist = hoverIdx >= 0 ? baseDist * 0.96 : baseDist;
-    tgt.elev = hoverIdx >= 0 ? BASE_ELEV - 1.2 : BASE_ELEV;
+    tgt.dist = baseDist;
+    tgt.elev = BASE_ELEV;
   }
 
   function stepRow(delta) {
@@ -310,25 +313,9 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     const next = clamp(rowIdx + delta, 0, tiles.length - 1);
     if (next === rowIdx) return;
     rowIdx = next;
-    hoverIdx = rowIdx;
     syncNavUI();
     updateCameraTarget();
-    if (paperAudio?.playHoverGlow) paperAudio.playHoverGlow();
-  }
-
-  function setHover(idx, playSound = false) {
-    if (entering || !tiles.length) return;
-    if (idx < 0) { hoverIdx = -1; updateCameraTarget(); return; }
-    const next = clamp(idx, 0, tiles.length - 1);
-    if (next === hoverIdx) return;
-    const wasHidden = (hoverIdx < 0 || keyVis < 0.06);
-    hoverIdx = next;
-    if (wasHidden && tiles[hoverIdx]) {
-      keyPos.x = tiles[hoverIdx].gx;
-      keylineGroup.position.set(keyPos.x, Y_TABLE + 0.014, 0);
-    }
-    updateCameraTarget();
-    if (playSound && paperAudio?.playHoverGlow) paperAudio.playHoverGlow();
+    if (paperAudio?.playHoverGlow) paperAudio.playHoverGlow(delta);
   }
 
   function enterPlace(idx) {
@@ -379,16 +366,10 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(allHitMeshes, false);
-    if (hits.length) {
-      canvas.style.cursor = 'pointer';
-      setHover(hits[0].object.userData.tileIdx, true);
-    } else {
-      canvas.style.cursor = 'default';
-      setHover(-1, false);
-    }
+    canvas.style.cursor = hits.length ? 'pointer' : 'default';
   }, { signal });
   canvas.addEventListener('mouseleave', () => {
-    if (!entering) { canvas.style.cursor = 'default'; setHover(-1, false); }
+    if (!entering) canvas.style.cursor = 'default';
   }, { signal });
   canvas.addEventListener('click', e => {
     if (entering) return;
@@ -414,8 +395,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     if (entering) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); stepRow(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); stepRow(-1); }
-    else if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); enterPlace(hoverIdx >= 0 ? hoverIdx : rowIdx); }
-    else if (e.key === 'Escape' && hoverIdx >= 0) { setHover(-1, false); }
+    else if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); enterPlace(rowIdx); }
   }, { signal });
 
   const syncSize = () => {
@@ -433,7 +413,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     introElapsed += dt;
-    const damp = entering ? 6.2 : (introElapsed < 2.2 && hoverIdx < 0 ? 2.4 : 5.0);
+    const damp = entering ? 6.2 : (introElapsed < 2.2 ? 2.4 : 5.4);
     const k = 1 - Math.exp(-damp * dt);
     cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
     cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
@@ -442,10 +422,11 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     sun.position.set(cam.lx - 27.0, 15.2, 10.4);
     sunTarget.position.set(cam.lx, 0, 0);
 
-    const sel = hoverIdx >= 0 ? tiles[hoverIdx] : null;
-    keyVis = lerp(keyVis, (sel && !entering) ? 1.0 : 0.0, 1 - Math.exp(-9.0 * dt));
+    // White keyline & warm spotlight stay cleanly locked to the centered rowIdx tile (no hover jumping!)
+    const sel = tiles[rowIdx];
+    keyVis = lerp(keyVis, !entering ? 1.0 : 0.0, 1 - Math.exp(-9.0 * dt));
     if (sel) {
-      const kp = 1 - Math.exp(-12.0 * dt);
+      const kp = 1 - Math.exp(-10.0 * dt);
       keyPos.x = lerp(keyPos.x, sel.gx, kp);
       keylineGroup.position.set(keyPos.x, Y_TABLE + 0.014, 0);
       haloMesh.position.set(keyPos.x, Y_TABLE + 0.008, 0);
