@@ -84,6 +84,7 @@
       <div class="city-wrap">
         <button id="cityBtn" class="glass city-btn static">
           <span id="placeTitle">Paper Terrain</span>
+          <span id="scaleBadge" style="font-family:'GSM',monospace;font-size:10px;color:#9A958E;padding-left:4px;"></span>
           <svg id="cityCaret" class="ico ico-sm" viewBox="0 0 24 24" style="display:none;"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
         </button>
         <div id="cityMenu" class="glass city-menu"></div>
@@ -95,6 +96,7 @@
 
     <!-- Top-Right View Controls -->
     <div class="top-right">
+      <button id="muteBtn" class="glass icon-btn" title="Mute / Unmute audio" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);"></button>
       <button id="dofBtn" class="glass seg-btn" title="Toggle Tilt-Shift optical depth-of-field blur" style="padding:7px 11px;border:1px solid rgba(255,255,255,0.12);">Tilt-Shift</button>
       <div id="viewSeg" class="glass seg">
         <button id="overheadBtn" class="seg-btn" title="Top-down map view">Top</button>
@@ -118,6 +120,7 @@
 
 <script type="module">
 import * as THREE from './vendor/three.module.min.js';
+import { createPaperAudio } from './audio.js';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const clamp01 = x => clamp(x, 0, 1);
@@ -308,8 +311,17 @@ async function init() {
     new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.22, metalness: 0.04, transparent: true, opacity: 0.62, depthWrite: false })
   );
   floor.renderOrder = 1;
-  floor.rotation.x = -Math.PI / 2; floor.position.y = Y_TABLE; floor.receiveShadow = true;
+  floor.rotation.x = -Math.PI / 2; floor.position.y = Y_TABLE; floor.receiveShadow = false;
   scene.add(floor);
+
+  // Dedicated contact-shadow plane above the glass reflection so reflEdge never bleeds through the shadow!
+  const shadowFloor = new THREE.Mesh(
+    new THREE.PlaneGeometry(180, 180),
+    new THREE.ShadowMaterial({ color: 0x1A1816, opacity: 0.28, depthWrite: false })
+  );
+  shadowFloor.renderOrder = 2;
+  shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.position.y = Y_TABLE + 0.001; shadowFloor.receiveShadow = true;
+  scene.add(shadowFloor);
 
   const slabGeo = new THREE.PlaneGeometry(SLAB_SIZE, SLAB_SIZE, GRID - 1, GRID - 1);
   slabGeo.rotateX(-Math.PI / 2);
@@ -356,21 +368,47 @@ async function init() {
   slabMesh.castShadow = true; slabMesh.receiveShadow = true;
   scene.add(slabMesh);
 
-  // Thin 18-sheet archival cotton-rag paper stack edge + real planar glass reflection (BackSide fixes negative-scale winding!)
-  const sideBox = new THREE.Mesh(new THREE.BoxGeometry(SLAB_SIZE, EDGE_H, SLAB_SIZE), new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88 }));
-  sideBox.position.y = -EDGE_H * 0.5 - 0.015; sideBox.castShadow = true; sideBox.receiveShadow = true;
+  // Closed sculpted 18-sheet archival paper-stack skirt (connects raised terrain edges seamlessly down to Y_TABLE!)
+  function buildSkirtGeo(geo, yBot) {
+    const p = geo.attributes.position, verts = [], uvs = [];
+    const addSide = indices => {
+      const n = indices.length - 1;
+      for (let k = 0; k < n; k++) {
+        const a = indices[k], b = indices[k + 1];
+        const ax = p.getX(a), ay = p.getY(a), az = p.getZ(a);
+        const bx = p.getX(b), by = p.getY(b), bz = p.getZ(b);
+        const u0 = k / n, u1 = (k + 1) / n;
+        const va = Math.max(0.1, (ay - yBot) / EDGE_H), vb = Math.max(0.1, (by - yBot) / EDGE_H);
+        verts.push(ax, ay, az, ax, yBot, az, bx, by, bz,  bx, by, bz, ax, yBot, az, bx, yBot, bz);
+        uvs.push(u0, va, u0, 0, u1, vb,  u1, vb, u0, 0, u1, 0);
+      }
+    };
+    const south = [], north = [], east = [], west = [];
+    for (let i = 0; i < GRID; i++) { south.push((GRID - 1) * GRID + i); north.push(GRID - 1 - i); }
+    for (let j = 0; j < GRID; j++) { east.push((GRID - 1 - j) * GRID + (GRID - 1)); west.push(j * GRID); }
+    addSide(south); addSide(east); addSide(north); addSide(west);
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+    sg.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    sg.computeVertexNormals();
+    return sg;
+  }
+  const skirtGeo = buildSkirtGeo(slabGeo, Y_TABLE);
+  const sideBox = new THREE.Mesh(skirtGeo, new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88 }));
+  sideBox.castShadow = true; sideBox.receiveShadow = true;
   scene.add(sideBox);
 
+  // Real planar glass reflection of the sculpted skirt & terrain (BackSide fixes negative-scale winding!)
   const reflEdge = new THREE.Mesh(
-    new THREE.BoxGeometry(SLAB_SIZE, EDGE_H, SLAB_SIZE),
-    new THREE.MeshBasicMaterial({ map: paperEdgeTex, color: 0xFFFFFF, transparent: true, opacity: 0.62, side: THREE.BackSide, depthWrite: false })
+    skirtGeo,
+    new THREE.MeshBasicMaterial({ map: paperEdgeTex, color: 0xFFFFFF, transparent: true, opacity: 0.58, side: THREE.BackSide, depthWrite: false })
   );
-  reflEdge.scale.set(1, -1, 1); reflEdge.position.y = Y_TABLE - EDGE_H * 0.5 - 0.015; reflEdge.renderOrder = 0;
+  reflEdge.scale.set(1, -1, 1); reflEdge.position.y = Y_TABLE * 2.0; reflEdge.renderOrder = 0;
   scene.add(reflEdge);
 
   const reflTop = new THREE.Mesh(
     slabGeo,
-    new THREE.MeshBasicMaterial({ map: mapTexByLabel.get(curEra), color: 0xF2EFEA, transparent: true, opacity: 0.52, side: THREE.BackSide, depthWrite: false })
+    new THREE.MeshBasicMaterial({ map: mapTexByLabel.get(curEra), color: 0xF2EFEA, transparent: true, opacity: 0.50, side: THREE.BackSide, depthWrite: false })
   );
   reflTop.scale.set(1, -1, 1); reflTop.position.y = Y_TABLE * 2.0; reflTop.renderOrder = 0;
   reflTop.onBeforeRender = () => { reflTop.material.map = xfadeUniforms.uMapB.value; };
@@ -378,8 +416,8 @@ async function init() {
 
   const sun = new THREE.DirectionalLight(0xFFF6E6, 2.20);
   sun.position.set(-13.5, 7.6, 5.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.left = -10; sun.shadow.camera.right = 10; sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -10;
-  sun.shadow.bias = -0.0005; scene.add(sun);
+  sun.shadow.camera.left = -12.5; sun.shadow.camera.right = 12.5; sun.shadow.camera.top = 12.5; sun.shadow.camera.bottom = -12.5;
+  sun.shadow.bias = 0.0; sun.shadow.normalBias = 0.02; scene.add(sun);
   const fill = new THREE.HemisphereLight(0xFAF4EA, 0x8A7F70, 0.72); scene.add(fill);
   const amb = new THREE.AmbientLight(0xFFF8EE, 0.28); scene.add(amb);
   const pinLight = new THREE.PointLight(0xFFFBF2, 0.0, 2.2, 2.0); scene.add(pinLight);
@@ -449,6 +487,28 @@ async function init() {
   const tgt = { ...cam };
   let activePlace = null, dimAlpha = 0, targetDim = 0;
 
+  // Physical tile scale readout (e.g., 10 km or 5 km)
+  const scaleEl = document.getElementById('scaleBadge');
+  if (scaleEl) {
+    const kmSpan = Math.round(HALF_KM * 2 * 10) / 10;
+    scaleEl.textContent = `${Number.isInteger(kmSpan) ? kmSpan : kmSpan.toFixed(1)} km`;
+  }
+
+  // Zero-dependency Web Audio engine (Explore = chimes only; Studio = live analog-tape drone + chimes)
+  const paperAudio = await createPaperAudio(story.lat ?? meta.lat ?? 42.4604, story.lon ?? meta.lon ?? -71.3489);
+  const SND_ON_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+  const SND_OFF_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>';
+  const muteBtn = document.getElementById('muteBtn');
+  if (muteBtn) {
+    const syncMuteUI = () => {
+      const m = paperAudio.isMuted();
+      muteBtn.innerHTML = m ? SND_OFF_SVG : SND_ON_SVG;
+      muteBtn.style.color = m ? '#7A756E' : '#F5F2EC';
+    };
+    muteBtn.onclick = () => { paperAudio.setMuted(!paperAudio.isMuted()); syncMuteUI(); };
+    syncMuteUI();
+  }
+
   function setEraExplorer(label) {
     const clean = label === 'Today' ? '2026' : String(label);
     if (!mapTexByLabel.has(clean) || clean === curEra) return;
@@ -504,6 +564,7 @@ async function init() {
     tgt.lx = pl.xKm * KM_TO_WORLD; tgt.lz = pl.zKm * KM_TO_WORLD; tgt.ly = elevAtKm(pl.xKm, pl.zKm) + 0.24;
     tgt.dist = 4.5; tgt.elev = pl.elev ?? 26; tgt.azim = pl.azim ?? 0;
     renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, pl.azim ?? 0, 1.0);
+    paperAudio.playCaptionTyping(pl.caption, Math.max(0, places.indexOf(pl)));
   }
 
   // Build Unified Horizontal Map + Event Dot Timeline along bottom
@@ -757,7 +818,7 @@ async function init() {
     try {
       const { mountEditor } = await import('./editor.js');
       mountEditor({
-        THREE, scene, elevAtKm,
+        THREE, scene, elevAtKm, paperAudio,
         getStory: () => story, setStory: s => { story = s; },
         places, cam, tgt, camera, KM_TO_WORLD, mapTexByFile, xfadeUniforms, holoGroup, renderHoloPanel, setHoloOpacity,
         clearPlacePin, renderHorizonTimeline,
