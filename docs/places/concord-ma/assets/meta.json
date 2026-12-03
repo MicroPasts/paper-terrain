@@ -10,5 +10,6 @@
   "pinPy": 371.71,
   "mPerPx": 28.196,
   "kmPerLat": 111.08,
-  "kmPerLon": 82.1275
+  "kmPerLon": 82.1275,
+  "halfKm": 5.0
 }

@@ -44,18 +44,16 @@ def music_identity_for_coords(lat, lon):
     """Deterministically map (lat, lon) -> (key_name, root_hz, prog_label, voicings_hz, scale_hz)."""
     key_str = f"{float(lat):.4f},{float(lon):.4f}"
     digest = hashlib.sha256(key_str.encode("utf-8")).digest()
-    seed_int = int.from_bytes(digest[:8], "big")
-    rng = random.Random(seed_int)
 
-    root_semi = rng.randrange(12)  # 0=C .. 11=B
+    root_semi = digest[0] % 12  # 0=C .. 11=B (identical in Python & browser JS!)
     key_name = KEY_NAMES[root_semi]
-    # Anchor root in warm resonant baritone register: B2 (123.5 Hz) .. Bb3 (233.1 Hz)
+    # Anchor root in warm resonant baritone register: Bb2 (116.5 Hz) .. A3 (220.0 Hz)
     midi_root = 48 + root_semi  # C3=48 .. B3=59
     if midi_root >= 58:         # Bb3/B3 -> drop octave to Bb2/B2 so drone stays warm & full
         midi_root -= 12
     root_hz = 440.0 * (2.0 ** ((midi_root - 69) / 12.0))
 
-    prog_label, chord_syms = rng.choice(PROGRESSIONS)
+    prog_label, chord_syms = PROGRESSIONS[digest[1] % len(PROGRESSIONS)]
     voicings = []
     for sym in chord_syms:
         ivs = CHORD_INTERVALS[sym]

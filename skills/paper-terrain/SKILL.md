@@ -13,30 +13,37 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
 
 ## Requirements & Package
 - **System tools**: `node` (v18+), `google-chrome` / `chromium`, `ffmpeg`, `python3` (stdlib), `curl`.
-- **`resources/`**: `explorer.html` (pure static 3D Explorer), `editor.js` (modular Studio timeline, loaded only on `?edit=1`), `viewer.html` (lean HDR tilt-shift MP4 renderer), `vendor/` (Three.js r170), `fonts/` (Google Sans).
-- **`scripts/`**: `studio.mjs` (local Explorer + Studio + `/api/render`), `render.mjs` (headless Chrome + `ffmpeg` multi-aspect renderer), `generate_audio.py` (`48 kHz` analog-tape drone + wooden tonal SFX).
+- **`resources/`**: `explorer.html` (static 3D Explorer with live `Tilt-Shift` toggle & scale badge), `editor.js` (local Director Preview + live `Places` choreographer + `3D Path` visualizer, loaded only on `?edit=1`), `audio.js` (native Web Audio engine mirroring `generate_audio.py` 1:1), `viewer.html` (1440p HDR tilt-shift MP4 renderer + `--thumb` hero mode), `vendor/` (Three.js r170), `fonts/` (Google Sans).
+- **`scripts/`**: `studio.mjs` (local Explorer + Studio + `/api/render` into `renders/YYYY-MM-DD/`), `render.mjs` (headless Chrome + `ffmpeg` multi-aspect renderer), `generate_audio.py` (`48 kHz` deterministic `(lat, lon)` analog-tape drone + wooden tonal SFX).
 
-## Core Visual & Editorial Rules
-1. **Pure Terrain + Authentic Maps**: Sculpt `200×200` terrain (`maxElevScale: 0.68`) from **hydro-flattened USGS 3DEP Bare-Earth LiDAR** (or AWS Terrarium with `colorSpaceConversion: 'none'` outside the US). Crossfade seamless `2048×2048` **`EPSG:3857`** historical USGS topographic sheets straight into untouched official modern **USGS *US Topo*** (convert to `WebP q=88` for static hosting). Always display real publication/current years (e.g. `2026`), never `"Today"`.
-2. **HDR Tilt-Shift & Living Finale**: Linear HDR → 16-tap optical tilt-shift bokeh (`uMaxBlurPx: 7.5`) → ACES filmic tone mapping + subtle grain. Add soft drifting cloud shadows (`liveOverlayStart`) on the modern sheet before the overhead pullback and `1.8s` fade to black.
-3. **Borderless 3D Smoked-Glass Captions (`holo3d`) & Editorial Standard**:
-   - **Counts**: Curate **15–22 verified Explorer dots** (`explorePlaces`) and **6–8 standout video milestones** (`historicalEvents`) per place.
-   - **Voice & Length**: Always standalone (never depend on a separate title), crisp factual sentence — target **4–8 words** (up to **10–12 words** when a specific detail is genuinely compelling), e.g. `1940: Concord Bookshop opens.`
-   - **Visual**: Borderless translucent dark glass (`rgba(14,14,16,0.52)`, no outline) with an ultra-thin hairline stem (`r=0.0022`) and pinpoint dot. Hold lit right into hard cuts (`captionHardCutOut: true`).
-   - **Research**: Keep `story.json` as the single source of truth paired with one concise, fact-checked `dossier.md` (covering only the verified landmarks used on the map — no separate `script.md`).
-4. **Camera & Audio**: Symmetrical overhead-to-3D Intro/Outro bookends; constant-velocity (`ease: false`) mid-film shots across 7 presets (`Low Skim`, `River Glide`, `Aerial Pan`, `Wide Sweep`, `Close-Up`, `Orbit`, `Crane Up`); balanced screen time per map era; evenly spaced decade ticks (`timelineYears`). Analog-tape drone starts immediately at `0.05s`.
+## Core Visual, Scale & Editorial Rules
+1. **3-Tier Canonical Scale Standard**: Always snap tiles to one of three architectural model scales (`halfKm` = `2.5 | 5.0 | 7.5`):
+   - **Tier 1 — `5 × 5 km` (`halfKm: 2.5`)**: Dense urban harbors & neighborhoods (e.g., Red Hook, Chelsea).
+   - **Tier 2 — `10 × 10 km` (`halfKm: 5.0`, Default)**: Towns & classic city cores (e.g., Westport, Concord, Carlisle, East Brunswick, San Francisco, Boston, Paris, Honolulu).
+   - **Tier 3 — `15 × 15 km` (`halfKm: 7.5`)**: Epic geological landscapes & National Parks (e.g., Grand Canyon, Yosemite, Mt. St. Helens, Crater Lake, Acadia).
+2. **Pure Terrain + Authentic Maps + Studio Look**:
+   - Sculpt `200×200` terrain from **hydro-flattened USGS 3DEP Bare-Earth LiDAR** (`colorSpaceConversion: 'none'`).
+   - Crossfade `2048×2048` `EPSG:3857` historical USGS topographic maps into **untouched raw modern USGS *US Topo*** (graded non-destructively at runtime in GLSL for archival paper contrast & chroma). Always display real years (e.g. `2026`), never `"Today"`.
+   - **G3 Dove Grey Frosted Studio**: Seamless `#D4D1CB → #B8B5AF` frosted glass tabletop, thin `0.26` 18-sheet archival cotton-rag paper stack edge, and real planar glass reflection (`side: THREE.BackSide`).
+   - **Canonical Hero Thumbnail Pose (`--thumb`)**: Symmetrical `elev: 56°`, `azim: 0°`, `dist: 24.2`, `fov: 32.5`, zero UI/captions.
+3. **Continuous Zero-Cut Flight Path & Captions**:
+   - **Flight Curve (`flightPath`)**: Monotone C¹ Hermite spline smoothed with a 7-tap C∞ Gaussian gimbal filter — symmetrical overhead-to-3D opening descent (`azim = 0°`), unpredictable 3-phrase organic flight (`high_overhead` `89.4°`, `low_swerve` `24°`, `mid_orbit` `52°`), era crossfades during elevated sweeps, and symmetrical finale pullback.
+   - **Captions (`holo3d`)**: Curate **15–22 Explorer dots** (`explorePlaces`) and **6–8 video milestones** (`historicalEvents`), concise 4–8 word standalone sentences. Borderless smoked glass (`rgba(14,14,16,0.52)`), hairline stem (`r=0.0022`), small white dot (`r=0.010`), `~3.8s` total window with smooth `0.55s` fade-out & spotlight lift as the camera pulls away.
+4. **Deterministic `(lat, lon)` Generative Audio**:
+   - SHA-256 hash of `(lat, lon)` deterministically maps every place to 1 of 12 chromatic major keys and 1 of 8 diatonic progressions (`I, ii, iii, IV, V, vi`) in both `generate_audio.py` and browser `audio.js`. Explore plays chimes/typing only; Studio & MP4 renders play the full analog-tape drone + chimes.
 
 ## Workflow
-1. **Research**: Author a concise verified `dossier.md` and `story.json` (`historicalMaps`, `historicalEvents`, `explorePlaces`, `camShots`).
-2. **Fetch Open Data**: Frame the square cleanly inside a single USGS 7.5-min quad whenever possible (avoiding quad-boundary seams!). Export 3×3 hydro-flattened USGS 3DEP LiDAR DEM tiles (`elevation.nationalmap.gov`) + `meta.json` + seamless `EPSG:3857` historical USGS (`historical1.arcgis.com`) & modern *US Topo* (`basemap.nationalmap.gov`).
+1. **Research**: Author one concise verified `dossier.md` + `story.json`.
+2. **Fetch Open Data**: Export 3×3 hydro-flattened USGS 3DEP LiDAR DEM (`elevation.nationalmap.gov`) + `meta.json` + `EPSG:3857` historical USGS (`historical1.arcgis.com`) & modern *US Topo* (`basemap.nationalmap.gov`).
 3. **Explore & Direct (`localhost:4173`)**:
    ```bash
    node <skillDir>/scripts/studio.mjs --places-dir docs/places --port 4173
    ```
-   - `/` — Pure full-bleed Explorer (city dropdown, `[ Top | 3D ]`, horizontal Map + Event Dot rail, Play/Pause auto-tour, `←/→` keys).
-   - `/?edit=1` — Local Director Studio (`STUDIO` badge, live `1:1 / 16:9 / 4:3 / 9:16` crop guide, shot-dot rail + floating inspector, `Events` checklist, 2-way auto-save, 1-click **Render MP4**).
-4. **CLI Render / QA**:
+   - `/` — Pure Explorer (city selector + scale badge, Mute, `Tilt-Shift`, `[ Top | 3D ]`, horizontal Map + Event Dot rail, Play/Pause auto-tour).
+   - `/?edit=1` — Local Director Studio (true letterboxed `1:1 | 16:9 | 4:3 | 9:16` WYSIWYG stage, `[ Camera | 3D Path ]` visualizer, live `Places` checklist choreographer, `Save`/`Revert`, 1-click **Render MP4**).
+4. **CLI Render / Hero Still**:
    ```bash
    node <skillDir>/scripts/render.mjs --story <place>/story.json --assets <place>/assets \
-     --res 1440 --aspect 1:1 --out <output.mp4>   # add --qa-only --qa-frames 0,760 for 4s QA
+     --res 1440 --aspect 1:1 --out renders/YYYY-MM-DD/<place>_1440p.mp4
+   # Canonical hero thumbnail: add --qa-only --qa-frames 0 --thumb --qa-dir /tmp/thumb
    ```

@@ -1,0 +1,222 @@
+/**
+ * Paper Terrain — Zero-Dependency Live Web Audio Engine (mirrors generate_audio.py 1:1).
+ * - Uses identical SHA-256(lat, lon) -> (key signature, 4-chord diatonic progression, pentatonic chime scale).
+ * - Explore Mode: NO background drone music; plays only the warm wooden/kalimba onset chime +
+ *   per-word caption shimmer when clicking/stepping places or auto-touring.
+ * - Video Studio: Live 5-voice analog-tape open drone bed (detuned oscillators -> tanh saturation ->
+ *   820 Hz LPF -> stereo ping-pong tape delay -> 0.16 Hz breathing LFO) synced to Play/Pause/Scrub +
+ *   wooden/kalimba caption chimes!
+ */
+const KEY_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+const CHORD_INTERVALS = {
+  I:   [0, 7, 12, 16, 19],
+  I9:  [0, 7, 14, 16, 19],
+  ii:  [2, 9, 14, 17, 21],
+  iii: [4, 11, 16, 19, 23],
+  IV:  [5, 12, 16, 19, 21],
+  IV6: [5, 12, 14, 19, 24],
+  V:   [7, 14, 19, 23, 26],
+  vi:  [9, 16, 21, 24, 28],
+};
+const PROGRESSIONS = [
+  ['IV -> I -> V -> vi',  ['IV',  'I',   'V',   'vi']],
+  ['IV -> I -> vi -> V',  ['IV',  'I9',  'vi',  'V']],
+  ['I -> IV -> vi -> V',  ['I',   'IV',  'vi',  'V']],
+  ['I -> V -> vi -> IV',  ['I',   'V',   'vi',  'IV6']],
+  ['vi -> IV -> I -> V',  ['vi',  'IV',  'I9',  'V']],
+  ['IV -> V -> I -> vi',  ['IV',  'V',   'I',   'vi']],
+  ['I -> iii -> IV -> I', ['I',   'iii', 'IV6', 'I9']],
+  ['IV -> I -> ii -> V',  ['IV',  'I',   'ii',  'V']],
+];
+
+async function musicIdentity(lat, lon) {
+  const keyStr = `${Number(lat).toFixed(4)},${Number(lon).toFixed(4)}`;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(keyStr));
+  const bytes = new Uint8Array(buf);
+  const rootSemi = bytes[0] % 12;
+  const keyName = KEY_NAMES[rootSemi];
+  let midiRoot = 48 + rootSemi;
+  if (midiRoot >= 58) midiRoot -= 12;
+  const rootHz = 440.0 * Math.pow(2, (midiRoot - 69) / 12);
+  const [progLabel, syms] = PROGRESSIONS[bytes[1] % PROGRESSIONS.length];
+  const voicings = syms.map(s => CHORD_INTERVALS[s].map(iv => rootHz * Math.pow(2, iv / 12)));
+  const finalVoicing = CHORD_INTERVALS.I9.map(iv => rootHz * Math.pow(2, iv / 12));
+  const pentSemis = [12, 14, 16, 19, 21, 24, 26, 28, 31];
+  const scaleHz = pentSemis.map(s => rootHz * Math.pow(2, s / 12));
+  return { keyName, rootHz, progLabel, voicings, finalVoicing, scaleHz };
+}
+
+function makeTanhCurve(amount = 2.2) {
+  const n = 512, curve = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = (i * 2) / n - 1;
+    curve[i] = Math.tanh(x * amount) * 0.52;
+  }
+  return curve;
+}
+
+export async function createPaperAudio(lat, lon) {
+  const id = await musicIdentity(lat, lon);
+  let ac = null, masterGain = null, sfxBus = null, droneBus = null, droneGain = null;
+  let muted = false, dronePlaying = false, curChordIdx = -1, droneNodes = [];
+
+  function ensureCtx() {
+    if (ac) { if (ac.state === 'suspended') ac.resume(); return ac; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ac = new AC();
+    masterGain = ac.createGain();
+    masterGain.gain.value = muted ? 0.0 : 0.85;
+    masterGain.connect(ac.destination);
+
+    // Foreground wooden/kalimba bus with light stereo slapback (0.19s / 0.27s at 14%)
+    sfxBus = ac.createGain(); sfxBus.gain.value = 0.88;
+    sfxBus.connect(masterGain);
+    const sdL = ac.createDelay(0.5); sdL.delayTime.value = 0.19;
+    const sdR = ac.createDelay(0.5); sdR.delayTime.value = 0.27;
+    const sg = ac.createGain(); sg.gain.value = 0.14;
+    sfxBus.connect(sdL); sdL.connect(sg);
+    sfxBus.connect(sdR); sdR.connect(sg);
+    sg.connect(masterGain);
+
+    // Analog-tape drone bus: tanh shaper -> 820 Hz LPF -> ping-pong tape delay -> 0.16 Hz breath LFO
+    droneBus = ac.createGain(); droneBus.gain.value = 1.0;
+    const shaper = ac.createWaveShaper(); shaper.curve = makeTanhCurve(2.2);
+    const lpf = ac.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 820; lpf.Q.value = 0.6;
+
+    const dL = ac.createDelay(1.0); dL.delayTime.value = 0.39;
+    const dR = ac.createDelay(1.0); dR.delayTime.value = 0.57;
+    const fbL = ac.createGain(); fbL.gain.value = 0.40;
+    const fbR = ac.createGain(); fbR.gain.value = 0.40;
+    const wetGain = ac.createGain(); wetGain.gain.value = 0.42;
+    const dryGain = ac.createGain(); dryGain.gain.value = 0.58;
+
+    droneGain = ac.createGain(); droneGain.gain.value = 0.0;
+    const breathGain = ac.createGain(); breathGain.gain.value = 0.78;
+    const lfo = ac.createOscillator(); lfo.frequency.value = 0.16;
+    const lfoAmp = ac.createGain(); lfoAmp.gain.value = 0.20;
+    lfo.connect(lfoAmp); lfoAmp.connect(breathGain.gain); lfo.start();
+
+    droneBus.connect(shaper); shaper.connect(lpf);
+    lpf.connect(dryGain); dryGain.connect(breathGain);
+    lpf.connect(dL); dL.connect(fbL); fbL.connect(dR); dR.connect(fbR); fbR.connect(dL);
+    dL.connect(wetGain); dR.connect(wetGain); wetGain.connect(breathGain);
+    breathGain.connect(droneGain); droneGain.connect(masterGain);
+    return ac;
+  }
+
+  function playTonalNote(freq, delaySec = 0, amp = 0.14, durS = 0.24, panVal = 0) {
+    if (muted) return;
+    const ctx = ensureCtx(); if (!ctx) return;
+    const t0 = ctx.currentTime + delaySec;
+    const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, panVal));
+    p.connect(sfxBus);
+
+    // Warm wooden/kalimba harmonic partials (0.76 f + 0.16 2f + 0.06 3f)
+    const partials = [[1, 0.76, durS], [2, 0.16, durS * 0.55], [3, 0.06, durS * 0.30]];
+    for (const [mult, w, pd] of partials) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq * mult, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(amp * w, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + pd);
+      osc.connect(g); g.connect(p);
+      osc.start(t0); osc.stop(t0 + pd + 0.02);
+    }
+  }
+
+  function playCaptionTyping(text, idx = 0) {
+    if (muted) return;
+    const evFreqs = [id.scaleHz[3], id.scaleHz[5], id.scaleHz[4], id.scaleHz[6], id.scaleHz[7], id.scaleHz[3], id.scaleHz[5]];
+    const shimmer = [id.scaleHz[5], id.scaleHz[6], id.scaleHz[7], id.scaleHz[8]];
+    playTonalNote(evFreqs[idx % evFreqs.length], 0.0, 0.13, 0.34, 0.0);
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    words.forEach((_, wi) => {
+      playTonalNote(shimmer[wi % shimmer.length], 0.10 + wi * 0.068, 0.036, 0.085, ((wi % 3) - 1) * 0.10);
+    });
+  }
+
+  function stopDroneVoices(fadeSec = 0.45) {
+    if (!ac) return;
+    const now = ac.currentTime;
+    for (const n of droneNodes) {
+      try {
+        n.gain.gain.cancelScheduledValues(now);
+        n.gain.gain.setTargetAtTime(0.0001, now, fadeSec * 0.3);
+        n.osc1.stop(now + fadeSec + 0.1);
+        n.osc2.stop(now + fadeSec + 0.1);
+      } catch {}
+    }
+    droneNodes = [];
+  }
+
+  function setDroneChord(freqs) {
+    const ctx = ensureCtx(); if (!ctx) return;
+    const now = ctx.currentTime;
+    stopDroneVoices(0.9);
+    const detuneCents = [-2.5, 1.8, -1.2, 2.8, -2.0];
+    freqs.forEach((f, fi) => {
+      const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator();
+      osc1.type = 'sine'; osc2.type = 'sine';
+      const det = Math.pow(2, detuneCents[fi % detuneCents.length] / 1200);
+      osc1.frequency.setValueAtTime(f * det, now);
+      osc2.frequency.setValueAtTime(f * det * 2.0, now);
+      const g1 = ctx.createGain(); g1.gain.value = 0.86;
+      const g2 = ctx.createGain(); g2.gain.value = 0.14;
+      const vGain = ctx.createGain();
+      const targetAmp = fi < 2 ? 0.095 : 0.068;
+      vGain.gain.setValueAtTime(0.0001, now);
+      vGain.gain.linearRampToValueAtTime(targetAmp, now + 1.2);
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = (fi - (freqs.length - 1) * 0.5) * 0.22;
+      osc1.connect(g1); g1.connect(vGain);
+      osc2.connect(g2); g2.connect(vGain);
+      vGain.connect(pan); pan.connect(droneBus);
+      osc1.start(now); osc2.start(now);
+      droneNodes.push({ osc1, osc2, gain: vGain });
+    });
+  }
+
+  function syncDrone(playing, curT, dur) {
+    if (!playing) {
+      if (dronePlaying) {
+        dronePlaying = false; curChordIdx = -1;
+        if (ac && droneGain) droneGain.gain.setTargetAtTime(0.0, ac.currentTime, 0.18);
+        stopDroneVoices(0.45);
+      }
+      return;
+    }
+    const ctx = ensureCtx(); if (!ctx) return;
+    if (!dronePlaying) {
+      dronePlaying = true;
+      droneGain.gain.setTargetAtTime(0.56, ctx.currentTime, 0.25);
+    }
+    const droneEnd = Math.max(6.0, dur - 1.6);
+    if (curT >= droneEnd) {
+      droneGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.35);
+      return;
+    }
+    const nSeg = Math.max(4, Math.round((droneEnd - 0.05) / 18.0));
+    const segIdx = Math.min(nSeg - 1, Math.max(0, Math.floor((curT / droneEnd) * nSeg)));
+    if (segIdx !== curChordIdx) {
+      curChordIdx = segIdx;
+      const freqs = segIdx < nSeg - 1 ? id.voicings[segIdx % id.voicings.length] : id.finalVoicing;
+      setDroneChord(freqs);
+    }
+  }
+
+  function setMuted(flag) {
+    muted = Boolean(flag);
+    if (ac && masterGain) masterGain.gain.setTargetAtTime(muted ? 0.0 : 0.85, ac.currentTime, 0.05);
+  }
+
+  return {
+    identity: id,
+    playCaptionTyping,
+    syncDrone,
+    setMuted,
+    isMuted: () => muted,
+  };
+}

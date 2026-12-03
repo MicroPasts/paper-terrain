@@ -617,9 +617,13 @@ export function mountEditor(ctx) {
   };
 
   // --- Playback & Timeline Scrubbing ---
-  let playing = false, curT = 0;
+  let playing = false, curT = 0, lastAudioEvKey = '';
   const setPlaying = flag => {
     playing = flag;
+    if (!playing) {
+      lastAudioEvKey = '';
+      if (ctx.paperAudio) ctx.paperAudio.syncDrone(false, curT, ctx.getStory().duration || 80);
+    }
     const pb = document.getElementById('playBtn');
     pb.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
     pb.classList.toggle('playing', playing);
@@ -690,7 +694,20 @@ export function mountEditor(ctx) {
       ctx.xfadeUniforms.uMix.value = (ci === 0 || !(curM.fadeDur > 0)) ? 1.0 : easeInOut(clamp01((curT - curM.t) / curM.fadeDur));
     }
 
-    const ev = (story.historicalEvents || []).find(e => curT >= e.tStart && curT < e.tEnd);
+    const evIdx = (story.historicalEvents || []).findIndex(e => curT >= e.tStart && curT < e.tEnd);
+    const ev = evIdx >= 0 ? story.historicalEvents[evIdx] : null;
+    if (ctx.paperAudio && playing) {
+      ctx.paperAudio.syncDrone(true, curT, dur);
+      if (ev) {
+        const key = `${evIdx}|${ev.caption}`;
+        if (key !== lastAudioEvKey) {
+          lastAudioEvKey = key;
+          ctx.paperAudio.playCaptionTyping(ev.caption, evIdx);
+        }
+      } else {
+        lastAudioEvKey = '';
+      }
+    }
     if (ev && !pathOverview) {
       const aIn = smoothstep(ev.tStart, ev.tStart + 0.28, curT);
       const aOut = (story.captionHardCutOut === true) ? 1.0 : smoothstep(ev.tEnd, ev.tEnd - 0.55, curT);

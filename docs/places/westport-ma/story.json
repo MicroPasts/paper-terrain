@@ -2,7 +2,7 @@
   "title": "Westport, MA",
   "lat": 41.55,
   "lon": -71.066,
-  "halfKm": 5.4,
+  "halfKm": 5.0,
   "duration": 98.3,
   "maxElevScale": 0.68,
   "showPlaceSign": false,
@@ -261,7 +261,7 @@
       "name": "Gooseberry Causeway",
       "caption": "Stone causeway connects Gooseberry Neck to Horseneck Beach.",
       "xKm": 2.75,
-      "zKm": 5.1,
+      "zKm": 4.85,
       "era": "1918"
     },
     {
