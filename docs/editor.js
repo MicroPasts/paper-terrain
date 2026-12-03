@@ -186,7 +186,7 @@ function buildFlightPath(events, story) {
         }
       }
 
-      const arriveT = rnd2(t), departT = rnd2(t + 2.55);
+      const arriveT = rnd2(t), departT = rnd2(t + 3.55);
       const orbitDelta = (idx % 2 === 0) ? 14.0 : -14.0;
       const endAz = rnd1(curAz + orbitDelta);
 

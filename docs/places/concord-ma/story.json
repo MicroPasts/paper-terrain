@@ -6,10 +6,10 @@
   "todayLabel": false,
   "halfKm": 5.4,
   "maxElevScale": 0.68,
-  "duration": 90.27,
+  "duration": 98.27,
   "fps": 30,
   "railAppearT": 1,
-  "liveOverlayStart": 83.61,
+  "liveOverlayStart": 91.61,
   "fadeOutSec": 1.8,
   "waterStyle": "concord_flood",
   "railTicks": [
@@ -28,37 +28,37 @@
       "fadeDur": 0.0
     },
     {
-      "t": 14.28,
+      "t": 15.28,
       "file": "layers/historical/usgs_1894.webp",
       "fadeDur": 1.72
     },
     {
-      "t": 25.63,
+      "t": 27.63,
       "file": "layers/historical/usgs_1918.webp",
       "fadeDur": 1.72
     },
     {
-      "t": 34.79,
+      "t": 37.79,
       "file": "layers/historical/usgs_1943.webp",
       "fadeDur": 1.72
     },
     {
-      "t": 44.2,
+      "t": 48.2,
       "file": "layers/historical/usgs_1958.webp",
       "fadeDur": 1.72
     },
     {
-      "t": 53.55,
+      "t": 58.55,
       "file": "layers/historical/usgs_1970.webp",
       "fadeDur": 1.72
     },
     {
-      "t": 66.18,
+      "t": 72.18,
       "file": "layers/historical/usgs_1979.webp",
       "fadeDur": 1.72
     },
     {
-      "t": 83.61,
+      "t": 91.61,
       "file": "layers/historical/usgs_modern_topo.webp",
       "fadeDur": 1.87
     }
@@ -660,111 +660,111 @@
       1845
     ],
     [
-      10.59,
+      11.45,
       1845
     ],
     [
-      10.83,
+      11.78,
       1868
     ],
     [
-      14.62,
+      15.62,
       1868
     ],
     [
-      14.84,
+      15.84,
       1886
     ],
     [
-      18.63,
+      19.63,
       1886
     ],
     [
-      20.19,
+      21.19,
       1894
     ],
     [
-      26.35,
+      28.35,
       1894
     ],
     [
-      26.57,
+      28.57,
       1911
     ],
     [
-      30.44,
+      32.97,
       1911
     ],
     [
-      32.07,
+      35.07,
       1918
     ],
     [
-      38.98,
+      41.98,
       1918
     ],
     [
-      40.58,
+      43.89,
       1940
     ],
     [
-      46.92,
+      50.92,
       1940
     ],
     [
-      47.58,
+      51.58,
       1943
     ],
     [
-      49.94,
+      54.83,
       1943
     ],
     [
-      51.52,
+      56.52,
       1958
     ],
     [
-      56.41,
+      61.41,
       1958
     ],
     [
-      56.87,
+      61.87,
       1965
     ],
     [
-      60.67,
+      65.74,
       1965
     ],
     [
-      62.32,
+      68.04,
       1967
     ],
     [
-      68.38,
+      74.38,
       1967
     ],
     [
-      69.05,
+      75.05,
       1970
     ],
     [
-      71.05,
+      77.05,
       1970
     ],
     [
-      72.71,
+      79.31,
       1979
     ],
     [
-      79.7,
+      86.95,
       1979
     ],
     [
-      81.82,
+      89.82,
       2026
     ],
     [
-      90.27,
+      98.27,
       2026
     ]
   ],
@@ -777,7 +777,7 @@
       "panelYawDeg": 31.0,
       "isAreaWide": false,
       "tStart": 8.48,
-      "tEnd": 11.3,
+      "tEnd": 12.3,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -788,8 +788,8 @@
       "zKm": 0.03,
       "panelYawDeg": 30.5,
       "isAreaWide": false,
-      "tStart": 21.3,
-      "tEnd": 24.12,
+      "tStart": 22.3,
+      "tEnd": 26.12,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -800,8 +800,8 @@
       "zKm": 0.16,
       "panelYawDeg": 68.5,
       "isAreaWide": false,
-      "tStart": 29.18,
-      "tEnd": 32.0,
+      "tStart": 31.18,
+      "tEnd": 35.0,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -812,8 +812,8 @@
       "zKm": 0.34,
       "panelYawDeg": 18.5,
       "isAreaWide": false,
-      "tStart": 39.87,
-      "tEnd": 42.69,
+      "tStart": 42.87,
+      "tEnd": 46.69,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -824,8 +824,8 @@
       "zKm": 0.62,
       "panelYawDeg": 56.5,
       "isAreaWide": false,
-      "tStart": 47.75,
-      "tEnd": 50.57,
+      "tStart": 51.75,
+      "tEnd": 55.57,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -836,8 +836,8 @@
       "zKm": -0.06,
       "panelYawDeg": 36.9,
       "isAreaWide": false,
-      "tStart": 60.57,
-      "tEnd": 63.39,
+      "tStart": 65.57,
+      "tEnd": 69.39,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -848,8 +848,8 @@
       "zKm": -3.45,
       "panelYawDeg": -13.1,
       "isAreaWide": false,
-      "tStart": 71.26,
-      "tEnd": 74.08,
+      "tStart": 77.26,
+      "tEnd": 81.08,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -860,8 +860,8 @@
       "zKm": -0.07,
       "panelYawDeg": 24.9,
       "isAreaWide": false,
-      "tStart": 79.14,
-      "tEnd": 81.96,
+      "tStart": 86.14,
+      "tEnd": 89.96,
       "highlightWords": [],
       "accentKind": 0
     }
@@ -1123,7 +1123,7 @@
       "hold": true
     },
     {
-      "t": 10.95,
+      "t": 11.95,
       "elevDeg": 25.5,
       "azimDeg": 38.0,
       "dist": 4.8,
@@ -1134,7 +1134,7 @@
       "hold": true
     },
     {
-      "t": 13.35,
+      "t": 14.35,
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
@@ -1145,7 +1145,7 @@
       "hold": false
     },
     {
-      "t": 16.55,
+      "t": 17.55,
       "elevDeg": 89.4,
       "azimDeg": 9.5,
       "dist": 17.6,
@@ -1156,7 +1156,7 @@
       "hold": false
     },
     {
-      "t": 18.95,
+      "t": 19.95,
       "elevDeg": 48.0,
       "azimDeg": 27.5,
       "dist": 10.2,
@@ -1167,7 +1167,7 @@
       "hold": false
     },
     {
-      "t": 21.22,
+      "t": 22.22,
       "elevDeg": 26.0,
       "azimDeg": 37.5,
       "dist": 4.9,
@@ -1178,7 +1178,7 @@
       "hold": true
     },
     {
-      "t": 23.77,
+      "t": 25.77,
       "elevDeg": 25.5,
       "azimDeg": 23.5,
       "dist": 4.8,
@@ -1189,7 +1189,7 @@
       "hold": true
     },
     {
-      "t": 26.3,
+      "t": 28.3,
       "elevDeg": 24.0,
       "azimDeg": 45.5,
       "dist": 6.4,
@@ -1200,7 +1200,7 @@
       "hold": false
     },
     {
-      "t": 29.1,
+      "t": 31.1,
       "elevDeg": 26.0,
       "azimDeg": 61.5,
       "dist": 4.9,
@@ -1211,7 +1211,7 @@
       "hold": true
     },
     {
-      "t": 31.65,
+      "t": 34.65,
       "elevDeg": 25.5,
       "azimDeg": 75.5,
       "dist": 4.8,
@@ -1222,7 +1222,7 @@
       "hold": true
     },
     {
-      "t": 33.92,
+      "t": 36.92,
       "elevDeg": 54.0,
       "azimDeg": 63.5,
       "dist": 14.8,
@@ -1233,7 +1233,7 @@
       "hold": false
     },
     {
-      "t": 36.99,
+      "t": 39.99,
       "elevDeg": 50.0,
       "azimDeg": 35.5,
       "dist": 14.2,
@@ -1244,7 +1244,7 @@
       "hold": false
     },
     {
-      "t": 39.79,
+      "t": 42.79,
       "elevDeg": 26.0,
       "azimDeg": 25.5,
       "dist": 4.9,
@@ -1255,7 +1255,7 @@
       "hold": true
     },
     {
-      "t": 42.34,
+      "t": 46.34,
       "elevDeg": 25.5,
       "azimDeg": 11.5,
       "dist": 4.8,
@@ -1266,7 +1266,7 @@
       "hold": true
     },
     {
-      "t": 44.87,
+      "t": 48.87,
       "elevDeg": 24.0,
       "azimDeg": 33.5,
       "dist": 6.4,
@@ -1277,7 +1277,7 @@
       "hold": false
     },
     {
-      "t": 47.67,
+      "t": 51.67,
       "elevDeg": 26.0,
       "azimDeg": 49.5,
       "dist": 4.9,
@@ -1288,7 +1288,7 @@
       "hold": true
     },
     {
-      "t": 50.22,
+      "t": 55.22,
       "elevDeg": 25.5,
       "azimDeg": 63.5,
       "dist": 4.8,
@@ -1299,7 +1299,7 @@
       "hold": true
     },
     {
-      "t": 52.62,
+      "t": 57.62,
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
@@ -1310,7 +1310,7 @@
       "hold": false
     },
     {
-      "t": 55.82,
+      "t": 60.82,
       "elevDeg": 89.4,
       "azimDeg": 15.9,
       "dist": 17.6,
@@ -1321,7 +1321,7 @@
       "hold": false
     },
     {
-      "t": 58.22,
+      "t": 63.22,
       "elevDeg": 48.0,
       "azimDeg": 33.9,
       "dist": 10.2,
@@ -1332,7 +1332,7 @@
       "hold": false
     },
     {
-      "t": 60.49,
+      "t": 65.49,
       "elevDeg": 26.0,
       "azimDeg": 43.9,
       "dist": 4.9,
@@ -1343,7 +1343,7 @@
       "hold": true
     },
     {
-      "t": 63.04,
+      "t": 69.04,
       "elevDeg": 25.5,
       "azimDeg": 29.9,
       "dist": 4.8,
@@ -1354,7 +1354,7 @@
       "hold": true
     },
     {
-      "t": 65.31,
+      "t": 71.31,
       "elevDeg": 54.0,
       "azimDeg": 17.9,
       "dist": 14.8,
@@ -1365,7 +1365,7 @@
       "hold": false
     },
     {
-      "t": 68.38,
+      "t": 74.38,
       "elevDeg": 50.0,
       "azimDeg": -10.1,
       "dist": 14.2,
@@ -1376,7 +1376,7 @@
       "hold": false
     },
     {
-      "t": 71.18,
+      "t": 77.18,
       "elevDeg": 26.0,
       "azimDeg": -20.1,
       "dist": 4.9,
@@ -1387,7 +1387,7 @@
       "hold": true
     },
     {
-      "t": 73.73,
+      "t": 80.73,
       "elevDeg": 25.5,
       "azimDeg": -6.1,
       "dist": 4.8,
@@ -1398,7 +1398,7 @@
       "hold": true
     },
     {
-      "t": 76.26,
+      "t": 83.26,
       "elevDeg": 24.0,
       "azimDeg": 15.9,
       "dist": 6.4,
@@ -1409,7 +1409,7 @@
       "hold": false
     },
     {
-      "t": 79.06,
+      "t": 86.06,
       "elevDeg": 26.0,
       "azimDeg": 31.9,
       "dist": 4.9,
@@ -1420,7 +1420,7 @@
       "hold": true
     },
     {
-      "t": 81.61,
+      "t": 89.61,
       "elevDeg": 25.5,
       "azimDeg": 17.9,
       "dist": 4.8,
@@ -1431,7 +1431,7 @@
       "hold": true
     },
     {
-      "t": 84.14,
+      "t": 92.14,
       "elevDeg": 52.0,
       "azimDeg": 7.2,
       "dist": 14.6,
@@ -1442,7 +1442,7 @@
       "hold": false
     },
     {
-      "t": 87.07,
+      "t": 95.07,
       "elevDeg": 58.0,
       "azimDeg": 0.0,
       "dist": 16.4,
@@ -1453,7 +1453,7 @@
       "hold": false
     },
     {
-      "t": 90.27,
+      "t": 98.27,
       "elevDeg": 89.4,
       "azimDeg": 0.0,
       "dist": 28.8,
