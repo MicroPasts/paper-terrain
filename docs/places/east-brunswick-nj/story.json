@@ -23,9 +23,9 @@
   ],
   "historicalMaps": [
     {
-      "t": 0.0,
+      "t": 0,
       "file": "layers/historical/usgs_1888.webp",
-      "fadeDur": 0.0
+      "fadeDur": 0
     },
     {
       "t": 15.28,
@@ -55,7 +55,7 @@
   ],
   "yearKeys": [
     [
-      0.0,
+      0,
       1888
     ],
     [
@@ -89,7 +89,7 @@
       "caption": "East Brunswick Township incorporated.",
       "xKm": 4.33,
       "zKm": 1.32,
-      "panelYawDeg": 31.0,
+      "panelYawDeg": 31,
       "isAreaWide": false,
       "tStart": 8.48,
       "tEnd": 12.3,
@@ -116,7 +116,7 @@
       "panelYawDeg": 68.5,
       "isAreaWide": false,
       "tStart": 31.18,
-      "tEnd": 35.0,
+      "tEnd": 35,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -157,7 +157,7 @@
       "accentKind": 0
     },
     {
-      "year": "1992:",
+      "year": "2007:",
       "caption": "Tamarack Hollow Preserve established.",
       "xKm": -1.42,
       "zKm": 1.43,
@@ -259,14 +259,6 @@
       "era": "1995"
     },
     {
-      "year": "1992:",
-      "name": "Tamarack Hollow Preserve",
-      "caption": "Tamarack Hollow Preserve established.",
-      "xKm": -1.42,
-      "zKm": 1.43,
-      "era": "1995"
-    },
-    {
       "year": "1994:",
       "name": "Crystal Springs Waterpark",
       "caption": "Crystal Springs Family Waterpark opens.",
@@ -281,28 +273,36 @@
       "xKm": -2.39,
       "zKm": 2.78,
       "era": "2026"
+    },
+    {
+      "year": "2007:",
+      "name": "Tamarack Hollow Preserve",
+      "caption": "Tamarack Hollow Preserve established.",
+      "xKm": -1.42,
+      "zKm": 1.43,
+      "era": "2026"
     }
   ],
   "camShots": [
     {
-      "t0": 0.0,
+      "t0": 0,
       "t1": 3.2,
       "ease": "in",
-      "oscElev": 0.0,
+      "oscElev": 0,
       "a": {
         "elevDeg": 89.4,
-        "azimDeg": 0.0,
+        "azimDeg": 0,
         "dist": 26.8,
-        "lxKm": 0.0,
-        "ly": 0.0,
-        "lzKm": 0.0,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
         "fov": 33.5
       },
       "b": {
-        "elevDeg": 50.0,
-        "azimDeg": 3.0,
+        "elevDeg": 50,
+        "azimDeg": 3,
         "dist": 14.4,
-        "lxKm": 0.0,
+        "lxKm": 0,
         "ly": 0.06,
         "lzKm": -0.6,
         "fov": 32.4
@@ -313,20 +313,20 @@
       "t0": 3.2,
       "t1": 6.6,
       "ease": false,
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "wide_sweep",
       "a": {
-        "elevDeg": 50.0,
-        "azimDeg": 3.0,
+        "elevDeg": 50,
+        "azimDeg": 3,
         "dist": 14.4,
-        "lxKm": 0.0,
+        "lxKm": 0,
         "ly": 0.06,
         "lzKm": -0.6,
         "fov": 32.4
       },
       "b": {
-        "elevDeg": 50.0,
-        "azimDeg": 6.0,
+        "elevDeg": 50,
+        "azimDeg": 6,
         "dist": 12.2,
         "lxKm": 2.382,
         "ly": 0.08,
@@ -338,11 +338,11 @@
       "t0": 6.6,
       "t1": 11.6,
       "ease": "out",
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "big_drop",
       "a": {
-        "elevDeg": 50.0,
-        "azimDeg": 6.0,
+        "elevDeg": 50,
+        "azimDeg": 6,
         "dist": 12.2,
         "lxKm": 2.382,
         "ly": 0.08,
@@ -350,24 +350,24 @@
         "fov": 31.8
       },
       "b": {
-        "elevDeg": 26.0,
-        "azimDeg": 21.0,
+        "elevDeg": 26,
+        "azimDeg": 21,
         "dist": 4.9,
         "lxKm": 4.33,
         "ly": 0.24,
         "lzKm": 1.32,
-        "fov": 31.0
+        "fov": 31
       }
     },
     {
       "t0": 11.6,
       "t1": 14.8,
       "ease": false,
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "river_glide",
       "a": {
-        "elevDeg": 27.0,
-        "azimDeg": -25.0,
+        "elevDeg": 27,
+        "azimDeg": -25,
         "dist": 6.4,
         "lxKm": 0.773,
         "ly": 0.18,
@@ -375,8 +375,8 @@
         "fov": 31.4
       },
       "b": {
-        "elevDeg": 27.0,
-        "azimDeg": -21.0,
+        "elevDeg": 27,
+        "azimDeg": -21,
         "dist": 5.8,
         "lxKm": 1.246,
         "ly": 0.2,
@@ -388,11 +388,11 @@
       "t0": 14.8,
       "t1": 19.4,
       "ease": "out",
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "glide_in",
       "a": {
-        "elevDeg": 27.0,
-        "azimDeg": -21.0,
+        "elevDeg": 27,
+        "azimDeg": -21,
         "dist": 5.8,
         "lxKm": 1.246,
         "ly": 0.2,
@@ -401,48 +401,48 @@
       },
       "b": {
         "elevDeg": 26.5,
-        "azimDeg": -8.0,
+        "azimDeg": -8,
         "dist": 4.8,
         "lxKm": 1.64,
         "ly": 0.24,
         "lzKm": -2.37,
-        "fov": 31.0
+        "fov": 31
       }
     },
     {
       "t0": 19.4,
       "t1": 22.4,
       "ease": false,
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "aerial_pan",
       "a": {
         "elevDeg": 89.4,
-        "azimDeg": 0.0,
+        "azimDeg": 0,
         "dist": 11.8,
         "lxKm": 0.32,
-        "ly": 0.0,
+        "ly": 0,
         "lzKm": -0.68,
-        "fov": 32.0
+        "fov": 32
       },
       "b": {
         "elevDeg": 89.4,
-        "azimDeg": 0.0,
+        "azimDeg": 0,
         "dist": 11.8,
         "lxKm": -0.32,
-        "ly": 0.0,
+        "ly": 0,
         "lzKm": 0.68,
-        "fov": 32.0
+        "fov": 32
       }
     },
     {
       "t0": 22.4,
-      "t1": 26.0,
+      "t1": 26,
       "ease": false,
       "oscElev": 0.6,
       "preset": "wide_sweep",
       "a": {
-        "elevDeg": 50.0,
-        "azimDeg": 14.0,
+        "elevDeg": 50,
+        "azimDeg": 14,
         "dist": 14.2,
         "lxKm": -0.68,
         "ly": 0.05,
@@ -450,8 +450,8 @@
         "fov": 32.5
       },
       "b": {
-        "elevDeg": 50.0,
-        "azimDeg": 18.0,
+        "elevDeg": 50,
+        "azimDeg": 18,
         "dist": 14.2,
         "lxKm": 0.68,
         "ly": 0.05,
@@ -460,14 +460,14 @@
       }
     },
     {
-      "t0": 26.0,
+      "t0": 26,
       "t1": 30.2,
       "ease": "out",
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "small_drop",
       "a": {
-        "elevDeg": 34.0,
-        "azimDeg": 23.0,
+        "elevDeg": 34,
+        "azimDeg": 23,
         "dist": 6.8,
         "lxKm": -2.939,
         "ly": 0.18,
@@ -476,12 +476,12 @@
       },
       "b": {
         "elevDeg": 25.5,
-        "azimDeg": 9.0,
+        "azimDeg": 9,
         "dist": 4.7,
         "lxKm": -3.34,
         "ly": 0.24,
         "lzKm": -1.43,
-        "fov": 31.0
+        "fov": 31
       }
     },
     {
@@ -491,8 +491,8 @@
       "oscElev": 0.4,
       "preset": "wide_sweep",
       "a": {
-        "elevDeg": 52.0,
-        "azimDeg": -26.0,
+        "elevDeg": 52,
+        "azimDeg": -26,
         "dist": 13.6,
         "lxKm": 0.019,
         "ly": 0.06,
@@ -500,9 +500,9 @@
         "fov": 32.2
       },
       "b": {
-        "elevDeg": 50.0,
-        "azimDeg": -20.0,
-        "dist": 12.0,
+        "elevDeg": 50,
+        "azimDeg": -20,
+        "dist": 12,
         "lxKm": 0.621,
         "ly": 0.08,
         "lzKm": -2.195,
@@ -513,36 +513,36 @@
       "t0": 33.6,
       "t1": 38.6,
       "ease": "out",
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "big_drop",
       "a": {
-        "elevDeg": 50.0,
-        "azimDeg": -20.0,
-        "dist": 12.0,
+        "elevDeg": 50,
+        "azimDeg": -20,
+        "dist": 12,
         "lxKm": 0.621,
         "ly": 0.08,
         "lzKm": -2.195,
         "fov": 31.8
       },
       "b": {
-        "elevDeg": 26.0,
-        "azimDeg": -5.0,
+        "elevDeg": 26,
+        "azimDeg": -5,
         "dist": 4.9,
         "lxKm": 1.13,
         "ly": 0.24,
         "lzKm": -3.99,
-        "fov": 31.0
+        "fov": 31
       }
     },
     {
       "t0": 38.6,
       "t1": 41.8,
       "ease": false,
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "river_glide",
       "a": {
-        "elevDeg": 27.0,
-        "azimDeg": 3.0,
+        "elevDeg": 27,
+        "azimDeg": 3,
         "dist": 6.4,
         "lxKm": 0.144,
         "ly": 0.18,
@@ -550,8 +550,8 @@
         "fov": 31.4
       },
       "b": {
-        "elevDeg": 27.0,
-        "azimDeg": 7.0,
+        "elevDeg": 27,
+        "azimDeg": 7,
         "dist": 5.8,
         "lxKm": 1.14,
         "ly": 0.2,
@@ -563,11 +563,11 @@
       "t0": 41.8,
       "t1": 46.4,
       "ease": "out",
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "glide_in",
       "a": {
-        "elevDeg": 27.0,
-        "azimDeg": 7.0,
+        "elevDeg": 27,
+        "azimDeg": 7,
         "dist": 5.8,
         "lxKm": 1.14,
         "ly": 0.2,
@@ -576,12 +576,12 @@
       },
       "b": {
         "elevDeg": 26.5,
-        "azimDeg": 20.0,
+        "azimDeg": 20,
         "dist": 4.8,
         "lxKm": 1.97,
         "ly": 0.24,
         "lzKm": -1.2,
-        "fov": 31.0
+        "fov": 31
       }
     },
     {
@@ -591,8 +591,8 @@
       "oscElev": 0.4,
       "preset": "river_glide",
       "a": {
-        "elevDeg": 28.0,
-        "azimDeg": 4.0,
+        "elevDeg": 28,
+        "azimDeg": 4,
         "dist": 7.5,
         "lxKm": 0.32,
         "ly": 0.15,
@@ -600,8 +600,8 @@
         "fov": 31.5
       },
       "b": {
-        "elevDeg": 28.0,
-        "azimDeg": 6.0,
+        "elevDeg": 28,
+        "azimDeg": 6,
         "dist": 7.5,
         "lxKm": -0.32,
         "ly": 0.15,
@@ -613,11 +613,11 @@
       "t0": 49.6,
       "t1": 53.8,
       "ease": "out",
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "small_drop",
       "a": {
-        "elevDeg": 34.0,
-        "azimDeg": -7.0,
+        "elevDeg": 34,
+        "azimDeg": -7,
         "dist": 6.8,
         "lxKm": 2.684,
         "ly": 0.18,
@@ -626,12 +626,12 @@
       },
       "b": {
         "elevDeg": 25.5,
-        "azimDeg": -21.0,
+        "azimDeg": -21,
         "dist": 4.7,
         "lxKm": 3.05,
         "ly": 0.24,
         "lzKm": 0.38,
-        "fov": 31.0
+        "fov": 31
       }
     },
     {
@@ -641,8 +641,8 @@
       "oscElev": 0.4,
       "preset": "wide_sweep",
       "a": {
-        "elevDeg": 52.0,
-        "azimDeg": -2.0,
+        "elevDeg": 52,
+        "azimDeg": -2,
         "dist": 13.6,
         "lxKm": -1.383,
         "ly": 0.06,
@@ -650,9 +650,9 @@
         "fov": 32.2
       },
       "b": {
-        "elevDeg": 50.0,
-        "azimDeg": 4.0,
-        "dist": 12.0,
+        "elevDeg": 50,
+        "azimDeg": 4,
+        "dist": 12,
         "lxKm": -0.781,
         "ly": 0.08,
         "lzKm": 0.786,
@@ -663,50 +663,50 @@
       "t0": 57.2,
       "t1": 62.2,
       "ease": "out",
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "big_drop",
       "a": {
-        "elevDeg": 50.0,
-        "azimDeg": 4.0,
-        "dist": 12.0,
+        "elevDeg": 50,
+        "azimDeg": 4,
+        "dist": 12,
         "lxKm": -0.781,
         "ly": 0.08,
         "lzKm": 0.786,
         "fov": 31.8
       },
       "b": {
-        "elevDeg": 26.0,
-        "azimDeg": 19.0,
+        "elevDeg": 26,
+        "azimDeg": 19,
         "dist": 4.9,
         "lxKm": -1.42,
         "ly": 0.24,
         "lzKm": 1.43,
-        "fov": 31.0
+        "fov": 31
       }
     },
     {
       "t0": 62.2,
       "t1": 65.2,
       "ease": false,
-      "oscElev": 0.0,
+      "oscElev": 0,
       "preset": "aerial_pan",
       "a": {
         "elevDeg": 89.4,
-        "azimDeg": 0.0,
+        "azimDeg": 0,
         "dist": 11.8,
         "lxKm": 0.53,
-        "ly": 0.0,
+        "ly": 0,
         "lzKm": -0.53,
-        "fov": 32.0
+        "fov": 32
       },
       "b": {
         "elevDeg": 89.4,
-        "azimDeg": 0.0,
+        "azimDeg": 0,
         "dist": 11.8,
         "lxKm": -0.53,
-        "ly": 0.0,
+        "ly": 0,
         "lzKm": 0.53,
-        "fov": 32.0
+        "fov": 32
       }
     },
     {
@@ -717,20 +717,20 @@
       "preset": "river_glide",
       "a": {
         "elevDeg": 28.5,
-        "azimDeg": 4.0,
+        "azimDeg": 4,
         "dist": 7.6,
-        "lxKm": 0.0,
+        "lxKm": 0,
         "ly": 0.14,
         "lzKm": 0.7,
         "fov": 31.5
       },
       "b": {
         "elevDeg": 28.5,
-        "azimDeg": 2.0,
+        "azimDeg": 2,
         "dist": 7.6,
-        "lxKm": 0.0,
+        "lxKm": 0,
         "ly": 0.14,
-        "lzKm": 0.0,
+        "lzKm": 0,
         "fov": 31.5
       }
     },
@@ -738,23 +738,23 @@
       "t0": 68.6,
       "t1": 73.4,
       "ease": true,
-      "oscElev": 0.0,
+      "oscElev": 0,
       "a": {
         "elevDeg": 28.5,
-        "azimDeg": 2.0,
+        "azimDeg": 2,
         "dist": 7.6,
-        "lxKm": 0.0,
+        "lxKm": 0,
         "ly": 0.14,
-        "lzKm": 0.0,
+        "lzKm": 0,
         "fov": 31.5
       },
       "b": {
         "elevDeg": 89.4,
-        "azimDeg": 0.0,
+        "azimDeg": 0,
         "dist": 28.8,
-        "lxKm": 0.0,
-        "ly": 0.0,
-        "lzKm": 0.0,
+        "lxKm": 0,
+        "ly": 0,
+        "lzKm": 0,
         "fov": 33.5
       },
       "preset": "outro"
@@ -762,22 +762,22 @@
   ],
   "flightPath": [
     {
-      "t": 0.0,
+      "t": 0,
       "elevDeg": 89.4,
-      "azimDeg": 0.0,
+      "azimDeg": 0,
       "dist": 26.8,
-      "lxKm": 0.0,
-      "ly": 0.0,
-      "lzKm": 0.0,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
       "fov": 33.5,
       "hold": true
     },
     {
       "t": 2.8,
-      "elevDeg": 52.0,
-      "azimDeg": 0.0,
+      "elevDeg": 52,
+      "azimDeg": 0,
       "dist": 15.6,
-      "lxKm": 0.0,
+      "lxKm": 0,
       "ly": 0.06,
       "lzKm": -0.3,
       "fov": 32.4,
@@ -785,8 +785,8 @@
     },
     {
       "t": 5.33,
-      "elevDeg": 48.0,
-      "azimDeg": 14.0,
+      "elevDeg": 48,
+      "azimDeg": 14,
       "dist": 13.8,
       "lxKm": 0.8,
       "ly": 0.07,
@@ -796,24 +796,24 @@
     },
     {
       "t": 8.4,
-      "elevDeg": 26.0,
-      "azimDeg": 24.0,
+      "elevDeg": 26,
+      "azimDeg": 24,
       "dist": 4.9,
       "lxKm": 4.33,
       "ly": 0.24,
       "lzKm": 1.32,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
       "t": 11.95,
       "elevDeg": 25.5,
-      "azimDeg": 38.0,
+      "azimDeg": 38,
       "dist": 4.8,
       "lxKm": 4.33,
       "ly": 0.24,
       "lzKm": 1.32,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
@@ -822,7 +822,7 @@
       "azimDeg": 9.5,
       "dist": 17.6,
       "lxKm": -0.91,
-      "ly": 0.0,
+      "ly": 0,
       "lzKm": -0.7,
       "fov": 32.8,
       "hold": false
@@ -833,14 +833,14 @@
       "azimDeg": 9.5,
       "dist": 17.6,
       "lxKm": 0.77,
-      "ly": 0.0,
+      "ly": 0,
       "lzKm": -0.49,
       "fov": 32.8,
       "hold": false
     },
     {
       "t": 19.95,
-      "elevDeg": 48.0,
+      "elevDeg": 48,
       "azimDeg": 27.5,
       "dist": 10.2,
       "lxKm": 1.205,
@@ -851,13 +851,13 @@
     },
     {
       "t": 22.22,
-      "elevDeg": 26.0,
+      "elevDeg": 26,
       "azimDeg": 37.5,
       "dist": 4.9,
       "lxKm": 1.64,
       "ly": 0.24,
       "lzKm": -2.37,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
@@ -868,12 +868,12 @@
       "lxKm": 1.64,
       "ly": 0.24,
       "lzKm": -2.37,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
       "t": 28.3,
-      "elevDeg": 24.0,
+      "elevDeg": 24,
       "azimDeg": 45.5,
       "dist": 6.4,
       "lxKm": -0.31,
@@ -884,13 +884,13 @@
     },
     {
       "t": 31.1,
-      "elevDeg": 26.0,
+      "elevDeg": 26,
       "azimDeg": 61.5,
       "dist": 4.9,
       "lxKm": -3.34,
       "ly": 0.24,
       "lzKm": -1.43,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
@@ -901,12 +901,12 @@
       "lxKm": -3.34,
       "ly": 0.24,
       "lzKm": -1.43,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
       "t": 36.92,
-      "elevDeg": 54.0,
+      "elevDeg": 54,
       "azimDeg": 63.5,
       "dist": 14.8,
       "lxKm": 0.9,
@@ -917,7 +917,7 @@
     },
     {
       "t": 39.99,
-      "elevDeg": 50.0,
+      "elevDeg": 50,
       "azimDeg": 35.5,
       "dist": 14.2,
       "lxKm": -1.1,
@@ -928,13 +928,13 @@
     },
     {
       "t": 42.79,
-      "elevDeg": 26.0,
+      "elevDeg": 26,
       "azimDeg": 25.5,
       "dist": 4.9,
       "lxKm": 1.13,
       "ly": 0.24,
       "lzKm": -3.99,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
@@ -945,12 +945,12 @@
       "lxKm": 1.13,
       "ly": 0.24,
       "lzKm": -3.99,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
       "t": 48.87,
-      "elevDeg": 24.0,
+      "elevDeg": 24,
       "azimDeg": 33.5,
       "dist": 6.4,
       "lxKm": 1.01,
@@ -961,13 +961,13 @@
     },
     {
       "t": 51.67,
-      "elevDeg": 26.0,
+      "elevDeg": 26,
       "azimDeg": 49.5,
       "dist": 4.9,
       "lxKm": 1.97,
       "ly": 0.24,
       "lzKm": -1.2,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
@@ -978,7 +978,7 @@
       "lxKm": 1.97,
       "ly": 0.24,
       "lzKm": -1.2,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
@@ -987,7 +987,7 @@
       "azimDeg": 15.9,
       "dist": 17.6,
       "lxKm": -0.56,
-      "ly": 0.0,
+      "ly": 0,
       "lzKm": -0.77,
       "fov": 32.8,
       "hold": false
@@ -998,14 +998,14 @@
       "azimDeg": 15.9,
       "dist": 17.6,
       "lxKm": 0.77,
-      "ly": 0.0,
+      "ly": 0,
       "lzKm": 0.35,
       "fov": 32.8,
       "hold": false
     },
     {
       "t": 63.22,
-      "elevDeg": 48.0,
+      "elevDeg": 48,
       "azimDeg": 33.9,
       "dist": 10.2,
       "lxKm": 1.91,
@@ -1016,13 +1016,13 @@
     },
     {
       "t": 65.49,
-      "elevDeg": 26.0,
+      "elevDeg": 26,
       "azimDeg": 43.9,
       "dist": 4.9,
       "lxKm": 3.05,
       "ly": 0.24,
       "lzKm": 0.38,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
@@ -1033,12 +1033,12 @@
       "lxKm": 3.05,
       "ly": 0.24,
       "lzKm": 0.38,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
       "t": 71.31,
-      "elevDeg": 54.0,
+      "elevDeg": 54,
       "azimDeg": 17.9,
       "dist": 14.8,
       "lxKm": 1.1,
@@ -1049,7 +1049,7 @@
     },
     {
       "t": 74.38,
-      "elevDeg": 50.0,
+      "elevDeg": 50,
       "azimDeg": -10.1,
       "dist": 14.2,
       "lxKm": -0.9,
@@ -1060,13 +1060,13 @@
     },
     {
       "t": 77.18,
-      "elevDeg": 26.0,
+      "elevDeg": 26,
       "azimDeg": -20.1,
       "dist": 4.9,
       "lxKm": -1.42,
       "ly": 0.24,
       "lzKm": 1.43,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
@@ -1077,12 +1077,12 @@
       "lxKm": -1.42,
       "ly": 0.24,
       "lzKm": 1.43,
-      "fov": 31.0,
+      "fov": 31,
       "hold": true
     },
     {
       "t": 83.26,
-      "elevDeg": 52.0,
+      "elevDeg": 52,
       "azimDeg": -2.4,
       "dist": 14.6,
       "lxKm": -0.5,
@@ -1093,23 +1093,23 @@
     },
     {
       "t": 86.19,
-      "elevDeg": 58.0,
-      "azimDeg": 0.0,
+      "elevDeg": 58,
+      "azimDeg": 0,
       "dist": 16.4,
-      "lxKm": 0.0,
+      "lxKm": 0,
       "ly": 0.05,
-      "lzKm": 0.0,
+      "lzKm": 0,
       "fov": 32.6,
       "hold": false
     },
     {
       "t": 89.39,
       "elevDeg": 89.4,
-      "azimDeg": 0.0,
+      "azimDeg": 0,
       "dist": 28.8,
-      "lxKm": 0.0,
-      "ly": 0.0,
-      "lzKm": 0.0,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
       "fov": 33.5,
       "hold": true
     }
