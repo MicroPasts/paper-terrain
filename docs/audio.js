@@ -70,10 +70,20 @@ function makeTanhCurve(amount = 2.2) {
 export async function createPaperAudio(lat, lon) {
   const id = await musicIdentity(lat, lon);
   let ac = null, masterGain = null, sfxBus = null, droneBus = null, droneGain = null;
-  let muted = false, dronePlaying = false, curChordIdx = -1, droneNodes = [];
+  let muted = false, dronePlaying = false, curChordIdx = -1, droneNodes = [], lastHoverAt = 0;
+
+  // Silently unlock AudioContext on the very first user gesture so hover/ambient cues never queue while suspended!
+  const unlockOnce = () => {
+    ensureCtx();
+    if (ac && ac.state === 'suspended') { try { ac.resume(); } catch {} }
+    window.removeEventListener('pointerdown', unlockOnce, true);
+    window.removeEventListener('keydown', unlockOnce, true);
+  };
+  window.addEventListener('pointerdown', unlockOnce, true);
+  window.addEventListener('keydown', unlockOnce, true);
 
   function ensureCtx() {
-    if (ac) { if (ac.state === 'suspended') ac.resume(); return ac; }
+    if (ac) { if (ac.state === 'suspended' && !document.hidden) { try { ac.resume(); } catch {} } return ac; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     ac = new AC();
@@ -129,25 +139,30 @@ export async function createPaperAudio(lat, lon) {
   }
 
   function playTonalNote(freq, delaySec = 0, amp = 0.14, durS = 0.24, panVal = 0) {
-    if (muted) return;
+    if (muted || document.hidden) return;
     const ctx = ensureCtx(); if (!ctx) return;
-    const t0 = ctx.currentTime + delaySec;
-    const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, panVal));
-    p.connect(sfxBus);
+    const fire = () => {
+      if (muted || document.hidden || ctx.state !== 'running') return;
+      const t0 = ctx.currentTime + delaySec;
+      const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, panVal));
+      p.connect(sfxBus);
 
-    // Warm wooden/kalimba harmonic partials (0.76 f + 0.16 2f + 0.06 3f)
-    const partials = [[1, 0.76, durS], [2, 0.16, durS * 0.55], [3, 0.06, durS * 0.30]];
-    for (const [mult, w, pd] of partials) {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq * mult, t0);
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.linearRampToValueAtTime(amp * w, t0 + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + pd);
-      osc.connect(g); g.connect(p);
-      osc.start(t0); osc.stop(t0 + pd + 0.02);
-    }
+      // Warm wooden/kalimba harmonic partials (0.76 f + 0.16 2f + 0.06 3f)
+      const partials = [[1, 0.76, durS], [2, 0.16, durS * 0.55], [3, 0.06, durS * 0.30]];
+      for (const [mult, w, pd] of partials) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq * mult, t0);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(amp * w, t0 + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + pd);
+        osc.connect(g); g.connect(p);
+        osc.start(t0); osc.stop(t0 + pd + 0.02);
+      }
+    };
+    if (ctx.state === 'running') fire();
+    // Never queue notes into a suspended AudioContext (prevents burst blasts on tab switch / unmute!)
   }
 
   function playCaptionTyping(text, idx = 0) {
@@ -277,17 +292,20 @@ export async function createPaperAudio(lat, lon) {
   }
 
   function playHoverGlow() {
-    if (muted) return;
-    const ctx = ensureCtx(); if (!ctx) return;
-    const now = ctx.currentTime;
-    // Soft-attack warm glowing open fifth bloom (fixed C4 + G4 + whisper D5, 95ms attack -> 380ms release)
-    const lpf = ctx.createBiquadFilter();
+    // Drop hover sounds completely if muted, hidden tab, or AudioContext isn't already running (prevents queued bursts!)
+    if (muted || document.hidden || !ac || ac.state !== 'running') return;
+    const nowMs = performance.now();
+    if (nowMs - lastHoverAt < 90) return;
+    lastHoverAt = nowMs;
+    const now = ac.currentTime;
+    // Soft-attack warm glowing open fifth bloom (~4 dB quieter: fixed C4 + G4 + whisper D5, 95ms attack -> 380ms release)
+    const lpf = ac.createBiquadFilter();
     lpf.type = 'lowpass'; lpf.frequency.value = 920;
     lpf.connect(sfxBus);
-    const voices = [[261.63, 0.032], [392.00, 0.024], [587.33, 0.010]];
+    const voices = [[261.63, 0.019], [392.00, 0.014], [587.33, 0.006]];
     for (const [freq, amp] of voices) {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
       g.gain.setValueAtTime(0.0001, now);
