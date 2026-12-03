@@ -420,11 +420,11 @@ async function init() {
     if (activeCleanup) { activeCleanup(); activeCleanup = null; }
     activeCleanup = await mountHomeGallery({
       THREE, renderer, placesList, isLocalServer, viewportEl, canvas, floorTex, paperEdgeTex, paperAudio: homeAudio,
-      onEnterPlace: (id, minDelayMs) => openPlace(id, true, minDelayMs),
+      onEnterPlace: (id, minDelayMs, getHandoffCam) => openPlace(id, true, minDelayMs, getHandoffCam),
     });
   }
 
-  async function openPlace(placeId, pushUrl = false, minDelayMs = 0) {
+  async function openPlace(placeId, pushUrl = false, minDelayMs = 0, getHandoffCam = null) {
     const seq = ++navSeq;
     const waitDelay = minDelayMs > 0 ? new Promise(r => setTimeout(r, minDelayMs)) : Promise.resolve();
     const [preloaded] = await Promise.all([preloadPlaceData(placeId), waitDelay]);
@@ -434,11 +434,12 @@ async function init() {
       u.searchParams.set('place', placeId);
       history.pushState({ view: 'place', placeId }, '', u.pathname + u.search);
     }
+    const handoffCam = getHandoffCam ? getHandoffCam() : null;
     if (activeCleanup) { activeCleanup(); activeCleanup = null; }
-    activeCleanup = await mountPlace(preloaded);
+    activeCleanup = await mountPlace(preloaded, handoffCam);
   }
 
-  async function mountPlace(preloaded) {
+  async function mountPlace(preloaded, handoffCam = null) {
   let { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs } = preloaded;
   const ac = new AbortController();
   const { signal } = ac;
@@ -691,14 +692,15 @@ async function init() {
   }
 
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.12, 140);
-  const cam = thumbMode
+  const restCam = thumbMode
     ? { lx: 0, lz: 0, ly: 0.04, dist: 24.2, elev: 56, azim: 0 }
     : { lx: 0, lz: 0, ly: 0.05, dist: 19.5, elev: 48, azim: 0 };
+  const cam = handoffCam ? { ...handoffCam } : { ...restCam };
   if (thumbMode) {
     camera.fov = 32.5; camera.updateProjectionMatrix();
     document.querySelectorAll('.top-left, .top-center, .top-right, #horizonDock').forEach(el => { el.style.display = 'none'; });
   }
-  const tgt = { ...cam };
+  const tgt = { ...restCam };
   let activePlace = null, dimAlpha = 0, targetDim = 0;
 
   // Zero-dependency Web Audio engine (Explore = chimes only; Studio = live analog-tape drone + chimes)

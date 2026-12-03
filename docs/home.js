@@ -58,10 +58,10 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   floor.rotation.x = -Math.PI / 2; floor.position.y = Y_TABLE; floor.receiveShadow = true;
   scene.add(floor);
 
-  // Slightly dimmer, hushed museum lighting (zero shadow-gap bias/normalBias matching explorer.html!)
+  // Slightly dimmer, hushed museum lighting — EXACT same sun direction vector as explorer.html (-13.5, 7.6, 5.2) so handoff has zero shadow pop!
   const BASE_SUN = 1.68, BASE_FILL = 0.58, BASE_AMB = 0.23;
   const sun = new THREE.DirectionalLight(0xFFF6E6, BASE_SUN);
-  sun.position.set(-22, 14, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  sun.position.set(-27.0, 15.2, 10.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.left = -28; sun.shadow.camera.right = 28; sun.shadow.camera.top = 24; sun.shadow.camera.bottom = -24;
   sun.shadow.bias = 0.0; sun.shadow.normalBias = 0.02; scene.add(sun);
   const fill = new THREE.HemisphereLight(0xFAF4EA, 0x8A7F70, BASE_FILL); scene.add(fill);
@@ -334,7 +334,19 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       else paperAudio.playCaptionTyping(enterTile.title, idx);
     }
     if (onEnterPlace) {
-      onEnterPlace(enterTile.id, 620);
+      // Pass a live getter for the exact camera pose at swap time (scaled 10.8 -> 12.8) so mountPlace has ZERO skip!
+      const getHandoffCam = () => {
+        const s = 12.8 / SLAB_SIZE;
+        return {
+          lx: (cam.lx - enterTile.gx) * s,
+          lz: (cam.lz - enterTile.gz) * s,
+          ly: cam.ly,
+          dist: cam.dist * s,
+          elev: cam.elev,
+          azim: cam.azim,
+        };
+      };
+      onEnterPlace(enterTile.id, 620, getHandoffCam);
     } else {
       setTimeout(() => {
         const next = new URL(window.location.href);
