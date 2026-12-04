@@ -240,11 +240,25 @@ export async function mountHomeGallery({
     };
   });
 
-  // Fast cached asset loader: 2 tiny files (512px WebP + 64x64 grayscale PNG) -> ~48 KB per place!
-  const loadImg = url => new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = url; });
+  // Fast cached asset loader with automatic retry (resilient against online CDN hiccups)
+  const loadImg = (url, retries = 2) => new Promise((res, rej) => {
+    const attempt = left => {
+      const im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.onload = () => res(im);
+      im.onerror = err => {
+        if (left > 0 && !disposed) setTimeout(() => attempt(left - 1), 650);
+        else rej(err);
+      };
+      im.src = url;
+    };
+    attempt(retries);
+  });
 
   async function hydrateTile(t) {
-    if (t.loaded || disposed) return;
+    if (t.loaded || t.loading || disposed) return;
+    t.loading = true;
+    try {
     let cached = HOME_CACHE.get(t.id);
     if (!cached) {
       const pq = `?place=${encodeURIComponent(t.id)}`;
@@ -313,6 +327,11 @@ export async function mountHomeGallery({
     t.topMat = topMat; t.sideMat = sideMat;
     t.loaded = true; t.loadedAt = introElapsed;
     allHitMeshes.push(topMesh, sideMesh);
+    } catch (err) {
+      console.warn(`[Home] preview load failed for ${t.id}:`, err);
+    } finally {
+      t.loading = false;
+    }
   }
 
   // Subtle Left / Right Row Carets + Counter + Whisper-thin Grid Scroll Indicator
@@ -612,15 +631,16 @@ export async function mountHomeGallery({
   ro.observe(viewportEl);
   syncSize();
 
-  // Progressive background streaming: prioritize tiles closest to rowIdx first, then stream batches of 4!
+  // Progressive background streaming: prioritize tiles closest to rowIdx first, then stream batches of 4.
+  // Uses Promise.allSettled so a single slow/failed network request online NEVER stalls the rest of the gallery!
   const loadOrder = [...tiles].sort((a, b) => Math.abs(a.idx - rowIdx) - Math.abs(b.idx - rowIdx));
   (async () => {
     const firstBatch = loadOrder.slice(0, 8);
-    await Promise.all(firstBatch.map(hydrateTile));
+    await Promise.allSettled(firstBatch.map(hydrateTile));
     if (!disposed && paperAudio?.playHomeNote && !isReturn) paperAudio.playHomeNote();
     for (let k = 8; k < loadOrder.length; k += 4) {
       if (disposed) break;
-      await Promise.all(loadOrder.slice(k, k + 4).map(hydrateTile));
+      await Promise.allSettled(loadOrder.slice(k, k + 4).map(hydrateTile));
     }
   })();
 
@@ -681,6 +701,7 @@ export async function mountHomeGallery({
         : (Math.abs(t.gx - cam.lx) < cullX && Math.abs(t.gz - cam.lz) < cullZ);
       t.group.visible = inView;
       if (!inView) continue;
+      if (!t.loaded && !t.loading) hydrateTile(t);
 
       if (!entering) {
         if (morphPhase === 'sink') {
