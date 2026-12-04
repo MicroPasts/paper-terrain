@@ -78,11 +78,13 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
   const elevAtKm = opts.elevAtKm || null;
   const kmToWorld = opts.kmToWorld || ((12.8 * 0.5) / halfKm);
   const camSpd = clamp(Number(opts.cameraSpeed ?? DEFAULT_PACING.cameraSpeed) || 1.0, 0.5, 4.0);
+  // Recalibrated baseline: UI 1.0x now corresponds to the previous 1.5x cruise pace (0.5x still slows down gracefully!)
+  const effSpd = camSpd * 1.5;
   const capHold = clamp(Number(opts.captionHold ?? DEFAULT_PACING.captionHold) || 3.55, 1.5, 6.0);
   const showPlaces = opts.showPlaces !== false;
   const maps = (story.historicalMaps || []).map(m => ({ ...m }));
   const events = showPlaces ? (rawEvents || []).map(e => ({ ...e })) : [];
-  const leg = sec => sec / camSpd;
+  const leg = sec => sec / effSpd;
   const rnd = n => Number(n.toFixed(3));
   const rnd1 = n => Number(n.toFixed(1));
   const rnd2 = n => Number(n.toFixed(2));
@@ -203,7 +205,7 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
   t += leg(3.2); const totalDur = rnd2(t);
   fp.push({ t: totalDur, elevDeg: 89.4, azimDeg: 0.0, dist: 28.8, lxKm: 0.0, ly: 0.0, lzKm: 0.0, fov: 33.5, hold: true });
 
-  const fadeScale = Math.sqrt(camSpd);
+  const fadeScale = Math.sqrt(effSpd);
   if (maps.length >= 2) {
     maps[0].t = 0.0; maps[0].fadeDur = 0.0;
     maps[maps.length - 1].t = modernT; maps[maps.length - 1].fadeDur = rnd2(1.9 / fadeScale);
