@@ -287,7 +287,7 @@
 <script type="module">
 import * as THREE from './vendor/three.module.min.js';
 import { createPaperAudio } from './audio.js';
-import { buildFlightPlan, sampleFlightCam, loadGlobalPacing, saveGlobalPacing, DEFAULT_PACING } from './flight.js';
+import { buildFlightPlan, sampleFlightCam, findClearView, loadGlobalPacing, saveGlobalPacing, DEFAULT_PACING } from './flight.js';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const clamp01 = x => clamp(x, 0, 1);
@@ -1006,6 +1006,8 @@ async function init() {
       cameraSpeed: pacing.cameraSpeed,
       captionHold: pacing.captionHold,
       showPlaces,
+      elevAtKm,
+      kmToWorld: KM_TO_WORLD,
       applyToStory: Boolean(opts.applyToStory),
     });
     computeRailAnchors();
@@ -1167,9 +1169,10 @@ async function init() {
     const targetEra = mapTexByLabel.has(pl.era) ? pl.era : (mapEntries.find(m => m.yearNum >= pl.yearNum)?.label || mapEntries[mapEntries.length - 1]?.label);
     if (targetEra) setEraExplorer(targetEra, false);
     else syncMapNodeHighlight(null);
-    tgt.lx = pl.xKm * KM_TO_WORLD; tgt.lz = pl.zKm * KM_TO_WORLD; tgt.ly = elevAtKm(pl.xKm, pl.zKm) + 0.24;
-    tgt.dist = 4.5; tgt.elev = pl.elev ?? 26; tgt.azim = pl.azim ?? 0;
-    renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, pl.azim ?? 0, 1.0);
+    const clear = findClearView(pl.xKm, pl.zKm, pl.azim ?? 0, pl.elev ?? 26, 4.5, elevAtKm, KM_TO_WORLD, 0);
+    tgt.lx = pl.xKm * KM_TO_WORLD; tgt.lz = pl.zKm * KM_TO_WORLD; tgt.ly = clear.ly;
+    tgt.dist = 4.5; tgt.elev = clear.elev; tgt.azim = clear.az;
+    renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, clear.az, 1.0);
     paperAudio.playCaptionTyping(pl.caption, Math.max(0, places.indexOf(pl)));
   }
 

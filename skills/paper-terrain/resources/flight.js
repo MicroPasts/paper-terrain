@@ -29,12 +29,54 @@ export function saveGlobalPacing(p) {
 }
 
 /**
+ * Lightweight 6-sample terrain sightline check: ensures a caption stop's camera neither clips into
+ * a hillside nor gets occluded by a mountain ridge in front of the landmark.
+ * Prefers small azimuth turns down open valleys first, then gently raises elevation if inside a bowl.
+ */
+export function findClearView(xKm, zKm, baseAz, baseElev, dist, elevAtKm, kmToWorld, orbitDelta = 0) {
+  if (typeof elevAtKm !== 'function' || !(kmToWorld > 0)) {
+    return { az: baseAz, elev: baseElev, ly: 0.24 };
+  }
+  const yPin = elevAtKm(xKm, zKm) + 0.28;
+  const checkRay = (azDeg, elevDeg) => {
+    const eR = elevDeg * Math.PI / 180, aR = azDeg * Math.PI / 180, hr = dist * Math.cos(eR);
+    const dxKm = (Math.sin(aR) * hr) / kmToWorld;
+    const dzKm = (Math.cos(aR) * hr) / kmToWorld;
+    const dyW = dist * Math.sin(eR);
+    const samples = [0.22, 0.38, 0.54, 0.70, 0.85, 1.0];
+    for (const s of samples) {
+      const groundY = elevAtKm(xKm + dxKm * s, zKm + dzKm * s);
+      const rayY = yPin + dyW * s;
+      const margin = s >= 0.99 ? 0.32 : 0.14;
+      if (groundY > rayY - margin) return false;
+    }
+    return true;
+  };
+  const isClearArc = (azDeg, elevDeg) =>
+    checkRay(azDeg, elevDeg) && (orbitDelta === 0 || checkRay(azDeg + orbitDelta, elevDeg));
+
+  const elevSteps = [baseElev, Math.max(baseElev + 8, 34), 44, 54, 64];
+  const azOffsets = [0, 35, -35, 70, -70, 110, -110, 150, -150];
+  for (const el of elevSteps) {
+    for (const off of azOffsets) {
+      const candAz = baseAz + off;
+      if (isClearArc(candAz, el)) {
+        return { az: Number(candAz.toFixed(1)), elev: Number(el.toFixed(1)), ly: Number(yPin.toFixed(3)) };
+      }
+    }
+  }
+  return { az: Number(baseAz.toFixed(1)), elev: 64.0, ly: Number(yPin.toFixed(3)) };
+}
+
+/**
  * Compute a smooth, zero-cut continuous 3D flightPath + caption windows + map era crossfades
  * for ANY list of chronological events (0..N), universal cameraSpeed (0.5x..4.0x), and captionHold (1.5s..6.0s).
  * Returns { flightPath, events, maps, duration, liveOverlayStart } without mutating inputs unless applyToStory is true.
  */
 export function buildFlightPlan(rawEvents, story, opts = {}) {
   const halfKm = story.halfKm || 5.0;
+  const elevAtKm = opts.elevAtKm || null;
+  const kmToWorld = opts.kmToWorld || ((12.8 * 0.5) / halfKm);
   const camSpd = clamp(Number(opts.cameraSpeed ?? DEFAULT_PACING.cameraSpeed) || 1.0, 0.5, 4.0);
   const capHold = clamp(Number(opts.captionHold ?? DEFAULT_PACING.captionHold) || 3.55, 1.5, 6.0);
   const showPlaces = opts.showPlaces !== false;
@@ -140,14 +182,16 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
 
       const arriveT = rnd2(t), departT = rnd2(t + capHold);
       const orbitDelta = (idx % 2 === 0) ? 14.0 : -14.0;
-      const endAz = rnd1(curAz + orbitDelta);
+      const clear = findClearView(ev.xKm, ev.zKm, curAz, 26.0, 4.9, elevAtKm, kmToWorld, orbitDelta);
+      const startAz = clear.az;
+      const endAz = rnd1(startAz + orbitDelta);
 
-      fp.push({ t: arriveT, elevDeg: 26.0, azimDeg: rnd1(curAz), dist: 4.9, lxKm: rnd(ev.xKm), ly: 0.24, lzKm: rnd(ev.zKm), fov: 31.0, hold: true });
-      fp.push({ t: departT, elevDeg: 25.5, azimDeg: endAz,       dist: 4.8, lxKm: rnd(ev.xKm), ly: 0.24, lzKm: rnd(ev.zKm), fov: 31.0, hold: true });
+      fp.push({ t: arriveT, elevDeg: clear.elev,                     azimDeg: startAz, dist: 4.9, lxKm: rnd(ev.xKm), ly: clear.ly, lzKm: rnd(ev.zKm), fov: 31.0, hold: true });
+      fp.push({ t: departT, elevDeg: rnd1(Math.max(18, clear.elev - 0.5)), azimDeg: endAz,   dist: 4.8, lxKm: rnd(ev.xKm), ly: clear.ly, lzKm: rnd(ev.zKm), fov: 31.0, hold: true });
 
       ev.tStart = rnd2(arriveT + 0.08);
       ev.tEnd = rnd2(departT + 0.35);
-      ev.panelYawDeg = rnd1((curAz + endAz) * 0.5);
+      ev.panelYawDeg = rnd1((startAz + endAz) * 0.5);
       curAz = endAz; t = departT;
     }
   }
