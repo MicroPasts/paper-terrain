@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 460" width="1040" height="460">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" width="1040" height="500">
   <defs>
     <style>
       .bg { fill: #FAF9F6; }
@@ -11,7 +11,8 @@
       .tick { font: 500 10px ui-monospace, "SF Mono", Menlo, monospace; fill: #8D887F; }
       .tick-r { font: 500 10px ui-monospace, "SF Mono", Menlo, monospace; fill: #C07A65; }
       .x-date { font: 600 10.5px ui-monospace, "SF Mono", Menlo, monospace; fill: #24221F; }
-      .x-sub { font: 400 10px -apple-system, BlinkMacSystemFont, sans-serif; fill: #7E7970; }
+      .x-title { font: 600 11px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; fill: #181715; }
+      .x-note { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; fill: #6F6A62; }
       .val-fps { font: 700 11.5px ui-monospace, "SF Mono", Menlo, monospace; fill: #181715; }
       .val-good { font: 700 11.5px ui-monospace, "SF Mono", Menlo, monospace; fill: #2A7B5F; }
       .val-dip { font: 700 11.5px ui-monospace, "SF Mono", Menlo, monospace; fill: #DA623E; }
@@ -27,8 +28,8 @@
     </linearGradient>
   </defs>
 
-  <rect width="1040" height="460" rx="8" class="bg"/>
-  <rect x="20" y="20" width="1000" height="420" rx="6" class="card"/>
+  <rect width="1040" height="500" rx="8" class="bg"/>
+  <rect x="20" y="20" width="1000" height="460" rx="6" class="card"/>
 
   <!-- Header & Minimal Legend -->
   <text x="52" y="54" class="eyebrow">PAPER TERRAIN · PERFORMANCE OVER TIME (23 PLACES · APPLE M1 PRO METAL · RETINA 2×)</text>
@@ -43,10 +44,6 @@
     <circle cx="130" cy="0" r="3" fill="#DA623E"/>
     <text x="148" y="4" class="legend">First Frame (s)</text>
   </g>
-
-  <!-- Plot Area: x=96..934, y=126..342 (height=216) -->
-  <!-- Left Y-axis (FPS): 40..65 (25 fps span -> 8.64 px/fps; 60fps = y 169.2, 50fps = y 255.6, 40fps = y 342) -->
-  <!-- Right Y-axis (First Frame): 0..3.0s (3.0s span -> 72 px/s; 3.0s = y 126, 2.0s = y 198, 1.0s = y 270, 0s = y 342) -->
 
   <!-- Horizontal gridlines -->
   <line x1="96" y1="126" x2="934" y2="126" class="grid"/>
@@ -70,14 +67,13 @@
   <text x="946" y="274" text-anchor="start" class="tick-r">1.0s</text>
   <text x="946" y="346" text-anchor="start" class="tick-r">0.0s</text>
 
-  <!-- X positions: 175, 405, 635, 865 -->
-  <!-- Subtle vertical guide ticks -->
+  <!-- X guide ticks -->
   <line x1="175" y1="342" x2="175" y2="348" class="axis"/>
   <line x1="405" y1="342" x2="405" y2="348" class="axis"/>
   <line x1="635" y1="342" x2="635" y2="348" class="axis"/>
   <line x1="865" y1="342" x2="865" y2="348" class="axis"/>
 
-  <!-- Boot Time Area + Dashed Line: 2.38s (y=170.6), 2.705s (y=147.2), 2.21s (y=182.9), 0.417s (y=312.0) -->
+  <!-- Boot Time Area + Dashed Line -->
   <polygon points="175,170.6 405,147.2 635,182.9 865,312.0 865,342 175,342" fill="url(#bootFill)"/>
   <polyline points="175,170.6 405,147.2 635,182.9 865,312.0" class="line-boot"/>
 
@@ -94,7 +90,7 @@
   <circle cx="865" cy="312.0" r="5" fill="#FFFFFF" stroke="#2A7B5F" stroke-width="2.4"/>
   <text x="865" y="301" text-anchor="middle" class="val-boot-good">0.42s · 3.1 MB (-94%)</text>
 
-  <!-- Primary FPS Line: 55.1 (y=211.5), 47.7 (y=275.5), 60.2 (y=167.5), 60.6 (y=164.0) -->
+  <!-- Primary FPS Line -->
   <polyline points="175,211.5 405,275.5 635,167.5 865,164.0" class="line-fps"/>
 
   <!-- FPS Nodes + Labels -->
@@ -110,19 +106,34 @@
   <circle cx="865" cy="164.0" r="6" fill="#2A7B5F"/>
   <text x="865" y="150" text-anchor="middle" class="val-good">60.6 fps (0 drops)</text>
 
-  <!-- X-axis Date / Time + Milestone Labels -->
-  <text x="175" y="370" text-anchor="middle" class="x-date">Dec 3 · 18:54</text>
-  <text x="175" y="387" text-anchor="middle" class="x-sub">Museum Row (980cd06)</text>
+  <!-- X-axis Date / Time + Human-Readable Editorial Callouts -->
+  <g transform="translate(175, 368)">
+    <text x="0" y="0" text-anchor="middle" class="x-date">Dec 3 · 18:54</text>
+    <text x="0" y="17" text-anchor="middle" class="x-title">Museum Row</text>
+    <text x="0" y="33" text-anchor="middle" class="x-note">Loaded full 2048px maps &amp; 9 DEMs</text>
+    <text x="0" y="47" text-anchor="middle" class="x-note">per place, blocking first frame.</text>
+  </g>
 
-  <text x="405" y="370" text-anchor="middle" class="x-date">Dec 3 · 22:14</text>
-  <text x="405" y="387" text-anchor="middle" class="x-sub">+ Elevator Wells (8be0de0)</text>
+  <g transform="translate(405, 368)">
+    <text x="0" y="0" text-anchor="middle" class="x-date">Dec 3 · 22:14</text>
+    <text x="0" y="17" text-anchor="middle" class="x-title">+ Elevator Wells</text>
+    <text x="0" y="33" text-anchor="middle" class="x-note">Cut 23 recessed shafts into floor,</text>
+    <text x="0" y="47" text-anchor="middle" class="x-note">causing a 200ms boot stutter.</text>
+  </g>
 
-  <text x="635" y="370" text-anchor="middle" class="x-date">Dec 4 · 09:05</text>
-  <text x="635" y="387" text-anchor="middle" class="x-sub">+ 3D Grid Raw (b0fe7a8)</text>
+  <g transform="translate(635, 368)">
+    <text x="0" y="0" text-anchor="middle" class="x-date">Dec 4 · 09:05</text>
+    <text x="0" y="17" text-anchor="middle" class="x-title">+ 3D Grid View</text>
+    <text x="0" y="33" text-anchor="middle" class="x-note">Added 4-across overhead grid;</text>
+    <text x="0" y="47" text-anchor="middle" class="x-note">still downloading ~49 MB upfront.</text>
+  </g>
 
-  <text x="865" y="370" text-anchor="middle" class="x-date" style="fill:#2A7B5F;">Dec 4 · 09:24</text>
-  <text x="865" y="387" text-anchor="middle" class="x-sub" style="fill:#2A7B5F;font-weight:600;">Scalable v2 (256e700)</text>
+  <g transform="translate(865, 368)">
+    <text x="0" y="0" text-anchor="middle" class="x-date" style="fill:#2A7B5F;">Dec 4 · 09:24</text>
+    <text x="0" y="17" text-anchor="middle" class="x-title" style="fill:#2A7B5F;">Scalable v2</text>
+    <text x="0" y="33" text-anchor="middle" class="x-note">512px previews, cache, culling &amp;</text>
+    <text x="0" y="47" text-anchor="middle" class="x-note">solid floor — locked 60 fps, 16× less VRAM.</text>
+  </g>
 
-  <!-- Subtle bottom caption -->
-  <text x="52" y="422" class="x-sub">Measured on identical 23-place dataset · VRAM reduced from ~490 MB → ~30 MB (16×)</text>
+  <text x="52" y="458" class="x-note" style="fill:#9B968D;">Measured on identical 23-place dataset · Commits: 980cd06 → 8be0de0 → b0fe7a8 → 256e700</text>
 </svg>
