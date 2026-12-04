@@ -1,0 +1,544 @@
+{
+  "title": "Atlantic Beach, FL",
+  "lat": 30.3344,
+  "lon": -81.3987,
+  "halfKm": 5,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1918,
+    1935,
+    1950,
+    1964,
+    1982,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1918.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 15.2,
+      "file": "layers/historical/usgs_1950.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 30,
+      "file": "layers/historical/usgs_1964.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 49,
+      "file": "layers/historical/usgs_1982.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.9
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1918
+    ],
+    [
+      17,
+      1950
+    ],
+    [
+      32,
+      1964
+    ],
+    [
+      51,
+      1982
+    ],
+    [
+      71.1,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1900:",
+      "caption": "Manhattan Beach opens as Florida's first Black oceanfront resort.",
+      "xKm": -0.56,
+      "zKm": -3.46,
+      "panelYawDeg": -48,
+      "isAreaWide": false,
+      "tStart": 41,
+      "tEnd": 44.82,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1901:",
+      "caption": "Henry Flagler opens Continental Hotel on Atlantic Beach.",
+      "xKm": 0.37,
+      "zKm": 1.07,
+      "panelYawDeg": -28,
+      "isAreaWide": false,
+      "tStart": 8.5,
+      "tEnd": 12.32,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1912:",
+      "caption": "Intracoastal Waterway canal dredges straight through Pablo Creek.",
+      "xKm": -3.34,
+      "zKm": -0.4,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 19.2,
+      "tEnd": 23.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1925:",
+      "caption": "Town of Atlantic Beach incorporates along the northern shore.",
+      "xKm": 0.07,
+      "zKm": -0.01,
+      "panelYawDeg": 62,
+      "isAreaWide": false,
+      "tStart": 30.2,
+      "tEnd": 34.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1973:",
+      "caption": "Kathryn Abbey Hanna Park preserves oceanfront hammocks and dunes.",
+      "xKm": -0.75,
+      "zKm": -3.91,
+      "panelYawDeg": 32,
+      "isAreaWide": false,
+      "tStart": 51.8,
+      "tEnd": 55.62,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "2002:",
+      "caption": "Dutton Island Preserve opens kayaking trails into Intracoastal marshes.",
+      "xKm": -2.77,
+      "zKm": -1.57,
+      "panelYawDeg": -18,
+      "isAreaWide": false,
+      "tStart": 63.2,
+      "tEnd": 67.02,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1884:",
+      "caption": "Jacksonville and Atlantic Railroad reaches the barrier beach.",
+      "xKm": 0.31,
+      "zKm": 1.1,
+      "era": "1918"
+    },
+    {
+      "year": "1900:",
+      "caption": "Manhattan Beach opens as Florida's first Black oceanfront resort.",
+      "xKm": -0.56,
+      "zKm": -3.46,
+      "era": "1918"
+    },
+    {
+      "year": "1901:",
+      "caption": "Henry Flagler opens Continental Hotel on Atlantic Beach.",
+      "xKm": 0.37,
+      "zKm": 1.07,
+      "era": "1918"
+    },
+    {
+      "year": "1910:",
+      "caption": "Atlantic Boulevard brick highway crosses Pablo Creek marshes.",
+      "xKm": -3.06,
+      "zKm": 1.14,
+      "era": "1918"
+    },
+    {
+      "year": "1912:",
+      "caption": "Intracoastal Waterway canal dredges straight through Pablo Creek.",
+      "xKm": -3.34,
+      "zKm": -0.4,
+      "era": "1918"
+    },
+    {
+      "year": "1919:",
+      "caption": "Fire destroys the wooden Continental Hotel along Atlantic Beach.",
+      "xKm": 0.36,
+      "zKm": 1.09,
+      "era": "1950"
+    },
+    {
+      "year": "1922:",
+      "caption": "Neptune Beach oceanfront cottages grow south of Atlantic Boulevard.",
+      "xKm": 0.26,
+      "zKm": 2.44,
+      "era": "1918"
+    },
+    {
+      "year": "1925:",
+      "caption": "Town of Atlantic Beach incorporates along the northern shore.",
+      "xKm": 0.07,
+      "zKm": -0.01,
+      "era": "1918"
+    },
+    {
+      "year": "1942:",
+      "caption": "Naval Station Mayport expands just north of Seminole Beach.",
+      "xKm": -1.28,
+      "zKm": -4.4,
+      "era": "1950"
+    },
+    {
+      "year": "1950:",
+      "caption": "Mayport Road links beach towns to the St. Johns River.",
+      "xKm": -1.52,
+      "zKm": -1.85,
+      "era": "1950"
+    },
+    {
+      "year": "1958:",
+      "caption": "Beaches Town Center grows where Atlantic Boulevard meets the ocean.",
+      "xKm": 0.28,
+      "zKm": 1.11,
+      "era": "1964"
+    },
+    {
+      "year": "1973:",
+      "caption": "Kathryn Abbey Hanna Park preserves oceanfront hammocks and dunes.",
+      "xKm": -0.75,
+      "zKm": -3.91,
+      "era": "1982"
+    },
+    {
+      "year": "1999:",
+      "caption": "Tide Views Preserve opens salt marsh boardwalks on Sherman Creek.",
+      "xKm": -2.57,
+      "zKm": -2.02,
+      "era": "1982"
+    },
+    {
+      "year": "2002:",
+      "caption": "Dutton Island Preserve opens kayaking trails into Intracoastal marshes.",
+      "xKm": -2.77,
+      "zKm": -1.57,
+      "era": "2026"
+    },
+    {
+      "year": "2012:",
+      "caption": "East Coast Greenway trail links Atlantic Beach to Hanna Park.",
+      "xKm": -0.08,
+      "zKm": -1.35,
+      "era": "2026"
+    }
+  ],
+  "camShots": [],
+  "flightPath": [
+    {
+      "t": 0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 26.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 2.8,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 16,
+      "lxKm": 0,
+      "ly": 0.08,
+      "lzKm": 0,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 7.1,
+      "elevDeg": 42,
+      "azimDeg": -40,
+      "dist": 14.2,
+      "lxKm": 0.31,
+      "ly": 0.12,
+      "lzKm": 0.91,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 10.41,
+      "elevDeg": 34,
+      "azimDeg": -28,
+      "dist": 12.6,
+      "lxKm": 0.37,
+      "ly": 0.14,
+      "lzKm": 1.07,
+      "fov": 32,
+      "hold": false
+    },
+    {
+      "t": 13.52,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 14.4,
+      "lxKm": 0.28,
+      "ly": 0.1,
+      "lzKm": 0.8,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 15.6,
+      "elevDeg": 78,
+      "azimDeg": 9.6,
+      "dist": 21.5,
+      "lxKm": -1.34,
+      "ly": 0.06,
+      "lzKm": -0.16,
+      "fov": 33,
+      "hold": false
+    },
+    {
+      "t": 17.8,
+      "elevDeg": 54,
+      "azimDeg": 12,
+      "dist": 15,
+      "lxKm": -2.84,
+      "ly": 0.12,
+      "lzKm": -0.34,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 21.11,
+      "elevDeg": 46,
+      "azimDeg": 24,
+      "dist": 13.4,
+      "lxKm": -3.34,
+      "ly": 0.14,
+      "lzKm": -0.4,
+      "fov": 32,
+      "hold": false
+    },
+    {
+      "t": 24.22,
+      "elevDeg": 56,
+      "azimDeg": 34,
+      "dist": 15.200000000000001,
+      "lxKm": -2.5,
+      "ly": 0.1,
+      "lzKm": -0.3,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 28.8,
+      "elevDeg": 34,
+      "azimDeg": 50,
+      "dist": 13.4,
+      "lxKm": 0.06,
+      "ly": 0.12,
+      "lzKm": -0.01,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 32.11,
+      "elevDeg": 26,
+      "azimDeg": 62,
+      "dist": 11.8,
+      "lxKm": 0.07,
+      "ly": 0.14,
+      "lzKm": -0.01,
+      "fov": 32,
+      "hold": false
+    },
+    {
+      "t": 35.22,
+      "elevDeg": 36,
+      "azimDeg": 72,
+      "dist": 13.600000000000001,
+      "lxKm": 0.05,
+      "ly": 0.1,
+      "lzKm": -0.01,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 37.4,
+      "elevDeg": 78,
+      "azimDeg": -19.2,
+      "dist": 21.5,
+      "lxKm": -0.22,
+      "ly": 0.06,
+      "lzKm": -1.38,
+      "fov": 33,
+      "hold": false
+    },
+    {
+      "t": 39.6,
+      "elevDeg": 62,
+      "azimDeg": -60,
+      "dist": 15.6,
+      "lxKm": -0.48,
+      "ly": 0.12,
+      "lzKm": -2.94,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 42.91,
+      "elevDeg": 54,
+      "azimDeg": -48,
+      "dist": 14,
+      "lxKm": -0.56,
+      "ly": 0.14,
+      "lzKm": -3.46,
+      "fov": 32,
+      "hold": false
+    },
+    {
+      "t": 46.02,
+      "elevDeg": 64,
+      "azimDeg": -38,
+      "dist": 15.8,
+      "lxKm": -0.42,
+      "ly": 0.1,
+      "lzKm": -2.59,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 50.4,
+      "elevDeg": 36,
+      "azimDeg": 20,
+      "dist": 13.6,
+      "lxKm": -0.64,
+      "ly": 0.12,
+      "lzKm": -3.32,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 53.71,
+      "elevDeg": 28,
+      "azimDeg": 32,
+      "dist": 12,
+      "lxKm": -0.75,
+      "ly": 0.14,
+      "lzKm": -3.91,
+      "fov": 32,
+      "hold": false
+    },
+    {
+      "t": 56.82,
+      "elevDeg": 38,
+      "azimDeg": 42,
+      "dist": 13.8,
+      "lxKm": -0.56,
+      "ly": 0.1,
+      "lzKm": -2.93,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 59.6,
+      "elevDeg": 78,
+      "azimDeg": -7.2,
+      "dist": 21.5,
+      "lxKm": -1.11,
+      "ly": 0.06,
+      "lzKm": -0.63,
+      "fov": 33,
+      "hold": false
+    },
+    {
+      "t": 61.8,
+      "elevDeg": 52,
+      "azimDeg": -30,
+      "dist": 14.799999999999999,
+      "lxKm": -2.35,
+      "ly": 0.12,
+      "lzKm": -1.33,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 65.11,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 13.2,
+      "lxKm": -2.77,
+      "ly": 0.14,
+      "lzKm": -1.57,
+      "fov": 32,
+      "hold": false
+    },
+    {
+      "t": 68.22,
+      "elevDeg": 54,
+      "azimDeg": -8,
+      "dist": 15,
+      "lxKm": -2.08,
+      "ly": 0.1,
+      "lzKm": -1.18,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 71.2,
+      "elevDeg": 60,
+      "azimDeg": 4,
+      "dist": 22,
+      "lxKm": 0,
+      "ly": 0.04,
+      "lzKm": 0,
+      "fov": 33,
+      "hold": false
+    },
+    {
+      "t": 74.8,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 77.7,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    }
+  ]
+}
