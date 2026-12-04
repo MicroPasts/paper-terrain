@@ -16,11 +16,9 @@ const EDITOR_CSS = `
   .save-btn.dirty:hover { background: #FFF; color: #000; }
   .revert-btn { height: 32px; padding: 0 9px; font-size: 11.5px; color: #D68470; border: 1px solid rgba(214,132,112,0.28); display: none; }
   .revert-btn.show { display: inline-flex; }
-  .render-btn { height: 32px; background: #DA623E; border: 1px solid #DA623E; color: #FFF; padding: 0 12px; font-size: 11.5px; border-radius: 5px; flex-shrink: 0; }
+  .render-btn { height: 32px; background: #DA623E; border: 1px solid #DA623E; color: #FFF; padding: 0 13px; font-size: 11.5px; border-radius: 5px; flex-shrink: 0; }
   .render-btn:hover { background: #E4714E; border-color: #E4714E; color: #FFF; }
   .render-btn:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
-  .exit-studio-btn { height: 32px; padding: 0 10px; font-family: 'GSM', monospace; font-size: 11px; color: #9A958E; border: 1px solid rgba(255,255,255,0.12); }
-  .exit-studio-btn:hover { color: #FFF; background: rgba(255,255,255,0.09); }
 
   /* Places Checklist Popover (opens downward from top-right console) */
   .place-chk { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; margin: 2px 0 0; border: 1px solid #4A4844; border-radius: 3px; background: transparent; cursor: pointer; position: relative; flex-shrink: 0; }
@@ -114,7 +112,6 @@ export function mountEditor(ctx) {
         <a id="rpDlLink" href="./api/render/download" style="display:none;text-align:center;padding:6px 10px;border-radius:5px;background:#F5F2EC;color:#121212;font-size:11.5px;text-decoration:none;">Download MP4</a>
       </div>
     </div>
-    <button id="exitStudioBtn" class="glass exit-studio-btn" title="Return to Explore">Exit</button>
   `;
 
   const aspectBar = document.getElementById('studioAspectSeg');
@@ -204,7 +201,6 @@ export function mountEditor(ctx) {
 
   document.getElementById('saveBtn').onclick = () => saveStoryNow(false);
   document.getElementById('revertBtn').onclick = doRevert;
-  document.getElementById('exitStudioBtn').onclick = () => ctx.onExitStudio?.();
 
   // --- Aspect / Resolution / Render Popover ---
   const calcDimLabel = () => {
