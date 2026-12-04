@@ -80,6 +80,10 @@
   .tour-btn.playing { background: transparent; color: #FFF; }
   .tour-btn.playing:hover { background: rgba(255,255,255,0.10); color: #FFF; }
   .tour-btn .ico { width: 22px; height: 22px; }
+  .dock-transport { display: inline-flex; align-items: center; flex-shrink: 0; }
+  .rewind-btn { width: 44px; height: 54px; flex-shrink: 0; padding: 0; border: 0; border-right: 1px solid rgba(255,255,255,0.10); border-radius: 0; background: transparent; color: #CFC9BF; }
+  .rewind-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
+  .rewind-btn .ico { width: 18px; height: 18px; }
   .dock-tc { font-family: 'GSM', monospace; font-size: 11px; color: #9A958E; flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
   .dock-tc .tc-cur { color: #EAE5DC; }
   .horizon-rail-wrap { position: relative; flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; cursor: pointer; }
@@ -232,9 +236,14 @@
 
     <!-- Unified Bottom Horizontal Map + Event Dot Timeline (shared across Explore & Studio) -->
     <div id="horizonDock" class="glass horizon-dock">
-      <button id="tourBtn" class="tour-btn" title="Play / Pause flight (Space)">
-        <svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>
-      </button>
+      <div class="dock-transport">
+        <button id="tourBtn" class="tour-btn" title="Play / Pause flight (Space)">
+          <svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="rewindBtn" class="rewind-btn" title="Rewind to start">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+      </div>
       <span id="dockTimecode" class="dock-tc"><span class="tc-cur">0:00</span> / 0:00</span>
       <div id="evTip" class="ev-tip"></div>
       <div id="horizonRail" class="horizon-rail-wrap">
@@ -1001,7 +1010,7 @@ async function init() {
   function syncDockTimecode() {
     if (!dockTimecodeEl) return;
     const dur = activePlan?.duration || 0;
-    const shownT = (filmActive || studioActive) ? curT : 0;
+    const shownT = (filmActive || studioActive || curT > 0.05) ? curT : 0;
     dockTimecodeEl.innerHTML = `<span class="tc-cur">${fmtClock(shownT)}</span> / ${fmtClock(dur)}`;
   }
 
@@ -1127,7 +1136,7 @@ async function init() {
     if (filmPlaying) {
       if (!activePlan) rebuildPlan();
       activePlace = null;
-      if (!filmActive || curT >= (activePlan.duration || 75) - 0.15) curT = 0;
+      if (curT >= (activePlan.duration || 75) - 0.15) curT = 0;
       filmActive = true;
       syncFilmTime(curT, false);
     } else {
@@ -1136,6 +1145,17 @@ async function init() {
     }
   }
   document.getElementById('tourBtn').onclick = () => setFilmPlaying(!filmPlaying);
+  const rewindBtn = document.getElementById('rewindBtn');
+  if (rewindBtn) {
+    rewindBtn.onclick = () => {
+      if (!activePlan) rebuildPlan();
+      setFilmPlaying(false);
+      activePlace = null;
+      curT = 0;
+      filmActive = true;
+      syncFilmTime(0, true);
+    };
+  }
 
   function exitFilmToExplore() {
     if (filmPlaying) setFilmPlaying(false);
