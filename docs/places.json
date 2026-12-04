@@ -2,28 +2,211 @@
   "defaultId": "westport-ma",
   "places": [
     {
-      "id": "westport-ma",
-      "title": "Westport, MA"
+      "id": "acadia-me",
+      "title": "Acadia, ME",
+      "halfKm": 7.5,
+      "lat": 44.34,
+      "lon": -68.25,
+      "maxElev": 1.181,
+      "hasPreview": true
     },
     {
-      "id": "concord-ma",
-      "title": "Concord, MA"
+      "id": "astoria-or",
+      "title": "Astoria, OR",
+      "halfKm": 5,
+      "lat": 46.185,
+      "lon": -123.83,
+      "maxElev": 0.8787,
+      "hasPreview": true
+    },
+    {
+      "id": "berkeley-ca",
+      "title": "Berkeley, CA",
+      "halfKm": 5,
+      "lat": 37.8715,
+      "lon": -122.25,
+      "maxElev": 1.419,
+      "hasPreview": true
+    },
+    {
+      "id": "boston-ma",
+      "title": "Boston, MA",
+      "halfKm": 5,
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "maxElev": 0.3454,
+      "hasPreview": true
+    },
+    {
+      "id": "boulder-co",
+      "title": "Boulder, CO",
+      "halfKm": 5,
+      "lat": 40.02,
+      "lon": -105.28,
+      "maxElev": 1.4542,
+      "hasPreview": true
     },
     {
       "id": "carlisle-ma",
-      "title": "Carlisle, MA"
-    },
-    {
-      "id": "east-brunswick-nj",
-      "title": "East Brunswick, NJ"
+      "title": "Carlisle, MA",
+      "halfKm": 5,
+      "lat": 42.529,
+      "lon": -71.351,
+      "maxElev": 0.4154,
+      "hasPreview": true
     },
     {
       "id": "chelsea-nyc",
-      "title": "Chelsea, NYC"
+      "title": "Chelsea, NYC",
+      "halfKm": 2.5,
+      "lat": 40.737,
+      "lon": -74.011,
+      "maxElev": 0.6472,
+      "hasPreview": true
+    },
+    {
+      "id": "cincinnati-oh",
+      "title": "Cincinnati, OH",
+      "halfKm": 5,
+      "lat": 39.108,
+      "lon": -84.515,
+      "maxElev": 0.6533,
+      "hasPreview": true
+    },
+    {
+      "id": "concord-ma",
+      "title": "Concord, MA",
+      "halfKm": 5,
+      "lat": 42.4604,
+      "lon": -71.3489,
+      "maxElev": 0.4085,
+      "hasPreview": true
+    },
+    {
+      "id": "duluth-mn",
+      "title": "Duluth, MN",
+      "halfKm": 5,
+      "lat": 46.792,
+      "lon": -92.105,
+      "maxElev": 1.0812,
+      "hasPreview": true
+    },
+    {
+      "id": "east-brunswick-nj",
+      "title": "East Brunswick, NJ",
+      "halfKm": 5,
+      "lat": 40.4279,
+      "lon": -74.4158,
+      "maxElev": 0.2635,
+      "hasPreview": true
+    },
+    {
+      "id": "hollywood-hills-ca",
+      "title": "Hollywood Hills, CA",
+      "halfKm": 5,
+      "lat": 34.105,
+      "lon": -118.295,
+      "maxElev": 1.3806,
+      "hasPreview": true
+    },
+    {
+      "id": "honolulu-hi",
+      "title": "Honolulu, HI",
+      "halfKm": 5,
+      "lat": 21.296,
+      "lon": -157.822,
+      "maxElev": 1.4416,
+      "hasPreview": true
+    },
+    {
+      "id": "hudson-highlands-ny",
+      "title": "Hudson Highlands, NY",
+      "halfKm": 5,
+      "lat": 41.4,
+      "lon": -73.965,
+      "maxElev": 1.3446,
+      "hasPreview": true
+    },
+    {
+      "id": "marin-headlands-ca",
+      "title": "Marin Headlands, CA",
+      "halfKm": 5,
+      "lat": 37.845,
+      "lon": -122.495,
+      "maxElev": 1.2151,
+      "hasPreview": true
+    },
+    {
+      "id": "pittsburgh-pa",
+      "title": "Pittsburgh, PA",
+      "halfKm": 5,
+      "lat": 40.4406,
+      "lon": -79.9959,
+      "maxElev": 0.7943,
+      "hasPreview": true
+    },
+    {
+      "id": "portland-or",
+      "title": "Portland, OR",
+      "halfKm": 5,
+      "lat": 45.523,
+      "lon": -122.695,
+      "maxElev": 1.3017,
+      "hasPreview": true
+    },
+    {
+      "id": "provincetown-ma",
+      "title": "Provincetown, MA",
+      "halfKm": 5,
+      "lat": 42.056,
+      "lon": -70.185,
+      "maxElev": 0.1472,
+      "hasPreview": true
     },
     {
       "id": "red-hook-brooklyn",
-      "title": "Red Hook, Brooklyn"
+      "title": "Red Hook, Brooklyn",
+      "halfKm": 2.5,
+      "lat": 40.676,
+      "lon": -74.019,
+      "maxElev": 0.618,
+      "hasPreview": true
+    },
+    {
+      "id": "san-francisco-ca",
+      "title": "San Francisco, CA",
+      "halfKm": 5,
+      "lat": 37.768,
+      "lon": -122.448,
+      "maxElev": 1.0841,
+      "hasPreview": true
+    },
+    {
+      "id": "seattle-wa",
+      "title": "Seattle, WA",
+      "halfKm": 5,
+      "lat": 47.622,
+      "lon": -122.34,
+      "maxElev": 0.6932,
+      "hasPreview": true
+    },
+    {
+      "id": "westport-ma",
+      "title": "Westport, MA",
+      "halfKm": 5,
+      "lat": 41.55,
+      "lon": -71.066,
+      "maxElev": 0.3355,
+      "hasPreview": true
+    },
+    {
+      "id": "yosemite-valley-ca",
+      "title": "Yosemite Valley, CA",
+      "halfKm": 7.5,
+      "lat": 37.742,
+      "lon": -119.585,
+      "maxElev": 1.4566,
+      "hasPreview": true
     }
   ]
 }

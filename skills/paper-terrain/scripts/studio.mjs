@@ -92,7 +92,23 @@ const server = http.createServer((req, res) => {
   const active = resolvePlace(placeSlug);
 
   if (req.method === 'GET' && u.pathname === '/api/places') {
-    const places = listPlaces().map(p => ({ id: p.id, title: p.title }));
+    let previewMeta = new Map();
+    if (args.placesDir) {
+      const pj = path.join(path.dirname(args.placesDir), 'places.json');
+      try {
+        const parsed = JSON.parse(fs.readFileSync(pj, 'utf8'));
+        for (const item of (parsed.places || [])) previewMeta.set(item.id, item);
+      } catch {}
+    }
+    const places = listPlaces().map(p => {
+      const pm = previewMeta.get(p.id) || {};
+      const hasPreview = fs.existsSync(path.join(p.assets, 'preview_map.webp')) && fs.existsSync(path.join(p.assets, 'preview_dem.png'));
+      return {
+        id: p.id, title: p.title,
+        halfKm: pm.halfKm, lat: pm.lat, lon: pm.lon, maxElev: pm.maxElev,
+        hasPreview,
+      };
+    });
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
     res.end(JSON.stringify({ places, defaultId: active?.id || null }));
     return;

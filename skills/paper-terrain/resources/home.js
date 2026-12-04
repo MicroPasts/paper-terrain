@@ -1,10 +1,11 @@
 /**
- * Paper Terrain — Unified 3D Museum Home Gallery (loaded ONLY on `/` when no ?place= is selected).
- * Supports two live 3D modes via the Finder-style [ Row | Grid ] switcher:
- *   - Row:  Horizontal museum row with softly lit recessed elevator wells, symmetrical 3s first-load build,
- *           snappy ~0.95s return-from-place build, and physical receding-into-floor exit transitions.
- *   - Grid: Overhead aerial 4-across 3D architectural grid with responsive framing, larger readable placards,
- *           and buttery 3D vertical scrolling.
+ * Paper Terrain — Scalable 3D Museum Home Gallery (scales cleanly to 100+ places).
+ * Features:
+ *   - Unbroken solid matte G3 Dove Grey studio floor where sculpted 3D landscapes emerge directly through the plane
+ *   - Lightweight 512px preview_map.webp + 64x64 preview_dem.png streaming + persistent in-memory cache
+ *   - Viewport distance culling (only visible tiles are drawn or cast shadows)
+ *   - Unified sink-and-emerge transitions for First Load (~3.2s symmetrical), Return Home (~0.95s),
+ *     Place Exit, Row <-> Grid toggle, and Grid column-count resize (zero sideways sliding!)
  */
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const clamp01 = x => clamp(x, 0, 1);
@@ -36,6 +37,9 @@ function buildSkirtGeo(geo, GRID, yBot, EDGE_H, THREE) {
   return sg;
 }
 
+// Persistent in-memory Home preview cache so returning Home from any Place is <50ms with ZERO re-fetching!
+const HOME_CACHE = (window.__paperHomeCache = window.__paperHomeCache || new Map());
+
 export async function mountHomeGallery({
   THREE, renderer, placesList, isLocalServer, viewportEl, canvas,
   floorTex, paperEdgeTex, paperAudio, onEnterPlace,
@@ -51,107 +55,26 @@ export async function mountHomeGallery({
 
   const ac = new AbortController();
   const { signal } = ac;
+  let disposed = false;
 
   const scene = new THREE.Scene();
   const G3_BG = 0xB8B5AF;
   scene.background = new THREE.Color(G3_BG);
-  scene.fog = new THREE.Fog(G3_BG, 68, 220);
+  scene.fog = new THREE.Fog(G3_BG, 68, 230);
 
+  // Per-mount disposables (cached geometries & textures live in HOME_CACHE across SPA hops!)
   const disposables = [];
   const track = obj => { disposables.push(obj); return obj; };
 
-  // 1. Row-mode matte G3 Dove Grey studio floor with physical square elevator cutouts under each tile
-  const WELL_SIZE = SLAB_SIZE + 0.02;
-  const WELL_HALF = WELL_SIZE * 0.5;
-  const WELL_DEPTH = 2.05;
-  const floorCx = (placesList.length - 1) * STRIDE_X * 0.5;
-  const floorW = Math.max(400, placesList.length * STRIDE_X + 260);
-  const floorH = 260;
-
-  const floorShape = new THREE.Shape();
-  const fx0 = floorCx - floorW * 0.5, fx1 = floorCx + floorW * 0.5;
-  const fy0 = -floorH * 0.5, fy1 = floorH * 0.5;
-  floorShape.moveTo(fx0, fy0);
-  floorShape.lineTo(fx1, fy0);
-  floorShape.lineTo(fx1, fy1);
-  floorShape.lineTo(fx0, fy1);
-  floorShape.closePath();
-
-  for (let i = 0; i < placesList.length; i++) {
-    const cx = i * STRIDE_X;
-    const hole = new THREE.Path();
-    hole.moveTo(cx - WELL_HALF, -WELL_HALF);
-    hole.lineTo(cx - WELL_HALF,  WELL_HALF);
-    hole.lineTo(cx + WELL_HALF,  WELL_HALF);
-    hole.lineTo(cx + WELL_HALF, -WELL_HALF);
-    hole.closePath();
-    floorShape.holes.push(hole);
-  }
-  const rowFloorGeo = track(new THREE.ShapeGeometry(floorShape, 1));
-  {
-    const uvAttr = rowFloorGeo.attributes.uv;
-    const posAttr = rowFloorGeo.attributes.position;
-    for (let k = 0; k < posAttr.count; k++) {
-      uvAttr.setXY(k, (posAttr.getX(k) - fx0) / floorW, (posAttr.getY(k) - fy0) / floorH);
-    }
-    uvAttr.needsUpdate = true;
-  }
+  // One unbroken solid matte G3 Dove Grey studio floor (sculpted terrains physically break through this plane!)
+  const floorSpan = Math.max(600, placesList.length * STRIDE_X + 360);
+  const floorGeo = track(new THREE.PlaneGeometry(floorSpan, floorSpan));
   const floorMat = track(new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.92, metalness: 0.0 }));
-  const rowFloor = new THREE.Mesh(rowFloorGeo, floorMat);
-  rowFloor.rotation.x = -Math.PI / 2;
-  rowFloor.position.set(0, Y_TABLE, 0);
-  rowFloor.receiveShadow = true;
-  scene.add(rowFloor);
-
-  // 2. Solid continuous floor used seamlessly in Grid mode (and behind sealed wells)
-  const gridFloorGeo = track(new THREE.PlaneGeometry(420, 420));
-  const gridFloor = new THREE.Mesh(gridFloorGeo, floorMat);
-  gridFloor.rotation.x = -Math.PI / 2;
-  gridFloor.position.set(0, Y_TABLE, 30);
-  gridFloor.receiveShadow = true;
-  gridFloor.visible = (viewMode === 'grid');
-  rowFloor.visible = (viewMode === 'row');
-  scene.add(gridFloor);
-
-  // Softly lit architectural recessed elevator wells + seamless floor seal cap for exit transitions
-  const wellWallGeoX = track(new THREE.PlaneGeometry(WELL_SIZE, WELL_DEPTH));
-  const wellBottomGeo = track(new THREE.PlaneGeometry(WELL_SIZE, WELL_SIZE));
-  const wellRimThick = 0.05;
-  const wellRimGeoH = track(new THREE.PlaneGeometry(WELL_SIZE + wellRimThick * 2, wellRimThick));
-  const wellRimGeoV = track(new THREE.PlaneGeometry(wellRimThick, WELL_SIZE));
-  const createElevatorWell = (gx, gz) => {
-    const wg = new THREE.Group();
-    wg.position.set(gx, Y_TABLE, gz);
-    const wallMat = track(new THREE.MeshStandardMaterial({
-      color: 0x8F8A82, emissive: 0xFFF2DC, emissiveIntensity: 0.16,
-      roughness: 0.92, metalness: 0.0,
-    }));
-    const botMat = track(new THREE.MeshStandardMaterial({
-      color: 0xDCD5C8, emissive: 0xFFF3DE, emissiveIntensity: 0.42,
-      roughness: 0.85, metalness: 0.0,
-    }));
-    const rimMat = track(new THREE.MeshBasicMaterial({
-      color: 0xFFF9EE, transparent: true, opacity: 0.38, depthWrite: false,
-    }));
-    // Flush Dove Grey seal cap that fades in cleanly after a neighbor recedes into its well on exit!
-    const capMat = track(new THREE.MeshStandardMaterial({
-      color: 0xC6C3BD, roughness: 0.92, metalness: 0.0, transparent: true, opacity: 0.0,
-    }));
-    const yMid = -WELL_DEPTH * 0.5;
-    const wN = new THREE.Mesh(wellWallGeoX, wallMat); wN.position.set(0, yMid, -WELL_HALF); wg.add(wN);
-    const wS = new THREE.Mesh(wellWallGeoX, wallMat); wS.position.set(0, yMid,  WELL_HALF); wS.rotation.y = Math.PI; wg.add(wS);
-    const wW = new THREE.Mesh(wellWallGeoX, wallMat); wW.position.set(-WELL_HALF, yMid, 0); wW.rotation.y = Math.PI * 0.5; wg.add(wW);
-    const wE = new THREE.Mesh(wellWallGeoX, wallMat); wE.position.set( WELL_HALF, yMid, 0); wE.rotation.y = -Math.PI * 0.5; wg.add(wE);
-    const bot = new THREE.Mesh(wellBottomGeo, botMat); bot.rotation.x = -Math.PI / 2; bot.position.set(0, -WELL_DEPTH, 0); wg.add(bot);
-    const rN = new THREE.Mesh(wellRimGeoH, rimMat); rN.rotation.x = -Math.PI / 2; rN.position.set(0, 0.004, -WELL_HALF); wg.add(rN);
-    const rS = new THREE.Mesh(wellRimGeoH, rimMat); rS.rotation.x = -Math.PI / 2; rS.position.set(0, 0.004,  WELL_HALF); wg.add(rS);
-    const rW = new THREE.Mesh(wellRimGeoV, rimMat); rW.rotation.x = -Math.PI / 2; rW.position.set(-WELL_HALF, 0.004, 0); wg.add(rW);
-    const rE = new THREE.Mesh(wellRimGeoV, rimMat); rE.rotation.x = -Math.PI / 2; rE.position.set( WELL_HALF, 0.004, 0); wg.add(rE);
-    const cap = new THREE.Mesh(wellBottomGeo, capMat); cap.rotation.x = -Math.PI / 2; cap.position.set(0, 0.002, 0); cap.receiveShadow = true; cap.visible = false; wg.add(cap);
-    wg.visible = (viewMode === 'row');
-    scene.add(wg);
-    return { group: wg, wallMat, botMat, rimMat, capMat, cap };
-  };
+  const floor = new THREE.Mesh(floorGeo, floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(0, Y_TABLE, 0);
+  floor.receiveShadow = true;
+  scene.add(floor);
 
   // Hushed museum lighting — exact same normalized sun vector as explorer.html (-13.5, 7.6, 5.2)
   const BASE_SUN = 1.72, BASE_FILL = 0.60, BASE_AMB = 0.24;
@@ -174,14 +97,14 @@ export async function mountHomeGallery({
   hoverSpot.target = spotTarget;
   scene.add(hoverSpot);
 
-  const haloCanvas = document.createElement('canvas'); haloCanvas.width = 512; haloCanvas.height = 512;
+  const haloCanvas = document.createElement('canvas'); haloCanvas.width = 256; haloCanvas.height = 256;
   const hctx = haloCanvas.getContext('2d');
-  const hGrad = hctx.createRadialGradient(256, 256, 48, 256, 256, 256);
+  const hGrad = hctx.createRadialGradient(128, 128, 24, 128, 128, 128);
   hGrad.addColorStop(0.0, 'rgba(255, 251, 242, 0.30)');
   hGrad.addColorStop(0.46, 'rgba(255, 249, 238, 0.13)');
   hGrad.addColorStop(0.76, 'rgba(255, 248, 236, 0.03)');
   hGrad.addColorStop(1.0, 'rgba(255, 248, 236, 0.0)');
-  hctx.fillStyle = hGrad; hctx.fillRect(0, 0, 512, 512);
+  hctx.fillStyle = hGrad; hctx.fillRect(0, 0, 256, 256);
   const haloTex = track(new THREE.CanvasTexture(haloCanvas)); haloTex.colorSpace = THREE.SRGBColorSpace;
   const haloMat = track(new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending }));
   const haloMesh = new THREE.Mesh(track(new THREE.PlaneGeometry(SLAB_SIZE * 1.9, SLAB_SIZE * 1.9)), haloMat);
@@ -211,34 +134,31 @@ export async function mountHomeGallery({
   keylineGroup.visible = true;
   scene.add(keylineGroup);
 
-  // Physical 3D Archival Museum Placard Card resting flush on the floor directly below each tile
+  // Shared blank archival paper texture for all museum placards (saves N CanvasTextures!)
+  const blankCardCanvas = document.createElement('canvas'); blankCardCanvas.width = 128; blankCardCanvas.height = 64;
+  {
+    const g = blankCardCanvas.getContext('2d');
+    g.fillStyle = '#F5F2EC'; g.fillRect(0, 0, 128, 64);
+    g.fillStyle = 'rgba(120, 112, 100, 0.04)';
+    for (let y = 0; y < 64; y += 4) g.fillRect(0, y, 128, 1);
+  }
+  const sharedCardPaperTex = track(new THREE.CanvasTexture(blankCardCanvas));
+  sharedCardPaperTex.colorSpace = THREE.SRGBColorSpace;
+
   function createMuseumCard(title) {
     const label = String(title || '').toUpperCase();
     const g = new THREE.Group();
-    const c = document.createElement('canvas');
-    const ctx = c.getContext('2d');
+    const tc = document.createElement('canvas');
+    const tctx = tc.getContext('2d');
     const fSz = 34, padX = 42, padY = 26, tracking = 4.2;
 
-    const measureTracked = str => {
-      ctx.font = `500 ${fSz}px GSM, monospace`;
-      let w = 0;
-      for (let i = 0; i < str.length; i++) w += ctx.measureText(str[i]).width + (i < str.length - 1 ? tracking : 0);
-      return w;
-    };
+    tctx.font = `500 ${fSz}px GSM, monospace`;
+    let fullTextW = 0;
+    for (let i = 0; i < label.length; i++) fullTextW += tctx.measureText(label[i]).width + (i < label.length - 1 ? tracking : 0);
 
-    const fullTextW = measureTracked(label);
     const cw = Math.max(360, Math.min(1024, Math.ceil(fullTextW + padX * 2)));
     const ch = Math.ceil(padY * 2 + fSz * 1.25);
-
-    c.width = cw; c.height = ch;
-    ctx.fillStyle = '#F5F2EC';
-    ctx.fillRect(0, 0, cw, ch);
-    ctx.fillStyle = 'rgba(120, 112, 100, 0.035)';
-    for (let y = 0; y < ch; y += 4) ctx.fillRect(0, y, cw, 1);
-    const paperTx = track(new THREE.CanvasTexture(c)); paperTx.colorSpace = THREE.SRGBColorSpace; paperTx.anisotropy = 16;
-
-    const tc = document.createElement('canvas'); tc.width = cw; tc.height = ch;
-    const tctx = tc.getContext('2d');
+    tc.width = cw; tc.height = ch;
     tctx.font = `500 ${fSz}px GSM, monospace`;
     tctx.textAlign = 'left'; tctx.textBaseline = 'middle';
     tctx.fillStyle = '#242220';
@@ -247,12 +167,11 @@ export async function mountHomeGallery({
       tctx.fillText(label[i], txX, ch * 0.5 + 1);
       txX += tctx.measureText(label[i]).width + tracking;
     }
-    const inkTx = track(new THREE.CanvasTexture(tc)); inkTx.colorSpace = THREE.SRGBColorSpace; inkTx.anisotropy = 16;
+    const inkTx = track(new THREE.CanvasTexture(tc)); inkTx.colorSpace = THREE.SRGBColorSpace; inkTx.anisotropy = 8;
 
     const pxToW = 0.0080;
     const cardW = cw * pxToW, cardD = ch * pxToW, cardH = 0.11;
-
-    const topMat = track(new THREE.MeshStandardMaterial({ map: paperTx, roughness: 0.90, metalness: 0.0, transparent: true, opacity: 1.0 }));
+    const topMat = track(new THREE.MeshStandardMaterial({ map: sharedCardPaperTex, roughness: 0.90, metalness: 0.0, transparent: true, opacity: 1.0 }));
     const edgeMat = track(new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88, metalness: 0.0, transparent: true, opacity: 1.0 }));
     const cardGeo = track(new THREE.BoxGeometry(cardW, cardH, cardD));
     const cardMesh = new THREE.Mesh(cardGeo, [edgeMat, edgeMat, topMat, edgeMat, edgeMat, edgeMat]);
@@ -274,8 +193,8 @@ export async function mountHomeGallery({
     const w = viewportEl.clientWidth || 1280;
     return w < 700 ? 2 : (w < 1040 ? 3 : 4);
   };
-  const getGridPos = idx => {
-    const cols = getGridCols();
+  let activeGridCols = getGridCols();
+  const getGridPos = (idx, cols = activeGridCols) => {
     const col = idx % cols, row = Math.floor(idx / cols);
     return {
       x: (col - (cols - 1) * 0.5) * GRID_STRIDE_X,
@@ -283,100 +202,116 @@ export async function mountHomeGallery({
     };
   };
 
-  async function loadTilePreview(p, idx) {
+  // Synchronous lightweight tile scaffold (zero blocking before Frame 1!)
+  const allHitMeshes = [];
+  const tiles = placesList.map((p, idx) => {
     const rowX = idx * STRIDE_X, rowZ = 0;
     const gp = getGridPos(idx);
-    const pq = `?place=${encodeURIComponent(p.id)}`;
-    const storyUrl = isLocalServer ? `./story.json${pq}` : `./places/${p.id}/story.json`;
-    const assetUrl = rel => isLocalServer ? `./assets/${rel}${pq}` : `./places/${p.id}/assets/${rel}`;
-
-    const [story, meta] = await Promise.all([
-      fetch(storyUrl).then(r => r.json()),
-      fetch(assetUrl('meta.json')).then(r => r.json()).catch(() => ({})),
-    ]);
-    const oldestFile = (story.historicalMaps || [])[0]?.file || 'layers/historical/usgs_modern_topo.webp';
-    const mapImg = await new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = assetUrl(oldestFile); });
-    const mapTex = track(new THREE.Texture(mapImg));
-    mapTex.colorSpace = THREE.SRGBColorSpace; mapTex.anisotropy = 8; mapTex.needsUpdate = true;
-
-    const GRID = 56;
-    const HALF_KM = story.halfKm || 5.0;
-    let MAX_ELEV = 0.45;
-    const PIN_PX = meta.pinPx || 384, PIN_PY = meta.pinPy || 384, M_PER_PX = meta.mPerPx || 28.2;
-    const slabGeo = track(new THREE.PlaneGeometry(SLAB_SIZE, SLAB_SIZE, GRID - 1, GRID - 1));
-    slabGeo.rotateX(-Math.PI / 2);
-
-    try {
-      const tc = document.createElement('canvas'); tc.width = 768; tc.height = 768;
-      const tctx = tc.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true });
-      tctx.imageSmoothingEnabled = false;
-      const tilesRes = await Promise.all([0,1,2].flatMap(dy => [0,1,2].map(dx =>
-        fetch(assetUrl(`terrarium_${dx}_${dy}.png`)).then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })).then(im => ({ dx, dy, im })).catch(() => ({ dx, dy, im: null }))
-      )));
-      for (const { dx, dy, im } of tilesRes) if (im) tctx.drawImage(im, dx * 256, dy * 256, 256, 256);
-      const ptr = tctx.getImageData(0, 0, 768, 768).data;
-      const g = (x, y) => { const o = (y * 768 + x) * 4; return Math.max(0, (ptr[o]*256 + ptr[o+1] + ptr[o+2]/256) - 32768); };
-      const halfPx = (HALF_KM * 1000) / M_PER_PX;
-      const vals = new Float32Array(GRID * GRID);
-      let dMin = 1e9, dMax = -1e9;
-      for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
-        const cx = clamp(Math.round(PIN_PX + ((i/(GRID-1))*2 - 1)*halfPx), 0, 767);
-        const cy = clamp(Math.round(PIN_PY + ((j/(GRID-1))*2 - 1)*halfPx), 0, 767);
-        const m = g(cx, cy);
-        vals[j * GRID + i] = m; if (m < dMin) dMin = m; if (m > dMax) dMax = m;
-      }
-      const span = Math.max(1.0, dMax - dMin);
-      const hCap = SLAB_SIZE * 0.135;
-      MAX_ELEV = hCap * Math.tanh(((span / (HALF_KM * 2000)) * SLAB_SIZE * 5.0) / hCap);
-      const pos = slabGeo.attributes.position;
-      for (let k = 0; k < vals.length; k++) pos.setY(k, Math.pow(clamp01((vals[k] - dMin) / span), 0.90) * MAX_ELEV);
-      slabGeo.computeVertexNormals();
-    } catch {}
-
-    const well = createElevatorWell(rowX, rowZ);
-    const tileGroup = new THREE.Group();
     const initX = viewMode === 'grid' ? gp.x : rowX;
     const initZ = viewMode === 'grid' ? gp.z : rowZ;
+
+    const tileGroup = new THREE.Group();
     tileGroup.position.set(initX, 0, initZ);
 
-    const dropY = Math.min(WELL_DEPTH - 0.12, MAX_ELEV + EDGE_H + 0.18);
+    const maxElev = Number(p.maxElev || 0.55);
+    const dropY = maxElev + EDGE_H + 0.22;
     const slabGroup = new THREE.Group();
     const isReturnTarget = isReturn && returnPlaceId && p.id === returnPlaceId;
     slabGroup.position.set(0, isReturnTarget ? 0 : -dropY, 0);
     tileGroup.add(slabGroup);
 
-    const topMat = track(new THREE.MeshStandardMaterial({ map: mapTex, roughness: 0.88, transparent: true, opacity: 1.0 }));
-    const topMesh = new THREE.Mesh(slabGeo, topMat);
-    topMesh.castShadow = true; topMesh.receiveShadow = true;
-    topMesh.userData.tileIdx = idx;
-    slabGroup.add(topMesh);
-
-    const skirtGeo = track(buildSkirtGeo(slabGeo, GRID, Y_TABLE, EDGE_H, THREE));
-    const sideMat = track(new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88, transparent: true, opacity: 1.0 }));
-    const sideMesh = new THREE.Mesh(skirtGeo, sideMat);
-    sideMesh.castShadow = true; sideMesh.receiveShadow = true;
-    sideMesh.userData.tileIdx = idx;
-    slabGroup.add(sideMesh);
-
-    const sign = createMuseumCard(story.title || p.title || p.id);
+    const sign = createMuseumCard(p.title || p.id);
     sign.group.position.set(0, 0, viewMode === 'grid' ? SLAB_SIZE * 0.5 + 1.48 : SLAB_SIZE * 0.5 + 1.05);
     sign.group.scale.setScalar(viewMode === 'grid' ? 1.46 : 1.0);
     if (isReturnTarget) sign.textMat.opacity = 1.0;
     sign.mesh.userData.tileIdx = idx;
     tileGroup.add(sign.group);
+    allHitMeshes.push(sign.mesh);
 
     scene.add(tileGroup);
     return {
-      idx, id: p.id, title: story.title || p.title,
-      lat: story.lat ?? meta.lat ?? 42.4604, lon: story.lon ?? meta.lon ?? -71.3489,
+      idx, id: p.id, title: p.title || p.id, hasPreview: Boolean(p.hasPreview),
+      lat: p.lat ?? 42.4604, lon: p.lon ?? -71.3489, maxElev,
       rowX, rowZ, gx: initX, gz: initZ,
-      group: tileGroup, slabGroup, dropY, well, isReturnTarget,
-      hitMeshes: [topMesh, sideMesh, sign.mesh], topMat, sideMat, sign,
+      group: tileGroup, slabGroup, dropY, isReturnTarget,
+      loaded: false, loadedAt: -1, topMat: null, sideMat: null, sign,
     };
-  }
+  });
 
-  const tiles = await Promise.all(placesList.map((p, idx) => loadTilePreview(p, idx)));
-  if (paperAudio?.playHomeNote && !isReturn) paperAudio.playHomeNote();
+  // Fast cached asset loader: 2 tiny files (512px WebP + 64x64 grayscale PNG) -> ~48 KB per place!
+  const loadImg = url => new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = url; });
+
+  async function hydrateTile(t) {
+    if (t.loaded || disposed) return;
+    let cached = HOME_CACHE.get(t.id);
+    if (!cached) {
+      const pq = `?place=${encodeURIComponent(t.id)}`;
+      const assetUrl = rel => isLocalServer ? `./assets/${rel}${pq}` : `./places/${t.id}/assets/${rel}`;
+      const storyUrl = isLocalServer ? `./story.json${pq}` : `./places/${t.id}/story.json`;
+
+      const GRID = 64;
+      const slabGeo = new THREE.PlaneGeometry(SLAB_SIZE, SLAB_SIZE, GRID - 1, GRID - 1);
+      slabGeo.rotateX(-Math.PI / 2);
+      let mapTex = null, maxElev = t.maxElev, lat = t.lat, lon = t.lon;
+
+      if (t.hasPreview) {
+        const [mapImg, demImg] = await Promise.all([
+          loadImg(assetUrl('preview_map.webp')),
+          loadImg(assetUrl('preview_dem.png')).catch(() => null),
+        ]);
+        if (disposed) return;
+        mapTex = new THREE.Texture(mapImg);
+        mapTex.colorSpace = THREE.SRGBColorSpace; mapTex.anisotropy = 8; mapTex.needsUpdate = true;
+
+        if (demImg) {
+          const dc = document.createElement('canvas'); dc.width = GRID; dc.height = GRID;
+          const dctx = dc.getContext('2d', { willReadFrequently: true });
+          dctx.drawImage(demImg, 0, 0, GRID, GRID);
+          const data = dctx.getImageData(0, 0, GRID, GRID).data;
+          const pos = slabGeo.attributes.position;
+          for (let k = 0; k < GRID * GRID; k++) pos.setY(k, (data[k * 4] / 255) * maxElev);
+          slabGeo.computeVertexNormals();
+        }
+      } else {
+        // Fallback for any place without pre-baked preview assets
+        const [story, meta] = await Promise.all([
+          fetch(storyUrl).then(r => r.json()),
+          fetch(assetUrl('meta.json')).then(r => r.json()).catch(() => ({})),
+        ]);
+        lat = story.lat ?? meta.lat ?? lat; lon = story.lon ?? meta.lon ?? lon;
+        const oldestFile = (story.historicalMaps || [])[0]?.file || 'layers/historical/usgs_modern_topo.webp';
+        const mapImg = await loadImg(assetUrl(oldestFile));
+        if (disposed) return;
+        mapTex = new THREE.Texture(mapImg);
+        mapTex.colorSpace = THREE.SRGBColorSpace; mapTex.anisotropy = 8; mapTex.needsUpdate = true;
+      }
+
+      const skirtGeo = buildSkirtGeo(slabGeo, GRID, Y_TABLE, EDGE_H, THREE);
+      cached = { slabGeo, skirtGeo, mapTex, maxElev, lat, lon };
+      HOME_CACHE.set(t.id, cached);
+    }
+
+    if (disposed || t.loaded) return;
+    t.maxElev = cached.maxElev;
+    t.dropY = cached.maxElev + EDGE_H + 0.22;
+    t.lat = cached.lat; t.lon = cached.lon;
+
+    const topMat = track(new THREE.MeshStandardMaterial({ map: cached.mapTex, roughness: 0.88, transparent: true, opacity: 1.0 }));
+    const topMesh = new THREE.Mesh(cached.slabGeo, topMat);
+    topMesh.castShadow = true; topMesh.receiveShadow = true;
+    topMesh.userData.tileIdx = t.idx;
+    t.slabGroup.add(topMesh);
+
+    const sideMat = track(new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88, transparent: true, opacity: 1.0 }));
+    const sideMesh = new THREE.Mesh(cached.skirtGeo, sideMat);
+    sideMesh.castShadow = true; sideMesh.receiveShadow = true;
+    sideMesh.userData.tileIdx = t.idx;
+    t.slabGroup.add(sideMesh);
+
+    t.topMat = topMat; t.sideMat = sideMat;
+    t.loaded = true; t.loadedAt = introElapsed;
+    allHitMeshes.push(topMesh, sideMesh);
+  }
 
   // Subtle Left / Right Row Carets + Counter + Whisper-thin Grid Scroll Indicator
   const navOverlay = document.createElement('div');
@@ -411,8 +346,7 @@ export async function mountHomeGallery({
 
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 420);
 
-  function getGridMetrics() {
-    const cols = getGridCols();
+  function getGridMetrics(cols = activeGridCols) {
     const numRows = Math.max(1, Math.ceil(tiles.length / cols));
     const aspect = Math.max(0.65, viewportEl.clientWidth / Math.max(1, viewportEl.clientHeight));
     const fovV = camera.fov * Math.PI / 180;
@@ -420,42 +354,37 @@ export async function mountHomeGallery({
     const totalW = cols * GRID_STRIDE_X;
     const dist = Math.max(36.0, (totalW * 0.55) / Math.tan(fovH * 0.5));
     const visZ = 2 * dist * Math.tan(fovV * 0.5);
-    const topEdge = -SLAB_SIZE * 0.5 - 3.4; // breathing room under top-left breadcrumb
+    const topEdge = -SLAB_SIZE * 0.5 - 3.4;
     const botEdge = (numRows - 1) * GRID_STRIDE_Z + SLAB_SIZE * 0.5 + 4.4;
     const spanZ = botEdge - topEdge;
     let minZ, maxZ;
-    if (spanZ <= visZ) {
-      minZ = maxZ = (topEdge + botEdge) * 0.5;
-    } else {
-      minZ = topEdge + visZ * 0.5;
-      maxZ = botEdge - visZ * 0.5;
-    }
+    if (spanZ <= visZ) { minZ = maxZ = (topEdge + botEdge) * 0.5; }
+    else { minZ = topEdge + visZ * 0.5; maxZ = botEdge - visZ * 0.5; }
     return { cols, numRows, dist, visZ, spanZ, minZ, maxZ };
   }
 
   let rowIdx = isReturn && returnPlaceId ? Math.max(0, tiles.findIndex(t => t.id === returnPlaceId)) : 0;
   let hoveredIdx = -1;
   const BASE_ELEV = 68.0;
-  const INTRO_DUR = isReturn ? 0.92 : (viewMode === 'grid' ? 1.85 : 3.0);
-  const RISE_DUR = isReturn ? 0.62 : 1.20;
+  // Symmetrical first-load intro (~3.2s) with leisurely 2.0s emergence through the grey floor; snappy ~0.95s on return!
+  const INTRO_DUR = isReturn ? 0.95 : (viewMode === 'grid' ? 2.4 : 3.2);
+  const RISE_DUR = isReturn ? 0.85 : 2.05;
 
   let gridScrollTgt = getGridMetrics().minZ;
   if (isReturn && viewMode === 'grid') {
     const gm = getGridMetrics();
-    const gp = getGridPos(rowIdx);
-    gridScrollTgt = clamp(gp.z, gm.minZ, gm.maxZ);
+    gridScrollTgt = clamp(getGridPos(rowIdx).z, gm.minZ, gm.maxZ);
   }
 
-  // Strictly symmetrical intro camera (azim = 0 always — zero skewed tilt!)
   const startTile = tiles[rowIdx] || tiles[0];
   const gm0 = getGridMetrics();
   const introStart = viewMode === 'grid'
     ? (isReturn
         ? { lx: startTile.gx, ly: 0.05, lz: startTile.gz, dist: 19.0, elev: 52.0, azim: 0.0 }
-        : { lx: 0, ly: 0.0, lz: gridScrollTgt - 1.5, dist: gm0.dist * 1.12, elev: 89.4, azim: 0.0 })
+        : { lx: 0, ly: 0.0, lz: gridScrollTgt - 1.2, dist: gm0.dist * 1.12, elev: 89.4, azim: 0.0 })
     : (isReturn
         ? { lx: startTile.rowX, ly: 0.05, lz: 0.0, dist: 16.5, elev: 48.0, azim: 0.0 }
-        : { lx: startTile.rowX + STRIDE_X * 1.35, ly: 0.08, lz: 1.8, dist: getBaseDist() * 1.88, elev: 54.0, azim: 0.0 });
+        : { lx: startTile.rowX + STRIDE_X * 1.45, ly: 0.08, lz: 1.8, dist: getBaseDist() * 1.92, elev: 54.0, azim: 0.0 });
 
   const cam = { ...introStart };
   const tgt = viewMode === 'grid'
@@ -463,6 +392,16 @@ export async function mountHomeGallery({
     : { lx: startTile.rowX, ly: 0.08, lz: 0.45, dist: getBaseDist(), elev: BASE_ELEV, azim: 0.0 };
 
   let entering = false, enterT = 0, enterTile = null, keyVis = isReturn ? 1.0 : 0.0, userStepped = false;
+  let introElapsed = 0, enterElapsed = 0;
+
+  // Unified sink-and-emerge morph state for Row <-> Grid switching & Grid column-count resize (zero sideways sliding!)
+  let morph = null; // { phase: 'sink'|'rise', t: 0, sinkDur, riseDur, onSwap }
+  function startSinkRiseMorph(onSwap, sinkDur = 0.26, riseDur = 0.85) {
+    if (entering) return;
+    userStepped = true;
+    morph = { phase: 'sink', t: 0, sinkDur, riseDur, onSwap };
+  }
+
   const keyPos = { x: startTile.gx, z: startTile.gz };
   keylineGroup.position.set(keyPos.x, Y_TABLE + 0.014, keyPos.z);
   haloMesh.position.set(keyPos.x, Y_TABLE + 0.008, keyPos.z);
@@ -485,7 +424,20 @@ export async function mountHomeGallery({
     if (cnt) cnt.textContent = `${String(rowIdx + 1).padStart(2, '0')} / ${String(tiles.length).padStart(2, '0')}`;
   }
 
-  function updateCameraTarget() {
+  function snapTileLayout(mode, cols) {
+    const isGrid = mode === 'grid';
+    for (let i = 0; i < tiles.length; i++) {
+      const t = tiles[i];
+      const gp = getGridPos(i, cols);
+      t.gx = isGrid ? gp.x : t.rowX;
+      t.gz = isGrid ? gp.z : t.rowZ;
+      t.group.position.set(t.gx, 0, t.gz);
+      t.sign.group.scale.setScalar(isGrid ? 1.46 : 1.0);
+      t.sign.group.position.z = isGrid ? SLAB_SIZE * 0.5 + 1.48 : SLAB_SIZE * 0.5 + 1.05;
+    }
+  }
+
+  function updateCameraTarget(snap = false) {
     if (entering) return;
     if (viewMode === 'grid') {
       const gm = getGridMetrics();
@@ -497,26 +449,27 @@ export async function mountHomeGallery({
       tgt.ly = 0.08; tgt.lz = 0.45;
       tgt.dist = getBaseDist(); tgt.elev = BASE_ELEV; tgt.azim = 0.0;
     }
+    if (snap) Object.assign(cam, tgt);
   }
 
   function setHomeViewMode(nextMode) {
     if (entering || nextMode === viewMode) return;
-    userStepped = true;
-    viewMode = nextMode;
-    try { localStorage.setItem(VIEW_KEY, viewMode); } catch {}
-    hoveredIdx = -1;
-    const isGrid = viewMode === 'grid';
-    gridFloor.visible = isGrid;
-    rowFloor.visible = !isGrid;
-    for (const t of tiles) t.well.group.visible = !isGrid;
-    if (isGrid) {
-      const gm = getGridMetrics();
-      const gp = getGridPos(rowIdx);
-      gridScrollTgt = clamp(gp.z, gm.minZ, gm.maxZ);
-    }
-    syncModeChrome();
-    updateCameraTarget();
-    if (paperAudio?.playHoverGlow) paperAudio.playHoverGlow(isGrid ? 1 : -1);
+    try { localStorage.setItem(VIEW_KEY, nextMode); } catch {}
+    if (paperAudio?.playHoverGlow) paperAudio.playHoverGlow(nextMode === 'grid' ? 1 : -1);
+    startSinkRiseMorph(() => {
+      viewMode = nextMode;
+      hoveredIdx = -1;
+      activeGridCols = getGridCols();
+      snapTileLayout(viewMode, activeGridCols);
+      if (viewMode === 'grid') {
+        const gm = getGridMetrics();
+        gridScrollTgt = clamp(getGridPos(rowIdx).z, gm.minZ, gm.maxZ);
+      }
+      syncModeChrome();
+      updateCameraTarget(true);
+      const sel = tiles[rowIdx];
+      if (sel) { keyPos.x = sel.gx; keyPos.z = sel.gz; }
+    }, 0.26, 0.85);
   }
   if (homeRowBtn) homeRowBtn.onclick = () => setHomeViewMode('row');
   if (homeGridBtn) homeGridBtn.onclick = () => setHomeViewMode('grid');
@@ -535,7 +488,7 @@ export async function mountHomeGallery({
 
   function enterPlace(idx) {
     if (entering || idx < 0 || !tiles[idx]) return;
-    entering = true; enterT = 0; enterTile = tiles[idx]; rowIdx = idx;
+    entering = true; enterT = 0; enterTile = tiles[idx]; rowIdx = idx; morph = null;
     navOverlay.style.opacity = '0'; navOverlay.style.pointerEvents = 'none';
     const ex = enterTile.group.position.x, ez = enterTile.group.position.z;
     tgt.lx = ex; tgt.lz = ez; tgt.ly = 0.05;
@@ -548,12 +501,8 @@ export async function mountHomeGallery({
       const getHandoffCam = () => {
         const s = 12.8 / SLAB_SIZE;
         return {
-          lx: (cam.lx - ex) * s,
-          lz: (cam.lz - ez) * s,
-          ly: cam.ly,
-          dist: cam.dist * s,
-          elev: cam.elev,
-          azim: cam.azim,
+          lx: (cam.lx - ex) * s, lz: (cam.lz - ez) * s, ly: cam.ly,
+          dist: cam.dist * s, elev: cam.elev, azim: cam.azim,
         };
       };
       onEnterPlace(enterTile.id, 660, getHandoffCam);
@@ -571,11 +520,10 @@ export async function mountHomeGallery({
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
-  const allHitMeshes = tiles.flatMap(t => t.hitMeshes);
 
   canvas.style.cursor = 'default';
   canvas.addEventListener('mousemove', e => {
-    if (entering) return;
+    if (entering || morph) return;
     const r = canvas.getBoundingClientRect();
     pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
@@ -588,7 +536,7 @@ export async function mountHomeGallery({
     if (!entering) { canvas.style.cursor = 'default'; hoveredIdx = -1; }
   }, { signal });
   canvas.addEventListener('click', e => {
-    if (entering) return;
+    if (entering || morph) return;
     const r = canvas.getBoundingClientRect();
     pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
@@ -628,69 +576,113 @@ export async function mountHomeGallery({
     else if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); enterPlace(rowIdx); }
   }, { signal });
 
+  // Debounced resize: if Grid column count changes, do a snappy sink-and-re-rise instead of sliding sideways!
+  let resizeTimer = null;
   const syncSize = () => {
     const w = Math.max(1, viewportEl.clientWidth), h = Math.max(1, viewportEl.clientHeight);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
-    updateCameraTarget();
+    const nextCols = getGridCols();
+    if (viewMode === 'grid' && nextCols !== activeGridCols && !entering) {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (disposed || entering) return;
+        const nc = getGridCols();
+        if (nc === activeGridCols) return;
+        startSinkRiseMorph(() => {
+          activeGridCols = nc;
+          snapTileLayout('grid', activeGridCols);
+          updateCameraTarget(true);
+        }, 0.20, 0.65);
+      }, 120);
+    } else {
+      updateCameraTarget();
+    }
   };
   const ro = new ResizeObserver(syncSize);
   ro.observe(viewportEl);
   syncSize();
 
-  let rafId = 0, last = performance.now(), introElapsed = 0, enterElapsed = 0;
+  // Progressive background streaming: prioritize tiles closest to rowIdx first, then stream batches of 4!
+  const loadOrder = [...tiles].sort((a, b) => Math.abs(a.idx - rowIdx) - Math.abs(b.idx - rowIdx));
+  (async () => {
+    const firstBatch = loadOrder.slice(0, 8);
+    await Promise.all(firstBatch.map(hydrateTile));
+    if (!disposed && paperAudio?.playHomeNote && !isReturn) paperAudio.playHomeNote();
+    for (let k = 8; k < loadOrder.length; k += 4) {
+      if (disposed) break;
+      await Promise.all(loadOrder.slice(k, k + 4).map(hydrateTile));
+    }
+  })();
+
+  let rafId = 0, last = performance.now();
   const easeDrift = x => 1 - Math.pow(1 - clamp01(x), 3.0);
-  const easeRise = x => 1 - Math.pow(1 - clamp01(x), 3.2);
+  const easeRise = x => 1 - Math.pow(1 - clamp01(x), 2.8);
 
   function animate(now) {
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     introElapsed += dt;
 
-    const inIntro = !entering && !userStepped && introElapsed < INTRO_DUR;
+    const inIntro = !entering && !userStepped && !morph && introElapsed < INTRO_DUR;
     const introU = clamp01(introElapsed / INTRO_DUR);
     const isGrid = viewMode === 'grid';
-    const kLayout = 1 - Math.exp(-8.5 * dt);
 
-    // 1. Tile layout morphing (Row <-> 4-across Grid) & elevator rise / receding exit
-    for (let i = 0; i < tiles.length; i++) {
-      const t = tiles[i];
-      const gp = getGridPos(i);
-      const tx = isGrid ? gp.x : t.rowX;
-      const tz = isGrid ? gp.z : t.rowZ;
-      t.group.position.x = lerp(t.group.position.x, tx, kLayout);
-      t.group.position.z = lerp(t.group.position.z, tz, kLayout);
-      t.gx = t.group.position.x; t.gz = t.group.position.z;
-
-      const targetCardScale = isGrid ? 1.46 : 1.0;
-      const targetCardZ = isGrid ? SLAB_SIZE * 0.5 + 1.48 : SLAB_SIZE * 0.5 + 1.05;
-      t.sign.group.scale.setScalar(lerp(t.sign.group.scale.x, targetCardScale, kLayout));
-      t.sign.group.position.z = lerp(t.sign.group.position.z, targetCardZ, kLayout);
-
-      if (!entering) {
-        if (t.isReturnTarget) {
-          t.slabGroup.position.y = 0;
-          t.well.botMat.emissiveIntensity = 0;
-          t.well.wallMat.emissiveIntensity = 0;
-          t.well.rimMat.opacity = 0;
-          t.sign.textMat.opacity = 1.0;
-        } else {
-          const tStart = isReturn ? 0.04 : (0.04 + i * 0.12);
-          const rawP = userStepped ? 1.0 : clamp01((introElapsed - tStart) / RISE_DUR);
-          const lift = easeRise(rawP);
-          t.slabGroup.position.y = lerp(-t.dropY, 0, lift);
-          const glow = 1.0 - smoothstep(0.55, 1.0, rawP);
-          t.well.botMat.emissiveIntensity = 0.42 * glow;
-          t.well.wallMat.emissiveIntensity = 0.16 * glow;
-          t.well.rimMat.opacity = 0.38 * glow;
-          const textP = userStepped ? 1.0 : smoothstep(tStart + RISE_DUR * 0.35, tStart + RISE_DUR + 0.45, introElapsed);
-          t.sign.textMat.opacity = textP;
+    // Advance unified sink-and-emerge morph (Row <-> Grid or Grid column reflow)
+    let morphRiseY = null;
+    if (morph) {
+      morph.t += dt;
+      if (morph.phase === 'sink') {
+        const p = clamp01(morph.t / morph.sinkDur);
+        morphRiseY = 1.0 - easeRise(p); // 1 -> 0 (sinking below floor)
+        if (p >= 1.0) {
+          morph.onSwap();
+          morph.phase = 'rise';
+          morph.t = 0;
+          morphRiseY = 0.0;
         }
-        t.sign.group.visible = true;
+      } else {
+        const p = clamp01(morph.t / morph.riseDur);
+        morphRiseY = easeRise(p); // 0 -> 1 (emerging cleanly through grey floor)
+        if (p >= 1.0) morph = null;
       }
     }
 
-    // 2. Symmetrical camera motion (first-load 3.0s drift, snappy 0.92s return, or responsive Row/Grid tracking)
+    // 1. Viewport culling + vertical emergence through solid matte floor
+    const cullX = isGrid ? 90 : (cam.dist * 1.45 + SLAB_SIZE * 2.5);
+    const cullZ = isGrid ? (getGridMetrics().visZ * 0.72 + GRID_STRIDE_Z * 1.4) : 40;
+
+    for (let i = 0; i < tiles.length; i++) {
+      const t = tiles[i];
+      const inView = entering
+        ? (t === enterTile || (Math.abs(t.gx - cam.lx) < cullX && Math.abs(t.gz - cam.lz) < cullZ))
+        : (Math.abs(t.gx - cam.lx) < cullX && Math.abs(t.gz - cam.lz) < cullZ);
+      t.group.visible = inView;
+      if (!inView) continue;
+
+      if (!entering) {
+        if (morphRiseY !== null) {
+          t.slabGroup.position.y = lerp(-t.dropY, 0, morphRiseY);
+          t.sign.topMat.opacity = morphRiseY;
+          t.sign.edgeMat.opacity = morphRiseY;
+          t.sign.textMat.opacity = morphRiseY;
+        } else if (t.isReturnTarget) {
+          t.slabGroup.position.y = 0;
+          t.sign.topMat.opacity = 1.0; t.sign.edgeMat.opacity = 1.0; t.sign.textMat.opacity = 1.0;
+        } else {
+          const baseStart = isReturn ? 0.04 : (0.06 + Math.min(i, 12) * 0.12);
+          const effectiveStart = t.loaded ? Math.max(baseStart, t.loadedAt) : 1e9;
+          const rawP = t.loaded ? (userStepped ? clamp01((introElapsed - t.loadedAt) / 0.55) : clamp01((introElapsed - effectiveStart) / RISE_DUR)) : 0;
+          const lift = easeRise(rawP);
+          t.slabGroup.position.y = lerp(-t.dropY, 0, lift);
+          t.sign.topMat.opacity = 1.0; t.sign.edgeMat.opacity = 1.0;
+          t.sign.textMat.opacity = smoothstep(0.28, 0.92, rawP);
+        }
+        t.sign.group.visible = t.sign.topMat.opacity > 0.01;
+      }
+    }
+
+    // 2. Symmetrical camera motion (no skewed tilt!)
     if (inIntro) {
       const u = easeDrift(introU);
       cam.lx = lerp(introStart.lx, tgt.lx, u);
@@ -700,13 +692,15 @@ export async function mountHomeGallery({
       cam.elev = lerp(introStart.elev, tgt.elev, u);
       cam.azim = 0.0;
     } else {
-      const damp = entering ? 6.4 : (isGrid ? 8.0 : 5.8);
+      const damp = entering ? 6.4 : (isGrid ? 8.2 : 5.8);
       const k = 1 - Math.exp(-damp * dt);
       cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
       cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
     }
 
-    // Keep crisp shadow frustum covering either the focused Row tiles or the full 4-across Grid!
+    // Keep floor centered beneath the camera so it stretches infinitely for 100+ places!
+    floor.position.set(cam.lx, Y_TABLE, cam.lz);
+
     const shHalf = isGrid ? 42 : 30;
     if (sun.shadow.camera.right !== shHalf) {
       sun.shadow.camera.left = -shHalf; sun.shadow.camera.right = shHalf;
@@ -716,12 +710,12 @@ export async function mountHomeGallery({
     sun.position.set(cam.lx - 27.0, 15.2, cam.lz + 10.4);
     sunTarget.position.set(cam.lx, 0, cam.lz);
 
-    // Update subtle vertical scroll indicator in Grid mode
+    // Grid scroll indicator
     const trackEl = document.getElementById('gridScrollTrack');
     const thumbEl = document.getElementById('gridScrollThumb');
     if (trackEl && thumbEl) {
       const gm = getGridMetrics();
-      const scrollable = isGrid && !entering && (gm.maxZ - gm.minZ > 0.5);
+      const scrollable = isGrid && !entering && !morph && (gm.maxZ - gm.minZ > 0.5);
       trackEl.classList.toggle('show', scrollable);
       if (scrollable) {
         const frac = clamp01((cam.lz - gm.minZ) / Math.max(1e-4, gm.maxZ - gm.minZ));
@@ -731,13 +725,12 @@ export async function mountHomeGallery({
       }
     }
 
-    // Keyline + spotlight: locked to centered tile in Row mode, or follows hovered tile cleanly in Grid mode!
     if (!entering) {
-      navOverlay.style.opacity = String((userStepped || isReturn || introU >= 0.72) ? 1 : 0);
+      navOverlay.style.opacity = String((!morph && (userStepped || isReturn || introU >= 0.72)) ? 1 : 0);
     }
     const focusIdx = isGrid ? hoveredIdx : rowIdx;
     const sel = focusIdx >= 0 ? tiles[focusIdx] : null;
-    const targetKeyVis = entering ? 0.0 : (sel ? (userStepped || isReturn ? 1.0 : smoothstep(0.65, 0.96, introU)) : 0.0);
+    const targetKeyVis = (entering || morph) ? 0.0 : (sel ? (userStepped || isReturn ? 1.0 : smoothstep(0.65, 0.96, introU)) : 0.0);
     keyVis = lerp(keyVis, targetKeyVis, 1 - Math.exp(-10.0 * dt));
     if (sel) {
       const kp = 1 - Math.exp(-12.0 * dt);
@@ -749,14 +742,13 @@ export async function mountHomeGallery({
       spotTarget.position.set(keyPos.x, 0, keyPos.z);
     }
 
-    // 3. Entering a place: neighboring tiles smoothly recede back down into the floor and seal flush!
+    // 3. Entering a place: neighboring tiles smoothly sink straight back beneath the unbroken grey floor!
     if (entering) {
       enterElapsed += dt;
       enterT = Math.min(1, enterT + dt / 0.52);
       const fade = 1.0 - smoothstep(0, 1, enterT);
       const signFade = 1.0 - smoothstep(0, 0.16, enterElapsed);
-      const recedeP = easeRise(smoothstep(0.0, 0.78, enterT));
-      const sealP = smoothstep(0.45, 0.95, enterT);
+      const recedeP = easeRise(smoothstep(0.0, 0.85, enterT));
 
       keyMat.opacity = 0.88 * fade * keyVis;
       keyGlowMat.opacity = 0.22 * fade * keyVis;
@@ -775,17 +767,6 @@ export async function mountHomeGallery({
         t.sign.group.visible = signFade > 0.005;
         if (t !== enterTile) {
           t.slabGroup.position.y = lerp(0, -t.dropY, recedeP);
-          if (!isGrid) {
-            t.well.cap.visible = true;
-            t.well.capMat.opacity = sealP;
-            t.well.botMat.emissiveIntensity = 0;
-            t.well.wallMat.emissiveIntensity = 0;
-            t.well.rimMat.opacity = 0;
-          } else {
-            // In solid-floor Grid mode, receding tiles softly sink & fade cleanly below the floor
-            t.topMat.opacity = 1.0 - smoothstep(0.35, 0.92, enterT);
-            t.sideMat.opacity = t.topMat.opacity;
-          }
         }
       }
     } else {
@@ -809,6 +790,8 @@ export async function mountHomeGallery({
   rafId = requestAnimationFrame(animate);
 
   return function cleanup() {
+    disposed = true;
+    clearTimeout(resizeTimer);
     cancelAnimationFrame(rafId);
     ac.abort();
     ro.disconnect();
