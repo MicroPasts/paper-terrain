@@ -108,17 +108,19 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
 
   let t = tOpen2, curAz = 14.0;
   const aerialMids = [];
+  const unwrapAz = (from, targetDeg) => rnd1(from + ((((targetDeg - from) % 360) + 540) % 360 - 180));
 
   if (!events.length) {
+    // Pure map tour: stay inside the readable front/sides fan so map typography stays legible
     t += leg(4.2); aerialMids.push(rnd2(t));
-    fp.push({ t: rnd2(t), elevDeg: 84.0, azimDeg: 90.0, dist: 17.6, lxKm: rnd(-halfKm * 0.20), ly: 0.0, lzKm: rnd(-halfKm * 0.14), fov: 32.8, hold: false });
+    fp.push({ t: rnd2(t), elevDeg: 84.0, azimDeg: 48.0, dist: 17.6, lxKm: rnd(-halfKm * 0.20), ly: 0.0, lzKm: rnd(-halfKm * 0.14), fov: 32.8, hold: false });
     t += leg(4.8); aerialMids.push(rnd2(t));
-    fp.push({ t: rnd2(t), elevDeg: 46.0, azimDeg: 175.0, dist: 13.2, lxKm: rnd(halfKm * 0.16), ly: 0.08, lzKm: rnd(halfKm * 0.14), fov: 32.2, hold: false });
+    fp.push({ t: rnd2(t), elevDeg: 46.0, azimDeg: -52.0, dist: 13.2, lxKm: rnd(halfKm * 0.16), ly: 0.08, lzKm: rnd(halfKm * 0.14), fov: 32.2, hold: false });
     t += leg(4.6); aerialMids.push(rnd2(t));
-    fp.push({ t: rnd2(t), elevDeg: 84.0, azimDeg: 265.0, dist: 17.6, lxKm: rnd(halfKm * 0.18), ly: 0.0, lzKm: rnd(-halfKm * 0.12), fov: 32.8, hold: false });
+    fp.push({ t: rnd2(t), elevDeg: 84.0, azimDeg: 74.0, dist: 17.6, lxKm: rnd(halfKm * 0.18), ly: 0.0, lzKm: rnd(-halfKm * 0.12), fov: 32.8, hold: false });
     t += leg(4.2); aerialMids.push(rnd2(t));
-    fp.push({ t: rnd2(t), elevDeg: 48.0, azimDeg: 325.0, dist: 13.4, lxKm: 0.0, ly: 0.06, lzKm: 0.0, fov: 32.2, hold: false });
-    curAz = 325.0;
+    fp.push({ t: rnd2(t), elevDeg: 48.0, azimDeg: -24.0, dist: 13.4, lxKm: 0.0, ly: 0.06, lzKm: 0.0, fov: 32.2, hold: false });
+    curAz = -24.0;
   } else {
     const baseCycle = ['high_overhead', 'low_swerve', 'mid_orbit', 'low_swerve', 'high_overhead', 'mid_orbit'];
     const nMidMaps = Math.max(0, maps.length - 2);
@@ -130,13 +132,17 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
       }
     }
 
-    // Progressive 360-degree voyage around all 4 sides of the sculpted terrain (never retreating back to 0 deg!)
-    const azStep = clamp(320 / Math.max(4, events.length), 32, 74);
+    // Weighted 360-degree spectrum: ~80% readable front & side fan (-82..+78 deg),
+    // with 1-2 dramatic full-reverse hero stops (~168 / -166 deg) that glide smoothly back into the readable fan.
+    const azSpectrum = [22, 78, 168, -72, -24, 42, -82, -166, 68, 18, -56, 36];
     let lastPhrase = '';
     for (let idx = 0; idx < events.length; idx++) {
       const ev = events[idx];
+      const targetAz = unwrapAz(curAz, azSpectrum[idx % azSpectrum.length]);
+      const azAt = frac => rnd1(curAz + (targetAz - curAz) * frac);
+
       if (idx === 0) {
-        t += leg(3.1); curAz += rnd1(azStep * 0.35);
+        t += leg(3.1); curAz = targetAz;
       } else {
         const prev = events[idx - 1];
         const distKm = Math.hypot((ev.xKm || 0) - (prev.xKm || 0), (ev.zKm || 0) - (prev.zKm || 0));
@@ -155,37 +161,37 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
         const [[ax, azK], [bx, bzK]] = scenicPairs[(idx - 1) % scenicPairs.length];
 
         if (phrase === 'short_glide') {
-          t += leg(2.2); curAz += rnd1(azStep * 0.55);
+          t += leg(2.2); curAz = targetAz;
           aerialMids.push(rnd2(t - leg(1.1)));
         } else if (phrase === 'high_overhead') {
-          // Continue orbiting gently overhead so we descend onto the next landmark from a fresh side of the tile
-          t += leg(2.4); curAz = rnd1(curAz + azStep * 0.30); const tA = rnd2(t);
-          fp.push({ t: tA, elevDeg: 86.0, azimDeg: curAz, dist: 17.6, lxKm: rnd(ax * halfKm * 0.7), ly: 0.0, lzKm: rnd(azK * halfKm * 0.7), fov: 32.8, hold: false });
-          t += leg(3.2); curAz = rnd1(curAz + azStep * 0.35); const tB = rnd2(t);
+          // Rotate early toward the next readable side so wide map crossfades stay legible
+          t += leg(2.4); const tA = rnd2(t);
+          fp.push({ t: tA, elevDeg: 86.0, azimDeg: azAt(0.42), dist: 17.6, lxKm: rnd(ax * halfKm * 0.7), ly: 0.0, lzKm: rnd(azK * halfKm * 0.7), fov: 32.8, hold: false });
+          t += leg(3.2); const tB = rnd2(t);
           aerialMids.push(rnd2(0.5 * (tA + tB)));
-          fp.push({ t: tB, elevDeg: 86.0, azimDeg: curAz, dist: 17.6, lxKm: rnd(bx * halfKm * 0.7), ly: 0.0, lzKm: rnd(bzK * halfKm * 0.7), fov: 32.8, hold: false });
-          t += leg(2.4); curAz = rnd1(curAz + azStep * 0.25);
-          fp.push({ t: rnd2(t), elevDeg: 48.0, azimDeg: curAz, dist: 10.2, lxKm: rnd(0.5 * (bx * halfKm * 0.7 + ev.xKm)), ly: 0.12, lzKm: rnd(0.5 * (bzK * halfKm * 0.7 + ev.zKm)), fov: 31.8, hold: false });
-          t += leg(2.3); curAz = rnd1(curAz + azStep * 0.15);
+          fp.push({ t: tB, elevDeg: 86.0, azimDeg: azAt(0.76), dist: 17.6, lxKm: rnd(bx * halfKm * 0.7), ly: 0.0, lzKm: rnd(bzK * halfKm * 0.7), fov: 32.8, hold: false });
+          t += leg(2.4);
+          fp.push({ t: rnd2(t), elevDeg: 48.0, azimDeg: azAt(0.92), dist: 10.2, lxKm: rnd(0.5 * (bx * halfKm * 0.7 + ev.xKm)), ly: 0.12, lzKm: rnd(0.5 * (bzK * halfKm * 0.7 + ev.zKm)), fov: 31.8, hold: false });
+          t += leg(2.3); curAz = targetAz;
         } else if (phrase === 'low_swerve') {
           const mx = rnd(0.5 * (prev.xKm + ev.xKm) + ax * halfKm * 0.45);
           const mz = rnd(0.5 * (prev.zKm + ev.zKm) + azK * halfKm * 0.45);
-          t += leg(2.5); curAz = rnd1(curAz + azStep * 0.55); const tM = rnd2(t);
+          t += leg(2.5); const tM = rnd2(t);
           aerialMids.push(tM);
-          fp.push({ t: tM, elevDeg: 24.0, azimDeg: curAz, dist: 6.4, lxKm: mx, ly: 0.18, lzKm: mz, fov: 31.4, hold: false });
-          t += leg(2.8); curAz = rnd1(curAz + azStep * 0.45);
+          fp.push({ t: tM, elevDeg: 24.0, azimDeg: azAt(0.55), dist: 6.4, lxKm: mx, ly: 0.18, lzKm: mz, fov: 31.4, hold: false });
+          t += leg(2.8); curAz = targetAz;
         } else {
-          t += leg(2.3); curAz = rnd1(curAz + azStep * 0.30); const tA = rnd2(t);
-          fp.push({ t: tA, elevDeg: 54.0, azimDeg: curAz, dist: 14.8, lxKm: rnd(ax * halfKm), ly: 0.06, lzKm: rnd(azK * halfKm), fov: 32.4, hold: false });
-          t += leg(3.1); curAz = rnd1(curAz + azStep * 0.45); const tB = rnd2(t);
+          t += leg(2.3); const tA = rnd2(t);
+          fp.push({ t: tA, elevDeg: 54.0, azimDeg: azAt(0.35), dist: 14.8, lxKm: rnd(ax * halfKm), ly: 0.06, lzKm: rnd(azK * halfKm), fov: 32.4, hold: false });
+          t += leg(3.1); const tB = rnd2(t);
           aerialMids.push(rnd2(0.5 * (tA + tB)));
-          fp.push({ t: tB, elevDeg: 50.0, azimDeg: curAz, dist: 14.2, lxKm: rnd(bx * halfKm), ly: 0.06, lzKm: rnd(bzK * halfKm), fov: 32.2, hold: false });
-          t += leg(2.8); curAz = rnd1(curAz + azStep * 0.25);
+          fp.push({ t: tB, elevDeg: 50.0, azimDeg: azAt(0.74), dist: 14.2, lxKm: rnd(bx * halfKm), ly: 0.06, lzKm: rnd(bzK * halfKm), fov: 32.2, hold: false });
+          t += leg(2.8); curAz = targetAz;
         }
       }
 
       const arriveT = rnd2(t), departT = rnd2(t + capHold);
-      const orbitDelta = 14.0;
+      const orbitDelta = (idx % 2 === 0) ? 14.0 : -14.0;
       const clear = findClearView(ev.xKm, ev.zKm, curAz, 26.0, 4.9, elevAtKm, kmToWorld, orbitDelta);
       const startAz = clear.az;
       const endAz = rnd1(startAz + orbitDelta);
@@ -200,8 +206,8 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
     }
   }
 
-  // Complete the 360-degree circle cleanly onto the nearest North-up multiple (e.g. 360 deg) instead of rewinding backwards!
-  const finalAz = Math.max(360, Math.round(curAz / 360) * 360);
+  // Ease cleanly onto the nearest North-up multiple (0 deg / 360 deg) for the modern finale
+  const finalAz = Math.round(curAz / 360) * 360;
   const midOutAz = rnd1(curAz + (finalAz - curAz) * 0.52);
   t += leg(2.5); const modernT = rnd2(t - leg(0.5));
   fp.push({ t: rnd2(t), elevDeg: 52.0, azimDeg: midOutAz, dist: 14.6, lxKm: rnd(-halfKm * 0.10), ly: 0.06, lzKm: rnd(halfKm * 0.10), fov: 32.2, hold: false });
