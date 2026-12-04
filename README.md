@@ -8,7 +8,7 @@ Open-source 3D historical map explorer and agent skill built from public data an
 
 - View places as 3D paper terrain in row or overhead grid layouts
 - Switch between historical map editions or play a guided flight with generative sound
-- Open Studio in the browser to choose landmarks, set aspect ratios, and export MP4 videos
+- Open Export in the browser to choose landmarks, set aspect ratios, and export MP4 videos
 - Fork the repo or use the included agent skill to generate new locations
 
 ---
@@ -34,7 +34,7 @@ Zero `npm install`, zero `pip install`, and zero API keys. Run the local server 
 node skills/paper-terrain/scripts/studio.mjs --places-dir docs/places --default westport-ma --port 4173
 ```
 
-Open `http://127.0.0.1:4173/` to explore all places or open **Studio** with 2-way saving to `story.json`.
+Open `http://127.0.0.1:4173/` to explore all places or open **Export** with 2-way saving to `story.json`.
 
 After adding new places, rebuild the lightweight Home previews:
 
