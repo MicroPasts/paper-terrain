@@ -3,3 +3,5 @@ renders/
 *.mp4
 *.log
 html-app/
+__pycache__/
+*.pyc
