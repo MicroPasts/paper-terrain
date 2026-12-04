@@ -1,19 +1,15 @@
 # Paper Terrain
 
-Sculpted 3D architectural museum-plaster terrain paired with unbroken historical-to-modern USGS topographic map crossfades — built with **zero `npm install`, zero `pip install`, and zero API keys**.
+Open-source 3D historical map explorer and agent skill built from public data and archived maps.
 
 [![Paper Terrain — 3D Historical Map Gallery](./docs/previews/hero_home.jpg)](https://alexanderchen.github.io/paper-terrain/)
 
 **Live Demo → [alexanderchen.github.io/paper-terrain](https://alexanderchen.github.io/paper-terrain/)**
 
----
-
-## Experience
-
-- **3D Museum Home Gallery**: Browse **23 curated places** in either a horizontal **Row** or an overhead 4-across scrollable **3D Grid** (`[ ▥ | ⊞ ]`), with terrains emerging directly through the matte Dove Grey floor and zero-skip SPA handoffs.
-- **Unified Continuous Film Playback**: Press **Play** (`Space`) on any location to fly a continuous C∞ 3D camera path across historical USGS map editions and landmarks, accompanied by a generative Web Audio analog-tape drone and tonal caption chimes, with universal **`1×`** speed & caption-hold pacing.
-- **Tactile Free Exploration**: Pan, zoom (`+` / `−` or pinch), orbit (`Shift + Drag`), toggle **`2D` / `3D`**, and reset North with the bottom-right compass, or step directly through map editions and historical dots (`←` / `→`).
-- **Local Video Studio**: When running locally via `studio.mjs`, click **`Studio`** in the top-right to open the in-place Video Production Console (`1:1`, `16:9`, `4:3`, `9:16` framing, 3D Flight-Path overview, non-destructive place selection, and 1-click `1440p` MP4 export).
+- View places as 3D paper terrain in row or overhead grid layouts
+- Switch between historical map editions or play a guided flight with generative sound
+- Run locally to edit camera paths, choose landmarks, and render MP4 videos
+- Fork the repo or use the included agent skill ([`skills/paper-terrain`](./skills/paper-terrain/)) to add new locations
 
 ---
 
