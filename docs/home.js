@@ -44,7 +44,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   const scene = new THREE.Scene();
   const G3_BG = 0xB8B5AF;
   scene.background = new THREE.Color(G3_BG);
-  scene.fog = new THREE.Fog(G3_BG, 76, 210);
+  scene.fog = new THREE.Fog(G3_BG, 115, 290);
 
   const disposables = [];
   const track = obj => { disposables.push(obj); return obj; };
@@ -214,27 +214,46 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     const fullTextW = measureTracked(label);
     const cw = Math.max(360, Math.min(1024, Math.ceil(fullTextW + padX * 2)));
     const ch = Math.ceil(padY * 2 + fSz * 1.25);
-    c.width = cw; c.height = ch;
 
+    // 1. Blank archival paper placard texture (physically in place on the floor from frame 0)
+    c.width = cw; c.height = ch;
     ctx.fillStyle = '#F5F2EC';
     ctx.fillRect(0, 0, cw, ch);
     ctx.fillStyle = 'rgba(120, 112, 100, 0.035)';
     for (let y = 0; y < ch; y += 4) ctx.fillRect(0, y, cw, 1);
-    ctx.fillStyle = '#242220';
-    drawTracked(label, (cw - fullTextW) * 0.5, ch * 0.5 + 1);
+    const paperTx = track(new THREE.CanvasTexture(c)); paperTx.colorSpace = THREE.SRGBColorSpace; paperTx.anisotropy = 16;
 
-    const tx = track(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 16;
+    // 2. Separate transparent ink lettering overlay so typography gently reveals itself on the blank card!
+    const tc = document.createElement('canvas'); tc.width = cw; tc.height = ch;
+    const tctx = tc.getContext('2d');
+    tctx.font = `500 ${fSz}px GSM, monospace`;
+    tctx.textAlign = 'left'; tctx.textBaseline = 'middle';
+    tctx.fillStyle = '#242220';
+    let txX = (cw - fullTextW) * 0.5;
+    for (let i = 0; i < label.length; i++) {
+      tctx.fillText(label[i], txX, ch * 0.5 + 1);
+      txX += tctx.measureText(label[i]).width + tracking;
+    }
+    const inkTx = track(new THREE.CanvasTexture(tc)); inkTx.colorSpace = THREE.SRGBColorSpace; inkTx.anisotropy = 16;
+
     const pxToW = 0.0080;
     const cardW = cw * pxToW, cardD = ch * pxToW, cardH = 0.11;
 
-    const topMat = track(new THREE.MeshStandardMaterial({ map: tx, roughness: 0.90, metalness: 0.0, transparent: true, opacity: 1.0 }));
+    const topMat = track(new THREE.MeshStandardMaterial({ map: paperTx, roughness: 0.90, metalness: 0.0, transparent: true, opacity: 1.0 }));
     const edgeMat = track(new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88, metalness: 0.0, transparent: true, opacity: 1.0 }));
     const cardGeo = track(new THREE.BoxGeometry(cardW, cardH, cardD));
     const cardMesh = new THREE.Mesh(cardGeo, [edgeMat, edgeMat, topMat, edgeMat, edgeMat, edgeMat]);
     cardMesh.position.set(0, Y_TABLE + cardH * 0.5, 0);
     cardMesh.castShadow = true; cardMesh.receiveShadow = true;
     g.add(cardMesh);
-    return { group: g, mesh: cardMesh, topMat, edgeMat };
+
+    const textMat = track(new THREE.MeshBasicMaterial({ map: inkTx, transparent: true, opacity: 0.0, depthWrite: false }));
+    const textMesh = new THREE.Mesh(track(new THREE.PlaneGeometry(cardW, cardD)), textMat);
+    textMesh.rotation.x = -Math.PI / 2;
+    textMesh.position.set(0, Y_TABLE + cardH + 0.003, 0);
+    textMesh.renderOrder = 4;
+    g.add(textMesh);
+    return { group: g, mesh: cardMesh, topMat, edgeMat, textMat };
   }
 
   async function loadTilePreview(p, idx) {
@@ -310,9 +329,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     slabGroup.add(sideMesh);
 
     const sign = createMuseumCard(story.title || p.title || p.id);
-    sign.group.position.set(0, -0.06, SLAB_SIZE * 0.5 + 1.05);
-    sign.topMat.opacity = 0.0;
-    sign.edgeMat.opacity = 0.0;
+    sign.group.position.set(0, 0, SLAB_SIZE * 0.5 + 1.05);
     sign.mesh.userData.tileIdx = idx;
     tileGroup.add(sign.group);
 
@@ -362,14 +379,14 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   const RISE_DUR = 2.4;
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 340);
 
-  // Serene diagonal establishing angle (bottom-left -> upper-right) already drifting peacefully from frame 0
+  // Expansive lower-angle diagonal establishing shot further down the stack so you feel the full procession of places
   const introStart = {
-    lx: startX + STRIDE_X * 1.15,
-    ly: 0.16,
-    lz: -0.6,
-    dist: Math.max(35.0, getBaseDist() * 1.24),
-    elev: 28.0,
-    azim: -48.0,
+    lx: startX + STRIDE_X * 2.45,
+    ly: 0.18,
+    lz: -1.4,
+    dist: Math.max(46.0, getBaseDist() * 1.62),
+    elev: 20.5,
+    azim: -56.0,
   };
   const cam = { ...introStart };
   const tgt = { lx: startX, ly: 0.08, lz: 0.45, dist: getBaseDist(), elev: BASE_ELEV, azim: 0.0 };
@@ -529,17 +546,15 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       t.well.wallMat.emissiveIntensity = 0.18 * glow;
       t.well.rimMat.opacity = 0.42 * glow;
       t.well.group.visible = !entering;
-      // Archival museum placard card gently settles onto the floor as its tile arrives
+      // Blank archival museum placards are already resting on the floor — only the ink lettering gently reveals itself!
       if (!entering) {
-        const cardP = (userStepped) ? 1.0 : smoothstep(tStart + RISE_DUR * 0.62, tStart + RISE_DUR + 0.85, introElapsed);
-        t.sign.group.position.y = lerp(-0.05, 0.0, cardP);
-        t.sign.topMat.opacity = cardP;
-        t.sign.edgeMat.opacity = cardP;
-        t.sign.group.visible = cardP > 0.005;
+        const textP = (userStepped) ? 1.0 : smoothstep(tStart + RISE_DUR * 0.45, tStart + RISE_DUR + 0.75, introElapsed);
+        t.sign.textMat.opacity = textP;
+        t.sign.group.visible = true;
       }
     }
 
-    // 2. Serene continuous drift from the diagonal bottom-left -> upper-right view into the final hero framing
+    // 2. Serene continuous drift from the expansive diagonal view into the final hero framing
     if (inIntro) {
       const uDrift = easeDrift(introU);
       const uElev = easeDrift(clamp01((introU - 0.04) / 0.96));
@@ -549,8 +564,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       cam.dist = lerp(introStart.dist, tgt.dist, uDrift);
       cam.elev = lerp(introStart.elev, tgt.elev, uElev);
       cam.azim = lerp(introStart.azim, tgt.azim, uDrift);
-      scene.fog.near = lerp(76, 52, uDrift);
-      scene.fog.far = lerp(210, 140, uDrift);
+      scene.fog.near = lerp(115, 52, uDrift);
+      scene.fog.far = lerp(290, 140, uDrift);
     } else {
       const damp = entering ? 6.2 : 5.4;
       const k = 1 - Math.exp(-damp * dt);
@@ -598,6 +613,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       for (const t of tiles) {
         t.sign.topMat.opacity = signFade;
         t.sign.edgeMat.opacity = signFade;
+        t.sign.textMat.opacity = signFade;
         t.sign.group.visible = signFade > 0.005;
         if (t !== enterTile) {
           t.topMat.opacity = fade;
