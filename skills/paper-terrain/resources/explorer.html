@@ -76,6 +76,8 @@
   .tour-btn { width: 30px; height: 30px; flex-shrink: 0; padding: 0; border-radius: 50%; background: rgba(245, 242, 236, 0.14); border: 1px solid rgba(255,255,255,0.18); color: #F5F2EC; }
   .tour-btn:hover { background: #F5F2EC; border-color: #F5F2EC; color: #121212; }
   .tour-btn.playing { background: #DA623E; border-color: #DA623E; color: #FFF; }
+  .dock-tc { font-family: 'GSM', monospace; font-size: 11px; color: #9A958E; flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+  .dock-tc .tc-cur { color: #EAE5DC; }
   .horizon-rail-wrap { position: relative; flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; cursor: pointer; }
   .rail-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,0.22); pointer-events: none; }
   .rail-pre { position: absolute; left: 0; top: 50%; height: 0; border-top: 1px dashed rgba(255,255,255,0.28); pointer-events: none; }
@@ -228,6 +230,7 @@
       <button id="tourBtn" class="tour-btn" title="Play / Pause flight (Space)">
         <svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>
       </button>
+      <span id="dockTimecode" class="dock-tc"><span class="tc-cur">0:00</span> / 0:00</span>
       <div id="evTip" class="ev-tip"></div>
       <div id="horizonRail" class="horizon-rail-wrap">
         <div id="railLine" class="rail-line"></div>
@@ -980,6 +983,18 @@ async function init() {
     });
   }
 
+  const fmtClock = sec => {
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  };
+  const dockTimecodeEl = document.getElementById('dockTimecode');
+  function syncDockTimecode() {
+    if (!dockTimecodeEl) return;
+    const dur = activePlan?.duration || 0;
+    const shownT = (filmActive || studioActive) ? curT : 0;
+    dockTimecodeEl.innerHTML = `<span class="tc-cur">${fmtClock(shownT)}</span> / ${fmtClock(dur)}`;
+  }
+
   function rebuildPlan(overrideEvents = null, opts = {}) {
     const rawEvents = overrideEvents !== null
       ? overrideEvents
@@ -1000,6 +1015,7 @@ async function init() {
       const ph = document.getElementById('railPlayhead');
       if (ph) ph.style.left = `${timeToRailPct(curT)}%`;
     }
+    syncDockTimecode();
     if (studioOnPlanRebuilt) studioOnPlanRebuilt(activePlan);
     return activePlan;
   }
@@ -1074,6 +1090,7 @@ async function init() {
       ph.style.left = `${timeToRailPct(curT)}%`;
       ph.classList.add('show');
     }
+    syncDockTimecode();
   }
 
   function setFilmPlaying(flag) {
@@ -1102,6 +1119,7 @@ async function init() {
       filmActive = false;
       document.getElementById('railPlayhead')?.classList.remove('show');
       if (Math.abs(camera.fov - 33.5) > 0.05) { camera.fov = 33.5; camera.updateProjectionMatrix(); }
+      syncDockTimecode();
     }
   }
 
