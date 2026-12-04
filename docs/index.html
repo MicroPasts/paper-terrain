@@ -354,7 +354,6 @@ async function init() {
     };
     aboutPop.onclick = e => e.stopPropagation();
     window.addEventListener('click', () => aboutPop.classList.remove('open'));
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') aboutPop.classList.remove('open'); });
   }
 
   const makeCanvasTex = (w, h, drawFn, rx = 1, ry = 1) => {
@@ -1217,7 +1216,6 @@ async function init() {
     paceBtn.onclick = e => { e.stopPropagation(); settingsPop?.classList.remove('open'); aboutPop?.classList.remove('open'); pacePop.classList.toggle('open'); };
     pacePop.onclick = e => e.stopPropagation();
     window.addEventListener('click', () => pacePop.classList.remove('open'), { signal });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') pacePop.classList.remove('open'); }, { signal });
     paceSpdRng.oninput = e => updateGlobalPacing({ cameraSpeed: parseFloat(e.target.value) });
     paceHoldRng.oninput = e => updateGlobalPacing({ captionHold: parseFloat(e.target.value) });
     document.getElementById('paceResetBtn').onclick = () => updateGlobalPacing({ ...DEFAULT_PACING });
@@ -1530,7 +1528,6 @@ async function init() {
     settingsBtn.onclick = e => { e.stopPropagation(); aboutPop?.classList.remove('open'); settingsPop.classList.toggle('open'); };
     settingsPop.onclick = e => e.stopPropagation();
     window.addEventListener('click', () => settingsPop.classList.remove('open'), { signal });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') settingsPop.classList.remove('open'); }, { signal });
     optDof.onchange = () => { prefs.dof = optDof.checked; applyPrefs(false); };
     optHiRes.onchange = () => { prefs.highRes = optHiRes.checked; applyPrefs(true); };
   }
