@@ -220,6 +220,7 @@
             <div class="about-key-row"><span>Play / Open</span><span class="kbd">Space</span></div>
             <div class="about-key-row"><span>Zoom</span><span><span class="kbd">+</span> <span class="kbd">−</span></span></div>
             <div class="about-key-row"><span>Orbit</span><span class="kbd">Shift + Drag</span></div>
+            <div class="about-key-row"><span>Back / Close</span><span class="kbd">Esc</span></div>
           </div>
         </div>
       </div>
@@ -1378,7 +1379,16 @@ async function init() {
   window.addEventListener('keydown', e => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
-    if (e.key === 'Escape' && (activePlace || filmPlaying)) { clearPlacePin(); return; }
+    if (e.key === 'Escape') {
+      const anyPopOpen = Boolean(document.querySelector('.city-menu.open, .settings-pop.open, .about-pop.open, .pace-pop.open, .ev-pop.open, .render-pop.open'));
+      if (anyPopOpen) {
+        document.querySelectorAll('.open').forEach(el => el.classList.remove('open'));
+        return;
+      }
+      if (studioActive) { setStudioMode(false); return; }
+      if (activePlace || filmPlaying) { clearPlacePin(); return; }
+      if (placesList.length >= 2) { openHome(true); return; }
+    }
     if (e.code === 'Space' && !document.getElementById('horizonDock').classList.contains('hidden')) {
       e.preventDefault(); setFilmPlaying(!filmPlaying); return;
     }
