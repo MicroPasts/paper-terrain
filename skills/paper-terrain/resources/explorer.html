@@ -134,6 +134,14 @@
   .about-keys { margin-top: 2px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.09); display: flex; flex-direction: column; gap: 5px; font-size: 10.5px; color: #9A958E; }
   .about-key-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .kbd { font-family: 'GSM', monospace; font-size: 10px; color: #D8D2C8; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 1px 5px; }
+
+  /* Discreet Bottom-Right Map Controls (+ / - / Rotating North Compass) */
+  .map-nav-ctrl { position: absolute; bottom: 20px; right: 16px; z-index: 26; display: none; flex-direction: column; align-items: center; gap: 2px; padding: 3px; }
+  .map-nav-ctrl.show { display: flex; }
+  .map-nav-ctrl .icon-btn { width: 28px; height: 28px; border-radius: 4px; color: #CBC5BB; }
+  .map-nav-ctrl .icon-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
+  .map-nav-sep { width: 16px; height: 1px; background: rgba(255,255,255,0.10); margin: 1px 0; }
+  #compassNeedle { transform-origin: 12px 12px; transition: opacity 0.14s; }
 </style>
 </head>
 <body>
@@ -208,6 +216,8 @@
           <div class="about-keys">
             <div class="about-key-row"><span>Navigate</span><span><span class="kbd">←</span> <span class="kbd">→</span></span></div>
             <div class="about-key-row"><span>Play / Open</span><span class="kbd">Space</span></div>
+            <div class="about-key-row"><span>Zoom</span><span><span class="kbd">+</span> <span class="kbd">−</span></span></div>
+            <div class="about-key-row"><span>Orbit</span><span class="kbd">Shift + Drag</span></div>
           </div>
         </div>
       </div>
@@ -240,6 +250,25 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Discreet Bottom-Right Map Controls (+ / - / Rotating North Compass) -->
+    <div id="mapNavCtrl" class="glass map-nav-ctrl">
+      <button id="zoomInBtn" class="icon-btn" title="Zoom in (+)">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      </button>
+      <button id="zoomOutBtn" class="icon-btn" title="Zoom out (−)">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></svg>
+      </button>
+      <div class="map-nav-sep"></div>
+      <button id="compassBtn" class="icon-btn" title="Reset North / View (0)">
+        <svg class="ico ico-sm" viewBox="0 0 24 24">
+          <g id="compassNeedle">
+            <polygon points="12,3 15.2,12 12,10.6 8.8,12" fill="#DA623E"/>
+            <polygon points="12,21 8.8,12 12,13.4 15.2,12" fill="#9A958E"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </main>
 </div>
@@ -475,6 +504,7 @@ async function init() {
     if (setWrap) setWrap.style.display = 'none';
     const dock = document.getElementById('horizonDock');
     if (dock) dock.classList.add('hidden');
+    document.getElementById('mapNavCtrl')?.classList.remove('show');
     const studioBtn = document.getElementById('studioToggleBtn');
     if (studioBtn) studioBtn.style.display = 'none';
     const consoleSlot = document.getElementById('studioConsoleSlot');
@@ -533,8 +563,11 @@ async function init() {
   if (setWrap && !thumbMode) setWrap.style.display = '';
   const dock = document.getElementById('horizonDock');
   if (dock && !thumbMode) dock.classList.remove('hidden');
+  const mapNavCtrl = document.getElementById('mapNavCtrl');
+  if (mapNavCtrl && !thumbMode) mapNavCtrl.classList.add('show');
   if (brandMark) brandMark.classList.remove('on-home');
   canvas.style.cursor = 'grab';
+  canvas.style.touchAction = 'none';
   renderCityMenu(placeId);
 
   document.title = `${story.title || 'Paper Terrain'} — 3D Historical Map Explorer`;
@@ -1274,13 +1307,41 @@ async function init() {
   document.getElementById('overheadBtn').onclick = () => { clearPlacePin(); syncViewSeg(true); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0; tgt.dist = 25.5; tgt.elev = 89.4; tgt.azim = 0; };
   document.getElementById('view3dBtn').onclick = () => { clearPlacePin(); syncViewSeg(false); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48; tgt.azim = 0; };
 
-  // Keyboard navigation along the timeline (Left/Right arrows step stops, Space toggles unified film play, Esc dismisses)
+  // Bottom-Right Map Controls: + / - step zoom & Rotating North Compass / Reset
+  const zoomBy = factor => {
+    if (studioActive) return;
+    if (filmPlaying || filmActive) exitFilmToExplore();
+    tgt.dist = clamp(tgt.dist * factor, 3.2, 34.0);
+  };
+  const resetCompassOrView = () => {
+    if (studioActive) return;
+    if (filmPlaying || filmActive) exitFilmToExplore();
+    const normAz = ((tgt.azim % 360) + 540) % 360 - 180;
+    if (Math.abs(normAz) > 1.5) {
+      tgt.azim = Math.round(tgt.azim / 360) * 360;
+    } else {
+      clearPlacePin();
+      Object.assign(tgt, restCam);
+      syncViewSeg(false);
+    }
+  };
+  document.getElementById('zoomInBtn').onclick = () => zoomBy(0.76);
+  document.getElementById('zoomOutBtn').onclick = () => zoomBy(1 / 0.76);
+  document.getElementById('compassBtn').onclick = resetCompassOrView;
+  const compassNeedle = document.getElementById('compassNeedle');
+
+  // Keyboard navigation along the timeline + zoom (+ / -) + reset (0)
   window.addEventListener('keydown', e => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
     if (e.key === 'Escape' && (activePlace || filmPlaying)) { clearPlacePin(); return; }
     if (e.code === 'Space' && !document.getElementById('horizonDock').classList.contains('hidden')) {
       e.preventDefault(); setFilmPlaying(!filmPlaying); return;
+    }
+    if (!studioActive && !e.metaKey && !e.ctrlKey) {
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomBy(0.76); return; }
+      if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomBy(1 / 0.76); return; }
+      if (e.key === '0') { e.preventDefault(); resetCompassOrView(); return; }
     }
     if (!studioActive && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && timelineStops.length) {
       e.preventDefault();
@@ -1297,7 +1358,7 @@ async function init() {
     }
   }, { signal });
 
-  // Smooth 60fps Free-Explore Pan / Orbit / Zoom (grabbing the model pauses film playback; single click dismisses caption!)
+  // Smooth 60fps Free-Explore Pan / Orbit / Zoom + Native Trackpad Pinch & Touch Gestures
   let drag = null, dragHook = null, wheelHook = null, animateHook = null;
   canvas.oncontextmenu = e => e.preventDefault();
   canvas.onmousedown = e => {
@@ -1325,11 +1386,70 @@ async function init() {
   };
   canvas.onwheel = e => {
     e.preventDefault();
-    const factor = Math.exp(e.deltaY * 0.0012);
+    // macOS trackpad pinch fires wheel with ctrlKey=true and smaller deltaY
+    const sens = e.ctrlKey ? 0.0085 : 0.0012;
+    const factor = Math.exp(e.deltaY * sens);
     if (wheelHook && wheelHook(factor)) return;
     if (filmPlaying || filmActive) exitFilmToExplore();
     tgt.dist = clamp(tgt.dist * factor, 3.2, 34.0);
   };
+
+  // Mobile / tablet touch gestures: 1-finger pan, 2-finger pinch zoom + twist orbit + vertical tilt
+  let touchState = null;
+  const touchInfo = ts => {
+    if (ts.length === 1) return { mode: 1, x: ts[0].clientX, y: ts[0].clientY, moved: false };
+    const dx = ts[1].clientX - ts[0].clientX, dy = ts[1].clientY - ts[0].clientY;
+    return {
+      mode: 2,
+      x: (ts[0].clientX + ts[1].clientX) * 0.5,
+      y: (ts[0].clientY + ts[1].clientY) * 0.5,
+      dist: Math.max(10, Math.hypot(dx, dy)),
+      angle: Math.atan2(dy, dx),
+      moved: true,
+    };
+  };
+  canvas.addEventListener('touchstart', e => {
+    if (studioActive || !e.touches.length) return;
+    e.preventDefault();
+    if (filmPlaying || filmActive) exitFilmToExplore();
+    const info = touchInfo(e.touches);
+    touchState = { ...info, lx0: tgt.lx, lz0: tgt.lz, dist0: tgt.dist, az0: tgt.azim, el0: tgt.elev };
+  }, { passive: false, signal });
+  canvas.addEventListener('touchmove', e => {
+    if (studioActive || !touchState || !e.touches.length) return;
+    e.preventDefault();
+    if (e.touches.length !== touchState.mode) {
+      const info = touchInfo(e.touches);
+      touchState = { ...info, lx0: tgt.lx, lz0: tgt.lz, dist0: tgt.dist, az0: tgt.azim, el0: tgt.elev };
+      return;
+    }
+    const cur = touchInfo(e.touches);
+    if (cur.mode === 1) {
+      const dx = cur.x - touchState.x, dy = cur.y - touchState.y;
+      if (Math.hypot(dx, dy) > 6) touchState.moved = true;
+      const az = cam.azim * Math.PI / 180, sc = cam.dist * 0.0016;
+      const rx = -dx * sc, rz = -dy * sc;
+      tgt.lx = clamp(touchState.lx0 + rx * Math.cos(az) + rz * Math.sin(az), -SLAB_SIZE * 0.52, SLAB_SIZE * 0.52);
+      tgt.lz = clamp(touchState.lz0 - rx * Math.sin(az) + rz * Math.cos(az), -SLAB_SIZE * 0.52, SLAB_SIZE * 0.52);
+    } else {
+      const zoomRatio = touchState.dist / Math.max(10, cur.dist);
+      tgt.dist = clamp(touchState.dist0 * zoomRatio, 3.2, 34.0);
+      let dAng = (cur.angle - touchState.angle) * 180 / Math.PI;
+      if (dAng > 180) dAng -= 360; else if (dAng < -180) dAng += 360;
+      tgt.azim = touchState.az0 + dAng;
+      tgt.elev = clamp(touchState.el0 + (cur.y - touchState.y) * 0.24, 14, 89.4);
+    }
+  }, { passive: false, signal });
+  canvas.addEventListener('touchend', e => {
+    if (studioActive) return;
+    if (e.touches.length === 0) {
+      if (touchState && !touchState.moved && activePlace) clearPlacePin();
+      touchState = null;
+    } else {
+      const info = touchInfo(e.touches);
+      touchState = { ...info, lx0: tgt.lx, lz0: tgt.lz, dist0: tgt.dist, az0: tgt.azim, el0: tgt.elev };
+    }
+  }, { passive: false, signal });
 
   let forcedAspect = null;
   let stageRect = { w: 1, h: 1 };
@@ -1460,6 +1580,7 @@ async function init() {
       activePlace = null; targetDim = 0; holoGroup.visible = false; setHoloOpacity(1.0);
       if (viewSeg) viewSeg.style.display = 'none';
       if (studioToggleBtn) studioToggleBtn.style.display = 'none';
+      if (mapNavCtrl) mapNavCtrl.classList.remove('show');
       if (navPill) navPill.style.display = 'none';
       if (studioBackPill) studioBackPill.classList.add('show');
       try {
@@ -1508,6 +1629,7 @@ async function init() {
       document.getElementById('railPlayhead')?.classList.remove('show');
       if (viewSeg && !thumbMode) viewSeg.style.display = '';
       if (studioToggleBtn && !thumbMode) studioToggleBtn.style.display = 'inline-flex';
+      if (mapNavCtrl && !thumbMode) mapNavCtrl.classList.add('show');
       if (navPill && !thumbMode) navPill.style.display = '';
       if (studioBackPill) studioBackPill.classList.remove('show');
       try {
@@ -1551,6 +1673,7 @@ async function init() {
     const eR = cam.elev * Math.PI / 180, aR = cam.azim * Math.PI / 180, hr = cam.dist * Math.cos(eR);
     camera.position.set(cam.lx + Math.sin(aR)*hr, cam.ly + cam.dist*Math.sin(eR), cam.lz + Math.cos(aR)*hr);
     camera.lookAt(cam.lx, cam.ly, cam.lz);
+    if (compassNeedle) compassNeedle.style.transform = `rotate(${-cam.azim.toFixed(1)}deg)`;
     // Distance-normalize 3D caption scale so captions stay identically readable at any camera distance or tile scale!
     if (holoGroup.visible) {
       const camToPin = camera.position.distanceTo(holoGroup.position);
@@ -1581,6 +1704,8 @@ async function init() {
     if (editorCleanup) { try { editorCleanup(); } catch {} editorCleanup = null; }
     if (studioConsoleSlot) studioConsoleSlot.innerHTML = '';
     if (studioToggleBtn) studioToggleBtn.style.display = 'none';
+    if (mapNavCtrl) mapNavCtrl.classList.remove('show');
+    canvas.style.touchAction = '';
     ac.abort();
     ro.disconnect();
     canvas.onmousedown = null;
