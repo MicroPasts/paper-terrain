@@ -44,8 +44,9 @@
   .studio-back-btn:hover { background: transparent; color: #FFF; border-bottom-color: rgba(255, 255, 255, 0.88); }
   .studio-mode-lbl { font-family: 'GSM', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; color: rgba(245, 242, 236, 0.44); line-height: 1.2; }
   .top-right { position: absolute; top: 16px; right: 16px; z-index: 30; display: flex; align-items: center; gap: 6px; }
+  .top-right .icon-btn { color: #E2DDD4; }
   .studio-console-slot { display: inline-flex; align-items: center; gap: 6px; }
-  .studio-toggle-btn { height: 32px; padding: 0 11px; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.04em; color: #CBC5BB; border: 1px solid rgba(255,255,255,0.12); }
+  .studio-toggle-btn { height: 32px; padding: 0 11px; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.04em; color: #E2DDD4; border: 1px solid rgba(255,255,255,0.12); }
   .studio-toggle-btn:hover { color: #FFF; background: rgba(255,255,255,0.10); }
 
   /* Integrated Underlined Editorial City Selector (unified GSM monospace) */
@@ -71,7 +72,8 @@
   .seg-btn.active { background: #F5F2EC; color: #121212; }
 
   /* Unified Bottom Horizontal Map + Event Dot Timeline */
-  .horizon-dock { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 25; width: min(92vw, 960px); min-height: 54px; padding: 0 14px 0 0; border: 0; box-shadow: 0 8px 28px rgba(0,0,0,0.24); display: flex; align-items: center; gap: 14px; }
+  .horizon-dock { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 25; width: min(92vw, 960px); min-height: 54px; padding: 0 14px 0 0; border: 0; border-radius: 6px; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 8px 28px rgba(0,0,0,0.24); display: flex; align-items: center; gap: 14px; }
+  .horizon-dock::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 6px; background: rgba(16, 15, 14, 0.76); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
   .horizon-dock.hidden { display: none; }
   .tour-btn { width: 52px; height: 54px; flex-shrink: 0; padding: 0; border: 0; border-right: 1px solid rgba(255,255,255,0.10); border-radius: 6px 0 0 6px; background: transparent; color: #F5F2EC; }
   .tour-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
@@ -104,7 +106,7 @@
   .pace-pill { font-family: 'GSM', monospace; font-size: 11px; color: #C5BFB5; border: 1px solid rgba(255,255,255,0.14); border-radius: 5px; padding: 4px 8px; min-width: 38px; justify-content: center; background: rgba(255,255,255,0.04); }
   .pace-pill:hover { background: rgba(255,255,255,0.11); color: #FFF; border-color: rgba(255,255,255,0.28); }
   .pace-pill.custom { color: #FFF; border-color: rgba(218, 98, 62, 0.72); background: rgba(218, 98, 62, 0.18); }
-  .pace-pop { position: absolute; bottom: calc(100% + 14px); right: 0; width: 264px; padding: 13px 15px; display: none; flex-direction: column; gap: 12px; z-index: 52; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
+  .pace-pop { position: absolute; bottom: calc(100% + 14px); right: 0; width: 264px; padding: 13px 15px; display: none; flex-direction: column; gap: 12px; z-index: 52; background: rgba(16, 15, 14, 0.84); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
   .pace-pop.open { display: flex; }
   .pace-hdr { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #EAE5DC; }
   .pace-row { display: flex; flex-direction: column; gap: 6px; }
@@ -241,7 +243,7 @@
         <div id="railPlayhead" class="rail-playhead" style="left:3%;"></div>
       </div>
       <div class="pace-wrap">
-        <button id="paceBtn" class="pace-pill" title="Playback speed & caption hold">1×</button>
+        <button id="paceBtn" class="pace-pill" title="Playback speed & caption hold"><svg class="ico" style="width:13px;height:13px;opacity:0.85;" viewBox="0 0 24 24"><path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/></svg><span id="paceBtnLbl">1×</span></button>
         <div id="pacePop" class="glass pace-pop">
           <div class="pace-hdr"><span>Playback Pacing</span><button id="paceResetBtn" class="bare" style="font-size:10.5px;padding:2px 6px;">Reset</button></div>
           <div class="pace-row">
@@ -393,15 +395,15 @@ async function init() {
     g.fillStyle = tg; g.fillRect(0, 0, w, 24);
   }, 2, 1);
 
-  const SND_ON_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
-  const SND_OFF_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>';
+  const SND_ON_SVG = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+  const SND_OFF_SVG = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>';
   const bindMuteBtn = audio => {
     const muteBtn = document.getElementById('muteBtn');
     if (!muteBtn) return;
     const syncMuteUI = () => {
       const m = audio.isMuted();
       muteBtn.innerHTML = m ? SND_OFF_SVG : SND_ON_SVG;
-      muteBtn.style.color = m ? '#7A756E' : '#F5F2EC';
+      muteBtn.style.color = m ? '#7A756E' : '';
     };
     muteBtn.onclick = () => { audio.setMuted(!audio.isMuted()); syncMuteUI(); };
     syncMuteUI();
@@ -1206,6 +1208,7 @@ async function init() {
 
   // Universal Pacing Popover (1x button on right end of shared bottom dock)
   const paceBtn = document.getElementById('paceBtn');
+  const paceBtnLbl = document.getElementById('paceBtnLbl');
   const pacePop = document.getElementById('pacePop');
   const paceSpdRng = document.getElementById('paceSpdRng');
   const paceHoldRng = document.getElementById('paceHoldRng');
@@ -1215,7 +1218,8 @@ async function init() {
     const spd = pacing.cameraSpeed, hold = pacing.captionHold;
     const spdLabel = `${Number(spd).toFixed(spd % 1 === 0 ? 0 : (spd * 2 % 1 === 0 ? 1 : 2))}×`;
     if (paceBtn) {
-      paceBtn.textContent = spdLabel;
+      if (paceBtnLbl) paceBtnLbl.textContent = spdLabel;
+      else paceBtn.textContent = spdLabel;
       const isCustom = Math.abs(spd - DEFAULT_PACING.cameraSpeed) > 0.01 || Math.abs(hold - DEFAULT_PACING.captionHold) > 0.05;
       paceBtn.classList.toggle('custom', isCustom);
     }
