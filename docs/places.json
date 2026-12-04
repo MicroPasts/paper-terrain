@@ -164,6 +164,13 @@
       "hasPreview": true
     },
     {
+      "id": "lawai-valley-hi",
+      "title": "Lawai Valley, HI",
+      "hasPreview": true,
+      "lat": 21.915,
+      "lon": -159.452
+    },
+    {
       "id": "marin-headlands-ca",
       "title": "Marin Headlands, CA",
       "halfKm": 5,
@@ -242,15 +249,6 @@
       "lat": 41.55,
       "lon": -71.066,
       "maxElev": 0.3355,
-      "hasPreview": true
-    },
-    {
-      "id": "yosemite-valley-ca",
-      "title": "Yosemite Valley, CA",
-      "halfKm": 7.5,
-      "lat": 37.742,
-      "lon": -119.585,
-      "maxElev": 1.4566,
       "hasPreview": true
     }
   ]

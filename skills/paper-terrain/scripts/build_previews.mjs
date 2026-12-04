@@ -53,6 +53,7 @@ export function buildPlacePreview(pdir, pid) {
   const metaPath = path.join(adir, 'meta.json');
   if (!fs.existsSync(stPath)) return null;
   const st = JSON.parse(fs.readFileSync(stPath, 'utf8'));
+  if (st.hidden) return null;
   const meta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, 'utf8')) : {};
 
   // 1. 512x512 WebP map thumbnail from oldest historical map

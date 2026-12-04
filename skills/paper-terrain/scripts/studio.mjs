@@ -50,8 +50,13 @@ function listPlaces() {
     const storyPath = path.join(args.placesDir, e.name, 'story.json');
     const assetsDir = path.join(args.placesDir, e.name, 'assets');
     if (!fs.existsSync(storyPath) || !fs.existsSync(path.join(assetsDir, 'meta.json'))) continue;
-    let title = e.name;
-    try { title = JSON.parse(fs.readFileSync(storyPath, 'utf8')).title || title; } catch {}
+    let title = e.name, hidden = false;
+    try {
+      const st = JSON.parse(fs.readFileSync(storyPath, 'utf8'));
+      title = st.title || title;
+      hidden = Boolean(st.hidden);
+    } catch {}
+    if (hidden) continue;
     places.push({ id: e.name, title, story: storyPath, assets: assetsDir });
   }
   places.sort((a, b) => a.title.localeCompare(b.title));
