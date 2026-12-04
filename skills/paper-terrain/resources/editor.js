@@ -239,7 +239,7 @@ export function mountEditor(ctx) {
   };
   renderPop.onclick = e => e.stopPropagation();
 
-  let pollTimer = null, browserRenderAbort = null, lastBlobUrl = null;
+  let pollTimer = null, browserRenderAbort = null, lastBlobUrl = null, lastAutoDlName = '';
   if (useBrowserExport && !isBrowserRenderSupported()) {
     const goBtn = document.getElementById('rpGoBtn');
     const progWrap = document.getElementById('rpProgWrap');
@@ -261,7 +261,17 @@ export function mountEditor(ctx) {
       mainBtn.textContent = `${st.pct}%`; goBtn.disabled = true; dl.style.display = 'none';
     } else {
       clearInterval(pollTimer); pollTimer = null; goBtn.disabled = false; mainBtn.textContent = 'Render';
-      if (st.stage === 'done') { stEl.textContent = `Done · ${st.fileName}`; dl.style.display = 'block'; dl.download = st.fileName || 'place_story.mp4'; }
+      if (st.stage === 'done') {
+        const fname = st.fileName || 'place_story.mp4';
+        stEl.textContent = `Done · ${fname}`;
+        dl.href = `./api/render/download?t=${Date.now()}`;
+        dl.download = fname;
+        dl.style.display = 'block';
+        if (lastAutoDlName !== fname) {
+          lastAutoDlName = fname;
+          const a = document.createElement('a'); a.href = dl.href; a.download = fname; a.click();
+        }
+      }
       else if (st.stage === 'error') { stEl.textContent = `Error: ${(st.error || '').slice(0, 80)}`; }
     }
   }
@@ -320,6 +330,7 @@ export function mountEditor(ctx) {
     }
 
     // Local studio.mjs server render
+    lastAutoDlName = '';
     await saveStoryNow(true);
     const r = await fetch(`./api/render${ctx.pq}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aspect: renderAspect, res: renderRes }) });
     if (r.ok) {
