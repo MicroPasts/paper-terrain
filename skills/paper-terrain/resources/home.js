@@ -275,15 +275,15 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     const aspect = Math.max(0.75, viewportEl.clientWidth / Math.max(1, viewportEl.clientHeight));
     return 29.5 * Math.max(1.0, 1.38 / aspect);
   };
-  let rowIdx = Math.min(tiles.length - 1, Math.floor(tiles.length / 2)); // Start centered in the row so both left & right neighbors are visible immediately!
+  let rowIdx = 0; // Land cleanly on the first tile on the far left!
   const startX = (tiles[rowIdx]?.gx || 0);
   const BASE_ELEV = 68.0;
-  const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 280);
-  // Symmetrical forward coast-in arrival
-  const cam = { lx: startX, ly: 0.08, lz: 3.6, dist: getBaseDist() * 1.34, elev: 50.0, azim: 0.0 };
+  const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 320);
+  // Start much wider looking down the museum row, then push in smoothly over ~4s toward the first tile on the far left!
+  const cam = { lx: startX + STRIDE_X * 1.35, ly: 0.08, lz: 5.8, dist: getBaseDist() * 2.15, elev: 52.0, azim: 0.0 };
   const tgt = { lx: startX, ly: 0.08, lz: 0.45, dist: getBaseDist(), elev: BASE_ELEV, azim: 0.0 };
 
-  let entering = false, enterT = 0, enterTile = null, keyVis = 1.0;
+  let entering = false, enterT = 0, enterTile = null, keyVis = 1.0, userStepped = false;
   const keyPos = { x: startX, z: 0 };
   keylineGroup.position.set(startX, Y_TABLE + 0.014, 0);
   haloMesh.position.set(startX, Y_TABLE + 0.008, 0);
@@ -312,6 +312,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     if (entering || !tiles.length) return;
     const next = clamp(rowIdx + delta, 0, tiles.length - 1);
     if (next === rowIdx) return;
+    userStepped = true;
     rowIdx = next;
     syncNavUI();
     updateCameraTarget();
@@ -413,7 +414,7 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     introElapsed += dt;
-    const damp = entering ? 6.2 : (introElapsed < 2.2 ? 2.4 : 5.4);
+    const damp = entering ? 6.2 : (!userStepped && introElapsed < 4.2 ? 1.32 : 5.4);
     const k = 1 - Math.exp(-damp * dt);
     cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
     cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
