@@ -97,7 +97,8 @@ for (let i = 0; i < 40; i++) {
 }
 if (!targets?.length) throw new Error('Chrome DevTools failed to start');
 
-const ws = new WebSocket(targets[0].webSocketDebuggerUrl);
+const pageTarget = targets.find(t => t.type === 'page') || targets[0];
+const ws = new WebSocket(pageTarget.webSocketDebuggerUrl);
 await new Promise(r => { ws.onopen = r; });
 
 let msgId = 1;

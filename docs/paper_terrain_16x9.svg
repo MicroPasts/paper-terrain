@@ -160,7 +160,7 @@
     <text x="56" y="325.5" class="t-tree-dir">scripts/</text>
 
     <!-- scripts/ trunk -->
-    <path d="M 39.5 327.5 L 39.5 424.5" class="tree-line" />
+    <path d="M 39.5 327.5 L 39.5 450" class="tree-line" />
 
     <!-- studio.mjs -->
     <path d="M 39.5 348 L 56 348" class="tree-line" />
@@ -178,13 +178,13 @@
     </g>
     <text x="82" y="378" class="t-tree-file">render.mjs</text>
 
-    <!-- generate_audio.py -->
+    <!-- batch_export.mjs -->
     <path d="M 39.5 399 L 56 399" class="tree-line" />
     <g transform="translate(61, 391)">
       <rect x="0" y="0" width="13" height="16" class="tree-soft" />
-      <path d="M 2.5 8.5 Q 6.5 4.2 10.5 8.5" class="tree-thin" />
+      <polygon points="4.5,5 10,8 4.5,11" class="tree-thin" stroke-opacity="0.65" />
     </g>
-    <text x="82" y="403.5" class="t-tree-file">generate_audio.py</text>
+    <text x="82" y="403.5" class="t-tree-file">batch_export.mjs</text>
 
     <!-- build_previews.mjs -->
     <path d="M 39.5 424.5 L 56 424.5" class="tree-line" />
@@ -193,6 +193,14 @@
       <rect x="2.5" y="4" width="8" height="6" class="tree-thin" stroke-opacity="0.55" />
     </g>
     <text x="82" y="429" class="t-tree-file">build_previews.mjs</text>
+
+    <!-- generate_audio.py -->
+    <path d="M 39.5 450 L 56 450" class="tree-line" />
+    <g transform="translate(61, 442)">
+      <rect x="0" y="0" width="13" height="16" class="tree-soft" />
+      <path d="M 2.5 8.5 Q 6.5 4.2 10.5 8.5" class="tree-thin" />
+    </g>
+    <text x="82" y="454.5" class="t-tree-file">generate_audio.py</text>
   </g>
 
   <text x="44" y="854" class="t-date">UPDATED DEC 04, 2026</text>
@@ -259,7 +267,7 @@
   </g>
 
   <!-- STEP 2: 3D ENGINE & INTERACTIVE MODULES -->
-  <text x="436" y="280"><tspan class="t-sec-num">2</tspan><tspan dx="12" class="t-sec">3D Engine &amp; Interactive Views</tspan><tspan dx="12" class="t-sec-note">· Zero-dependency WebGL + browser Studio</tspan></text>
+  <text x="436" y="280"><tspan class="t-sec-num">2</tspan><tspan dx="12" class="t-sec">3D Engine &amp; Interactive Views</tspan><tspan dx="12" class="t-sec-note">· Zero-dependency WebGL + browser Export</tspan></text>
 
   <g transform="translate(436, 296)">
     <rect width="1120" height="224" rx="5" class="box-group" />
@@ -315,7 +323,7 @@
         <circle cx="56" cy="37" r="3.5" class="ink-soft" />
       </g>
       <text x="16" y="138" class="t-run-atom"><tspan class="t-lead">Flight spline:</tspan></text>
-      <text x="16" y="158" class="t-run-atom">Continuous C¹ gimbal</text>
+      <text x="16" y="158" class="t-run-atom">360° sightline-cleared</text>
     </g>
 
     <!-- Atom 5: 3D Gallery & Explorer -->
@@ -346,7 +354,7 @@
         <circle cx="62" cy="66" r="3.5" class="ink-soft" />
         <circle cx="88" cy="66" r="3" fill="#2251cc" />
       </g>
-      <text x="16" y="138" class="t-run-atom"><tspan class="t-lead">Browser studio:</tspan></text>
+      <text x="16" y="138" class="t-run-atom"><tspan class="t-lead">Export mode:</tspan></text>
       <text x="16" y="158" class="t-run-atom">Pacing, path &amp; MP4</text>
     </g>
   </g>
@@ -389,8 +397,8 @@
       <rect x="26" y="14" width="68" height="68" rx="2" class="ink-soft" />
       <rect x="44" y="6" width="38" height="72" rx="2" fill="url(#hatch)" stroke="#2251cc" stroke-width="1.15" />
     </g>
-    <text x="20" y="176" class="t-run"><tspan class="t-lead">Dual export:</tspan> Browser</text>
-    <text x="20" y="198" class="t-run">WebCodecs or 1440p CLI</text>
+    <text x="20" y="176" class="t-run"><tspan class="t-lead">Dual export:</tspan> WebCodecs</text>
+    <text x="20" y="198" class="t-run">MP4 &amp; batch 1440p CLI</text>
   </g>
 
   <!-- -> connector to Output -->
