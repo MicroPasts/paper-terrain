@@ -328,3 +328,143 @@ export async function createPaperAudio(lat, lon) {
     isMuted: () => muted,
   };
 }
+
+/**
+ * Deterministic 48 kHz stereo offline soundtrack renderer via native OfflineAudioContext.
+ * Renders the exact same analog-tape breathing drone + diatonic caption chimes as live playback
+ * in ~0.4s for frame-exact in-browser WebCodecs MP4 export.
+ */
+export async function renderOfflineAudio(lat, lon, plan, sampleRate = 48000) {
+  const id = await musicIdentity(lat, lon);
+  const dur = Math.max(1.0, Number(plan?.duration || 60));
+  const totalSamples = Math.ceil(dur * sampleRate);
+  const ctx = new OfflineAudioContext(2, totalSamples, sampleRate);
+
+  const limiter = ctx.createDynamicsCompressor();
+  limiter.threshold.value = -4.0; limiter.knee.value = 8.0; limiter.ratio.value = 6.0;
+  limiter.attack.value = 0.004; limiter.release.value = 0.12;
+  const masterGain = ctx.createGain();
+  masterGain.gain.value = 1.45;
+  masterGain.connect(limiter);
+  limiter.connect(ctx.destination);
+
+  // Foreground wooden/kalimba bus + warm stereo halo
+  const sfxBus = ctx.createGain(); sfxBus.gain.value = 1.45;
+  sfxBus.connect(masterGain);
+  const sdL = ctx.createDelay(1.0); sdL.delayTime.value = 0.31;
+  const sdR = ctx.createDelay(1.0); sdR.delayTime.value = 0.43;
+  const sfxFbLpf = ctx.createBiquadFilter(); sfxFbLpf.type = 'lowpass'; sfxFbLpf.frequency.value = 1100;
+  const sfxFbL = ctx.createGain(); sfxFbL.gain.value = 0.28;
+  const sfxFbR = ctx.createGain(); sfxFbR.gain.value = 0.28;
+  const sg = ctx.createGain(); sg.gain.value = 0.095;
+  sfxBus.connect(sdL);
+  sdL.connect(sfxFbL); sfxFbL.connect(sfxFbLpf); sfxFbLpf.connect(sdR);
+  sdR.connect(sfxFbR); sfxFbR.connect(sdL);
+  sdL.connect(sg); sdR.connect(sg); sg.connect(masterGain);
+
+  // Analog-tape drone bus
+  const droneBus = ctx.createGain(); droneBus.gain.value = 1.0;
+  const shaper = ctx.createWaveShaper(); shaper.curve = makeTanhCurve(2.2);
+  const lpf = ctx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 760; lpf.Q.value = 0.6;
+  const dL = ctx.createDelay(1.0); dL.delayTime.value = 0.41;
+  const dR = ctx.createDelay(1.0); dR.delayTime.value = 0.59;
+  const fbLpf = ctx.createBiquadFilter(); fbLpf.type = 'lowpass'; fbLpf.frequency.value = 620;
+  const fbL = ctx.createGain(); fbL.gain.value = 0.48;
+  const fbR = ctx.createGain(); fbR.gain.value = 0.48;
+  const wetGain = ctx.createGain(); wetGain.gain.value = 0.46;
+  const dryGain = ctx.createGain(); dryGain.gain.value = 0.54;
+
+  const droneGain = ctx.createGain();
+  droneGain.gain.setValueAtTime(0.0001, 0);
+  droneGain.gain.linearRampToValueAtTime(0.46, Math.min(1.4, dur * 0.2));
+  const droneEnd = Math.max(4.0, dur - 1.6);
+  if (droneEnd < dur) {
+    droneGain.gain.setValueAtTime(0.46, droneEnd);
+    droneGain.gain.linearRampToValueAtTime(0.0001, Math.max(droneEnd + 0.1, dur - 0.15));
+  }
+
+  const breathGain = ctx.createGain(); breathGain.gain.value = 0.68;
+  const lfo = ctx.createOscillator(); lfo.frequency.value = 0.085;
+  const lfoAmp = ctx.createGain(); lfoAmp.gain.value = 0.30;
+  lfo.connect(lfoAmp); lfoAmp.connect(breathGain.gain); lfo.start(0); lfo.stop(dur);
+
+  droneBus.connect(shaper); shaper.connect(lpf);
+  lpf.connect(dryGain); dryGain.connect(breathGain);
+  lpf.connect(dL); dL.connect(fbL); fbL.connect(fbLpf); fbLpf.connect(dR); dR.connect(fbR); fbR.connect(dL);
+  dL.connect(wetGain); dR.connect(wetGain); wetGain.connect(breathGain);
+  breathGain.connect(droneGain); droneGain.connect(masterGain);
+
+  // Schedule chord segments with spacious breathing gaps & staggered upper-voice releases
+  const nSeg = Math.max(4, Math.round((droneEnd - 0.05) / 17.5));
+  const segLen = (droneEnd - 0.05) / nSeg;
+  const detuneCents = [-3.8, 2.6, -1.9, 3.6, -3.0];
+  for (let segIdx = 0; segIdx < nSeg; segIdx++) {
+    const segStart = 0.05 + segIdx * segLen + (segIdx > 0 ? 1.65 : 0);
+    const segStop = segIdx < nSeg - 1 ? (0.05 + (segIdx + 1) * segLen - 0.5) : droneEnd;
+    if (segStop <= segStart + 0.4) continue;
+    const freqs = segIdx < nSeg - 1 ? id.voicings[segIdx % id.voicings.length] : id.finalVoicing;
+    freqs.forEach((f, fi) => {
+      const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator();
+      osc1.type = 'sine'; osc2.type = 'sine';
+      const det = Math.pow(2, detuneCents[fi % detuneCents.length] / 1200);
+      osc1.frequency.setValueAtTime(f * det, segStart);
+      osc2.frequency.setValueAtTime(f * det * 2.0, segStart);
+      const pLfo = ctx.createOscillator(); pLfo.frequency.value = 0.09 + fi * 0.023;
+      const pAmt = ctx.createGain(); pAmt.gain.value = 2.2;
+      pLfo.connect(pAmt); pAmt.connect(osc1.detune); pAmt.connect(osc2.detune);
+      const g1 = ctx.createGain(); g1.gain.value = 0.86;
+      const g2 = ctx.createGain(); g2.gain.value = 0.14;
+      const vGain = ctx.createGain();
+      const targetAmp = fi < 2 ? 0.082 : 0.058;
+      const vRel = Math.max(0.6, 2.4 * (1.15 - (fi / freqs.length) * 0.65));
+      const holdEnd = Math.max(segStart + 1.25, segStop - vRel);
+      vGain.gain.setValueAtTime(0.0001, segStart);
+      vGain.gain.linearRampToValueAtTime(targetAmp, Math.min(holdEnd, segStart + 1.2));
+      vGain.gain.setValueAtTime(targetAmp, holdEnd);
+      vGain.gain.exponentialRampToValueAtTime(0.0001, Math.min(dur, segStop + 0.35));
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = (fi - (freqs.length - 1) * 0.5) * 0.22;
+      osc1.connect(g1); g1.connect(vGain);
+      osc2.connect(g2); g2.connect(vGain);
+      vGain.connect(pan); pan.connect(droneBus);
+      const stopAt = Math.min(dur, segStop + 0.45);
+      osc1.start(segStart); osc1.stop(stopAt);
+      osc2.start(segStart); osc2.stop(stopAt);
+      pLfo.start(segStart); pLfo.stop(stopAt);
+    });
+  }
+
+  // Schedule deterministic diatonic wooden/kalimba caption chimes at exact event timestamps
+  const scheduleNote = (freq, t0, amp, durS, panVal) => {
+    if (t0 < 0 || t0 >= dur) return;
+    const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, panVal));
+    p.connect(sfxBus);
+    const partials = [[1, 0.76, durS], [2, 0.16, durS * 0.55], [3, 0.06, durS * 0.30]];
+    for (const [mult, w, pd] of partials) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq * mult, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(amp * w, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + pd);
+      osc.connect(g); g.connect(p);
+      osc.start(t0); osc.stop(Math.min(dur, t0 + pd + 0.02));
+    }
+  };
+
+  (plan?.events || []).forEach((ev, idx) => {
+    const tBase = Number(ev.tStart || 0);
+    const baseDeg = (id.motifOffset + idx * id.motifStride) % 4;
+    const onsetFreq = id.scaleHz[Math.min(id.scaleHz.length - 1, 2 + baseDeg)];
+    scheduleNote(onsetFreq, tBase, 0.22, 0.24, 0.0);
+    const words = String(ev.caption || '').trim().split(/\s+/).filter(Boolean);
+    words.forEach((_, wi) => {
+      const stepDeg = 3 + ((baseDeg + id.contour[wi % id.contour.length]) % (id.scaleHz.length - 3));
+      const freq = id.scaleHz[Math.min(id.scaleHz.length - 1, stepDeg)];
+      scheduleNote(freq, tBase + 0.085 + wi * 0.062, 0.072, 0.080, ((wi % 3) - 1) * 0.12);
+    });
+  });
+
+  return await ctx.startRendering();
+}

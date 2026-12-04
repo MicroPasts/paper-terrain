@@ -8,7 +8,7 @@ Open-source 3D historical map explorer and agent skill built from public data an
 
 - View places as 3D paper terrain in row or overhead grid layouts
 - Switch between historical map editions or play a guided flight with generative sound
-- Run locally to edit camera paths, choose landmarks, and render MP4 videos
+- Open Studio in the browser to choose landmarks, set aspect ratios, and export MP4 videos
 - Fork the repo or use the included agent skill ([`skills/paper-terrain`](./skills/paper-terrain/)) to add new locations
 
 ---

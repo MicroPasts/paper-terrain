@@ -1542,9 +1542,9 @@ async function init() {
   });
   postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), dofMat));
 
-  const rebuildDofRT = (w, h) => {
+  const rebuildDofRT = (w, h, forceDpr = null) => {
     // Cap internal DoF buffer DPR at 1.35x (~2.2x fewer pixels on Retina, visually identical bokeh!)
-    const dpr = Math.min(1.35, renderer.getPixelRatio());
+    const dpr = forceDpr !== null ? forceDpr : Math.min(1.35, renderer.getPixelRatio());
     const rw = Math.max(1, Math.round(w * dpr)), rh = Math.max(1, Math.round(h * dpr));
     if (dofRT) { dofRT.depthTexture?.dispose(); dofRT.dispose(); }
     dofRT = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType, samples: 0 });
@@ -1584,24 +1584,47 @@ async function init() {
   ro.observe(viewportEl);
   applyPrefs(true);
 
-  // Discreet Top-Right Studio Toggle -> Expanded Video Production Console (local studio.mjs ONLY!)
+  // Discreet Top-Right Studio Toggle -> Expanded Video Production Console (works on BOTH GitHub Pages & local studio.mjs!)
+  let exporting = false;
   const studioToggleBtn = document.getElementById('studioToggleBtn');
   const studioConsoleSlot = document.getElementById('studioConsoleSlot');
   const studioBackPill = document.getElementById('studioBackPill');
   const studioBackBtn = document.getElementById('studioBackBtn');
-  if (studioToggleBtn && !thumbMode) studioToggleBtn.style.display = isLocalServer ? 'inline-flex' : 'none';
+  if (studioToggleBtn && !thumbMode) studioToggleBtn.style.display = 'inline-flex';
   if (studioConsoleSlot) studioConsoleSlot.innerHTML = '';
   if (studioBackPill) studioBackPill.classList.remove('show');
   if (navPill && !thumbMode) navPill.style.display = '';
 
+  function renderExactFrame(tSec) {
+    syncFilmTime(tSec, true);
+    dimAlpha = targetDim;
+    const gDim = 1.0 - 0.62 * dimAlpha;
+    sun.intensity = 2.20 * gDim; fill.intensity = 0.72 * gDim; amb.intensity = 0.28 * gDim;
+    pinLight.intensity = 0.28 * dimAlpha;
+    const eR = cam.elev * Math.PI / 180, aR = cam.azim * Math.PI / 180, hr = cam.dist * Math.cos(eR);
+    camera.position.set(cam.lx + Math.sin(aR)*hr, cam.ly + cam.dist*Math.sin(eR), cam.lz + Math.cos(aR)*hr);
+    camera.lookAt(cam.lx, cam.ly, cam.lz);
+    if (holoGroup.visible) {
+      const camToPin = camera.position.distanceTo(holoGroup.position);
+      holoGroup.scale.setScalar(clamp(camToPin / 4.75, 0.72, 3.6));
+    }
+    if (dofRT) {
+      dofMat.uniforms.uFocusDist.value = cam.dist;
+      dofMat.uniforms.uBlurScale.value = smoothstep(88.0, 58.0, cam.elev);
+      dofMat.uniforms.uTime.value = tSec;
+      renderer.setRenderTarget(dofRT); renderer.render(scene, camera);
+      renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+    } else {
+      renderer.render(scene, camera);
+    }
+  }
+
   async function setStudioMode(flag) {
-    if (!isLocalServer) return;
     if (flag === studioActive) return;
     setFilmPlaying(false);
     if (flag) {
       studioActive = true;
       activePlace = null; targetDim = 0; holoGroup.visible = false; setHoloOpacity(1.0);
-      if (viewSeg) viewSeg.style.display = 'none';
       if (studioToggleBtn) studioToggleBtn.style.display = 'none';
       if (mapNavCtrl) mapNavCtrl.classList.remove('show');
       if (navPill) navPill.style.display = 'none';
@@ -1615,12 +1638,28 @@ async function init() {
         if (!studioActive) return;
         editorCleanup = mountEditor({
           THREE, scene, elevAtKm, paperAudio, consoleSlot: studioConsoleSlot,
+          isLocalServer, placeId: placeId || 'paper-terrain', canvas,
+          lat: story.lat ?? meta.lat ?? 42.4604, lon: story.lon ?? meta.lon ?? -71.3489,
           getStory: () => story, setStory: s => { story = s; },
           places, cam, tgt, camera, KM_TO_WORLD,
           getPlan: () => activePlan,
           getPacing: () => ({ ...pacing }),
           getCurT: () => curT,
           rebuildPlan, syncFilmTime, setFilmPlaying,
+          beginExport: (W, H) => {
+            exporting = true;
+            setFilmPlaying(false);
+            renderer.setPixelRatio(1);
+            renderer.setSize(W, H, false);
+            camera.aspect = W / H; camera.updateProjectionMatrix();
+            rebuildDofRT(W, H, 1);
+          },
+          renderExactFrame,
+          endExport: () => {
+            exporting = false;
+            applyPrefs(true);
+            syncFilmTime(curT, true);
+          },
           setStudioFilter: fn => { studioFilterFn = fn; syncDotExclusionUI(); },
           setStudioTimeSync: fn => { studioOnTimeSync = fn; },
           setStudioPlanHook: fn => { studioOnPlanRebuilt = fn; },
@@ -1635,8 +1674,8 @@ async function init() {
       } catch (e) {
         console.error('Editor module failed:', e);
         studioActive = false;
-        if (viewSeg && !thumbMode) viewSeg.style.display = '';
         if (studioToggleBtn && !thumbMode) studioToggleBtn.style.display = 'inline-flex';
+        if (mapNavCtrl && !thumbMode) mapNavCtrl.classList.add('show');
         if (navPill && !thumbMode) navPill.style.display = '';
         if (studioBackPill) studioBackPill.classList.remove('show');
       }
@@ -1650,7 +1689,6 @@ async function init() {
       camera.fov = 33.5; camera.updateProjectionMatrix();
       filmActive = false;
       document.getElementById('railPlayhead')?.classList.remove('show');
-      if (viewSeg && !thumbMode) viewSeg.style.display = '';
       if (studioToggleBtn && !thumbMode) studioToggleBtn.style.display = 'inline-flex';
       if (mapNavCtrl && !thumbMode) mapNavCtrl.classList.add('show');
       if (navPill && !thumbMode) navPill.style.display = '';
@@ -1668,11 +1706,12 @@ async function init() {
   }
   if (studioToggleBtn) studioToggleBtn.onclick = () => setStudioMode(true);
   if (studioBackBtn) studioBackBtn.onclick = () => setStudioMode(false);
-  if (editMode && isLocalServer && !thumbMode) await setStudioMode(true);
+  if (editMode && !thumbMode) await setStudioMode(true);
 
   let rafId = 0, last = performance.now(), mountElapsed = 0;
   function renderFrame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (exporting) return;
     mountElapsed += dt;
     let handled = false;
     if (filmPlaying && activePlan) {

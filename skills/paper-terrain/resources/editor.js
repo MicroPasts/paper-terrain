@@ -5,6 +5,7 @@
  * and universal 1x pacing controls with Explore.
  */
 import { sampleFlightCam } from './flight.js';
+import { renderBrowserMp4, isBrowserRenderSupported } from './browser_render.js';
 
 const EDITOR_CSS = `
   .studio-pop-wrap { position: relative; display: inline-flex; align-items: center; }
@@ -123,7 +124,11 @@ export function mountEditor(ctx) {
   document.getElementById('viewport').appendChild(cropOverlay);
 
   const ASPECT_RATIOS = { '1:1': 1, '16:9': 16 / 9, '4:3': 4 / 3, '9:16': 9 / 16 };
-  let renderAspect = '1:1', renderRes = 1440, pathOverview = false;
+  const useBrowserExport = !ctx.isLocalServer || new URLSearchParams(window.location.search).get('browserRender') === '1';
+  let renderAspect = '1:1', renderRes = useBrowserExport ? 1080 : 1440, pathOverview = false;
+  if (useBrowserExport) {
+    consoleSlot.querySelectorAll('#rpRes .rp-opt').forEach(x => x.classList.toggle('active', Number(x.dataset.r) === renderRes));
+  }
 
   function updateStageBadge() {
     const cf = document.getElementById('cropFrame');
@@ -159,7 +164,7 @@ export function mountEditor(ctx) {
   const isDirty = () => JSON.stringify(ctx.getStory()) !== savedSnapshot;
   function syncDirtyUI() {
     const dirty = isDirty();
-    document.getElementById('saveBtn')?.classList.toggle('dirty', dirty);
+    document.getElementById('saveBtn')?.classList.toggle('dirty', dirty && Boolean(ctx.isLocalServer));
     document.getElementById('revertBtn')?.classList.toggle('show', dirty);
     const st = document.getElementById('saveText');
     if (st) st.textContent = 'Save';
@@ -203,13 +208,17 @@ export function mountEditor(ctx) {
   document.getElementById('revertBtn').onclick = doRevert;
 
   // --- Aspect / Resolution / Render Popover ---
-  const calcDimLabel = () => {
+  const getRenderDims = () => {
     const even = n => Math.round(n / 2) * 2;
     const map = { '1:1': [even(renderRes), even(renderRes)], '16:9': [even(renderRes*16/9), even(renderRes)], '4:3': [even(renderRes*4/3), even(renderRes)], '9:16': [even(renderRes), even(renderRes*16/9)] };
-    const [w, h] = map[renderAspect];
+    return map[renderAspect] || [even(renderRes), even(renderRes)];
+  };
+  const calcDimLabel = () => {
+    const [w, h] = getRenderDims();
     const el = document.getElementById('rpDim');
     if (el) el.textContent = `${w}×${h}`;
   };
+  calcDimLabel();
   const setAspect = a => {
     renderAspect = a;
     consoleSlot.querySelectorAll('#rpAspect .rp-opt, #studioAspectSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.a === a));
@@ -230,7 +239,16 @@ export function mountEditor(ctx) {
   };
   renderPop.onclick = e => e.stopPropagation();
 
-  let pollTimer = null;
+  let pollTimer = null, browserRenderAbort = null, lastBlobUrl = null;
+  if (useBrowserExport && !isBrowserRenderSupported()) {
+    const goBtn = document.getElementById('rpGoBtn');
+    const progWrap = document.getElementById('rpProgWrap');
+    const stEl = document.getElementById('rpStatus');
+    if (goBtn) goBtn.disabled = true;
+    if (progWrap) progWrap.style.display = 'flex';
+    if (stEl) stEl.textContent = 'Requires Chrome, Edge, or Safari for in-browser MP4 export.';
+  }
+
   async function pollRenderStatus() {
     const st = await fetch('./api/render/status').then(r => r.json());
     const progWrap = document.getElementById('rpProgWrap'), fill = document.getElementById('rpFill');
@@ -247,12 +265,65 @@ export function mountEditor(ctx) {
       else if (st.stage === 'error') { stEl.textContent = `Error: ${(st.error || '').slice(0, 80)}`; }
     }
   }
+
   document.getElementById('rpGoBtn').onclick = async () => {
-    // Always bake the current global pacing & selected places into story.json before offline render!
+    const progWrap = document.getElementById('rpProgWrap'), fill = document.getElementById('rpFill');
+    const stEl = document.getElementById('rpStatus'), goBtn = document.getElementById('rpGoBtn'), dl = document.getElementById('rpDlLink'), mainBtn = document.getElementById('renderBtn');
+
+    if (useBrowserExport) {
+      if (browserRenderAbort) {
+        browserRenderAbort.abort();
+        return;
+      }
+      browserRenderAbort = new AbortController();
+      const wasPath = pathOverview;
+      if (wasPath) setViewMode(false);
+      bakeStoryWithPacing();
+      const plan = ctx.getPlan();
+      const [W, H] = getRenderDims();
+      const fileName = `${ctx.placeId || 'paper-terrain'}_${renderAspect.replace(':', 'x')}_${renderRes}p.mp4`;
+      progWrap.style.display = 'flex';
+      dl.style.display = 'none';
+      fill.style.width = '2%';
+      goBtn.textContent = 'Cancel Render';
+      try {
+        const blob = await renderBrowserMp4({
+          canvas: ctx.canvas, plan, lat: ctx.lat, lon: ctx.lon, width: W, height: H, fps: 30,
+          beginExport: ctx.beginExport, renderExactFrame: ctx.renderExactFrame, endExport: ctx.endExport,
+          signal: browserRenderAbort.signal,
+          onProgress: p => {
+            fill.style.width = `${p.pct}%`;
+            stEl.textContent = p.text;
+            mainBtn.textContent = p.stage === 'done' ? 'Render' : `${p.pct}%`;
+          },
+        });
+        if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+        lastBlobUrl = URL.createObjectURL(blob);
+        const mb = (blob.size / 1048576).toFixed(1);
+        stEl.textContent = `Done · ${fileName} (${mb} MB)`;
+        dl.href = lastBlobUrl; dl.download = fileName; dl.style.display = 'block';
+        // Trigger immediate download
+        const a = document.createElement('a'); a.href = lastBlobUrl; a.download = fileName; a.click();
+      } catch (e) {
+        if (e?.name === 'AbortError') {
+          stEl.textContent = 'Cancelled.';
+        } else {
+          stEl.textContent = `Error: ${String(e?.message || e).slice(0, 90)}`;
+        }
+      } finally {
+        browserRenderAbort = null;
+        goBtn.textContent = 'Render MP4';
+        mainBtn.textContent = 'Render';
+        if (wasPath) setViewMode(true);
+      }
+      return;
+    }
+
+    // Local studio.mjs server render
     await saveStoryNow(true);
     const r = await fetch(`./api/render${ctx.pq}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aspect: renderAspect, res: renderRes }) });
     if (r.ok) {
-      document.getElementById('rpDlLink').style.display = 'none';
+      dl.style.display = 'none';
       clearInterval(pollTimer);
       pollRenderStatus();
       pollTimer = setInterval(pollRenderStatus, 750);
@@ -477,6 +548,8 @@ export function mountEditor(ctx) {
 
   return function cleanup() {
     clearInterval(pollTimer);
+    if (browserRenderAbort) { try { browserRenderAbort.abort(); } catch {} browserRenderAbort = null; }
+    if (lastBlobUrl) { try { URL.revokeObjectURL(lastBlobUrl); } catch {} lastBlobUrl = null; }
     ac.abort();
     styleEl.remove();
     cropOverlay.remove();
