@@ -479,11 +479,12 @@ async function init() {
       return { label, yearNum, file: m.file, t: m.t, fadeDur: m.fadeDur ?? 1.2 };
     }).sort((a, b) => a.yearNum - b.yearNum);
 
-    const [tileImgs, mapImgs] = await Promise.all([
+    const [tileImgs, mapImgs, paperAudio] = await Promise.all([
       Promise.all([0,1,2].flatMap(dy => [0,1,2].map(dx => loadDemTile(assetUrl(`terrarium_${dx}_${dy}.png`)).then(img => ({ dx, dy, img }))))),
       Promise.all(mapEntries.map(async m => ({ m, img: await loadImage(assetUrl(m.file)) }))),
+      createPaperAudio(story.lat ?? meta.lat ?? 42.4604, story.lon ?? meta.lon ?? -71.3489),
     ]);
-    return { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs };
+    return { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs, paperAudio };
   }
 
   let hasVisitedHome = false, lastVisitedPlaceId = '';
@@ -555,7 +556,7 @@ async function init() {
   }
 
   async function mountPlace(preloaded, handoffCam = null) {
-  let { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs } = preloaded;
+  let { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs, paperAudio } = preloaded;
   const ac = new AbortController();
   const { signal } = ac;
 
@@ -844,8 +845,7 @@ async function init() {
   const tgt = { ...restCam };
   let activePlace = null, dimAlpha = 0, targetDim = 0;
 
-  // Zero-dependency Web Audio engine (Explore = chimes only; Studio = live analog-tape drone + chimes)
-  const paperAudio = await createPaperAudio(story.lat ?? meta.lat ?? 42.4604, story.lon ?? meta.lon ?? -71.3489);
+  // Zero-dependency Web Audio engine (pre-created in preloadPlaceData so mountPlace has ZERO async gap!)
   bindMuteBtn(paperAudio);
 
   function syncMapNodeHighlight(activeLabel = null) {
@@ -1596,7 +1596,10 @@ async function init() {
       canvas.style.width = '100%'; canvas.style.height = '100%';
       stageRect = { w: vw, h: vh };
       camera.aspect = vw / vh; camera.updateProjectionMatrix();
-      renderer.setSize(vw, vh, false);
+      const dpr = renderer.getPixelRatio();
+      if (canvas.width !== Math.round(vw * dpr) || canvas.height !== Math.round(vh * dpr)) {
+        renderer.setSize(vw, vh, false);
+      }
       rebuildDofRT(vw, vh);
     }
     window.dispatchEvent(new CustomEvent('stage-resize', { detail: stageRect }));

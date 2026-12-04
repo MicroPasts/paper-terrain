@@ -501,7 +501,7 @@ export async function mountHomeGallery({
       const getHandoffCam = () => {
         const s = 12.8 / SLAB_SIZE;
         return {
-          lx: (cam.lx - ex) * s, lz: (cam.lz - ez) * s, ly: cam.ly,
+          lx: (cam.lx - ex) * s, lz: (cam.lz - ez) * s, ly: cam.ly * s,
           dist: cam.dist * s, elev: cam.elev, azim: cam.azim,
         };
       };
