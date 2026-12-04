@@ -135,13 +135,17 @@
   .about-key-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .kbd { font-family: 'GSM', monospace; font-size: 10px; color: #D8D2C8; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 1px 5px; }
 
-  /* Discreet Bottom-Right Map Controls (+ / - / Rotating North Compass) */
-  .map-nav-ctrl { position: absolute; bottom: 20px; right: 16px; z-index: 26; display: none; flex-direction: column; align-items: center; gap: 2px; padding: 3px; }
+  /* Bottom-Right Map Controls (Apple/Google Maps style: [Compass + 2D/3D] & [+ / -]) */
+  .map-nav-ctrl { position: absolute; bottom: 20px; right: 16px; z-index: 26; display: none; flex-direction: column; align-items: center; gap: 6px; }
   .map-nav-ctrl.show { display: flex; }
-  .map-nav-ctrl .icon-btn { width: 28px; height: 28px; border-radius: 4px; color: #CBC5BB; }
+  .map-nav-pill { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px; }
+  .map-nav-ctrl .icon-btn { width: 34px; height: 34px; border-radius: 4px; color: #D8D2C8; }
   .map-nav-ctrl .icon-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
-  .map-nav-sep { width: 16px; height: 1px; background: rgba(255,255,255,0.10); margin: 1px 0; }
-  #compassNeedle { transform-origin: 12px 12px; transition: opacity 0.14s; }
+  .map-nav-sep { width: 20px; height: 1px; background: rgba(255,255,255,0.10); margin: 1px 0; }
+  .tilt-btn { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 4px; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.02em; color: #D8D2C8; background: transparent; }
+  .tilt-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
+  .tilt-btn.is-top { background: rgba(245, 242, 236, 0.14); color: #FFF; }
+  #compassNeedle { transform-origin: 12px 12px; transition: opacity 0.16s; }
 </style>
 </head>
 <body>
@@ -184,10 +188,6 @@
         </button>
       </div>
       <button id="studioToggleBtn" class="glass studio-toggle-btn" title="Open Video Studio Console" style="display:none;">Studio</button>
-      <div id="viewSeg" class="glass seg">
-        <button id="overheadBtn" class="seg-btn" title="Top-down map view">Top</button>
-        <button id="view3dBtn" class="seg-btn active" title="3D perspective view">3D</button>
-      </div>
       <button id="muteBtn" class="glass icon-btn" title="Mute / Unmute audio" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);"></button>
       <div class="settings-wrap">
         <button id="settingsBtn" class="glass icon-btn" title="Display & Performance Settings" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);">
@@ -252,23 +252,31 @@
       </div>
     </div>
 
-    <!-- Discreet Bottom-Right Map Controls (+ / - / Rotating North Compass) -->
-    <div id="mapNavCtrl" class="glass map-nav-ctrl">
-      <button id="zoomInBtn" class="icon-btn" title="Zoom in (+)">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-      </button>
-      <button id="zoomOutBtn" class="icon-btn" title="Zoom out (−)">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></svg>
-      </button>
-      <div class="map-nav-sep"></div>
-      <button id="compassBtn" class="icon-btn" title="Reset North / View (0)">
-        <svg class="ico ico-sm" viewBox="0 0 24 24">
-          <g id="compassNeedle">
-            <polygon points="12,3 15.2,12 12,10.6 8.8,12" fill="#DA623E"/>
-            <polygon points="12,21 8.8,12 12,13.4 15.2,12" fill="#9A958E"/>
-          </g>
-        </svg>
-      </button>
+    <!-- Bottom-Right Map Controls ([Compass + 2D/3D] above [+ / -]) -->
+    <div id="mapNavCtrl" class="map-nav-ctrl">
+      <div class="glass map-nav-pill">
+        <button id="compassBtn" class="icon-btn" title="Reset North / View (0)">
+          <svg style="width:22px;height:22px;display:block;" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+            <g id="compassNeedle">
+              <polygon points="12,3.4 15.6,12 12,10.6 8.4,12" fill="#DA623E"/>
+              <polygon points="12,20.6 8.4,12 12,13.4 15.6,12" fill="#E2DDD4"/>
+              <circle cx="12" cy="12" r="1.4" fill="#181715"/>
+            </g>
+          </svg>
+        </button>
+        <div class="map-nav-sep"></div>
+        <button id="tiltToggleBtn" class="tilt-btn" title="Toggle 2D overhead / 3D perspective">2D</button>
+      </div>
+      <div class="glass map-nav-pill">
+        <button id="zoomInBtn" class="icon-btn" title="Zoom in (+)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        </button>
+        <div class="map-nav-sep"></div>
+        <button id="zoomOutBtn" class="icon-btn" title="Zoom out (−)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></svg>
+        </button>
+      </div>
     </div>
   </main>
 </div>
@@ -1300,12 +1308,27 @@ async function init() {
   window.addEventListener('mousemove', e => { if (railScrubbing) scrubRailAt(e); }, { signal });
   window.addEventListener('mouseup', () => { railScrubbing = false; }, { signal });
 
+  const tiltToggleBtn = document.getElementById('tiltToggleBtn');
   function syncViewSeg(isTop) {
-    document.getElementById('overheadBtn').classList.toggle('active', isTop);
-    document.getElementById('view3dBtn').classList.toggle('active', !isTop);
+    if (!tiltToggleBtn) return;
+    tiltToggleBtn.textContent = isTop ? '3D' : '2D';
+    tiltToggleBtn.classList.toggle('is-top', isTop);
+    tiltToggleBtn.title = isTop ? 'Switch to 3D perspective' : 'Switch to 2D top-down map';
   }
-  document.getElementById('overheadBtn').onclick = () => { clearPlacePin(); syncViewSeg(true); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0; tgt.dist = 25.5; tgt.elev = 89.4; tgt.azim = 0; };
-  document.getElementById('view3dBtn').onclick = () => { clearPlacePin(); syncViewSeg(false); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48; tgt.azim = 0; };
+  if (tiltToggleBtn) {
+    tiltToggleBtn.onclick = () => {
+      if (studioActive) return;
+      clearPlacePin();
+      const goingTop = tgt.elev < 78;
+      if (goingTop) {
+        tgt.lx = 0; tgt.lz = 0; tgt.ly = 0; tgt.dist = 25.5; tgt.elev = 89.4; tgt.azim = 0;
+      } else {
+        tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48; tgt.azim = 0;
+      }
+      syncViewSeg(goingTop);
+    };
+  }
+  syncViewSeg(false);
 
   // Bottom-Right Map Controls: + / - step zoom & Rotating North Compass / Reset
   const zoomBy = factor => {
@@ -1673,7 +1696,12 @@ async function init() {
     const eR = cam.elev * Math.PI / 180, aR = cam.azim * Math.PI / 180, hr = cam.dist * Math.cos(eR);
     camera.position.set(cam.lx + Math.sin(aR)*hr, cam.ly + cam.dist*Math.sin(eR), cam.lz + Math.cos(aR)*hr);
     camera.lookAt(cam.lx, cam.ly, cam.lz);
-    if (compassNeedle) compassNeedle.style.transform = `rotate(${-cam.azim.toFixed(1)}deg)`;
+    if (compassNeedle) {
+      compassNeedle.style.transform = `rotate(${-cam.azim.toFixed(1)}deg)`;
+      const normAz = Math.abs(((cam.azim % 360) + 540) % 360 - 180);
+      compassNeedle.style.opacity = normAz > 1.5 ? '1' : '0.78';
+    }
+    syncViewSeg(cam.elev >= 78);
     // Distance-normalize 3D caption scale so captions stay identically readable at any camera distance or tile scale!
     if (holoGroup.visible) {
       const camToPin = camera.position.distanceTo(holoGroup.position);
