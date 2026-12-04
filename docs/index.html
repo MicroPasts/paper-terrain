@@ -914,21 +914,27 @@ async function init() {
     const pts = [{ t: 0, pct: 3 }];
     const rail = document.getElementById('horizonRail');
     if (rail && activePlan) {
-      const dotEls = Array.from(rail.querySelectorAll('.ev-dot-hit'));
-      for (const ev of (activePlan.events || [])) {
-        const matchEl = dotEls.find(el => el._place && matchPlaceEvent(el._place, [ev]));
-        if (matchEl && typeof matchEl._pct === 'number') {
-          pts.push({ t: Math.min(ev.tEnd - 0.3, ev.tStart + 0.4), pct: matchEl._pct });
+      const evs = activePlan.events || [];
+      if (evs.length) {
+        // Anchor playhead strictly to chronological active Event Dots (guaranteed monotonic in both t and pct!)
+        const dotEls = Array.from(rail.querySelectorAll('.ev-dot-hit'));
+        for (const ev of evs) {
+          const matchEl = dotEls.find(el => el._place && matchPlaceEvent(el._place, [ev]));
+          if (matchEl && typeof matchEl._pct === 'number') {
+            pts.push({ t: Math.min(ev.tEnd - 0.3, ev.tStart + 0.4), pct: matchEl._pct });
+          }
         }
-      }
-      const mapEls = Array.from(rail.querySelectorAll('.map-node'));
-      for (const m of (activePlan.maps || [])) {
-        if (!(m.t > 0)) continue;
-        const match = m.file?.match(/(\d{4})/);
-        const lbl = m.file?.includes('modern') ? '2026' : (match ? match[1] : '');
-        const mEl = mapEls.find(el => el.dataset.era === lbl);
-        if (mEl && typeof mEl._pct === 'number') {
-          pts.push({ t: m.t, pct: mEl._pct });
+      } else {
+        // When Places are toggled off (pure map tour), anchor cleanly to Map Year Pills
+        const mapEls = Array.from(rail.querySelectorAll('.map-node'));
+        for (const m of (activePlan.maps || [])) {
+          if (!(m.t > 0)) continue;
+          const match = m.file?.match(/(\d{4})/);
+          const lbl = m.file?.includes('modern') ? '2026' : (match ? match[1] : '');
+          const mEl = mapEls.find(el => el.dataset.era === lbl);
+          if (mEl && typeof mEl._pct === 'number') {
+            pts.push({ t: m.t, pct: mEl._pct });
+          }
         }
       }
     }
@@ -938,8 +944,8 @@ async function init() {
     for (let i = 1; i < pts.length; i++) {
       const prev = clean[clean.length - 1];
       if (pts[i].t - prev.t < 0.05) continue;
-      const pct = Math.max(prev.pct + 0.05, Math.min(97, pts[i].pct));
-      clean.push({ t: pts[i].t, pct });
+      if (pts[i].pct <= prev.pct + 0.05) continue;
+      clean.push({ t: pts[i].t, pct: Math.min(97, pts[i].pct) });
     }
     if (clean.length < 2) clean.push({ t: dur, pct: 97 });
     clean[clean.length - 1] = { t: dur, pct: 97 };
@@ -1051,7 +1057,6 @@ async function init() {
       const match = curM.file?.match(/(\d{4})/);
       const activeEraLbl = curM.file?.includes('modern') ? '2026' : (match ? match[1] : curEra);
       curEra = activeEraLbl; eraMix = 1.0;
-      syncMapNodeHighlight(activeEraLbl);
     }
 
     const evs = activePlan.events || [];
@@ -1087,11 +1092,24 @@ async function init() {
       targetDim = 0;
     }
 
+    const phPct = timeToRailPct(curT);
     const ph = document.getElementById('railPlayhead');
     if (ph) {
-      ph.style.left = `${timeToRailPct(curT)}%`;
+      ph.style.left = `${phPct}%`;
       ph.classList.add('show');
     }
+    // Only highlight a map year pill orange when NO event dot is active AND the playhead is literally on that year pill!
+    let hitEra = null;
+    if (!ev) {
+      const mapEls = document.querySelectorAll('#horizonRail .map-node');
+      for (const mEl of mapEls) {
+        if (typeof mEl._pct === 'number' && Math.abs(phPct - mEl._pct) < 2.2) {
+          hitEra = mEl.dataset.era;
+          break;
+        }
+      }
+    }
+    syncMapNodeHighlight(hitEra);
     syncDockTimecode();
   }
 
