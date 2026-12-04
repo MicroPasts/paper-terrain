@@ -44,20 +44,90 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   const scene = new THREE.Scene();
   const G3_BG = 0xB8B5AF;
   scene.background = new THREE.Color(G3_BG);
-  scene.fog = new THREE.Fog(G3_BG, 52, 140);
+  scene.fog = new THREE.Fog(G3_BG, 76, 210);
 
   const disposables = [];
   const track = obj => { disposables.push(obj); return obj; };
 
-  // Continuous matte G3 Dove Grey studio floor stretching cleanly under the entire horizontal row
+  // Continuous matte G3 Dove Grey studio floor with recessed square elevator wells cut cleanly under each tile!
+  const WELL_SIZE = SLAB_SIZE + 0.02;
+  const WELL_HALF = WELL_SIZE * 0.5;
+  const WELL_DEPTH = 2.05;
+  const floorCx = (placesList.length - 1) * STRIDE_X * 0.5;
   const floorW = Math.max(400, placesList.length * STRIDE_X + 260);
-  const floorGeo = track(new THREE.PlaneGeometry(floorW, 240));
+  const floorH = 240;
+
+  const floorShape = new THREE.Shape();
+  const fx0 = floorCx - floorW * 0.5, fx1 = floorCx + floorW * 0.5;
+  const fy0 = -floorH * 0.5, fy1 = floorH * 0.5;
+  floorShape.moveTo(fx0, fy0);
+  floorShape.lineTo(fx1, fy0);
+  floorShape.lineTo(fx1, fy1);
+  floorShape.lineTo(fx0, fy1);
+  floorShape.closePath();
+
+  // Cut a square aperture in the floor at each tile's footprint (clockwise hole in XY before -PI/2 X-rotation)
+  for (let i = 0; i < placesList.length; i++) {
+    const cx = i * STRIDE_X;
+    const hole = new THREE.Path();
+    hole.moveTo(cx - WELL_HALF, -WELL_HALF);
+    hole.lineTo(cx - WELL_HALF,  WELL_HALF);
+    hole.lineTo(cx + WELL_HALF,  WELL_HALF);
+    hole.lineTo(cx + WELL_HALF, -WELL_HALF);
+    hole.closePath();
+    floorShape.holes.push(hole);
+  }
+  const floorGeo = track(new THREE.ShapeGeometry(floorShape, 1));
+  // Normalize UVs smoothly across the floor so floorTex maps with zero distortion
+  {
+    const uvAttr = floorGeo.attributes.uv;
+    const posAttr = floorGeo.attributes.position;
+    for (let k = 0; k < posAttr.count; k++) {
+      uvAttr.setXY(k, (posAttr.getX(k) - fx0) / floorW, (posAttr.getY(k) - fy0) / floorH);
+    }
+    uvAttr.needsUpdate = true;
+  }
   const floorMat = track(new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.92, metalness: 0.0 }));
   const floor = new THREE.Mesh(floorGeo, floorMat);
   floor.rotation.x = -Math.PI / 2;
-  floor.position.set((placesList.length - 1) * STRIDE_X * 0.5, Y_TABLE, 0);
+  floor.position.set(0, Y_TABLE, 0);
   floor.receiveShadow = true;
   scene.add(floor);
+
+  // Build softly lit architectural recessed elevator wells beneath each square floor opening
+  const wellWallGeoX = track(new THREE.PlaneGeometry(WELL_SIZE, WELL_DEPTH));
+  const wellBottomGeo = track(new THREE.PlaneGeometry(WELL_SIZE, WELL_SIZE));
+  const wellRimThick = 0.055;
+  const wellRimGeoH = track(new THREE.PlaneGeometry(WELL_SIZE + wellRimThick * 2, wellRimThick));
+  const wellRimGeoV = track(new THREE.PlaneGeometry(wellRimThick, WELL_SIZE));
+  const createElevatorWell = (gx, gz) => {
+    const wg = new THREE.Group();
+    wg.position.set(gx, Y_TABLE, gz);
+    const wallMat = track(new THREE.MeshStandardMaterial({
+      color: 0x8F8A82, emissive: 0xFFF2DC, emissiveIntensity: 0.16,
+      roughness: 0.92, metalness: 0.0, transparent: true, opacity: 1.0,
+    }));
+    const botMat = track(new THREE.MeshStandardMaterial({
+      color: 0xDCD5C8, emissive: 0xFFF3DE, emissiveIntensity: 0.42,
+      roughness: 0.85, metalness: 0.0, transparent: true, opacity: 1.0,
+    }));
+    const rimMat = track(new THREE.MeshBasicMaterial({
+      color: 0xFFF9EE, transparent: true, opacity: 0.40, depthWrite: false,
+    }));
+    const yMid = -WELL_DEPTH * 0.5;
+    const wN = new THREE.Mesh(wellWallGeoX, wallMat); wN.position.set(0, yMid, -WELL_HALF); wg.add(wN);
+    const wS = new THREE.Mesh(wellWallGeoX, wallMat); wS.position.set(0, yMid,  WELL_HALF); wS.rotation.y = Math.PI; wg.add(wS);
+    const wW = new THREE.Mesh(wellWallGeoX, wallMat); wW.position.set(-WELL_HALF, yMid, 0); wW.rotation.y = Math.PI * 0.5; wg.add(wW);
+    const wE = new THREE.Mesh(wellWallGeoX, wallMat); wE.position.set( WELL_HALF, yMid, 0); wE.rotation.y = -Math.PI * 0.5; wg.add(wE);
+    const bot = new THREE.Mesh(wellBottomGeo, botMat); bot.rotation.x = -Math.PI / 2; bot.position.set(0, -WELL_DEPTH, 0); wg.add(bot);
+    // Subtle warm lip around the recessed aperture
+    const rN = new THREE.Mesh(wellRimGeoH, rimMat); rN.rotation.x = -Math.PI / 2; rN.position.set(0, 0.004, -WELL_HALF); wg.add(rN);
+    const rS = new THREE.Mesh(wellRimGeoH, rimMat); rS.rotation.x = -Math.PI / 2; rS.position.set(0, 0.004,  WELL_HALF); wg.add(rS);
+    const rW = new THREE.Mesh(wellRimGeoV, rimMat); rW.rotation.x = -Math.PI / 2; rW.position.set(-WELL_HALF, 0.004, 0); wg.add(rW);
+    const rE = new THREE.Mesh(wellRimGeoV, rimMat); rE.rotation.x = -Math.PI / 2; rE.position.set( WELL_HALF, 0.004, 0); wg.add(rE);
+    scene.add(wg);
+    return { group: wg, wallMat, botMat, rimMat };
+  };
 
   // Hushed museum lighting — exact same normalized sun vector as explorer.html (-13.5, 7.6, 5.2)
   const BASE_SUN = 1.72, BASE_FILL = 0.60, BASE_AMB = 0.24;
@@ -216,24 +286,33 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
       slabGeo.computeVertexNormals();
     } catch {}
 
+    const well = createElevatorWell(gx, gz);
     const tileGroup = new THREE.Group();
     tileGroup.position.set(gx, 0, gz);
+
+    // Separate slabGroup so the sculpted terrain rises cleanly out of its recessed floor well like a mini elevator!
+    const dropY = Math.min(WELL_DEPTH - 0.12, MAX_ELEV + EDGE_H + 0.18);
+    const slabGroup = new THREE.Group();
+    slabGroup.position.set(0, -dropY, 0);
+    tileGroup.add(slabGroup);
 
     const topMat = track(new THREE.MeshStandardMaterial({ map: mapTex, roughness: 0.88, transparent: true, opacity: 1.0 }));
     const topMesh = new THREE.Mesh(slabGeo, topMat);
     topMesh.castShadow = true; topMesh.receiveShadow = true;
     topMesh.userData.tileIdx = idx;
-    tileGroup.add(topMesh);
+    slabGroup.add(topMesh);
 
     const skirtGeo = track(buildSkirtGeo(slabGeo, GRID, Y_TABLE, EDGE_H, THREE));
     const sideMat = track(new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88, transparent: true, opacity: 1.0 }));
     const sideMesh = new THREE.Mesh(skirtGeo, sideMat);
     sideMesh.castShadow = true; sideMesh.receiveShadow = true;
     sideMesh.userData.tileIdx = idx;
-    tileGroup.add(sideMesh);
+    slabGroup.add(sideMesh);
 
     const sign = createMuseumCard(story.title || p.title || p.id);
-    sign.group.position.set(0, 0, SLAB_SIZE * 0.5 + 1.05);
+    sign.group.position.set(0, -0.06, SLAB_SIZE * 0.5 + 1.05);
+    sign.topMat.opacity = 0.0;
+    sign.edgeMat.opacity = 0.0;
     sign.mesh.userData.tileIdx = idx;
     tileGroup.add(sign.group);
 
@@ -241,7 +320,8 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     return {
       idx, id: p.id, title: story.title || p.title,
       lat: story.lat ?? meta.lat ?? 42.4604, lon: story.lon ?? meta.lon ?? -71.3489,
-      gx, gz, group: tileGroup, hitMeshes: [topMesh, sideMesh, sign.mesh], topMat, sideMat, sign,
+      gx, gz, group: tileGroup, slabGroup, dropY, well,
+      hitMeshes: [topMesh, sideMesh, sign.mesh], topMat, sideMat, sign,
     };
   }
 
@@ -277,18 +357,32 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   };
   let rowIdx = 0; // Land cleanly on the first tile on the far left!
   const startX = (tiles[rowIdx]?.gx || 0);
+  const lastX = (tiles[tiles.length - 1]?.gx || 0);
   const BASE_ELEV = 68.0;
-  const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 320);
-  // Start much wider looking down the museum row, then push in smoothly over ~4s toward the first tile on the far left!
-  const cam = { lx: startX + STRIDE_X * 1.35, ly: 0.08, lz: 5.8, dist: getBaseDist() * 2.15, elev: 52.0, azim: 0.0 };
+  const INTRO_DUR = 5.2;
+  const RISE_DUR = 0.56;
+  const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 340);
+
+  // Low-angle cinematic establishing shot looking down the entire column of tiles from the right end toward the left
+  const introStart = {
+    lx: Math.max(startX, lastX - STRIDE_X * 0.45),
+    ly: 0.36,
+    lz: -0.25,
+    dist: 17.6,
+    elev: 14.0,
+    azim: 56.0,
+  };
+  const cam = { ...introStart };
   const tgt = { lx: startX, ly: 0.08, lz: 0.45, dist: getBaseDist(), elev: BASE_ELEV, azim: 0.0 };
 
-  let entering = false, enterT = 0, enterTile = null, keyVis = 1.0, userStepped = false;
+  let entering = false, enterT = 0, enterTile = null, keyVis = 0.0, userStepped = false;
   const keyPos = { x: startX, z: 0 };
   keylineGroup.position.set(startX, Y_TABLE + 0.014, 0);
   haloMesh.position.set(startX, Y_TABLE + 0.008, 0);
   hoverSpot.position.set(startX - 1.5, 14.5, 1.5);
   spotTarget.position.set(startX, 0, 0);
+  keyMat.opacity = 0; keyGlowMat.opacity = 0; haloMat.opacity = 0; hoverSpot.intensity = 0;
+  navOverlay.style.opacity = '0'; navOverlay.style.transition = 'opacity 0.5s ease';
 
   const syncNavUI = () => {
     const pBtn = document.getElementById('rowPrev');
@@ -410,22 +504,76 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   syncSize();
 
   let rafId = 0, last = performance.now(), introElapsed = 0, enterElapsed = 0;
+  const easeOutQuart = x => 1 - Math.pow(1 - clamp01(x), 4);
+  const easeInOutCubic = x => { const u = clamp01(x); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+
   function animate(now) {
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     introElapsed += dt;
-    const damp = entering ? 6.2 : (!userStepped && introElapsed < 4.2 ? 1.32 : 5.4);
-    const k = 1 - Math.exp(-damp * dt);
-    cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
-    cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
+
+    const inIntro = !entering && !userStepped && introElapsed < INTRO_DUR;
+    const introU = clamp01(introElapsed / INTRO_DUR);
+
+    // 1. Staggered hydraulic mini-elevator rise from each softly lit square floor well (right -> left wave!)
+    const nTiles = tiles.length;
+    for (let i = 0; i < nTiles; i++) {
+      const t = tiles[i];
+      const orderFromRight = nTiles > 1 ? (nTiles - 1 - i) / (nTiles - 1) : 0;
+      const tStart = 0.14 + orderFromRight * 3.15;
+      const rawP = (userStepped || entering) ? 1.0 : clamp01((introElapsed - tStart) / RISE_DUR);
+      const lift = easeOutQuart(rawP);
+      t.slabGroup.position.y = lerp(-t.dropY, 0, lift);
+      // Softly dim the recessed floor well glow as the tile rises flush into place
+      const glow = 1.0 - smoothstep(0.55, 1.0, rawP);
+      t.well.botMat.emissiveIntensity = 0.42 * glow;
+      t.well.wallMat.emissiveIntensity = 0.16 * glow;
+      t.well.rimMat.opacity = 0.40 * glow;
+      t.well.group.visible = !entering;
+      // Archival museum placard card gently settles onto the floor right after its tile arrives
+      if (!entering) {
+        const cardP = (userStepped) ? 1.0 : smoothstep(tStart + RISE_DUR * 0.65, tStart + RISE_DUR + 0.36, introElapsed);
+        t.sign.group.position.y = lerp(-0.06, 0.0, cardP);
+        t.sign.topMat.opacity = cardP;
+        t.sign.edgeMat.opacity = cardP;
+        t.sign.group.visible = cardP > 0.005;
+      }
+    }
+
+    // 2. Low-angle cinematic zip down the column -> smooth crane pull-up onto the leftmost tile
+    if (inIntro) {
+      const uTrack = easeInOutCubic(smoothstep(0.0, 0.90, introU));
+      const uPull = easeInOutCubic(smoothstep(0.24, 1.0, introU));
+      const uAzim = easeInOutCubic(smoothstep(0.14, 0.98, introU));
+      cam.lx = lerp(introStart.lx, tgt.lx, uTrack);
+      cam.ly = lerp(introStart.ly, tgt.ly, uPull);
+      cam.lz = lerp(introStart.lz, tgt.lz, uPull);
+      cam.dist = lerp(introStart.dist, tgt.dist, uPull);
+      cam.elev = lerp(introStart.elev, tgt.elev, uPull);
+      cam.azim = lerp(introStart.azim, tgt.azim, uAzim);
+      scene.fog.near = lerp(76, 52, uPull);
+      scene.fog.far = lerp(210, 140, uPull);
+    } else {
+      const damp = entering ? 6.2 : 5.4;
+      const k = 1 - Math.exp(-damp * dt);
+      cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
+      cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
+      scene.fog.near = lerp(scene.fog.near, 52, k);
+      scene.fog.far = lerp(scene.fog.far, 140, k);
+    }
 
     // Keep crisp shadow frustum centered on the camera as it glides horizontally down the museum table!
     sun.position.set(cam.lx - 27.0, 15.2, 10.4);
     sunTarget.position.set(cam.lx, 0, 0);
 
-    // White keyline & warm spotlight stay cleanly locked to the centered rowIdx tile (no hover jumping!)
+    // Reveal subtle < / > carets & white floor keyline smoothly as the camera lands on tile 0
+    if (!entering) {
+      const navVis = (userStepped || introU >= 0.82) ? 1 : 0;
+      navOverlay.style.opacity = String(navVis);
+    }
     const sel = tiles[rowIdx];
-    keyVis = lerp(keyVis, !entering ? 1.0 : 0.0, 1 - Math.exp(-9.0 * dt));
+    const targetKeyVis = entering ? 0.0 : (userStepped ? 1.0 : smoothstep(0.76, 0.96, introU));
+    keyVis = lerp(keyVis, targetKeyVis, 1 - Math.exp(-9.0 * dt));
     if (sel) {
       const kp = 1 - Math.exp(-10.0 * dt);
       keyPos.x = lerp(keyPos.x, sel.gx, kp);
