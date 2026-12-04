@@ -1764,9 +1764,14 @@ async function init() {
     mountElapsed += dt;
     let handled = false;
     if (filmPlaying && activePlan) {
-      let nextT = curT + dt;
-      if (nextT >= (activePlan.duration || 75)) nextT = 0;
-      syncFilmTime(nextT, !studioPathOverview);
+      const dur = activePlan.duration || 75;
+      const nextT = curT + dt;
+      if (nextT >= dur) {
+        syncFilmTime(dur, !studioPathOverview);
+        setFilmPlaying(false);
+      } else {
+        syncFilmTime(nextT, !studioPathOverview);
+      }
       handled = !studioPathOverview;
     }
     if (!handled) {
