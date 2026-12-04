@@ -66,5 +66,5 @@ node skills/paper-terrain/scripts/render.mjs \
 
 ## Data & License
 
-- **Maps & Elevation**: Public-domain archives from the [U.S. Geological Survey (USGS)](https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past).
+- **Maps & Elevation**: Public-domain data provided by the [U.S. Geological Survey (USGS)](https://www.usgs.gov/) — [Historical Topographic Map Collection (HTMC)](https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past), *US Topo*, and [3D Elevation Program (3DEP)](https://www.usgs.gov/3d-elevation-program) Bare-Earth LiDAR. Map services and data are in the public domain (`17 U.S.C. § 105`); credit U.S. Geological Survey.
 - **License**: [MIT](./LICENSE) — made by [@alexanderchen](https://x.com/alexanderchen).

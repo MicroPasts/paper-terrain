@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1871:",
-      "caption": "Residents dig Duluth Ship Canal straight through Minnesota Point.",
+      "caption": "Duluth Ship Canal dug.",
       "xKm": 0.93,
       "zKm": 1.45,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1891:",
-      "caption": "Incline Railway climbs six hundred feet up the basalt bluff.",
+      "caption": "Duluth Incline Railway opens.",
       "xKm": -0.27,
       "zKm": 0.61,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1901:",
-      "caption": "Skyline Parkway traces the ancient Glacial Lake Duluth shoreline.",
+      "caption": "Skyline Parkway opens on the bluff.",
       "xKm": -0.99,
       "zKm": -0.67,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1930:",
-      "caption": "Aerial Lift Bridge converts to vertical-lift steel span.",
+      "caption": "Aerial Lift Bridge rebuilt.",
       "xKm": 0.93,
       "zKm": 1.45,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1959:",
-      "caption": "St. Lawrence Seaway opens Duluth Harbor to ocean freighters.",
+      "caption": "St. Lawrence Seaway opens to Duluth.",
       "xKm": 0.53,
       "zKm": 2.23,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "1986:",
-      "caption": "Lakewalk timber promenade opens along Canal Park's shore.",
+      "caption": "Canal Park Lakewalk opens.",
       "xKm": 1.07,
       "zKm": 1.0,
       "panelYawDeg": -18,
@@ -148,115 +148,108 @@
   "explorePlaces": [
     {
       "year": "1870:",
-      "caption": "Lake Superior and Mississippi Railroad reaches Duluth's waterfront.",
+      "caption": "First railroad reaches Duluth.",
       "xKm": 0.04,
       "zKm": 1.06,
       "era": "1895"
     },
     {
       "year": "1871:",
-      "caption": "Residents dig Duluth Ship Canal straight through Minnesota Point.",
+      "caption": "Duluth Ship Canal dug.",
       "xKm": 0.93,
       "zKm": 1.45,
       "era": "1895"
     },
     {
       "year": "1891:",
-      "caption": "Incline Railway climbs six hundred feet up the basalt bluff.",
+      "caption": "Duluth Incline Railway opens.",
       "xKm": -0.27,
       "zKm": 0.61,
       "era": "1895"
     },
     {
       "year": "1892:",
-      "caption": "Union Depot Romanesque rail station opens downtown.",
+      "caption": "Union Depot opens downtown.",
       "xKm": 0.0,
       "zKm": 1.17,
       "era": "1895"
     },
     {
       "year": "1893:",
-      "caption": "Iron ore docks expand along Rice's Point and harbor.",
+      "caption": "Iron ore docks open at Rice's Point.",
       "xKm": -0.76,
       "zKm": 3.78,
       "era": "1895"
     },
     {
       "year": "1901:",
-      "caption": "Skyline Parkway traces the ancient Glacial Lake Duluth shoreline.",
+      "caption": "Skyline Parkway opens on the bluff.",
       "xKm": -0.99,
       "zKm": -0.67,
       "era": "1895"
     },
     {
       "year": "1905:",
-      "caption": "Aerial Transfer Bridge carries passengers across the ship canal.",
+      "caption": "Aerial Transfer Bridge opens.",
       "xKm": 0.93,
       "zKm": 1.45,
       "era": "1895"
     },
     {
       "year": "1908:",
-      "caption": "Glensheen Estate rises along Lake Superior's eastern shore.",
+      "caption": "Glensheen Estate completed.",
       "xKm": 4.04,
       "zKm": -2.56,
       "era": "1895"
     },
     {
       "year": "1930:",
-      "caption": "Aerial Lift Bridge converts to vertical-lift steel span.",
+      "caption": "Aerial Lift Bridge rebuilt.",
       "xKm": 0.93,
       "zKm": 1.45,
       "era": "1953"
     },
     {
       "year": "1939:",
-      "caption": "Enger Tower stone observatory crowns the western bluff.",
+      "caption": "Enger Tower opens on the bluff.",
       "xKm": -1.56,
       "zKm": 1.78,
       "era": "1953"
     },
     {
       "year": "1959:",
-      "caption": "St. Lawrence Seaway opens Duluth Harbor to ocean freighters.",
+      "caption": "St. Lawrence Seaway opens to Duluth.",
       "xKm": 0.53,
       "zKm": 2.23,
       "era": "1953"
     },
     {
       "year": "1961:",
-      "caption": "Blatnik Bridge arches across St. Louis Bay to Superior.",
+      "caption": "Blatnik Bridge opens to Superior.",
       "xKm": 0.15,
       "zKm": 4.4,
       "era": "1975"
     },
     {
       "year": "1973:",
-      "caption": "Lake Superior Marine Museum opens beside the ship canal.",
+      "caption": "Lake Superior Marine Museum opens.",
       "xKm": 0.95,
       "zKm": 1.36,
       "era": "1975"
     },
     {
       "year": "1986:",
-      "caption": "Lakewalk timber promenade opens along Canal Park's shore.",
+      "caption": "Canal Park Lakewalk opens.",
       "xKm": 1.07,
       "zKm": 1.0,
       "era": "1993"
     },
     {
       "year": "1992:",
-      "caption": "Interstate 35 tunnels cap downtown's lakefront parklands.",
+      "caption": "Interstate 35 lakefront tunnels open.",
       "xKm": 1.11,
       "zKm": 0.11,
       "era": "1993"
-    },
-    {
-      "year": "2016:",
-      "caption": "Lincoln Park craft district revitalizes West Superior Street.",
-      "xKm": -1.49,
-      "zKm": 2.62,
-      "era": "2026"
     }
   ],
   "camShots": [],

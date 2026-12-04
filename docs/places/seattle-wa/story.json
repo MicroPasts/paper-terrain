@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1889:",
-      "caption": "Great Fire reshapes downtown into raised brick blocks.",
+      "caption": "Great Seattle Fire burns downtown.",
       "xKm": 0.51,
       "zKm": 2.2,
       "panelYawDeg": -28,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1911:",
-      "caption": "Hydraulic sluicing flattens Denny Hill into the bay.",
+      "caption": "Denny Hill regrade completed.",
       "xKm": -0.41,
       "zKm": 0.5,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1917:",
-      "caption": "Montlake Cut links Lake Washington to Puget Sound.",
+      "caption": "Montlake Cut and Ship Canal open.",
       "xKm": 2.64,
       "zKm": -2.81,
       "panelYawDeg": -48,
@@ -148,28 +148,28 @@
   "explorePlaces": [
     {
       "year": "1852:",
-      "caption": "Timber settlers relocate to sheltered Pioneer Square.",
+      "caption": "Settlers establish Pioneer Square.",
       "xKm": 0.45,
       "zKm": 2.28,
       "era": "1894"
     },
     {
       "year": "1889:",
-      "caption": "Great Fire reshapes downtown into raised brick blocks.",
+      "caption": "Great Seattle Fire burns downtown.",
       "xKm": 0.51,
       "zKm": 2.2,
       "era": "1894"
     },
     {
       "year": "1904:",
-      "caption": "Olmsted Brothers redesign Volunteer Park atop Capitol Hill.",
+      "caption": "Volunteer Park redesigned on Capitol Hill.",
       "xKm": 1.88,
       "zKm": -0.9,
       "era": "1894"
     },
     {
       "year": "1906:",
-      "caption": "Coal gasification plant opens on north Lake Union.",
+      "caption": "Lake Union coal gas plant opens.",
       "xKm": 0.42,
       "zKm": -2.63,
       "era": "1909"
@@ -190,7 +190,7 @@
     },
     {
       "year": "1911:",
-      "caption": "Hydraulic sluicing flattens Denny Hill into the bay.",
+      "caption": "Denny Hill regrade completed.",
       "xKm": -0.41,
       "zKm": 0.5,
       "era": "1909"
@@ -204,21 +204,21 @@
     },
     {
       "year": "1917:",
-      "caption": "Montlake Cut links Lake Washington to Puget Sound.",
+      "caption": "Montlake Cut and Ship Canal open.",
       "xKm": 2.64,
       "zKm": -2.81,
       "era": "1949"
     },
     {
       "year": "1932:",
-      "caption": "Aurora Bridge spans the Ship Canal between Queen Anne and Fremont.",
+      "caption": "Aurora Bridge opens.",
       "xKm": -0.56,
       "zKm": -2.85,
       "era": "1949"
     },
     {
       "year": "1934:",
-      "caption": "Washington Park Arboretum is established along Union Bay.",
+      "caption": "Washington Park Arboretum established.",
       "xKm": 3.41,
       "zKm": -1.98,
       "era": "1949"
@@ -246,14 +246,14 @@
     },
     {
       "year": "1976:",
-      "caption": "Freeway Park bridges concrete terraces over Interstate 5.",
+      "caption": "Freeway Park opens over I-5.",
       "xKm": 0.72,
       "zKm": 1.4,
       "era": "1983"
     },
     {
       "year": "2007:",
-      "caption": "Olympic Sculpture Park opens on former fuel terminal.",
+      "caption": "Olympic Sculpture Park opens.",
       "xKm": -1.15,
       "zKm": 0.6,
       "era": "2026"

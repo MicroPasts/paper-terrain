@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1883:",
-      "caption": "Cog railway climbs Cadillac Mountain above Eagle Lake.",
+      "caption": "Green Mountain Cog Railway opens.",
       "xKm": 0.33,
       "zKm": -2.69,
       "panelYawDeg": -28,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1913:",
-      "caption": "Rockefeller begins forty-five miles of carriage roads.",
+      "caption": "Rockefeller begins carriage road network.",
       "xKm": -0.88,
       "zKm": 0.04,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1916:",
-      "caption": "Sieur de Monts National Monument protects five thousand acres.",
+      "caption": "Sieur de Monts National Monument established.",
       "xKm": 3.41,
       "zKm": -2.47,
       "panelYawDeg": -48,
@@ -162,14 +162,14 @@
     },
     {
       "year": "1880:",
-      "caption": "Somesville shipyards quiet into a village harbor.",
+      "caption": "Somesville shipyards close.",
       "xKm": -6.37,
       "zKm": -2.43,
       "era": "1904"
     },
     {
       "year": "1883:",
-      "caption": "Cog railway climbs Cadillac Mountain above Eagle Lake.",
+      "caption": "Green Mountain Cog Railway opens.",
       "xKm": 0.33,
       "zKm": -2.69,
       "era": "1904"
@@ -183,28 +183,28 @@
     },
     {
       "year": "1901:",
-      "caption": "Trustees begin conserving Mount Desert's granite peaks.",
+      "caption": "Hancock County Trustees of Reservations founded.",
       "xKm": 1.97,
       "zKm": -1.4,
       "era": "1904"
     },
     {
       "year": "1913:",
-      "caption": "Rockefeller begins forty-five miles of carriage roads.",
+      "caption": "Rockefeller begins carriage road network.",
       "xKm": -0.88,
       "zKm": 0.04,
       "era": "1942"
     },
     {
       "year": "1916:",
-      "caption": "Sieur de Monts National Monument protects five thousand acres.",
+      "caption": "Sieur de Monts National Monument established.",
       "xKm": 3.41,
       "zKm": -2.47,
       "era": "1942"
     },
     {
       "year": "1919:",
-      "caption": "Congress establishes first eastern national park here.",
+      "caption": "Lafayette National Park established.",
       "xKm": 1.43,
       "zKm": -1.78,
       "era": "1942"
@@ -232,7 +232,7 @@
     },
     {
       "year": "1933:",
-      "caption": "Conservation Corps builds trails from McFarland Hill.",
+      "caption": "CCC builds trails from McFarland Hill.",
       "xKm": -0.84,
       "zKm": -3.79,
       "era": "1942"
@@ -246,14 +246,14 @@
     },
     {
       "year": "1958:",
-      "caption": "Seal Harbor's crescent beach opens to the public.",
+      "caption": "Seal Harbor Beach opens to the public.",
       "xKm": 0.68,
       "zKm": 4.87,
       "era": "1982"
     },
     {
       "year": "1999:",
-      "caption": "Island Explorer shuttle launches across Bar Harbor.",
+      "caption": "Island Explorer shuttle launches.",
       "xKm": 3.52,
       "zKm": -5.43,
       "era": "2026"

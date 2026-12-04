@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1877:",
-      "caption": "Salmon canneries line pilings along the Columbia River shore.",
+      "caption": "Salmon canneries open along the waterfront.",
       "xKm": 1.04,
       "zKm": -0.69,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1914:",
-      "caption": "Port of Astoria opens deep-water piers at Smith Point.",
+      "caption": "Port of Astoria piers open at Smith Point.",
       "xKm": -2.04,
       "zKm": -0.39,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1922:",
-      "caption": "December fire destroys downtown, prompting concrete rebuilding.",
+      "caption": "December fire destroys downtown Astoria.",
       "xKm": -0.12,
       "zKm": -0.42,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1926:",
-      "caption": "Astoria Column painted frieze rises atop Coxcomb Hill.",
+      "caption": "Astoria Column opens atop Coxcomb Hill.",
       "xKm": 0.97,
       "zKm": 0.4,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1966:",
-      "caption": "Four-mile Astoria-Megler Bridge spans the Columbia River mouth.",
+      "caption": "Astoria-Megler Bridge opens.",
       "xKm": -1.62,
       "zKm": -1.06,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "1999:",
-      "caption": "Astoria Riverwalk converts rail bed into waterfront trolley path.",
+      "caption": "Astoria Riverwalk opens on old rail bed.",
       "xKm": 0.31,
       "zKm": -0.72,
       "panelYawDeg": -18,
@@ -148,112 +148,112 @@
   "explorePlaces": [
     {
       "year": "1877:",
-      "caption": "Salmon canneries line pilings along the Columbia River shore.",
+      "caption": "Salmon canneries open along the waterfront.",
       "xKm": 1.04,
       "zKm": -0.69,
       "era": "1927"
     },
     {
       "year": "1885:",
-      "caption": "Flavel House Queen Anne mansion rises in downtown Astoria.",
+      "caption": "Flavel House completed downtown.",
       "xKm": -0.32,
       "zKm": -0.31,
       "era": "1927"
     },
     {
       "year": "1898:",
-      "caption": "Astoria and Columbia River Railroad links port to Portland.",
+      "caption": "Astoria and Columbia River Railroad opens.",
       "xKm": 0.62,
       "zKm": -0.61,
       "era": "1927"
     },
     {
       "year": "1914:",
-      "caption": "Port of Astoria opens deep-water piers at Smith Point.",
+      "caption": "Port of Astoria piers open at Smith Point.",
       "xKm": -2.04,
       "zKm": -0.39,
       "era": "1927"
     },
     {
       "year": "1921:",
-      "caption": "Youngs Bay Drawbridge opens southern coast highway.",
+      "caption": "Youngs Bay Drawbridge opens.",
       "xKm": -1.35,
       "zKm": 1.5,
       "era": "1927"
     },
     {
       "year": "1922:",
-      "caption": "December fire destroys downtown, prompting concrete rebuilding.",
+      "caption": "December fire destroys downtown Astoria.",
       "xKm": -0.12,
       "zKm": -0.42,
       "era": "1927"
     },
     {
       "year": "1925:",
-      "caption": "Liberty Theatre opens in the rebuilt commercial core.",
+      "caption": "Liberty Theatre opens downtown.",
       "xKm": -0.08,
       "zKm": -0.46,
       "era": "1927"
     },
     {
       "year": "1926:",
-      "caption": "Astoria Column painted frieze rises atop Coxcomb Hill.",
+      "caption": "Astoria Column opens atop Coxcomb Hill.",
       "xKm": 0.97,
       "zKm": 0.4,
       "era": "1927"
     },
     {
       "year": "1939:",
-      "caption": "Tongue Point Naval Air Station expands on eastern peninsula.",
+      "caption": "Tongue Point Naval Air Station opens.",
       "xKm": 4.4,
       "zKm": -2.56,
       "era": "1953"
     },
     {
       "year": "1946:",
-      "caption": "Mothball Reserve Fleet anchors hundreds of ships in Cathlamet Bay.",
+      "caption": "Reserve Fleet opens in Cathlamet Bay.",
       "xKm": 4.24,
       "zKm": -2.12,
       "era": "1953"
     },
     {
       "year": "1962:",
-      "caption": "Columbia River Maritime Museum opens along the waterfront.",
+      "caption": "Columbia River Maritime Museum opens.",
       "xKm": 0.5,
       "zKm": -0.62,
       "era": "1971"
     },
     {
       "year": "1966:",
-      "caption": "Four-mile Astoria-Megler Bridge spans the Columbia River mouth.",
+      "caption": "Astoria-Megler Bridge opens.",
       "xKm": -1.62,
       "zKm": -1.06,
       "era": "1971"
     },
     {
       "year": "1980:",
-      "caption": "Last Bumble Bee tuna cannery closes, ending a century of canning.",
+      "caption": "Last Bumble Bee cannery closes.",
       "xKm": 2.5,
       "zKm": -1.02,
       "era": "1971"
     },
     {
       "year": "1999:",
-      "caption": "Astoria Riverwalk converts rail bed into waterfront trolley path.",
+      "caption": "Astoria Riverwalk opens on old rail bed.",
       "xKm": 0.31,
       "zKm": -0.72,
       "era": "1996"
     },
     {
       "year": "2002:",
-      "caption": "New maritime museum pavilion opens beside Lightship Columbia.",
+      "caption": "New maritime museum pavilion opens.",
       "xKm": 0.52,
       "zKm": -0.65,
       "era": "2026"
     },
     {
       "year": "2007:",
-      "caption": "Fort George Brewery opens inside a 1920s downtown auto garage.",
+      "caption": "Fort George Brewery opens in 1920s garage.",
       "xKm": 0.19,
       "zKm": -0.47,
       "era": "2026"

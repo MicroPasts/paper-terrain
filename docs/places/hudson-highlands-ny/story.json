@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1861:",
-      "caption": "West Point Foundry casts Parrott cannons at Cold Spring.",
+      "caption": "West Point Foundry casts Parrott cannons.",
       "xKm": 1.17,
       "zKm": -1.67,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1897:",
-      "caption": "Battle Monument rises atop Trophy Point overlooking the river.",
+      "caption": "Battle Monument dedicated at West Point.",
       "xKm": 0.73,
       "zKm": 0.58,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1922:",
-      "caption": "Storm King Highway carves a ledge along sheer cliffs.",
+      "caption": "Storm King Highway opens.",
       "xKm": -1.59,
       "zKm": -2.78,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1963:",
-      "caption": "Scenic Hudson forms to protect Storm King Mountain.",
+      "caption": "Scenic Hudson founded.",
       "xKm": -1.75,
       "zKm": -3.12,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1970:",
-      "caption": "Hudson Highlands State Park preserves east-shore granite peaks.",
+      "caption": "Hudson Highlands State Park established.",
       "xKm": 0.25,
       "zKm": -4.4,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "2013:",
-      "caption": "West Point Foundry Preserve opens as an outdoor museum.",
+      "caption": "West Point Foundry Preserve opens.",
       "xKm": 1.29,
       "zKm": -1.73,
       "panelYawDeg": -18,
@@ -148,112 +148,112 @@
   "explorePlaces": [
     {
       "year": "1851:",
-      "caption": "Hudson River Railroad opens along the eastern cliffside.",
+      "caption": "Hudson River Railroad opens.",
       "xKm": 0.46,
       "zKm": -2,
       "era": "1892"
     },
     {
       "year": "1861:",
-      "caption": "West Point Foundry casts Parrott cannons at Cold Spring.",
+      "caption": "West Point Foundry casts Parrott cannons.",
       "xKm": 1.17,
       "zKm": -1.67,
       "era": "1892"
     },
     {
       "year": "1883:",
-      "caption": "West Shore Railroad bores tunnels beneath West Point.",
+      "caption": "West Shore Railroad tunnels open.",
       "xKm": 0.92,
       "zKm": 1,
       "era": "1892"
     },
     {
       "year": "1897:",
-      "caption": "Battle Monument rises atop Trophy Point overlooking the river.",
+      "caption": "Battle Monument dedicated at West Point.",
       "xKm": 0.73,
       "zKm": 0.58,
       "era": "1892"
     },
     {
       "year": "1901:",
-      "caption": "Bannerman's Castle begins rising on Pollepel Island.",
+      "caption": "Bannerman's Castle built on Pollepel Island.",
       "xKm": -1.96,
       "zKm": -4.4,
       "era": "1938"
     },
     {
       "year": "1908:",
-      "caption": "Constitution Island joins West Point military reservation.",
+      "caption": "Constitution Island added to West Point.",
       "xKm": 1.46,
       "zKm": -0.17,
       "era": "1938"
     },
     {
       "year": "1910:",
-      "caption": "Cadet Chapel crowns the granite ridge above West Point.",
+      "caption": "West Point Cadet Chapel completed.",
       "xKm": 0.21,
       "zKm": 0.95,
       "era": "1938"
     },
     {
       "year": "1922:",
-      "caption": "Storm King Highway carves a ledge along sheer cliffs.",
+      "caption": "Storm King Highway opens.",
       "xKm": -1.59,
       "zKm": -2.78,
       "era": "1938"
     },
     {
       "year": "1924:",
-      "caption": "Bear Mountain Bridge spans the southern Highlands gorge.",
+      "caption": "Bear Mountain Bridge opens.",
       "xKm": -1.54,
       "zKm": 4.4,
       "era": "1938"
     },
     {
       "year": "1928:",
-      "caption": "Black Rock Forest opens for woodland research above Cornwall.",
+      "caption": "Black Rock Forest established.",
       "xKm": -3.92,
       "zKm": -0.45,
       "era": "1938"
     },
     {
       "year": "1932:",
-      "caption": "Breakneck Ridge tunnel carries Route 9D along the east shore.",
+      "caption": "Breakneck Ridge tunnel opens.",
       "xKm": -1.13,
       "zKm": -4.4,
       "era": "1938"
     },
     {
       "year": "1963:",
-      "caption": "Scenic Hudson forms to protect Storm King Mountain.",
+      "caption": "Scenic Hudson founded.",
       "xKm": -1.75,
       "zKm": -3.12,
       "era": "1957"
     },
     {
       "year": "1970:",
-      "caption": "Hudson Highlands State Park preserves east-shore granite peaks.",
+      "caption": "Hudson Highlands State Park established.",
       "xKm": 0.25,
       "zKm": -4.4,
       "era": "1981"
     },
     {
       "year": "1980:",
-      "caption": "Storm King preservation settlement halts pumped-storage power plant.",
+      "caption": "Storm King power plant halted.",
       "xKm": -1.46,
       "zKm": -2.95,
       "era": "1981"
     },
     {
       "year": "1995:",
-      "caption": "Foundry Cove Superfund marshland cleanup restores tidal bay.",
+      "caption": "Foundry Cove marsh cleanup completed.",
       "xKm": 1,
       "zKm": -1.45,
       "era": "2026"
     },
     {
       "year": "2013:",
-      "caption": "West Point Foundry Preserve opens as an outdoor museum.",
+      "caption": "West Point Foundry Preserve opens.",
       "xKm": 1.29,
       "zKm": -1.73,
       "era": "2026"

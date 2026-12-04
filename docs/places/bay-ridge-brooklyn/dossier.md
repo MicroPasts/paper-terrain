@@ -1,0 +1,22 @@
+# Place Dossier — Bay Ridge, Brooklyn
+
+**Map Frame**: `40.6160° N, 74.0150° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1947 → 1956 → 1967 → 1981 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1897–2026)
+- **1898** — Dyker Beach Park opens. (`40.6122, -74.0128`)
+- **1903** — Luna Park opens at Coney Island. (`40.5745, -73.9785`)
+- **1911** — Green-Wood Cemetery chapel completed. (`40.6520, -73.9940`)
+- **1915** — West End elevated subway opens. (`40.6195, -73.9965`)
+- **1916** — Fourth Avenue subway opens to 86th Street. (`40.6227, -74.0284`)
+- **1920** — Wonder Wheel Ferris wheel rises on Coney Island. (`40.5744, -73.9794`)
+- **1923** — Riegelmann Boardwalk opens. (`40.5732, -73.9825`)
+- **1927** — Coney Island Cyclone opens. (`40.5742, -73.9776`)
+- **1928** — Owls Head Park opens. (`40.6400, -74.0322`)
+- **1936** — Hillside WPA swimming pool opens in Sunset Park. (`40.6478, -74.0038`)
+- **1940** — Shore Parkway opens along Gravesend Bay. (`40.6020, -74.0095`)
+- **1941** — Brooklyn Army Terminal expands for WWII. (`40.6448, -74.0255`)
+- **1957** — New York Aquarium opens at Coney Island. (`40.5741, -73.9752`)
+- **1964** — Verrazzano-Narrows Bridge opens. (`40.6066, -74.0447`)
+- **1972** — Fort Wadsworth joins Gateway Park. (`40.6052, -74.0545`)
+- **2017** — NYC Ferry opens at 69th Street Pier. (`40.6388, -74.0378`)

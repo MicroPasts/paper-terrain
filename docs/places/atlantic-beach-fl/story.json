@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1900:",
-      "caption": "Manhattan Beach opens as Florida's first Black oceanfront resort.",
+      "caption": "Manhattan Beach opens on the north shore.",
       "xKm": -0.56,
       "zKm": -3.46,
       "panelYawDeg": -48,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1901:",
-      "caption": "Henry Flagler opens Continental Hotel on Atlantic Beach.",
+      "caption": "Flagler's Continental Hotel opens.",
       "xKm": 0.37,
       "zKm": 1.07,
       "panelYawDeg": -28,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1912:",
-      "caption": "Intracoastal Waterway canal dredges straight through Pablo Creek.",
+      "caption": "Intracoastal Waterway opens at Pablo Creek.",
       "xKm": -3.34,
       "zKm": -0.4,
       "panelYawDeg": 24,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1925:",
-      "caption": "Town of Atlantic Beach incorporates along the northern shore.",
+      "caption": "Town of Atlantic Beach incorporates.",
       "xKm": 0.07,
       "zKm": -0.01,
       "panelYawDeg": 62,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1973:",
-      "caption": "Kathryn Abbey Hanna Park preserves oceanfront hammocks and dunes.",
+      "caption": "Kathryn Abbey Hanna Park opens.",
       "xKm": -0.75,
       "zKm": -3.91,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "2002:",
-      "caption": "Dutton Island Preserve opens kayaking trails into Intracoastal marshes.",
+      "caption": "Dutton Island Preserve opens.",
       "xKm": -2.77,
       "zKm": -1.57,
       "panelYawDeg": -18,
@@ -148,105 +148,91 @@
   "explorePlaces": [
     {
       "year": "1884:",
-      "caption": "Jacksonville and Atlantic Railroad reaches the barrier beach.",
+      "caption": "Jacksonville and Atlantic Railroad opens.",
       "xKm": 0.31,
       "zKm": 1.1,
       "era": "1918"
     },
     {
       "year": "1900:",
-      "caption": "Manhattan Beach opens as Florida's first Black oceanfront resort.",
+      "caption": "Manhattan Beach opens on the north shore.",
       "xKm": -0.56,
       "zKm": -3.46,
       "era": "1918"
     },
     {
       "year": "1901:",
-      "caption": "Henry Flagler opens Continental Hotel on Atlantic Beach.",
+      "caption": "Flagler's Continental Hotel opens.",
       "xKm": 0.37,
       "zKm": 1.07,
       "era": "1918"
     },
     {
       "year": "1910:",
-      "caption": "Atlantic Boulevard brick highway crosses Pablo Creek marshes.",
+      "caption": "Atlantic Boulevard opens across Pablo Creek.",
       "xKm": -3.06,
       "zKm": 1.14,
       "era": "1918"
     },
     {
       "year": "1912:",
-      "caption": "Intracoastal Waterway canal dredges straight through Pablo Creek.",
+      "caption": "Intracoastal Waterway opens at Pablo Creek.",
       "xKm": -3.34,
       "zKm": -0.4,
       "era": "1918"
     },
     {
       "year": "1919:",
-      "caption": "Fire destroys the wooden Continental Hotel along Atlantic Beach.",
+      "caption": "Fire destroys the Continental Hotel.",
       "xKm": 0.36,
       "zKm": 1.09,
       "era": "1950"
     },
     {
-      "year": "1922:",
-      "caption": "Neptune Beach oceanfront cottages grow south of Atlantic Boulevard.",
-      "xKm": 0.26,
-      "zKm": 2.44,
-      "era": "1918"
-    },
-    {
       "year": "1925:",
-      "caption": "Town of Atlantic Beach incorporates along the northern shore.",
+      "caption": "Town of Atlantic Beach incorporates.",
       "xKm": 0.07,
       "zKm": -0.01,
       "era": "1918"
     },
     {
       "year": "1942:",
-      "caption": "Naval Station Mayport expands just north of Seminole Beach.",
+      "caption": "Naval Station Mayport opens.",
       "xKm": -1.28,
       "zKm": -4.4,
       "era": "1950"
     },
     {
       "year": "1950:",
-      "caption": "Mayport Road links beach towns to the St. Johns River.",
+      "caption": "Mayport Road opens to the St. Johns River.",
       "xKm": -1.52,
       "zKm": -1.85,
       "era": "1950"
     },
     {
-      "year": "1958:",
-      "caption": "Beaches Town Center grows where Atlantic Boulevard meets the ocean.",
-      "xKm": 0.28,
-      "zKm": 1.11,
-      "era": "1964"
-    },
-    {
       "year": "1973:",
-      "caption": "Kathryn Abbey Hanna Park preserves oceanfront hammocks and dunes.",
+      "caption": "Kathryn Abbey Hanna Park opens.",
       "xKm": -0.75,
       "zKm": -3.91,
       "era": "1982"
     },
     {
       "year": "1999:",
-      "caption": "Tide Views Preserve opens salt marsh boardwalks on Sherman Creek.",
+      "caption": "Tide Views Preserve opens on Sherman Creek.",
       "xKm": -2.57,
       "zKm": -2.02,
       "era": "1982"
     },
     {
       "year": "2002:",
-      "caption": "Dutton Island Preserve opens kayaking trails into Intracoastal marshes.",
+      "caption": "Dutton Island Preserve opens.",
       "xKm": -2.77,
       "zKm": -1.57,
       "era": "2026"
     },
     {
       "year": "2012:",
-      "caption": "East Coast Greenway trail links Atlantic Beach to Hanna Park.",
+      "caption": "East Coast Greenway opens to Hanna Park.",
       "xKm": -0.08,
       "zKm": -1.35,
       "era": "2026"

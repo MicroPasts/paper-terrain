@@ -1,0 +1,21 @@
+# Place Dossier — Atlantic Beach, FL
+
+**Map Frame**: `30.3344° N, 81.3987° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1918 → 1950 → 1964 → 1982 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1868–2026)
+- **1884** — Jacksonville and Atlantic Railroad opens. (`30.3245, -81.3955`)
+- **1901** — Flagler's Continental Hotel opens. (`30.3248, -81.3948`)
+- **1910** — Atlantic Boulevard opens across Pablo Creek. (`30.3242, -81.4305`)
+- **1912** — Intracoastal Waterway opens at Pablo Creek. (`30.3380, -81.4335`)
+- **1922** — Neptune Beach oceanfront cottages grow south of Atlantic Boulevard. (`30.3125, -81.3960`)
+- **1925** — Town of Atlantic Beach incorporates. (`30.3345, -81.3980`)
+- **1926** — Manhattan Beach serves as Black beach community north of town. (`30.3655, -81.4045`)
+- **1934** — Atlantic Beach Hotel replaces the burned Continental resort. (`30.3246, -81.3950`)
+- **1942** — Naval Station Mayport opens. (`30.3760, -81.4120`)
+- **1950** — Mayport Road opens to the St. Johns River. (`30.3510, -81.4145`)
+- **1958** — Beaches Town Center grows where Atlantic Boulevard meets the ocean. (`30.3244, -81.3958`)
+- **1973** — Kathryn Abbey Hanna Park opens. (`30.3695, -81.4065`)
+- **1978** — Tide Views Preserve protects salt marsh boardwalks along Sherman Creek. (`30.3525, -81.4255`)
+- **1995** — Dutton Island Preserve opens. (`30.3485, -81.4275`)
+- **2012** — East Coast Greenway opens to Hanna Park. (`30.3465, -81.3995`)

@@ -1,0 +1,21 @@
+# Place Dossier — Buttzville, NJ
+
+**Map Frame**: `40.8295° N, 75.0010° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1893 → 1943 → 1955 → 1984 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1843–2026)
+- **1854** — Oxford Tunnel opens. (`40.7995, -74.9915`)
+- **1862** — Lehigh and Hudson River Railway opens. (`40.8295, -75.0010`)
+- **1871** — Oxford Furnace expands on Furnace Brook. (`40.8058, -74.9892`)
+- **1888** — Bridgeville railroad depot opens. (`40.8315, -75.0250`)
+- **1898** — Mountain Lake resort cottages open. (`40.8585, -74.9835`)
+- **1906** — Shippen Manor stone house overlooks Oxford iron valley. (`40.8065, -74.9880`)
+- **1911** — Lackawanna rail cutoff opens. (`40.8580, -74.9620`)
+- **1922** — Route 46 opens through Buttzville. (`40.8292, -75.0018`)
+- **1931** — Jenny Jump State Forest established. (`40.8655, -75.0210`)
+- **1944** — Hot Dog Johnnys opens in Buttzville. (`40.8296, -75.0015`)
+- **1958** — Oxford Furnace Lake opens. (`40.8020, -74.9920`)
+- **1966** — White Lake natural marl basin protects glacial limestone flora. (`40.8660, -74.9560`)
+- **1982** — Pequest Trout Hatchery opens. (`40.8325, -74.9480`)
+- **1995** — Jenny Jump observatory opens. (`40.8615, -75.0255`)
+- **2008** — Oxford Mountain trail preserve opens. (`40.8045, -74.9680`)

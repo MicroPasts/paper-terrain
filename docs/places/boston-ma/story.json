@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1857:",
-      "caption": "Gravel trains begin filling Back Bay tidal flats.",
+      "caption": "Back Bay landfill begins.",
       "xKm": -1.61,
       "zKm": 1.07,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1897:",
-      "caption": "Tremont Street Subway opens as America's first underground rail.",
+      "caption": "Tremont Street Subway opens.",
       "xKm": -0.38,
       "zKm": 0.51,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1910:",
-      "caption": "Charles River Dam turns tidal estuary into freshwater basin.",
+      "caption": "Charles River Dam completed.",
       "xKm": -0.95,
       "zKm": -0.82,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1923:",
-      "caption": "Logan Airport opens on filled mudflats in East Boston.",
+      "caption": "Logan Airport opens in East Boston.",
       "xKm": 4.06,
       "zKm": -0.61,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1976:",
-      "caption": "Faneuil Hall Marketplace pioneers historic urban adaptive reuse.",
+      "caption": "Faneuil Hall Marketplace reopens.",
       "xKm": 0.35,
       "zKm": 0.01,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "2008:",
-      "caption": "Rose Kennedy Greenway opens parklands over buried highway.",
+      "caption": "Rose Kennedy Greenway opens.",
       "xKm": 0.61,
       "zKm": 0.32,
       "panelYawDeg": -18,
@@ -148,112 +148,112 @@
   "explorePlaces": [
     {
       "year": "1857:",
-      "caption": "Gravel trains begin filling Back Bay tidal flats.",
+      "caption": "Back Bay landfill begins.",
       "xKm": -1.61,
       "zKm": 1.07,
       "era": "1890"
     },
     {
       "year": "1878:",
-      "caption": "Frederick Law Olmsted designs the Back Bay Fens parkway.",
+      "caption": "Back Bay Fens parkway begins.",
       "xKm": -2.97,
       "zKm": 1.93,
       "era": "1890"
     },
     {
       "year": "1895:",
-      "caption": "McKim, Mead and White complete Boston Public Library.",
+      "caption": "Boston Public Library opens.",
       "xKm": -1.6,
       "zKm": 1.2,
       "era": "1890"
     },
     {
       "year": "1897:",
-      "caption": "Tremont Street Subway opens as America's first underground rail.",
+      "caption": "Tremont Street Subway opens.",
       "xKm": -0.38,
       "zKm": 0.51,
       "era": "1890"
     },
     {
       "year": "1907:",
-      "caption": "Longfellow Bridge spans the Charles River to Cambridge.",
+      "caption": "Longfellow Bridge opens.",
       "xKm": -1.28,
       "zKm": -0.17,
       "era": "1943"
     },
     {
       "year": "1910:",
-      "caption": "Charles River Dam turns tidal estuary into freshwater basin.",
+      "caption": "Charles River Dam completed.",
       "xKm": -0.95,
       "zKm": -0.82,
       "era": "1943"
     },
     {
       "year": "1912:",
-      "caption": "Fenway Park brick ballpark opens beside the Fens.",
+      "caption": "Fenway Park opens.",
       "xKm": -3.15,
       "zKm": 1.49,
       "era": "1943"
     },
     {
       "year": "1916:",
-      "caption": "MIT moves across the Charles to neo-classical Cambridge campus.",
+      "caption": "MIT opens its Cambridge campus.",
       "xKm": -2.85,
       "zKm": 0.11,
       "era": "1943"
     },
     {
       "year": "1923:",
-      "caption": "Logan Airport opens on filled mudflats in East Boston.",
+      "caption": "Logan Airport opens in East Boston.",
       "xKm": 4.06,
       "zKm": -0.61,
       "era": "1943"
     },
     {
       "year": "1931:",
-      "caption": "Storrow Esplanade expands green riverbanks along the Charles.",
+      "caption": "Storrow Esplanade opens.",
       "xKm": -1.45,
       "zKm": 0.51,
       "era": "1943"
     },
     {
       "year": "1959:",
-      "caption": "Central Artery elevated highway divides downtown from the harbor.",
+      "caption": "Central Artery elevated highway opens.",
       "xKm": 0.58,
       "zKm": 0.18,
       "era": "1956"
     },
     {
       "year": "1968:",
-      "caption": "Brutalist Boston City Hall opens in Government Center.",
+      "caption": "Boston City Hall opens.",
       "xKm": 0.07,
       "zKm": -0.03,
       "era": "1979"
     },
     {
       "year": "1976:",
-      "caption": "Faneuil Hall Marketplace pioneers historic urban adaptive reuse.",
+      "caption": "Faneuil Hall Marketplace reopens.",
       "xKm": 0.35,
       "zKm": 0.01,
       "era": "1979"
     },
     {
       "year": "1976:",
-      "caption": "John Hancock glass tower rises over Copley Square.",
+      "caption": "John Hancock Tower opens.",
       "xKm": -1.34,
       "zKm": 1.2,
       "era": "1979"
     },
     {
       "year": "2003:",
-      "caption": "Big Dig buries the Central Artery beneath downtown.",
+      "caption": "Big Dig underground highway opens.",
       "xKm": 0.58,
       "zKm": 0.18,
       "era": "2026"
     },
     {
       "year": "2008:",
-      "caption": "Rose Kennedy Greenway opens parklands over buried highway.",
+      "caption": "Rose Kennedy Greenway opens.",
       "xKm": 0.61,
       "zKm": 0.32,
       "era": "2026"

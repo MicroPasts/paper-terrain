@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1872:",
-      "caption": "Peaked Hill Bars Lifesaving Station guards outer Atlantic shoals.",
+      "caption": "Peaked Hill Lifesaving Station opens.",
       "xKm": 1.03,
       "zKm": -2.95,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1875:",
-      "caption": "Long Point Lighthouse guides vessels around the sand spit.",
+      "caption": "Long Point Lighthouse rebuilt.",
       "xKm": 1.34,
       "zKm": 2.54,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1893:",
-      "caption": "Province Lands dunes come under state forest stabilization.",
+      "caption": "Province Lands dune stabilization begins.",
       "xKm": -1.65,
       "zKm": -1.95,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1910:",
-      "caption": "Granite Pilgrim Monument rises atop High Pole Hill.",
+      "caption": "Pilgrim Monument completed.",
       "xKm": -0.3,
       "zKm": 0.38,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1961:",
-      "caption": "Cape Cod National Seashore protects the parabolic dune fields.",
+      "caption": "Cape Cod National Seashore established.",
       "xKm": -0.83,
       "zKm": -2.23,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "1999:",
-      "caption": "Hatches Harbor dike opens to restore salt marsh tides.",
+      "caption": "Hatches Harbor salt marsh restored.",
       "xKm": -4.01,
       "zKm": -1.5,
       "panelYawDeg": -18,
@@ -147,43 +147,36 @@
   ],
   "explorePlaces": [
     {
-      "year": "1853:",
-      "caption": "Pilgrims' harbor grows into a bustling whaling and cod port.",
-      "xKm": 0.04,
-      "zKm": 0.61,
-      "era": "1887"
-    },
-    {
       "year": "1872:",
-      "caption": "Peaked Hill Bars Lifesaving Station guards outer Atlantic shoals.",
+      "caption": "Peaked Hill Lifesaving Station opens.",
       "xKm": 1.03,
       "zKm": -2.95,
       "era": "1887"
     },
     {
       "year": "1873:",
-      "caption": "Old Colony Railroad reaches Provincetown Harbor wharves.",
+      "caption": "Old Colony Railroad reaches Provincetown.",
       "xKm": -0.08,
       "zKm": 0.39,
       "era": "1887"
     },
     {
       "year": "1875:",
-      "caption": "Long Point Lighthouse guides vessels around the sand spit.",
+      "caption": "Long Point Lighthouse rebuilt.",
       "xKm": 1.34,
       "zKm": 2.54,
       "era": "1887"
     },
     {
       "year": "1876:",
-      "caption": "Race Point Lighthouse rebuilds on the shifting outer tip.",
+      "caption": "Race Point Lighthouse rebuilt.",
       "xKm": -4.4,
       "zKm": -0.7,
       "era": "1887"
     },
     {
       "year": "1893:",
-      "caption": "Province Lands dunes come under state forest stabilization.",
+      "caption": "Province Lands dune stabilization begins.",
       "xKm": -1.65,
       "zKm": -1.95,
       "era": "1887"
@@ -197,63 +190,63 @@
     },
     {
       "year": "1910:",
-      "caption": "Granite Pilgrim Monument rises atop High Pole Hill.",
+      "caption": "Pilgrim Monument completed.",
       "xKm": -0.3,
       "zKm": 0.38,
       "era": "1944"
     },
     {
       "year": "1914:",
-      "caption": "Provincetown Art Association opens gallery on Commercial Street.",
+      "caption": "Provincetown Art Association opens.",
       "xKm": 0.7,
       "zKm": -0.17,
       "era": "1944"
     },
     {
       "year": "1916:",
-      "caption": "Provincetown Players premiere Eugene O'Neill on Lewis Wharf.",
+      "caption": "Provincetown Players open on Lewis Wharf.",
       "xKm": 0.54,
       "zKm": -0.06,
       "era": "1944"
     },
     {
       "year": "1948:",
-      "caption": "Provincetown Municipal Airport opens amid outer beach marshes.",
+      "caption": "Provincetown Municipal Airport opens.",
       "xKm": -3.01,
       "zKm": -1.77,
       "era": "1958"
     },
     {
       "year": "1957:",
-      "caption": "MacMillan Wharf replaces Railroad Wharf for the fishing fleet.",
+      "caption": "MacMillan Wharf opens.",
       "xKm": 0.12,
       "zKm": 0.72,
       "era": "1944"
     },
     {
       "year": "1961:",
-      "caption": "Cape Cod National Seashore protects the parabolic dune fields.",
+      "caption": "Cape Cod National Seashore established.",
       "xKm": -0.83,
       "zKm": -2.23,
       "era": "1974"
     },
     {
       "year": "1967:",
-      "caption": "Province Lands Bike Trail winds through Hatches Harbor dunes.",
+      "caption": "Province Lands Bike Trail opens.",
       "xKm": -3.64,
       "zKm": -1.34,
       "era": "1974"
     },
     {
       "year": "1976:",
-      "caption": "Center for Coastal Studies launches whale research from harbor.",
+      "caption": "Center for Coastal Studies founded.",
       "xKm": 0.07,
       "zKm": 0.69,
       "era": "1974"
     },
     {
       "year": "1999:",
-      "caption": "Hatches Harbor dike opens to restore salt marsh tides.",
+      "caption": "Hatches Harbor salt marsh restored.",
       "xKm": -4.01,
       "zKm": -1.5,
       "era": "2026"

@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1854:",
-      "caption": "Warren Railroad bores Oxford Tunnel beneath Oxford Mountain.",
+      "caption": "Oxford Tunnel opens.",
       "xKm": 0.8,
       "zKm": 3.34,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1871:",
-      "caption": "Oxford Furnace ironworks expands along Furnace Brook.",
+      "caption": "Oxford Furnace expands on Furnace Brook.",
       "xKm": 0.99,
       "zKm": 2.64,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1898:",
-      "caption": "Mountain Lake cottages grow beneath Jenny Jump Mountain.",
+      "caption": "Mountain Lake resort cottages open.",
       "xKm": 1.47,
       "zKm": -3.23,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1931:",
-      "caption": "Jenny Jump State Forest protects the granite ridge summit.",
+      "caption": "Jenny Jump State Forest established.",
       "xKm": -1.68,
       "zKm": -4.01,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1944:",
-      "caption": "Hot Dog Johnnys roadside stand opens beside the Pequest River.",
+      "caption": "Hot Dog Johnnys opens in Buttzville.",
       "xKm": -0.04,
       "zKm": -0.01,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "1982:",
-      "caption": "Pequest Trout Hatchery opens on spring-fed valley meadows.",
+      "caption": "Pequest Trout Hatchery opens.",
       "xKm": 4.4,
       "zKm": -0.33,
       "panelYawDeg": -18,
@@ -148,105 +148,105 @@
   "explorePlaces": [
     {
       "year": "1754:",
-      "caption": "Shippen Manor stone house rises above Oxford iron valley.",
+      "caption": "Shippen Manor built in Oxford.",
       "xKm": 1.1,
       "zKm": 2.56,
       "era": "1893"
     },
     {
       "year": "1854:",
-      "caption": "Warren Railroad bores Oxford Tunnel beneath Oxford Mountain.",
+      "caption": "Oxford Tunnel opens.",
       "xKm": 0.8,
       "zKm": 3.34,
       "era": "1893"
     },
     {
       "year": "1862:",
-      "caption": "Lehigh and Hudson River Railway reaches the Pequest Valley.",
+      "caption": "Lehigh and Hudson River Railway opens.",
       "xKm": 0,
       "zKm": 0,
       "era": "1893"
     },
     {
       "year": "1871:",
-      "caption": "Oxford Furnace ironworks expands along Furnace Brook.",
+      "caption": "Oxford Furnace expands on Furnace Brook.",
       "xKm": 0.99,
       "zKm": 2.64,
       "era": "1893"
     },
     {
       "year": "1888:",
-      "caption": "Railroad depot serves Bridgeville beside the Pequest River.",
+      "caption": "Bridgeville railroad depot opens.",
       "xKm": -2.02,
       "zKm": -0.22,
       "era": "1893"
     },
     {
       "year": "1898:",
-      "caption": "Mountain Lake cottages grow beneath Jenny Jump Mountain.",
+      "caption": "Mountain Lake resort cottages open.",
       "xKm": 1.47,
       "zKm": -3.23,
       "era": "1893"
     },
     {
       "year": "1911:",
-      "caption": "Lackawanna rail improvements reshape eastern Pequest crossings.",
+      "caption": "Lackawanna rail cutoff opens.",
       "xKm": 3.29,
       "zKm": -3.17,
       "era": "1943"
     },
     {
       "year": "1922:",
-      "caption": "Route 46 aligns through Buttzville along the Pequest River.",
+      "caption": "Route 46 opens through Buttzville.",
       "xKm": -0.07,
       "zKm": 0.03,
       "era": "1943"
     },
     {
       "year": "1931:",
-      "caption": "Jenny Jump State Forest protects the granite ridge summit.",
+      "caption": "Jenny Jump State Forest established.",
       "xKm": -1.68,
       "zKm": -4.01,
       "era": "1943"
     },
     {
       "year": "1944:",
-      "caption": "Hot Dog Johnnys roadside stand opens beside the Pequest River.",
+      "caption": "Hot Dog Johnnys opens in Buttzville.",
       "xKm": -0.04,
       "zKm": -0.01,
       "era": "1955"
     },
     {
       "year": "1958:",
-      "caption": "Oxford Furnace Lake opens for recreation in the mining valley.",
+      "caption": "Oxford Furnace Lake opens.",
       "xKm": 0.76,
       "zKm": 3.06,
       "era": "1955"
     },
     {
       "year": "1982:",
-      "caption": "Pequest Trout Hatchery opens on spring-fed valley meadows.",
+      "caption": "Pequest Trout Hatchery opens.",
       "xKm": 4.4,
       "zKm": -0.33,
       "era": "1984"
     },
     {
       "year": "1995:",
-      "caption": "Amateur astronomy observatory opens atop Jenny Jump Mountain.",
+      "caption": "Jenny Jump observatory opens.",
       "xKm": -2.06,
       "zKm": -3.56,
       "era": "2026"
     },
     {
       "year": "2003:",
-      "caption": "White Lake Natural Resource Area protects glacial marl basin.",
+      "caption": "White Lake Natural Resource Area opens.",
       "xKm": 3.79,
       "zKm": -4.06,
       "era": "1984"
     },
     {
       "year": "2008:",
-      "caption": "Oxford Mountain trails expand Warren County highland open space.",
+      "caption": "Oxford Mountain trail preserve opens.",
       "xKm": 2.78,
       "zKm": 2.78,
       "era": "2026"

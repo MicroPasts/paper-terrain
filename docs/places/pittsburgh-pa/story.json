@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1877:",
-      "caption": "Duquesne Incline opens above the Three Rivers confluence.",
+      "caption": "Duquesne Incline opens.",
       "xKm": -1.84,
       "zKm": 0.08,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1893:",
-      "caption": "Phipps Conservatory glasshouse opens in Schenley Park.",
+      "caption": "Phipps Conservatory opens.",
       "xKm": 4.09,
       "zKm": 0.17,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1924:",
-      "caption": "Twin Liberty Tunnels bore straight through Mount Washington.",
+      "caption": "Liberty Tunnels open.",
       "xKm": -0.52,
       "zKm": 2.07,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1926:",
-      "caption": "Three Sisters suspension spans cross the Allegheny River.",
+      "caption": "Three Sisters bridges open.",
       "xKm": -0.39,
       "zKm": -0.66,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1974:",
-      "caption": "Point State Park replaces rail yards at the confluence.",
+      "caption": "Point State Park opens at the Point.",
       "xKm": -1.43,
       "zKm": -0.13,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "1994:",
-      "caption": "Warhol Museum opens in a 1911 North Shore warehouse.",
+      "caption": "Andy Warhol Museum opens.",
       "xKm": -0.56,
       "zKm": -0.87,
       "panelYawDeg": -18,
@@ -148,35 +148,35 @@
   "explorePlaces": [
     {
       "year": "1870:",
-      "caption": "Monongahela Incline climbs the face of Mount Washington.",
+      "caption": "Monongahela Incline opens.",
       "xKm": -0.82,
       "zKm": 0.89,
       "era": "1904"
     },
     {
       "year": "1877:",
-      "caption": "Duquesne Incline opens above the Three Rivers confluence.",
+      "caption": "Duquesne Incline opens.",
       "xKm": -1.84,
       "zKm": 0.08,
       "era": "1904"
     },
     {
       "year": "1883:",
-      "caption": "Smithfield Street Bridge spans the Monongahela River.",
+      "caption": "Smithfield Street Bridge opens.",
       "xKm": -0.53,
       "zKm": 0.55,
       "era": "1904"
     },
     {
       "year": "1889:",
-      "caption": "Mary Schenley donates hillside acres for Schenley Park.",
+      "caption": "Schenley Park land donated.",
       "xKm": 4.1,
       "zKm": 0.68,
       "era": "1904"
     },
     {
       "year": "1893:",
-      "caption": "Phipps Conservatory glasshouse opens in Schenley Park.",
+      "caption": "Phipps Conservatory opens.",
       "xKm": 4.09,
       "zKm": 0.17,
       "era": "1904"
@@ -190,63 +190,63 @@
     },
     {
       "year": "1900:",
-      "caption": "Wholesale produce warehouses expand along the Strip District.",
+      "caption": "Strip District produce yards expand.",
       "xKm": 1.09,
       "zKm": -1.32,
       "era": "1904"
     },
     {
       "year": "1909:",
-      "caption": "Concrete-and-steel Forbes Field opens in Oakland.",
+      "caption": "Forbes Field opens in Oakland.",
       "xKm": 3.53,
       "zKm": -0.14,
       "era": "1904"
     },
     {
       "year": "1924:",
-      "caption": "Twin Liberty Tunnels bore straight through Mount Washington.",
+      "caption": "Liberty Tunnels open.",
       "xKm": -0.52,
       "zKm": 2.07,
       "era": "1951"
     },
     {
       "year": "1926:",
-      "caption": "Three Sisters suspension spans cross the Allegheny River.",
+      "caption": "Three Sisters bridges open.",
       "xKm": -0.39,
       "zKm": -0.66,
       "era": "1951"
     },
     {
       "year": "1928:",
-      "caption": "Grandview Overlook frames downtown from Mount Washington.",
+      "caption": "Grandview Overlook opens.",
       "xKm": -1.28,
       "zKm": 0.53,
       "era": "1951"
     },
     {
       "year": "1937:",
-      "caption": "Cathedral of Learning rises over the Oakland campus.",
+      "caption": "Cathedral of Learning completed.",
       "xKm": 3.62,
       "zKm": -0.41,
       "era": "1951"
     },
     {
       "year": "1960:",
-      "caption": "Fort Pitt Tunnel and Bridge open the gateway into downtown.",
+      "caption": "Fort Pitt Tunnel and Bridge open.",
       "xKm": -1.3,
       "zKm": 0.18,
       "era": "1969"
     },
     {
       "year": "1974:",
-      "caption": "Point State Park replaces rail yards at the confluence.",
+      "caption": "Point State Park opens at the Point.",
       "xKm": -1.43,
       "zKm": -0.13,
       "era": "1993"
     },
     {
       "year": "1994:",
-      "caption": "Warhol Museum opens in a 1911 North Shore warehouse.",
+      "caption": "Andy Warhol Museum opens.",
       "xKm": -0.56,
       "zKm": -0.87,
       "era": "1993"

@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1898:",
-      "caption": "Dyker Beach Park and golf course open beside Gravesend Bay.",
+      "caption": "Dyker Beach Park opens.",
       "xKm": 0.19,
       "zKm": 0.42,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1916:",
-      "caption": "Fourth Avenue subway reaches 86th Street in Bay Ridge.",
+      "caption": "Fourth Avenue subway opens to 86th Street.",
       "xKm": -1.13,
       "zKm": -0.75,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1927:",
-      "caption": "Cyclone wooden roller coaster opens on Surf Avenue.",
+      "caption": "Coney Island Cyclone opens.",
       "xKm": 3.16,
       "zKm": 4.4,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1928:",
-      "caption": "Owls Head Park opens on former estate overlooking the Narrows.",
+      "caption": "Owls Head Park opens.",
       "xKm": -1.45,
       "zKm": -2.67,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1964:",
-      "caption": "Verrazzano-Narrows Bridge links Bay Ridge to Staten Island.",
+      "caption": "Verrazzano-Narrows Bridge opens.",
       "xKm": -2.51,
       "zKm": 1.05,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "2017:",
-      "caption": "Commuter ferry service returns to 69th Street Pier.",
+      "caption": "NYC Ferry opens at 69th Street Pier.",
       "xKm": -1.93,
       "zKm": -2.54,
       "panelYawDeg": -18,
@@ -148,35 +148,35 @@
   "explorePlaces": [
     {
       "year": "1898:",
-      "caption": "Dyker Beach Park and golf course open beside Gravesend Bay.",
+      "caption": "Dyker Beach Park opens.",
       "xKm": 0.19,
       "zKm": 0.42,
       "era": "1947"
     },
     {
       "year": "1903:",
-      "caption": "Luna Park electric amusement grounds open at Coney Island.",
+      "caption": "Luna Park opens at Coney Island.",
       "xKm": 3.08,
       "zKm": 4.4,
       "era": "1947"
     },
     {
       "year": "1911:",
-      "caption": "Green-Wood Cemetery chapel rises on the glacial moraine ridge.",
+      "caption": "Green-Wood Cemetery chapel completed.",
       "xKm": 1.77,
       "zKm": -4.01,
       "era": "1947"
     },
     {
       "year": "1916:",
-      "caption": "West End elevated subway links Bensonhurst to Manhattan.",
+      "caption": "West End elevated subway opens.",
       "xKm": 1.56,
       "zKm": -0.39,
       "era": "1947"
     },
     {
       "year": "1916:",
-      "caption": "Fourth Avenue subway reaches 86th Street in Bay Ridge.",
+      "caption": "Fourth Avenue subway opens to 86th Street.",
       "xKm": -1.13,
       "zKm": -0.75,
       "era": "1947"
@@ -190,21 +190,21 @@
     },
     {
       "year": "1923:",
-      "caption": "Riegelmann Boardwalk opens along Coney Island beach.",
+      "caption": "Riegelmann Boardwalk opens.",
       "xKm": 2.75,
       "zKm": 4.4,
       "era": "1947"
     },
     {
       "year": "1927:",
-      "caption": "Cyclone wooden roller coaster opens on Surf Avenue.",
+      "caption": "Coney Island Cyclone opens.",
       "xKm": 3.16,
       "zKm": 4.4,
       "era": "1947"
     },
     {
       "year": "1928:",
-      "caption": "Owls Head Park opens on former estate overlooking the Narrows.",
+      "caption": "Owls Head Park opens.",
       "xKm": -1.45,
       "zKm": -2.67,
       "era": "1947"
@@ -218,42 +218,42 @@
     },
     {
       "year": "1940:",
-      "caption": "Shore Parkway opens along Bay Ridge and Bath Beach.",
+      "caption": "Shore Parkway opens along Gravesend Bay.",
       "xKm": 0.46,
       "zKm": 1.56,
       "era": "1947"
     },
     {
       "year": "1941:",
-      "caption": "Brooklyn Army Terminal expands as major wartime embarkation port.",
+      "caption": "Brooklyn Army Terminal expands for WWII.",
       "xKm": -0.89,
       "zKm": -3.21,
       "era": "1947"
     },
     {
       "year": "1957:",
-      "caption": "New York Aquarium relocates to Coney Island boardwalk.",
+      "caption": "New York Aquarium opens at Coney Island.",
       "xKm": 3.36,
       "zKm": 4.4,
       "era": "1956"
     },
     {
       "year": "1964:",
-      "caption": "Verrazzano-Narrows Bridge links Bay Ridge to Staten Island.",
+      "caption": "Verrazzano-Narrows Bridge opens.",
       "xKm": -2.51,
       "zKm": 1.05,
       "era": "1967"
     },
     {
       "year": "1972:",
-      "caption": "Fort Wadsworth joins Gateway National Recreation Area.",
+      "caption": "Fort Wadsworth joins Gateway Park.",
       "xKm": -3.34,
       "zKm": 1.2,
       "era": "1981"
     },
     {
       "year": "2017:",
-      "caption": "Commuter ferry service returns to 69th Street Pier.",
+      "caption": "NYC Ferry opens at 69th Street Pier.",
       "xKm": -1.93,
       "zKm": -2.54,
       "era": "2026"

@@ -20,6 +20,24 @@
       "hasPreview": true
     },
     {
+      "id": "atlantic-beach-fl",
+      "title": "Atlantic Beach, FL",
+      "halfKm": 5,
+      "lat": 30.3344,
+      "lon": -81.3987,
+      "maxElev": 0.0468,
+      "hasPreview": true
+    },
+    {
+      "id": "bay-ridge-brooklyn",
+      "title": "Bay Ridge, Brooklyn",
+      "halfKm": 5,
+      "lat": 40.616,
+      "lon": -74.015,
+      "maxElev": 0.3386,
+      "hasPreview": true
+    },
+    {
       "id": "berkeley-ca",
       "title": "Berkeley, CA",
       "halfKm": 5,
@@ -44,6 +62,15 @@
       "lat": 40.02,
       "lon": -105.28,
       "maxElev": 1.4542,
+      "hasPreview": true
+    },
+    {
+      "id": "buttzville-nj",
+      "title": "Buttzville, NJ",
+      "halfKm": 5,
+      "lat": 40.8295,
+      "lon": -75.001,
+      "maxElev": 1.1468,
       "hasPreview": true
     },
     {
@@ -128,6 +155,15 @@
       "hasPreview": true
     },
     {
+      "id": "issaquah-wa",
+      "title": "Issaquah, WA",
+      "halfKm": 5,
+      "lat": 47.5301,
+      "lon": -122.0326,
+      "maxElev": 1.4535,
+      "hasPreview": true
+    },
+    {
       "id": "marin-headlands-ca",
       "title": "Marin Headlands, CA",
       "halfKm": 5,
@@ -188,6 +224,15 @@
       "lat": 47.622,
       "lon": -122.34,
       "maxElev": 0.6932,
+      "hasPreview": true
+    },
+    {
+      "id": "sparta-va",
+      "title": "Sparta, VA",
+      "halfKm": 5,
+      "lat": 37.955,
+      "lon": -77.269,
+      "maxElev": 0.2876,
       "hasPreview": true
     },
     {

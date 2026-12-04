@@ -111,7 +111,7 @@
     },
     {
       "year": "1918:",
-      "caption": "Twin Peaks Tunnel opens western streetcar neighborhoods.",
+      "caption": "Twin Peaks Tunnel opens.",
       "xKm": -0.26,
       "zKm": 1.74,
       "panelYawDeg": -48,
@@ -123,7 +123,7 @@
     },
     {
       "year": "1937:",
-      "caption": "Golden Gate Bridge spans the northern strait.",
+      "caption": "Golden Gate Bridge opens.",
       "xKm": -2.38,
       "zKm": -4.43,
       "panelYawDeg": 32,
@@ -149,7 +149,7 @@
   "explorePlaces": [
     {
       "year": "1850:",
-      "caption": "Portsmouth Square anchors early Yerba Buena.",
+      "caption": "Portsmouth Square laid out.",
       "xKm": 3.78,
       "zKm": -2.95,
       "era": "1899"
@@ -198,7 +198,7 @@
     },
     {
       "year": "1905:",
-      "caption": "City opens Mission Dolores Park on former cemetery.",
+      "caption": "Mission Dolores Park opens.",
       "xKm": 1.86,
       "zKm": 0.94,
       "era": "1915"
@@ -219,21 +219,21 @@
     },
     {
       "year": "1918:",
-      "caption": "Twin Peaks Tunnel opens western streetcar neighborhoods.",
+      "caption": "Twin Peaks Tunnel opens.",
       "xKm": -0.26,
       "zKm": 1.74,
       "era": "1947"
     },
     {
       "year": "1933:",
-      "caption": "Coit Tower crowns the crest of Telegraph Hill.",
+      "caption": "Coit Tower opens atop Telegraph Hill.",
       "xKm": 3.71,
       "zKm": -3.83,
       "era": "1947"
     },
     {
       "year": "1934:",
-      "caption": "Concrete cross rises atop Mount Davidson's summit.",
+      "caption": "Mount Davidson Cross dedicated.",
       "xKm": -0.59,
       "zKm": 3.31,
       "era": "1947"
@@ -247,7 +247,7 @@
     },
     {
       "year": "1937:",
-      "caption": "Golden Gate Bridge spans the northern strait.",
+      "caption": "Golden Gate Bridge opens.",
       "xKm": -2.38,
       "zKm": -4.43,
       "era": "1947"

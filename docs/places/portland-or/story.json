@@ -2,13 +2,13 @@
   "title": "Portland, OR",
   "lat": 45.523,
   "lon": -122.695,
-  "halfKm": 5.0,
-  "duration": 77.7,
+  "halfKm": 5,
+  "duration": 58.9,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
   "captionHardCutOut": false,
   "todayLabel": false,
-  "liveOverlayStart": 71.1,
+  "liveOverlayStart": 54.5,
   "fadeOutSec": 1.8,
   "timelineYears": [
     1897,
@@ -25,24 +25,24 @@
       "fadeDur": 0
     },
     {
-      "t": 15.2,
+      "t": 11.29,
       "file": "layers/historical/usgs_1918.webp",
-      "fadeDur": 1.7
+      "fadeDur": 1.39
     },
     {
-      "t": 30.0,
+      "t": 28.68,
       "file": "layers/historical/usgs_1954.webp",
-      "fadeDur": 1.7
+      "fadeDur": 1.39
     },
     {
-      "t": 49.0,
+      "t": 37.81,
       "file": "layers/historical/usgs_1978.webp",
-      "fadeDur": 1.7
+      "fadeDur": 1.39
     },
     {
-      "t": 71.1,
+      "t": 54.5,
       "file": "layers/historical/usgs_modern_topo.webp",
-      "fadeDur": 1.9
+      "fadeDur": 1.55
     }
   ],
   "yearKeys": [
@@ -51,36 +51,36 @@
       1897
     ],
     [
-      17.0,
+      12.89,
       1918
     ],
     [
-      32.0,
+      24.26,
       1954
     ],
     [
-      51.0,
+      38.66,
       1978
     ],
     [
-      71.1,
+      53.9,
       2026
     ],
     [
-      77.7,
+      58.9,
       2026
     ]
   ],
   "historicalEvents": [
     {
       "year": "1887:",
-      "caption": "Morrison Bridge links downtown across the Willamette.",
+      "caption": "Morrison Bridge opens.",
       "xKm": 1.99,
       "zKm": 0.56,
-      "panelYawDeg": -28,
+      "panelYawDeg": 31,
       "isAreaWide": false,
-      "tStart": 8.5,
-      "tEnd": 12.32,
+      "tStart": 5.68,
+      "tEnd": 9.5,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -89,58 +89,58 @@
       "caption": "World fair rises on Guilds Lake before landfill.",
       "xKm": -0.78,
       "zKm": -1.78,
-      "panelYawDeg": 24,
+      "panelYawDeg": 30.5,
       "isAreaWide": false,
-      "tStart": 19.2,
-      "tEnd": 23.02,
+      "tStart": 16.1,
+      "tEnd": 19.92,
       "highlightWords": [],
       "accentKind": 0
     },
     {
       "year": "1914:",
-      "caption": "Pittock Mansion crowns the West Hills ridge.",
+      "caption": "Pittock Mansion completed.",
       "xKm": -1.66,
       "zKm": -0.24,
-      "panelYawDeg": 62,
+      "panelYawDeg": 68.5,
       "isAreaWide": false,
-      "tStart": 30.2,
-      "tEnd": 34.02,
+      "tStart": 23.18,
+      "tEnd": 27,
       "highlightWords": [],
       "accentKind": 0
     },
     {
       "year": "1927:",
-      "caption": "Dredged sand joins Swan Island for early airport.",
+      "caption": "Swan Island Airport opens.",
       "xKm": -1.29,
       "zKm": -3.73,
-      "panelYawDeg": -48,
+      "panelYawDeg": 18.5,
       "isAreaWide": false,
-      "tStart": 41.0,
-      "tEnd": 44.82,
+      "tStart": 32.2,
+      "tEnd": 36.02,
       "highlightWords": [],
       "accentKind": 0
     },
     {
       "year": "1948:",
-      "caption": "Forest Park preserves five thousand hillside acres.",
+      "caption": "Forest Park dedicated.",
       "xKm": -3.12,
-      "zKm": -2.0,
-      "panelYawDeg": 32,
+      "zKm": -2,
+      "panelYawDeg": 37.9,
       "isAreaWide": false,
-      "tStart": 51.8,
-      "tEnd": 55.62,
+      "tStart": 42.62,
+      "tEnd": 46.44,
       "highlightWords": [],
       "accentKind": 0
     },
     {
       "year": "1974:",
-      "caption": "Waterfront Park replaces demolished Harbor Drive expressway.",
+      "caption": "Tom McCall Waterfront Park opens.",
       "xKm": 1.81,
       "zKm": 0.39,
-      "panelYawDeg": -18,
+      "panelYawDeg": 75.9,
       "isAreaWide": false,
-      "tStart": 63.2,
-      "tEnd": 67.02,
+      "tStart": 49.7,
+      "tEnd": 53.52,
       "highlightWords": [],
       "accentKind": 0
     }
@@ -148,35 +148,35 @@
   "explorePlaces": [
     {
       "year": "1851:",
-      "caption": "Riverfront clearing incorporates along the Willamette bank.",
+      "caption": "City of Portland incorporates.",
       "xKm": 1.62,
       "zKm": 0.31,
       "era": "1897"
     },
     {
       "year": "1871:",
-      "caption": "City acquires steep hillside for Washington Park.",
+      "caption": "Washington Park land acquired.",
       "xKm": -0.92,
       "zKm": 0.49,
       "era": "1897"
     },
     {
       "year": "1887:",
-      "caption": "Morrison Bridge links downtown across the Willamette.",
+      "caption": "Morrison Bridge opens.",
       "xKm": 1.99,
       "zKm": 0.56,
       "era": "1897"
     },
     {
       "year": "1894:",
-      "caption": "Burnside crossing ties eastside streetcars to downtown.",
+      "caption": "Burnside Bridge opens.",
       "xKm": 2.12,
       "zKm": -0.01,
       "era": "1897"
     },
     {
       "year": "1896:",
-      "caption": "Union Station clock tower opens beside rail yards.",
+      "caption": "Union Station opens.",
       "xKm": 1.44,
       "zKm": -0.67,
       "era": "1897"
@@ -197,63 +197,63 @@
     },
     {
       "year": "1912:",
-      "caption": "Double-deck Steel Bridge spans the Willamette River.",
+      "caption": "Steel Bridge opens.",
       "xKm": 2.03,
       "zKm": -0.51,
       "era": "1918"
     },
     {
       "year": "1914:",
-      "caption": "Pittock Mansion crowns the West Hills ridge.",
+      "caption": "Pittock Mansion completed.",
       "xKm": -1.66,
       "zKm": -0.24,
       "era": "1918"
     },
     {
       "year": "1917:",
-      "caption": "International Rose Test Garden opens in Washington Park.",
+      "caption": "International Rose Test Garden opens.",
       "xKm": -0.82,
       "zKm": 0.45,
       "era": "1918"
     },
     {
       "year": "1926:",
-      "caption": "Ross Island Bridge arches across southern Willamette.",
+      "caption": "Ross Island Bridge opens.",
       "xKm": 2.26,
       "zKm": 2.45,
       "era": "1954"
     },
     {
       "year": "1927:",
-      "caption": "Dredged sand joins Swan Island for early airport.",
+      "caption": "Swan Island Airport opens.",
       "xKm": -1.29,
       "zKm": -3.73,
       "era": "1954"
     },
     {
       "year": "1948:",
-      "caption": "Forest Park preserves five thousand hillside acres.",
+      "caption": "Forest Park dedicated.",
       "xKm": -3.12,
-      "zKm": -2.0,
+      "zKm": -2,
       "era": "1954"
     },
     {
       "year": "1974:",
-      "caption": "Waterfront Park replaces demolished Harbor Drive expressway.",
+      "caption": "Tom McCall Waterfront Park opens.",
       "xKm": 1.81,
       "zKm": 0.39,
       "era": "1978"
     },
     {
       "year": "2001:",
-      "caption": "Modern streetcar loops through Pearl District warehouses.",
+      "caption": "Portland Streetcar opens.",
       "xKm": 0.9,
       "zKm": -0.56,
       "era": "2026"
     },
     {
       "year": "2015:",
-      "caption": "Tilikum Crossing opens for transit, bikes, and walkers.",
+      "caption": "Tilikum Crossing opens.",
       "xKm": 2.34,
       "zKm": 1.94,
       "era": "2026"
@@ -262,7 +262,7 @@
   "camShots": [],
   "flightPath": [
     {
-      "t": 0.0,
+      "t": 0,
       "elevDeg": 89.4,
       "azimDeg": 0,
       "dist": 26.8,
@@ -273,271 +273,293 @@
       "hold": true
     },
     {
-      "t": 2.8,
+      "t": 1.87,
       "elevDeg": 52,
       "azimDeg": 0,
-      "dist": 16.0,
-      "lxKm": 0,
-      "ly": 0.08,
-      "lzKm": 0,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 7.1,
-      "elevDeg": 42,
-      "azimDeg": -40,
-      "dist": 14.2,
-      "lxKm": 1.69,
-      "ly": 0.12,
-      "lzKm": 0.48,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 10.41,
-      "elevDeg": 34,
-      "azimDeg": -28,
-      "dist": 12.6,
-      "lxKm": 1.99,
-      "ly": 0.14,
-      "lzKm": 0.56,
-      "fov": 32.0,
-      "hold": false
-    },
-    {
-      "t": 13.52,
-      "elevDeg": 44,
-      "azimDeg": -18,
-      "dist": 14.4,
-      "lxKm": 1.49,
-      "ly": 0.1,
-      "lzKm": 0.42,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 15.6,
-      "elevDeg": 78,
-      "azimDeg": 9.6,
-      "dist": 21.5,
-      "lxKm": -0.31,
-      "ly": 0.06,
-      "lzKm": -0.71,
-      "fov": 33.0,
-      "hold": false
-    },
-    {
-      "t": 17.8,
-      "elevDeg": 54,
-      "azimDeg": 12,
-      "dist": 15.0,
-      "lxKm": -0.66,
-      "ly": 0.12,
-      "lzKm": -1.51,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 21.11,
-      "elevDeg": 46,
-      "azimDeg": 24,
-      "dist": 13.4,
-      "lxKm": -0.78,
-      "ly": 0.14,
-      "lzKm": -1.78,
-      "fov": 32.0,
-      "hold": false
-    },
-    {
-      "t": 24.22,
-      "elevDeg": 56,
-      "azimDeg": 34,
-      "dist": 15.200000000000001,
-      "lxKm": -0.58,
-      "ly": 0.1,
-      "lzKm": -1.33,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 28.8,
-      "elevDeg": 34,
-      "azimDeg": 50,
-      "dist": 13.4,
-      "lxKm": -1.41,
-      "ly": 0.12,
-      "lzKm": -0.2,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 32.11,
-      "elevDeg": 26,
-      "azimDeg": 62,
-      "dist": 11.8,
-      "lxKm": -1.66,
-      "ly": 0.14,
-      "lzKm": -0.24,
-      "fov": 32.0,
-      "hold": false
-    },
-    {
-      "t": 35.22,
-      "elevDeg": 36,
-      "azimDeg": 72,
-      "dist": 13.600000000000001,
-      "lxKm": -1.24,
-      "ly": 0.1,
-      "lzKm": -0.18,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 37.4,
-      "elevDeg": 78,
-      "azimDeg": -19.2,
-      "dist": 21.5,
-      "lxKm": -0.52,
-      "ly": 0.06,
-      "lzKm": -1.49,
-      "fov": 33.0,
-      "hold": false
-    },
-    {
-      "t": 39.6,
-      "elevDeg": 62,
-      "azimDeg": -60,
       "dist": 15.6,
-      "lxKm": -1.1,
-      "ly": 0.12,
-      "lzKm": -3.17,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 42.91,
-      "elevDeg": 54,
-      "azimDeg": -48,
-      "dist": 14.0,
-      "lxKm": -1.29,
-      "ly": 0.14,
-      "lzKm": -3.73,
-      "fov": 32.0,
-      "hold": false
-    },
-    {
-      "t": 46.02,
-      "elevDeg": 64,
-      "azimDeg": -38,
-      "dist": 15.8,
-      "lxKm": -0.97,
-      "ly": 0.1,
-      "lzKm": -2.8,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 50.4,
-      "elevDeg": 36,
-      "azimDeg": 20,
-      "dist": 13.6,
-      "lxKm": -2.65,
-      "ly": 0.12,
-      "lzKm": -1.7,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 53.71,
-      "elevDeg": 28,
-      "azimDeg": 32,
-      "dist": 12.0,
-      "lxKm": -3.12,
-      "ly": 0.14,
-      "lzKm": -2.0,
-      "fov": 32.0,
-      "hold": false
-    },
-    {
-      "t": 56.82,
-      "elevDeg": 38,
-      "azimDeg": 42,
-      "dist": 13.8,
-      "lxKm": -2.34,
-      "ly": 0.1,
-      "lzKm": -1.5,
-      "fov": 32.4,
-      "hold": false
-    },
-    {
-      "t": 59.6,
-      "elevDeg": 78,
-      "azimDeg": -7.2,
-      "dist": 21.5,
-      "lxKm": 0.72,
+      "lxKm": 0,
       "ly": 0.06,
-      "lzKm": 0.16,
-      "fov": 33.0,
-      "hold": false
-    },
-    {
-      "t": 61.8,
-      "elevDeg": 52,
-      "azimDeg": -30,
-      "dist": 14.799999999999999,
-      "lxKm": 1.54,
-      "ly": 0.12,
-      "lzKm": 0.33,
-      "fov": 32.2,
-      "hold": false
-    },
-    {
-      "t": 65.11,
-      "elevDeg": 44,
-      "azimDeg": -18,
-      "dist": 13.2,
-      "lxKm": 1.81,
-      "ly": 0.14,
-      "lzKm": 0.39,
-      "fov": 32.0,
-      "hold": false
-    },
-    {
-      "t": 68.22,
-      "elevDeg": 54,
-      "azimDeg": -8,
-      "dist": 15.0,
-      "lxKm": 1.36,
-      "ly": 0.1,
-      "lzKm": 0.29,
+      "lzKm": -0.3,
       "fov": 32.4,
       "hold": false
     },
     {
-      "t": 71.2,
-      "elevDeg": 60,
-      "azimDeg": 4,
-      "dist": 22.0,
-      "lxKm": 0,
-      "ly": 0.04,
-      "lzKm": 0,
-      "fov": 33.0,
+      "t": 3.53,
+      "elevDeg": 48,
+      "azimDeg": 14,
+      "dist": 13.8,
+      "lxKm": 0.8,
+      "ly": 0.07,
+      "lzKm": -0.9,
+      "fov": 32.2,
       "hold": false
     },
     {
-      "t": 74.8,
+      "t": 5.6,
+      "elevDeg": 26,
+      "azimDeg": 24,
+      "dist": 4.9,
+      "lxKm": 1.99,
+      "ly": 0.24,
+      "lzKm": 0.56,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 9.15,
+      "elevDeg": 25.5,
+      "azimDeg": 38,
+      "dist": 4.8,
+      "lxKm": 1.99,
+      "ly": 0.24,
+      "lzKm": 0.56,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 10.75,
       "elevDeg": 89.4,
-      "azimDeg": 0,
-      "dist": 28.0,
-      "lxKm": 0,
+      "azimDeg": 9.5,
+      "dist": 17.6,
+      "lxKm": -0.91,
       "ly": 0,
-      "lzKm": 0,
-      "fov": 33.5,
+      "lzKm": -0.7,
+      "fov": 32.8,
       "hold": false
     },
     {
-      "t": 77.7,
+      "t": 12.88,
+      "elevDeg": 89.4,
+      "azimDeg": 9.5,
+      "dist": 17.6,
+      "lxKm": 0.77,
+      "ly": 0,
+      "lzKm": -0.49,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 14.48,
+      "elevDeg": 48,
+      "azimDeg": 27.5,
+      "dist": 10.2,
+      "lxKm": -0.005,
+      "ly": 0.12,
+      "lzKm": -1.135,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 16.02,
+      "elevDeg": 26,
+      "azimDeg": 37.5,
+      "dist": 4.9,
+      "lxKm": -0.78,
+      "ly": 0.24,
+      "lzKm": -1.78,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 19.57,
+      "elevDeg": 25.5,
+      "azimDeg": 23.5,
+      "dist": 4.8,
+      "lxKm": -0.78,
+      "ly": 0.24,
+      "lzKm": -1.78,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 21.24,
+      "elevDeg": 24,
+      "azimDeg": 45.5,
+      "dist": 6.4,
+      "lxKm": -0.68,
+      "ly": 0.18,
+      "lzKm": -1.235,
+      "fov": 31.4,
+      "hold": false
+    },
+    {
+      "t": 23.1,
+      "elevDeg": 26,
+      "azimDeg": 61.5,
+      "dist": 4.9,
+      "lxKm": -1.66,
+      "ly": 0.24,
+      "lzKm": -0.24,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 26.65,
+      "elevDeg": 25.5,
+      "azimDeg": 75.5,
+      "dist": 4.8,
+      "lxKm": -1.66,
+      "ly": 0.24,
+      "lzKm": -0.24,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 28.18,
+      "elevDeg": 54,
+      "azimDeg": 63.5,
+      "dist": 14.8,
+      "lxKm": 0.9,
+      "ly": 0.06,
+      "lzKm": 1.1,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 30.25,
+      "elevDeg": 50,
+      "azimDeg": 35.5,
+      "dist": 14.2,
+      "lxKm": -1.1,
+      "ly": 0.06,
+      "lzKm": 0.8,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 32.12,
+      "elevDeg": 26,
+      "azimDeg": 25.5,
+      "dist": 4.9,
+      "lxKm": -1.29,
+      "ly": 0.24,
+      "lzKm": -3.73,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 35.67,
+      "elevDeg": 25.5,
+      "azimDeg": 11.5,
+      "dist": 4.8,
+      "lxKm": -1.29,
+      "ly": 0.24,
+      "lzKm": -3.73,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 37.27,
+      "elevDeg": 89.4,
+      "azimDeg": 2.9,
+      "dist": 17.6,
+      "lxKm": -0.84,
+      "ly": 0,
+      "lzKm": 0.49,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 39.4,
+      "elevDeg": 89.4,
+      "azimDeg": 2.9,
+      "dist": 17.6,
+      "lxKm": -0.42,
+      "ly": 0,
+      "lzKm": -0.77,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 41,
+      "elevDeg": 48,
+      "azimDeg": 20.9,
+      "dist": 10.2,
+      "lxKm": -1.77,
+      "ly": 0.12,
+      "lzKm": -1.385,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 42.54,
+      "elevDeg": 26,
+      "azimDeg": 30.9,
+      "dist": 4.9,
+      "lxKm": -3.12,
+      "ly": 0.24,
+      "lzKm": -2,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 46.09,
+      "elevDeg": 25.5,
+      "azimDeg": 44.9,
+      "dist": 4.8,
+      "lxKm": -3.12,
+      "ly": 0.24,
+      "lzKm": -2,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 47.76,
+      "elevDeg": 24,
+      "azimDeg": 66.9,
+      "dist": 6.4,
+      "lxKm": -1.015,
+      "ly": 0.18,
+      "lzKm": -1.3,
+      "fov": 31.4,
+      "hold": false
+    },
+    {
+      "t": 49.62,
+      "elevDeg": 26,
+      "azimDeg": 82.9,
+      "dist": 4.9,
+      "lxKm": 1.81,
+      "ly": 0.24,
+      "lzKm": 0.39,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 53.17,
+      "elevDeg": 25.5,
+      "azimDeg": 68.9,
+      "dist": 4.8,
+      "lxKm": 1.81,
+      "ly": 0.24,
+      "lzKm": 0.39,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 54.84,
+      "elevDeg": 52,
+      "azimDeg": 27.6,
+      "dist": 14.6,
+      "lxKm": -0.5,
+      "ly": 0.06,
+      "lzKm": 0.5,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 56.77,
+      "elevDeg": 58,
+      "azimDeg": 0,
+      "dist": 16.4,
+      "lxKm": 0,
+      "ly": 0.05,
+      "lzKm": 0,
+      "fov": 32.6,
+      "hold": false
+    },
+    {
+      "t": 58.9,
       "elevDeg": 89.4,
       "azimDeg": 0,
       "dist": 28.8,
@@ -547,5 +569,10 @@
       "fov": 33.5,
       "hold": true
     }
-  ]
+  ],
+  "studioSettings": {
+    "cameraSpeed": 1.5,
+    "captionHold": 3.55,
+    "showPlaces": true
+  }
 }

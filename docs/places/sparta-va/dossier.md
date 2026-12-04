@@ -1,0 +1,21 @@
+# Place Dossier — Sparta, VA
+
+**Map Frame**: `37.9550° N, 77.2690° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1918 → 1952 → 1969 → 1985 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1868–2026)
+- **1870** — Sparta Post Office opens. (`37.9910, -77.2245`)
+- **1880** — Shiloh Church opens at Bagby. (`37.9210, -77.2240`)
+- **1885** — Shumansville crossroads grows beside southern timber roads. (`37.9280, -77.2620`)
+- **1892** — Collins Pond milldam built. (`37.9635, -77.2725`)
+- **1896** — Burkes Bridge opens over Mattaponi River. (`37.9340, -77.3110`)
+- **1902** — Providence School opens on Ames Run. (`37.9885, -77.2980`)
+- **1908** — Kidds Fork country store opens. (`37.9365, -77.2940`)
+- **1914** — Ideal School opens near Collins Pond. (`37.9715, -77.2750`)
+- **1918** — First USGS topographic survey mapped. (`37.9515, -77.2380`)
+- **1925** — State Route 721 improves farm-to-market access through Sparta. (`37.9895, -77.2285`)
+- **1941** — Camp A.P. Hill opens north of Sparta. (`37.9960, -77.2680`)
+- **1952** — Timber and pine plantations expand across Tanyard Swamp ridges. (`37.9490, -77.2915`)
+- **1968** — Mattaponi watershed conservation begins. (`37.9215, -77.3095`)
+- **1985** — Caroline County agricultural districts preserve historic crossroads. (`37.9620, -77.2550`)
+- **2005** — Mattaponi Wildlife Management Area opens public river trails. (`37.9245, -77.3020`)

@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1876:",
-      "caption": "University of Colorado builds Old Main on southern bluff.",
+      "caption": "University of Colorado Old Main opens.",
       "xKm": 0.55,
       "zKm": 1.28,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1898:",
-      "caption": "Colorado Chautauqua opens beneath the tilted Flatirons.",
+      "caption": "Colorado Chautauqua opens.",
       "xKm": -0.13,
       "zKm": 2.39,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1936:",
-      "caption": "Civilian Conservation Corps builds Sunrise Amphitheater on Flagstaff.",
+      "caption": "Sunrise Amphitheater completed on Flagstaff.",
       "xKm": -2.43,
       "zKm": 2.11,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1959:",
-      "caption": "Blue Line ordinance halts water mains above foothills elevation.",
+      "caption": "Blue Line foothills ordinance passes.",
       "xKm": -1.28,
       "zKm": 1.34,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1967:",
-      "caption": "Voters pass first municipal open-space sales tax in America.",
+      "caption": "Boulder passes open-space sales tax.",
       "xKm": -1.62,
       "zKm": -1.78,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "1977:",
-      "caption": "Pearl Street Mall converts four downtown blocks for pedestrians.",
+      "caption": "Pearl Street Mall opens.",
       "xKm": 0.03,
       "zKm": 0.27,
       "panelYawDeg": -18,
@@ -148,91 +148,91 @@
   "explorePlaces": [
     {
       "year": "1859:",
-      "caption": "Gold prospectors lay out Boulder beside Boulder Creek.",
+      "caption": "Boulder town site laid out.",
       "xKm": 0.17,
       "zKm": 0.56,
       "era": "1902"
     },
     {
       "year": "1876:",
-      "caption": "University of Colorado builds Old Main on southern bluff.",
+      "caption": "University of Colorado Old Main opens.",
       "xKm": 0.55,
       "zKm": 1.28,
       "era": "1902"
     },
     {
       "year": "1898:",
-      "caption": "Colorado Chautauqua opens beneath the tilted Flatirons.",
+      "caption": "Colorado Chautauqua opens.",
       "xKm": -0.13,
       "zKm": 2.39,
       "era": "1902"
     },
     {
       "year": "1907:",
-      "caption": "Federal land grant preserves Flagstaff Mountain for Boulder parks.",
+      "caption": "Flagstaff Mountain preserved as parkland.",
       "xKm": -2.34,
       "zKm": 2.06,
       "era": "1902"
     },
     {
       "year": "1909:",
-      "caption": "Hotel Boulderado opens two blocks off Pearl Street.",
+      "caption": "Hotel Boulderado opens.",
       "xKm": 0.04,
       "zKm": 0.06,
       "era": "1902"
     },
     {
       "year": "1919:",
-      "caption": "Architect Charles Klauder designs Tuscan-stone university campus.",
+      "caption": "Klauder campus plan adopted at CU.",
       "xKm": 1.2,
       "zKm": 1.38,
       "era": "1942"
     },
     {
       "year": "1924:",
-      "caption": "Folsom Field stadium opens along Boulder Creek's ridge.",
+      "caption": "Folsom Field opens.",
       "xKm": 1.12,
       "zKm": 1.17,
       "era": "1942"
     },
     {
       "year": "1928:",
-      "caption": "Boulder Municipal Airport opens on northeastern plains.",
+      "caption": "Boulder Municipal Airport opens.",
       "xKm": 4.4,
       "zKm": -2.16,
       "era": "1942"
     },
     {
       "year": "1936:",
-      "caption": "Civilian Conservation Corps builds Sunrise Amphitheater on Flagstaff.",
+      "caption": "Sunrise Amphitheater completed on Flagstaff.",
       "xKm": -2.43,
       "zKm": 2.11,
       "era": "1942"
     },
     {
       "year": "1952:",
-      "caption": "Denver-Boulder Turnpike links the foothills town to Denver.",
+      "caption": "Denver-Boulder Turnpike opens.",
       "xKm": 2.39,
       "zKm": 2,
       "era": "1966"
     },
     {
       "year": "1954:",
-      "caption": "National Bureau of Standards opens laboratories along Broadway.",
+      "caption": "National Bureau of Standards lab opens.",
       "xKm": 1.49,
       "zKm": 2.78,
       "era": "1966"
     },
     {
       "year": "1959:",
-      "caption": "Blue Line ordinance halts water mains above foothills elevation.",
+      "caption": "Blue Line foothills ordinance passes.",
       "xKm": -1.28,
       "zKm": 1.34,
       "era": "1966"
     },
     {
       "year": "1967:",
-      "caption": "Voters pass first municipal open-space sales tax in America.",
+      "caption": "Boulder passes open-space sales tax.",
       "xKm": -1.62,
       "zKm": -1.78,
       "era": "1979"
@@ -246,21 +246,21 @@
     },
     {
       "year": "1977:",
-      "caption": "Pearl Street Mall converts four downtown blocks for pedestrians.",
+      "caption": "Pearl Street Mall opens.",
       "xKm": 0.03,
       "zKm": 0.27,
       "era": "1979"
     },
     {
       "year": "1984:",
-      "caption": "Boulder Creek Path opens continuous riparian bikeway.",
+      "caption": "Boulder Creek Path opens.",
       "xKm": -0.38,
       "zKm": 0.69,
       "era": "2026"
     },
     {
       "year": "2013:",
-      "caption": "Front Range flood reshapes creek banks through Boulder Canyon.",
+      "caption": "Front Range flood hits Boulder Canyon.",
       "xKm": -1.53,
       "zKm": 0.61,
       "era": "2026"

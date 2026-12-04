@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1855:",
-      "caption": "Point Bonita Lighthouse warns ships entering the Golden Gate.",
+      "caption": "Point Bonita Lighthouse opens.",
       "xKm": -3.03,
       "zKm": 3.27,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1897:",
-      "caption": "Fort Baker coastal artillery posts rise at Horseshoe Bay.",
+      "caption": "Fort Baker established at Horseshoe Bay.",
       "xKm": 1.45,
       "zKm": 1.06,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1937:",
-      "caption": "Golden Gate Bridge and Waldo Tunnel open Marin to cars.",
+      "caption": "Golden Gate Bridge and Waldo Tunnel open.",
       "xKm": 1.36,
       "zKm": 1.89,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1942:",
-      "caption": "Marinship wartime shipyard rises along Sausalito's waterfront.",
+      "caption": "Marinship shipyard opens in Sausalito.",
       "xKm": 0.13,
       "zKm": -2.39,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1972:",
-      "caption": "Golden Gate National Recreation Area protects the Headlands.",
+      "caption": "Golden Gate Recreation Area established.",
       "xKm": -0.4,
       "zKm": 2,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "1986:",
-      "caption": "Headlands Center for the Arts restores Fort Barry barracks.",
+      "caption": "Headlands Center for the Arts opens.",
       "xKm": -2.37,
       "zKm": 1.98,
       "panelYawDeg": -18,
@@ -148,112 +148,112 @@
   "explorePlaces": [
     {
       "year": "1855:",
-      "caption": "Point Bonita Lighthouse warns ships entering the Golden Gate.",
+      "caption": "Point Bonita Lighthouse opens.",
       "xKm": -3.03,
       "zKm": 3.27,
       "era": "1895"
     },
     {
       "year": "1868:",
-      "caption": "Sausalito Land and Ferry Company links Marin to San Francisco.",
+      "caption": "Sausalito ferry service opens.",
       "xKm": 1.41,
       "zKm": -1.28,
       "era": "1895"
     },
     {
       "year": "1875:",
-      "caption": "North Pacific Coast Railroad opens along Richardson Bay.",
+      "caption": "North Pacific Coast Railroad opens.",
       "xKm": -1.49,
       "zKm": -3.67,
       "era": "1895"
     },
     {
       "year": "1897:",
-      "caption": "Fort Baker coastal artillery posts rise at Horseshoe Bay.",
+      "caption": "Fort Baker established at Horseshoe Bay.",
       "xKm": 1.45,
       "zKm": 1.06,
       "era": "1895"
     },
     {
       "year": "1904:",
-      "caption": "Fort Barry expands across the coastal Marin Headlands valleys.",
+      "caption": "Fort Barry established in Marin Headlands.",
       "xKm": -2.29,
       "zKm": 1.95,
       "era": "1915"
     },
     {
       "year": "1918:",
-      "caption": "Baker-Barry Tunnel links Fort Baker to Rodeo Lagoon.",
+      "caption": "Baker-Barry Tunnel opens.",
       "xKm": -3.6,
       "zKm": 1.5,
       "era": "1915"
     },
     {
       "year": "1937:",
-      "caption": "Golden Gate Bridge and Waldo Tunnel open Marin to cars.",
+      "caption": "Golden Gate Bridge and Waldo Tunnel open.",
       "xKm": 1.36,
       "zKm": 1.89,
       "era": "1950"
     },
     {
       "year": "1940:",
-      "caption": "Battery Townsley hides sixteen-inch guns inside coastal cliffs.",
+      "caption": "Battery Townsley completed.",
       "xKm": -3.43,
       "zKm": 1.73,
       "era": "1950"
     },
     {
       "year": "1942:",
-      "caption": "Marinship wartime shipyard rises along Sausalito's waterfront.",
+      "caption": "Marinship shipyard opens in Sausalito.",
       "xKm": 0.13,
       "zKm": -2.39,
       "era": "1950"
     },
     {
       "year": "1954:",
-      "caption": "Nike missile site SF-88 opens above Rodeo Valley.",
+      "caption": "Nike missile site SF-88 opens.",
       "xKm": -3.01,
       "zKm": 1.87,
       "era": "1950"
     },
     {
       "year": "1957:",
-      "caption": "Bay Model hydraulic basin opens in a Marinship warehouse.",
+      "caption": "Bay Model opens in Sausalito.",
       "xKm": 0.04,
       "zKm": -2.17,
       "era": "1973"
     },
     {
       "year": "1972:",
-      "caption": "Golden Gate National Recreation Area protects the Headlands.",
+      "caption": "Golden Gate Recreation Area established.",
       "xKm": -0.4,
       "zKm": 2,
       "era": "1973"
     },
     {
       "year": "1975:",
-      "caption": "Marine Mammal Center opens rescue hospital in Marin Headlands.",
+      "caption": "Marine Mammal Center opens.",
       "xKm": -3.21,
       "zKm": 1.06,
       "era": "1973"
     },
     {
       "year": "1986:",
-      "caption": "Headlands Center for the Arts restores Fort Barry barracks.",
+      "caption": "Headlands Center for the Arts opens.",
       "xKm": -2.37,
       "zKm": 1.98,
       "era": "2026"
     },
     {
       "year": "2008:",
-      "caption": "Cavallo Point lodge restores historic Fort Baker parade ground.",
+      "caption": "Cavallo Point opens at Fort Baker.",
       "xKm": 1.41,
       "zKm": 0.95,
       "era": "2026"
     },
     {
       "year": "2012:",
-      "caption": "Point Bonita suspension footbridge reopens to coastal visitors.",
+      "caption": "Point Bonita footbridge reopens.",
       "xKm": -2.99,
       "zKm": 3.25,
       "era": "2026"

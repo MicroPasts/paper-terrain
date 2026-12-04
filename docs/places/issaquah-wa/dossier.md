@@ -1,0 +1,21 @@
+# Place Dossier — Issaquah, WA
+
+**Map Frame**: `47.5301° N, 122.0326° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1949 → 1968 → 1983 → 1995 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1899–2026)
+- **1913** — Gilman Town Hall opens. (`47.5306, -122.0352`)
+- **1918** — Issaquah Creamery opens on Front Street. (`47.5302, -122.0365`)
+- **1923** — Darigold creamery opens near the depot. (`47.5318, -122.0372`)
+- **1937** — Issaquah Salmon Hatchery opens. (`47.5290, -122.0405`)
+- **1939** — Sunset Highway opens through the valley. (`47.5345, -122.0330`)
+- **1950** — Lake Sammamish State Park opens. (`47.5588, -122.0630`)
+- **1972** — Squak Mountain State Park established. (`47.5030, -122.0445`)
+- **1972** — Village Theatre opens downtown. (`47.5295, -122.0358`)
+- **1973** — Interstate 90 opens across Issaquah valley. (`47.5425, -122.0410`)
+- **1979** — Issaquah Alps Trails Club founded. (`47.5245, -122.0110`)
+- **1981** — Tiger Mountain State Forest established. (`47.5050, -121.9850`)
+- **1983** — Cougar Mountain Regional Wildland Park opens. (`47.5350, -122.0920`)
+- **1989** — Issaquah Depot Museum opens. (`47.5322, -122.0378`)
+- **1996** — Issaquah Highlands breaks ground on Grand Ridge. (`47.5465, -122.0085`)
+- **2000** — Grand Ridge Park preserved east of town. (`47.5555, -121.9920`)

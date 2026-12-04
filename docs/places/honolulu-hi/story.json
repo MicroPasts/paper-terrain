@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1908:",
-      "caption": "Army engineers tunnel coastal batteries inside Diamond Head.",
+      "caption": "Fort Ruger batteries built in Diamond Head.",
       "xKm": 1.67,
       "zKm": 3.8,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1928:",
-      "caption": "Ala Wai Canal drains Waikiki duck ponds and marshes.",
+      "caption": "Ala Wai Canal completed.",
       "xKm": -0.41,
       "zKm": 1.67,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1949:",
-      "caption": "National Memorial Cemetery opens inside Punchbowl Crater.",
+      "caption": "Punchbowl National Cemetery opens.",
       "xKm": -2.52,
       "zKm": -1.84,
       "panelYawDeg": 62,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1968:",
-      "caption": "Landmark status halts construction inside Diamond Head crater.",
+      "caption": "Diamond Head named National Landmark.",
       "xKm": 1.71,
       "zKm": 3.56,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "1969:",
-      "caption": "Open-air Hawaii State Capitol opens beside Iolani Palace.",
+      "caption": "Hawaii State Capitol opens.",
       "xKm": -3.66,
       "zKm": -1.27,
       "panelYawDeg": -18,
@@ -148,14 +148,14 @@
   "explorePlaces": [
     {
       "year": "1907:",
-      "caption": "University of Hawaii opens in lower Manoa Valley.",
+      "caption": "University of Hawaii founded.",
       "xKm": 0.51,
       "zKm": -0.1,
       "era": "1952"
     },
     {
       "year": "1908:",
-      "caption": "Army engineers tunnel coastal batteries inside Diamond Head.",
+      "caption": "Fort Ruger batteries built in Diamond Head.",
       "xKm": 1.67,
       "zKm": 3.8,
       "era": "1952"
@@ -169,21 +169,21 @@
     },
     {
       "year": "1917:",
-      "caption": "Concrete lighthouse replaces 1899 tower on Diamond Head.",
+      "caption": "Diamond Head Lighthouse rebuilt.",
       "xKm": 1.29,
       "zKm": 4.53,
       "era": "1952"
     },
     {
       "year": "1918:",
-      "caption": "Lyon Arboretum begins reforesting upper Manoa Valley.",
+      "caption": "Lyon Arboretum established in Manoa.",
       "xKm": 2.13,
       "zKm": -4.12,
       "era": "1952"
     },
     {
       "year": "1926:",
-      "caption": "Aloha Tower welcomes steamships at Honolulu Harbor.",
+      "caption": "Aloha Tower opens at Honolulu Harbor.",
       "xKm": -4.54,
       "zKm": -1.21,
       "era": "1952"
@@ -204,21 +204,21 @@
     },
     {
       "year": "1927:",
-      "caption": "Saltwater War Memorial Natatorium opens at Kaimana Beach.",
+      "caption": "Waikiki Natatorium opens.",
       "xKm": 0.02,
       "zKm": 3.61,
       "era": "1952"
     },
     {
       "year": "1928:",
-      "caption": "Ala Wai Canal drains Waikiki duck ponds and marshes.",
+      "caption": "Ala Wai Canal completed.",
       "xKm": -0.41,
       "zKm": 1.67,
       "era": "1952"
     },
     {
       "year": "1949:",
-      "caption": "National Memorial Cemetery opens inside Punchbowl Crater.",
+      "caption": "Punchbowl National Cemetery opens.",
       "xKm": -2.52,
       "zKm": -1.84,
       "era": "1952"
@@ -239,28 +239,28 @@
     },
     {
       "year": "1968:",
-      "caption": "Landmark status halts construction inside Diamond Head crater.",
+      "caption": "Diamond Head named National Landmark.",
       "xKm": 1.71,
       "zKm": 3.56,
       "era": "1969"
     },
     {
       "year": "1969:",
-      "caption": "Open-air Hawaii State Capitol opens beside Iolani Palace.",
+      "caption": "Hawaii State Capitol opens.",
       "xKm": -3.66,
       "zKm": -1.27,
       "era": "1969"
     },
     {
       "year": "1976:",
-      "caption": "Conservation trail opens to Manoa Falls rainforest cascade.",
+      "caption": "Manoa Falls Trail opens.",
       "xKm": 2.23,
       "zKm": -3.95,
       "era": "1983"
     },
     {
       "year": "2022:",
-      "caption": "Timed entry protects the historic Diamond Head trail.",
+      "caption": "Diamond Head timed entry begins.",
       "xKm": 1.82,
       "zKm": 3.7,
       "era": "2026"

@@ -74,7 +74,7 @@
   "historicalEvents": [
     {
       "year": "1850:",
-      "caption": "Sparta crossroads post office anchors eastern Caroline County farms.",
+      "caption": "Sparta Post Office opens.",
       "xKm": 3.91,
       "zKm": -4.01,
       "panelYawDeg": -28,
@@ -86,7 +86,7 @@
     },
     {
       "year": "1892:",
-      "caption": "Collins Pond milldam impounds clear spring-fed creek waters.",
+      "caption": "Collins Pond milldam built.",
       "xKm": -0.31,
       "zKm": -0.95,
       "panelYawDeg": 24,
@@ -98,7 +98,7 @@
     },
     {
       "year": "1896:",
-      "caption": "Burkes Bridge spans the winding Mattaponi River floodplains.",
+      "caption": "Burkes Bridge opens over Mattaponi River.",
       "xKm": -3.69,
       "zKm": 2.34,
       "panelYawDeg": 62,
@@ -110,7 +110,7 @@
     },
     {
       "year": "1918:",
-      "caption": "USGS field surveyors map Maracossic Creek and Doctors Creek.",
+      "caption": "First USGS topographic survey mapped.",
       "xKm": 2.72,
       "zKm": 0.39,
       "panelYawDeg": -48,
@@ -122,7 +122,7 @@
     },
     {
       "year": "1941:",
-      "caption": "Camp A.P. Hill military reservation opens north of Sparta.",
+      "caption": "Camp A.P. Hill opens north of Sparta.",
       "xKm": 0.09,
       "zKm": -4.4,
       "panelYawDeg": 32,
@@ -134,7 +134,7 @@
     },
     {
       "year": "1968:",
-      "caption": "Mattaponi River watershed conservation protects bottomland hardwoods.",
+      "caption": "Mattaponi watershed conservation begins.",
       "xKm": -3.55,
       "zKm": 3.73,
       "panelYawDeg": -18,
@@ -148,105 +148,77 @@
   "explorePlaces": [
     {
       "year": "1850:",
-      "caption": "Sparta crossroads post office anchors eastern Caroline County farms.",
+      "caption": "Sparta Post Office opens.",
       "xKm": 3.91,
       "zKm": -4.01,
       "era": "1918"
     },
     {
       "year": "1880:",
-      "caption": "Shiloh Church and Bagby mill serve the southeastern ridge.",
+      "caption": "Shiloh Church opens at Bagby.",
       "xKm": 3.95,
       "zKm": 3.78,
       "era": "1918"
     },
     {
-      "year": "1885:",
-      "caption": "Shumansville crossroads grows beside southern timber roads.",
-      "xKm": 0.61,
-      "zKm": 3.01,
-      "era": "1918"
-    },
-    {
       "year": "1892:",
-      "caption": "Collins Pond milldam impounds clear spring-fed creek waters.",
+      "caption": "Collins Pond milldam built.",
       "xKm": -0.31,
       "zKm": -0.95,
       "era": "1918"
     },
     {
       "year": "1896:",
-      "caption": "Burkes Bridge spans the winding Mattaponi River floodplains.",
+      "caption": "Burkes Bridge opens over Mattaponi River.",
       "xKm": -3.69,
       "zKm": 2.34,
       "era": "1918"
     },
     {
       "year": "1902:",
-      "caption": "Providence School serves rural farmsteads along Ames Run.",
+      "caption": "Providence School opens on Ames Run.",
       "xKm": -2.55,
       "zKm": -3.73,
       "era": "1918"
     },
     {
       "year": "1908:",
-      "caption": "Kidds Fork country store anchors western river valley crossings.",
+      "caption": "Kidds Fork country store opens.",
       "xKm": -2.19,
       "zKm": 2.06,
       "era": "1918"
     },
     {
       "year": "1914:",
-      "caption": "Ideal School and File community center open near Collins Pond.",
+      "caption": "Ideal School opens near Collins Pond.",
       "xKm": -0.53,
       "zKm": -1.84,
       "era": "1918"
     },
     {
       "year": "1918:",
-      "caption": "USGS field surveyors map Maracossic Creek and Doctors Creek.",
+      "caption": "First USGS topographic survey mapped.",
       "xKm": 2.72,
       "zKm": 0.39,
       "era": "1918"
     },
     {
-      "year": "1925:",
-      "caption": "State Route 721 improves farm-to-market access through Sparta.",
-      "xKm": 3.55,
-      "zKm": -3.84,
-      "era": "1952"
-    },
-    {
       "year": "1941:",
-      "caption": "Camp A.P. Hill military reservation opens north of Sparta.",
+      "caption": "Camp A.P. Hill opens north of Sparta.",
       "xKm": 0.09,
       "zKm": -4.4,
       "era": "1952"
     },
     {
-      "year": "1952:",
-      "caption": "Timber and pine plantations expand across Tanyard Swamp ridges.",
-      "xKm": -1.97,
-      "zKm": 0.67,
-      "era": "1952"
-    },
-    {
       "year": "1968:",
-      "caption": "Mattaponi River watershed conservation protects bottomland hardwoods.",
+      "caption": "Mattaponi watershed conservation begins.",
       "xKm": -3.55,
       "zKm": 3.73,
       "era": "1969"
     },
     {
-      "year": "1985:",
-      "caption": "Caroline County agricultural districts preserve historic crossroads.",
-      "xKm": 1.23,
-      "zKm": -0.78,
-      "era": "1985"
-    },
-    {
       "year": "2011:",
-      "caption": "Mattaponi Wildlife Management Area opens 2,500 acres of river trails.",
+      "caption": "Mattaponi Wildlife Management Area opens.",
       "xKm": -2.9,
       "zKm": 3.39,
       "era": "2026"

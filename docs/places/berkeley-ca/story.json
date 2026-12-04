@@ -75,7 +75,7 @@
   "historicalEvents": [
     {
       "year": "1868:",
-      "caption": "University of California establishes campus along Strawberry Creek.",
+      "caption": "University of California founded.",
       "xKm": -0.75,
       "zKm": -0.04,
       "panelYawDeg": -28,
@@ -87,7 +87,7 @@
     },
     {
       "year": "1914:",
-      "caption": "Sather Tower rises over the central university glade.",
+      "caption": "Sather Tower completed on campus.",
       "xKm": -0.69,
       "zKm": -0.07,
       "panelYawDeg": 62,
@@ -99,7 +99,7 @@
     },
     {
       "year": "1915:",
-      "caption": "Claremont Hotel opens at the mouth of Claremont Canyon.",
+      "caption": "Claremont Hotel opens.",
       "xKm": 0.69,
       "zKm": 1.44,
       "panelYawDeg": 24,
@@ -111,7 +111,7 @@
     },
     {
       "year": "1936:",
-      "caption": "Tilden Regional Park preserves Grizzly Peak and Wildcat Canyon.",
+      "caption": "Tilden Regional Park opens.",
       "xKm": 0.57,
       "zKm": -2.45,
       "panelYawDeg": -48,
@@ -123,7 +123,7 @@
     },
     {
       "year": "1937:",
-      "caption": "Caldecott Tunnel pierces the Berkeley Hills ridge.",
+      "caption": "Caldecott Tunnel opens.",
       "xKm": 3.12,
       "zKm": 1.54,
       "panelYawDeg": 32,
@@ -135,7 +135,7 @@
     },
     {
       "year": "1996:",
-      "caption": "Former bayshore landfill is dedicated as Cesar Chavez Park.",
+      "caption": "Cesar Chavez Park dedicated.",
       "xKm": -4.6,
       "zKm": 0.01,
       "panelYawDeg": -18,
@@ -149,70 +149,70 @@
   "explorePlaces": [
     {
       "year": "1853:",
-      "caption": "Ocean View wharf anchors early West Berkeley bayshore.",
+      "caption": "Ocean View wharf opens on the bayshore.",
       "xKm": -4.48,
       "zKm": 0.33,
       "era": "1899"
     },
     {
       "year": "1868:",
-      "caption": "University of California establishes campus along Strawberry Creek.",
+      "caption": "University of California founded.",
       "xKm": -0.75,
       "zKm": -0.04,
       "era": "1899"
     },
     {
       "year": "1868:",
-      "caption": "Lake Temescal reservoir is dammed in the hills above Oakland.",
+      "caption": "Lake Temescal dam completed.",
       "xKm": 1.71,
       "zKm": 2.86,
       "era": "1899"
     },
     {
       "year": "1876:",
-      "caption": "Central Pacific Railroad reaches Shattuck Avenue.",
+      "caption": "Central Pacific Railroad reaches Berkeley.",
       "xKm": -1.59,
       "zKm": 0.13,
       "era": "1899"
     },
     {
       "year": "1878:",
-      "caption": "Ocean View and campus town incorporate as Berkeley.",
+      "caption": "Town of Berkeley incorporates.",
       "xKm": -1.99,
       "zKm": 0.19,
       "era": "1899"
     },
     {
       "year": "1903:",
-      "caption": "Hearst Greek Theatre opens in the eucalyptus foothills.",
+      "caption": "Hearst Greek Theatre opens.",
       "xKm": -0.37,
       "zKm": -0.23,
       "era": "1915"
     },
     {
       "year": "1914:",
-      "caption": "Sather Tower rises over the central university glade.",
+      "caption": "Sather Tower completed on campus.",
       "xKm": -0.69,
       "zKm": -0.07,
       "era": "1915"
     },
     {
       "year": "1915:",
-      "caption": "Claremont Hotel opens at the mouth of Claremont Canyon.",
+      "caption": "Claremont Hotel opens.",
       "xKm": 0.69,
       "zKm": 1.44,
       "era": "1915"
     },
     {
       "year": "1915:",
-      "caption": "Key System streetcars link Elmwood directly to bay ferries.",
+      "caption": "Key System streetcars reach Elmwood.",
       "xKm": -0.26,
       "zKm": 1.55,
       "era": "1915"
     },
     {
       "year": "1923:",
-      "caption": "Hillside wildfire reshapes Northside neighborhoods and codes.",
+      "caption": "Berkeley Fire burns Northside hills.",
       "xKm": -0.97,
       "zKm": -0.89,
       "era": "1947"
@@ -226,49 +226,49 @@
     },
     {
       "year": "1931:",
-      "caption": "Ernest Lawrence launches cyclotron physics above campus.",
+      "caption": "Radiation Laboratory opens above campus.",
       "xKm": 0,
       "zKm": -0.5,
       "era": "1947"
     },
     {
       "year": "1936:",
-      "caption": "Tilden Regional Park preserves Grizzly Peak and Wildcat Canyon.",
+      "caption": "Tilden Regional Park opens.",
       "xKm": 0.57,
       "zKm": -2.45,
       "era": "1947"
     },
     {
       "year": "1937:",
-      "caption": "Caldecott Tunnel pierces the Berkeley Hills ridge.",
+      "caption": "Caldecott Tunnel opens.",
       "xKm": 3.12,
       "zKm": 1.54,
       "era": "1947"
     },
     {
       "year": "1968:",
-      "caption": "Lawrence Hall of Science opens along Centennial Drive.",
+      "caption": "Lawrence Hall of Science opens.",
       "xKm": 0.31,
       "zKm": -0.85,
       "era": "1968"
     },
     {
       "year": "1973:",
-      "caption": "Downtown Berkeley BART station opens beneath Shattuck Avenue.",
+      "caption": "Downtown Berkeley BART station opens.",
       "xKm": -1.59,
       "zKm": 0.16,
       "era": "1968"
     },
     {
       "year": "1996:",
-      "caption": "Former bayshore landfill is dedicated as Cesar Chavez Park.",
+      "caption": "Cesar Chavez Park dedicated.",
       "xKm": -4.6,
       "zKm": 0.01,
       "era": "2026"
     },
     {
       "year": "2010:",
-      "caption": "Restored Strawberry Creek channels flow openly through campus.",
+      "caption": "Strawberry Creek restoration completed.",
       "xKm": -1.14,
       "zKm": 0.08,
       "era": "2026"
