@@ -164,6 +164,16 @@
     <!-- Top-Right View Controls & Expandable Local Studio Console -->
     <div class="top-right">
       <div id="studioConsoleSlot" class="studio-console-slot"></div>
+      <div id="homeViewSeg" class="glass seg" style="display:none;">
+        <button id="homeRowBtn" class="seg-btn active" title="Horizontal gallery row">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 7h4v10H3V7zm6-2h6v14H9V5zm8 2h4v10h-4V7z"/></svg>
+          <span>Row</span>
+        </button>
+        <button id="homeGridBtn" class="seg-btn" title="Overhead aerial grid">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+          <span>Grid</span>
+        </button>
+      </div>
       <button id="studioToggleBtn" class="glass studio-toggle-btn" title="Open Video Studio Console" style="display:none;">Studio</button>
       <div id="viewSeg" class="glass seg">
         <button id="overheadBtn" class="seg-btn" title="Top-down map view">Top</button>
@@ -431,8 +441,12 @@ async function init() {
     return { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs };
   }
 
+  let hasVisitedHome = false, lastVisitedPlaceId = '';
+
   async function openHome(pushUrl = false) {
     const seq = ++navSeq;
+    const isReturn = hasVisitedHome || Boolean(lastVisitedPlaceId);
+    hasVisitedHome = true;
     if (pushUrl) {
       const u = new URL(window.location.href);
       u.searchParams.delete('place'); u.searchParams.delete('edit');
@@ -450,6 +464,8 @@ async function init() {
     renderCityMenu('');
     const viewSeg = document.getElementById('viewSeg');
     if (viewSeg) viewSeg.style.display = 'none';
+    const homeViewSeg = document.getElementById('homeViewSeg');
+    if (homeViewSeg) homeViewSeg.style.display = '';
     const setWrap = document.querySelector('.settings-wrap');
     if (setWrap) setWrap.style.display = 'none';
     const dock = document.getElementById('horizonDock');
@@ -471,12 +487,14 @@ async function init() {
     if (activeCleanup) { activeCleanup(); activeCleanup = null; }
     activeCleanup = await mountHomeGallery({
       THREE, renderer, placesList, isLocalServer, viewportEl, canvas, floorTex, paperEdgeTex, paperAudio: homeAudio,
+      isReturn, returnPlaceId: lastVisitedPlaceId,
       onEnterPlace: (id, minDelayMs, getHandoffCam) => openPlace(id, true, minDelayMs, getHandoffCam),
     });
   }
 
   async function openPlace(placeId, pushUrl = false, minDelayMs = 0, getHandoffCam = null) {
     const seq = ++navSeq;
+    lastVisitedPlaceId = placeId;
     const waitDelay = minDelayMs > 0 ? new Promise(r => setTimeout(r, minDelayMs)) : Promise.resolve();
     const [preloaded] = await Promise.all([preloadPlaceData(placeId), waitDelay]);
     if (seq !== navSeq) return;
@@ -504,6 +522,8 @@ async function init() {
   if (navPill) navPill.classList.remove('on-home');
   const viewSeg = document.getElementById('viewSeg');
   if (viewSeg && !thumbMode) viewSeg.style.display = '';
+  const homeViewSeg = document.getElementById('homeViewSeg');
+  if (homeViewSeg) homeViewSeg.style.display = 'none';
   const setWrap = document.querySelector('.settings-wrap');
   if (setWrap && !thumbMode) setWrap.style.display = '';
   const dock = document.getElementById('horizonDock');
