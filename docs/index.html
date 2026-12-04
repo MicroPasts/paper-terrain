@@ -38,8 +38,10 @@
   .viewport.studio-matte .brand-mark { color: rgba(245, 242, 236, 0.56); }
   .viewport.studio-matte .brand-mark:hover { color: #FFF; border-bottom-color: rgba(245, 242, 236, 0.45); }
   .viewport.studio-matte .nav-sep { color: rgba(245, 242, 236, 0.28); }
-  .top-center { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 30; }
   .top-right { position: absolute; top: 16px; right: 16px; z-index: 30; display: flex; align-items: center; gap: 6px; }
+  .studio-console-slot { display: inline-flex; align-items: center; gap: 6px; }
+  .studio-toggle-btn { height: 32px; padding: 0 11px; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.04em; color: #CBC5BB; border: 1px solid rgba(255,255,255,0.12); }
+  .studio-toggle-btn:hover { color: #FFF; background: rgba(255,255,255,0.10); }
 
   /* Integrated Underlined Editorial City Selector (unified GSM monospace) */
   .city-wrap { position: relative; }
@@ -64,24 +66,43 @@
   .seg-btn.active { background: #F5F2EC; color: #121212; }
 
   /* Unified Bottom Horizontal Map + Event Dot Timeline */
-  .horizon-dock { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 25; width: min(92vw, 960px); padding: 11px 20px 11px 14px; display: flex; align-items: center; gap: 14px; }
+  .horizon-dock { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 25; width: min(92vw, 960px); padding: 11px 14px 11px 14px; display: flex; align-items: center; gap: 14px; }
   .horizon-dock.hidden { display: none; }
   .tour-btn { width: 30px; height: 30px; flex-shrink: 0; padding: 0; border-radius: 50%; background: rgba(245, 242, 236, 0.14); border: 1px solid rgba(255,255,255,0.18); color: #F5F2EC; }
   .tour-btn:hover { background: #F5F2EC; border-color: #F5F2EC; color: #121212; }
   .tour-btn.playing { background: #DA623E; border-color: #DA623E; color: #FFF; }
-  .horizon-rail-wrap { position: relative; flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; }
+  .horizon-rail-wrap { position: relative; flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; cursor: pointer; }
   .rail-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,0.22); pointer-events: none; }
   .rail-pre { position: absolute; left: 0; top: 50%; height: 0; border-top: 1px dashed rgba(255,255,255,0.28); pointer-events: none; }
+  .rail-playhead { position: absolute; top: 4px; bottom: 4px; width: 1.5px; background: #FFF; pointer-events: none; z-index: 6; opacity: 0; transition: opacity 0.16s; }
+  .rail-playhead.show { opacity: 1; }
+  .rail-playhead::before { content: ''; position: absolute; top: -2px; left: -3.5px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #FFF; }
 
   .map-node { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 4; font-family: 'GSM', monospace; font-size: 11px; color: #D8D2C8; background: #1B1A19; border: 1px solid rgba(255,255,255,0.24); border-radius: 4px; padding: 4px 8px; line-height: 1; transition: background 0.14s, border-color 0.14s, color 0.14s, transform 0.12s; }
   .map-node:hover { background: #2A2826; border-color: rgba(255,255,255,0.50); color: #FFF; transform: translate(-50%, -50%) scale(1.04); }
   .map-node.active { background: #DA623E; border-color: #DA623E; color: #FFF; }
 
-  .ev-dot-hit { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 3; width: 20px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: transparent; border: 0; padding: 0; }
+  .ev-dot-hit { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 3; width: 20px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: transparent; border: 0; padding: 0; transition: opacity 0.18s; }
   .ev-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(245, 242, 236, 0.62); border: 1px solid rgba(16, 15, 14, 0.8); transition: transform 0.14s, background 0.14s, box-shadow 0.14s; }
   .ev-dot-hit.pre .ev-dot { background: rgba(245, 242, 236, 0.42); }
+  .ev-dot-hit.excluded { opacity: 0.22; }
+  .ev-dot-hit.excluded:hover { opacity: 0.65; }
   .ev-dot-hit:hover .ev-dot { transform: scale(1.55); background: #FFFFFF; }
   .ev-dot-hit.active .ev-dot { transform: scale(1.55); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(218, 98, 62, 0.85); }
+
+  /* Universal Pacing Pill (1x) + Popover on right end of shared timeline */
+  .pace-wrap { position: relative; flex-shrink: 0; }
+  .pace-pill { font-family: 'GSM', monospace; font-size: 11px; color: #C5BFB5; border: 1px solid rgba(255,255,255,0.14); border-radius: 5px; padding: 4px 8px; min-width: 38px; justify-content: center; background: rgba(255,255,255,0.04); }
+  .pace-pill:hover { background: rgba(255,255,255,0.11); color: #FFF; border-color: rgba(255,255,255,0.28); }
+  .pace-pill.custom { color: #FFF; border-color: rgba(218, 98, 62, 0.72); background: rgba(218, 98, 62, 0.18); }
+  .pace-pop { position: absolute; bottom: calc(100% + 14px); right: 0; width: 248px; padding: 12px 14px; display: none; flex-direction: column; gap: 12px; z-index: 52; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
+  .pace-pop.open { display: flex; }
+  .pace-hdr { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #EAE5DC; }
+  .pace-row { display: flex; flex-direction: column; gap: 6px; }
+  .pace-lbl { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; color: #E2DDD4; }
+  .pace-val { font-family: 'GSM', monospace; font-size: 11px; color: #F5F2EC; }
+  .pace-rng { width: 100%; accent-color: #DA623E; cursor: pointer; height: 4px; }
+  .pace-scale { display: flex; justify-content: space-between; font-family: 'GSM', monospace; font-size: 9.5px; color: #7A756E; }
 
   /* Whisper-quiet caption-only hover tooltip above the rail */
   .ev-tip { position: absolute; bottom: calc(100% + 10px); transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity 0.12s; background: rgba(14, 14, 16, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 5px; padding: 6px 11px; font-size: 12px; color: #FFFFFF; white-space: nowrap; max-width: min(86vw, 620px); overflow: hidden; text-overflow: ellipsis; z-index: 40; }
@@ -127,11 +148,14 @@
       </div>
     </div>
 
-    <!-- Reserved slot for optional Studio [Explore | Timeline] switch (empty in public Explorer!) -->
-    <div id="topCenterSlot" class="top-center"></div>
-
-    <!-- Top-Right View Controls -->
+    <!-- Top-Right View Controls & Expandable Local Studio Console -->
     <div class="top-right">
+      <div id="studioConsoleSlot" class="studio-console-slot"></div>
+      <button id="studioToggleBtn" class="glass studio-toggle-btn" title="Open Video Studio Console" style="display:none;">Studio</button>
+      <div id="viewSeg" class="glass seg">
+        <button id="overheadBtn" class="seg-btn" title="Top-down map view">Top</button>
+        <button id="view3dBtn" class="seg-btn active" title="3D perspective view">3D</button>
+      </div>
       <button id="muteBtn" class="glass icon-btn" title="Mute / Unmute audio" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);"></button>
       <div class="settings-wrap">
         <button id="settingsBtn" class="glass icon-btn" title="Display & Performance Settings" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);">
@@ -149,10 +173,6 @@
           </label>
         </div>
       </div>
-      <div id="viewSeg" class="glass seg">
-        <button id="overheadBtn" class="seg-btn" title="Top-down map view">Top</button>
-        <button id="view3dBtn" class="seg-btn active" title="3D perspective view">3D</button>
-      </div>
       <div class="about-wrap">
         <button id="aboutBtn" class="glass icon-btn" title="About Paper Terrain" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-4h2v2h-2v-2zm1.61-9.96c-2.06-.3-3.88.97-4.43 2.79-.18.58.26 1.17.87 1.17h.2c.41 0 .74-.29.88-.67.32-.89 1.27-1.5 2.3-1.28.95.2 1.65 1.13 1.57 2.1-.1 1.34-1.62 1.63-2.45 2.88-.18.29-.29.66-.29 1.07h2c0-.42.11-.77.28-1.07.17-.29.42-.56.66-.81.96-.91 2.26-1.65 1.99-3.56-.24-1.74-1.61-3.21-3.35-3.47z"/></svg>
@@ -165,15 +185,32 @@
       </div>
     </div>
 
-    <!-- Unified Bottom Horizontal Map + Event Dot Timeline -->
+    <!-- Unified Bottom Horizontal Map + Event Dot Timeline (shared across Explore & Studio) -->
     <div id="horizonDock" class="glass horizon-dock">
-      <button id="tourBtn" class="tour-btn" title="Auto-tour timeline (Space)">
+      <button id="tourBtn" class="tour-btn" title="Play / Pause flight (Space)">
         <svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>
       </button>
       <div id="evTip" class="ev-tip"></div>
       <div id="horizonRail" class="horizon-rail-wrap">
         <div id="railLine" class="rail-line"></div>
         <div id="railPre" class="rail-pre" style="display:none;"></div>
+        <div id="railPlayhead" class="rail-playhead" style="left:3%;"></div>
+      </div>
+      <div class="pace-wrap">
+        <button id="paceBtn" class="pace-pill" title="Playback speed & caption hold">1×</button>
+        <div id="pacePop" class="glass pace-pop">
+          <div class="pace-hdr"><span>Playback Pacing</span><button id="paceResetBtn" class="bare" style="font-size:10.5px;padding:2px 6px;">Reset</button></div>
+          <div class="pace-row">
+            <div class="pace-lbl"><span>Camera Speed</span><span id="paceSpdVal" class="pace-val">1.0×</span></div>
+            <input id="paceSpdRng" class="pace-rng" type="range" min="0.5" max="4.0" step="0.25" value="1.0" />
+            <div class="pace-scale"><span>0.5×</span><span>1×</span><span>2×</span><span>3×</span><span>4×</span></div>
+          </div>
+          <div class="pace-row">
+            <div class="pace-lbl"><span>Caption Hold</span><span id="paceHoldVal" class="pace-val">3.6s</span></div>
+            <input id="paceHoldRng" class="pace-rng" type="range" min="1.5" max="6.0" step="0.25" value="3.55" />
+            <div class="pace-scale"><span>1.5s</span><span>3.6s</span><span>6.0s</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
@@ -182,11 +219,13 @@
 <script type="module">
 import * as THREE from './vendor/three.module.min.js';
 import { createPaperAudio } from './audio.js';
+import { buildFlightPlan, sampleFlightCam, loadGlobalPacing, saveGlobalPacing, DEFAULT_PACING } from './flight.js';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const clamp01 = x => clamp(x, 0, 1);
 const lerp = (a, b, t) => a + (b - a) * t;
 const smoothstep = (e0, e1, x) => { const d = e1 - e0; const t = clamp01(Math.abs(d) < 1e-9 ? (x >= e0 ? 1 : 0) : (x - e0) / d); return t * t * (3 - 2 * t); };
+const easeInOut = t => { const u = clamp01(t); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3) / 2; };
 const loadImage = url => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = url; });
 const parseYearNum = s => { const m = String(s || '').match(/\d{4}/); return m ? parseInt(m[0], 10) : 1600; };
 
@@ -322,8 +361,7 @@ async function init() {
       homeItem.innerHTML = `<span style="color:#9A958E;font-family:'GSM',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;">All Locations</span>`;
       homeItem.onclick = () => {
         cityMenu.classList.remove('open');
-        if (editMode) window.location.href = './';
-        else openHome(true);
+        openHome(true);
       };
       cityMenu.appendChild(homeItem);
     }
@@ -334,20 +372,14 @@ async function init() {
       item.onclick = () => {
         cityMenu.classList.remove('open');
         if (p.id === activeId) return;
-        if (editMode) {
-          const next = new URL(window.location.href);
-          next.searchParams.set('place', p.id);
-          window.location.href = next.toString();
-        } else {
-          openPlace(p.id, true, 0);
-        }
+        openPlace(p.id, true, 0);
       };
       cityMenu.appendChild(item);
     }
   }
 
   const brandMark = document.getElementById('brandMark');
-  if (brandMark && !editMode && placesList.length >= 2) {
+  if (brandMark && placesList.length >= 2) {
     brandMark.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
@@ -408,8 +440,10 @@ async function init() {
     if (setWrap) setWrap.style.display = 'none';
     const dock = document.getElementById('horizonDock');
     if (dock) dock.classList.add('hidden');
-    const slot = document.getElementById('topCenterSlot');
-    if (slot) slot.innerHTML = '';
+    const studioBtn = document.getElementById('studioToggleBtn');
+    if (studioBtn) studioBtn.style.display = 'none';
+    const consoleSlot = document.getElementById('studioConsoleSlot');
+    if (consoleSlot) consoleSlot.innerHTML = '';
     if (brandMark) brandMark.classList.add('on-home');
     viewportEl.classList.remove('studio-matte');
     canvas.style.width = '100%'; canvas.style.height = '100%';
@@ -777,36 +811,239 @@ async function init() {
   }
 
   let beforePlaceFocusHook = null;
-  let tourPlaying = false, tourTimer = null;
-  const TOUR_PLAY_SVG = '<svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>';
-  const TOUR_PAUSE_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
-  function setTourPlaying(flag) {
-    tourPlaying = flag;
-    clearInterval(tourTimer);
-    const btn = document.getElementById('tourBtn');
-    btn.innerHTML = tourPlaying ? TOUR_PAUSE_SVG : TOUR_PLAY_SVG;
-    btn.classList.toggle('playing', tourPlaying);
-    if (tourPlaying && timelineStops.length) {
-      const stepNext = () => {
-        const nextIdx = (activeStopIdx + 1) % timelineStops.length;
-        focusStop(nextIdx, true);
-      };
-      if (!activePlace) stepNext();
-      tourTimer = setInterval(stepNext, 3400);
+  const PLAY_SVG = '<svg class="ico" viewBox="0 0 24 24" style="margin-left:1px;"><path d="M8 5v14l11-7z"/></svg>';
+  const PAUSE_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
+  // --- Unified C-infinity Film Playback Engine + Universal Global Pacing ---
+  let pacing = loadGlobalPacing();
+  let studioActive = false, editorCleanup = null;
+  let studioFilterFn = null, studioOnTimeSync = null, studioOnPlanRebuilt = null, studioPathOverview = false;
+  let activePlan = null, railAnchors = [];
+  let filmPlaying = false, filmActive = false, curT = 0, lastAudioEvKey = '';
+
+  const matchPlaceEvent = (pl, evs) => (evs || []).find(ev =>
+    (Math.abs((ev.xKm ?? 0) - (pl.xKm ?? 0)) < 0.08 && Math.abs((ev.zKm ?? 0) - (pl.zKm ?? 0)) < 0.08 && parseYearNum(ev.year) === pl.yearNum) ||
+    String(ev.caption || '').toLowerCase() === String(pl.caption || '').toLowerCase()
+  );
+
+  function computeRailAnchors() {
+    const dur = Math.max(1, activePlan?.duration || 75);
+    const pts = [{ t: 0, pct: 3 }];
+    const rail = document.getElementById('horizonRail');
+    if (rail && activePlan) {
+      const dotEls = Array.from(rail.querySelectorAll('.ev-dot-hit'));
+      for (const ev of (activePlan.events || [])) {
+        const matchEl = dotEls.find(el => el._place && matchPlaceEvent(el._place, [ev]));
+        if (matchEl && typeof matchEl._pct === 'number') {
+          pts.push({ t: Math.min(ev.tEnd - 0.3, ev.tStart + 0.4), pct: matchEl._pct });
+        }
+      }
+      const mapEls = Array.from(rail.querySelectorAll('.map-node'));
+      for (const m of (activePlan.maps || [])) {
+        if (!(m.t > 0)) continue;
+        const match = m.file?.match(/(\d{4})/);
+        const lbl = m.file?.includes('modern') ? '2026' : (match ? match[1] : '');
+        const mEl = mapEls.find(el => el.dataset.era === lbl);
+        if (mEl && typeof mEl._pct === 'number') {
+          pts.push({ t: m.t, pct: mEl._pct });
+        }
+      }
+    }
+    pts.push({ t: dur, pct: 97 });
+    pts.sort((a, b) => a.t - b.t);
+    const clean = [pts[0]];
+    for (let i = 1; i < pts.length; i++) {
+      const prev = clean[clean.length - 1];
+      if (pts[i].t - prev.t < 0.05) continue;
+      const pct = Math.max(prev.pct + 0.05, Math.min(97, pts[i].pct));
+      clean.push({ t: pts[i].t, pct });
+    }
+    if (clean.length < 2) clean.push({ t: dur, pct: 97 });
+    clean[clean.length - 1] = { t: dur, pct: 97 };
+    railAnchors = clean;
+  }
+
+  function timeToRailPct(t) {
+    if (!railAnchors.length) return 3;
+    if (t <= railAnchors[0].t) return railAnchors[0].pct;
+    const last = railAnchors[railAnchors.length - 1];
+    if (t >= last.t) return last.pct;
+    for (let i = 0; i < railAnchors.length - 1; i++) {
+      const a = railAnchors[i], b = railAnchors[i + 1];
+      if (t >= a.t && t <= b.t) {
+        const u = (t - a.t) / Math.max(1e-6, b.t - a.t);
+        return lerp(a.pct, b.pct, u);
+      }
+    }
+    return last.pct;
+  }
+
+  function railPctToTime(pct) {
+    if (!railAnchors.length) return 0;
+    if (pct <= railAnchors[0].pct) return railAnchors[0].t;
+    const last = railAnchors[railAnchors.length - 1];
+    if (pct >= last.pct) return last.t;
+    for (let i = 0; i < railAnchors.length - 1; i++) {
+      const a = railAnchors[i], b = railAnchors[i + 1];
+      if (pct >= a.pct && pct <= b.pct) {
+        const u = (pct - a.pct) / Math.max(1e-6, b.pct - a.pct);
+        return lerp(a.t, b.t, u);
+      }
+    }
+    return last.t;
+  }
+
+  function syncDotExclusionUI() {
+    document.querySelectorAll('#horizonRail .ev-dot-hit').forEach(btn => {
+      const excluded = Boolean(studioActive && studioFilterFn && !studioFilterFn(btn._place));
+      btn.classList.toggle('excluded', excluded);
+    });
+  }
+
+  function rebuildPlan(overrideEvents = null, opts = {}) {
+    const rawEvents = overrideEvents !== null
+      ? overrideEvents
+      : (studioActive ? (story.historicalEvents || []) : places);
+    const showPlaces = opts.showPlaces !== undefined
+      ? opts.showPlaces
+      : (studioActive ? (story.studioSettings?.showPlaces !== false) : true);
+    activePlan = buildFlightPlan(rawEvents, story, {
+      cameraSpeed: pacing.cameraSpeed,
+      captionHold: pacing.captionHold,
+      showPlaces,
+      applyToStory: Boolean(opts.applyToStory),
+    });
+    computeRailAnchors();
+    syncDotExclusionUI();
+    curT = clamp(curT, 0, activePlan.duration || 75);
+    if (filmActive || studioActive) {
+      const ph = document.getElementById('railPlayhead');
+      if (ph) ph.style.left = `${timeToRailPct(curT)}%`;
+    }
+    if (studioOnPlanRebuilt) studioOnPlanRebuilt(activePlan);
+    return activePlan;
+  }
+
+  function syncFilmTime(t, instant = false) {
+    if (!activePlan) rebuildPlan();
+    const dur = activePlan.duration || 75;
+    curT = clamp(t, 0, dur);
+    filmActive = true;
+    const c = sampleFlightCam(activePlan.flightPath, curT, KM_TO_WORLD);
+    if (studioOnTimeSync) studioOnTimeSync(curT, c);
+
+    if (!studioPathOverview) {
+      tgt.elev = c.elev; tgt.azim = c.azim; tgt.dist = c.dist;
+      tgt.lx = c.lx; tgt.ly = c.ly; tgt.lz = c.lz;
+      if (Math.abs(camera.fov - c.fov) > 0.01) {
+        camera.fov = c.fov; camera.updateProjectionMatrix();
+      }
+      if (instant) Object.assign(cam, tgt);
+    }
+
+    const hms = activePlan.maps || [];
+    if (hms.length) {
+      let ci = 0; for (let i = 0; i < hms.length; i++) if (curT >= hms[i].t) ci = i;
+      const curM = hms[ci], prevM = ci > 0 ? hms[ci - 1] : curM;
+      xfadeUniforms.uMapA.value = mapTexByFile.get(prevM.file) || xfadeUniforms.uMapA.value;
+      xfadeUniforms.uMapB.value = mapTexByFile.get(curM.file) || xfadeUniforms.uMapB.value;
+      xfadeUniforms.uModA.value = (prevM.isModern || String(prevM.file || '').includes('modern')) ? 1.0 : 0.0;
+      xfadeUniforms.uModB.value = (curM.isModern || String(curM.file || '').includes('modern')) ? 1.0 : 0.0;
+      xfadeUniforms.uMix.value = (ci === 0 || !(curM.fadeDur > 0)) ? 1.0 : easeInOut(clamp01((curT - curM.t) / curM.fadeDur));
+      const match = curM.file?.match(/(\d{4})/);
+      const activeEraLbl = curM.file?.includes('modern') ? '2026' : (match ? match[1] : curEra);
+      curEra = activeEraLbl; eraMix = 1.0;
+      syncMapNodeHighlight(activeEraLbl);
+    }
+
+    const evs = activePlan.events || [];
+    const evIdx = evs.findIndex(e => curT >= e.tStart && curT < e.tEnd);
+    const ev = evIdx >= 0 ? evs[evIdx] : null;
+    if (filmPlaying) {
+      paperAudio.syncDrone(true, curT, dur);
+      if (ev) {
+        const key = `${evIdx}|${ev.caption}`;
+        if (key !== lastAudioEvKey) {
+          lastAudioEvKey = key;
+          paperAudio.playCaptionTyping(ev.caption, evIdx);
+        }
+      } else {
+        lastAudioEvKey = '';
+      }
+    }
+
+    document.querySelectorAll('#horizonRail .ev-dot-hit').forEach(d => {
+      d.classList.toggle('active', Boolean(ev && d._place && matchPlaceEvent(d._place, [ev])));
+    });
+
+    if (ev && !studioPathOverview) {
+      const aIn = smoothstep(ev.tStart, ev.tStart + 0.28, curT);
+      const aOut = (story.captionHardCutOut === true) ? 1.0 : smoothstep(ev.tEnd, ev.tEnd - 0.55, curT);
+      const alpha = aIn * aOut;
+      renderHoloPanel(`${ev.year ? ev.year + ' ' : ''}${ev.caption}`, ev.xKm, ev.zKm, ev.panelYawDeg ?? c.azim, smoothstep(0.10, 0.65, curT - ev.tStart));
+      setHoloOpacity(alpha);
+      targetDim = alpha;
+    } else {
+      holoGroup.visible = false;
+      setHoloOpacity(1.0);
+      targetDim = 0;
+    }
+
+    const ph = document.getElementById('railPlayhead');
+    if (ph) {
+      ph.style.left = `${timeToRailPct(curT)}%`;
+      ph.classList.add('show');
     }
   }
-  document.getElementById('tourBtn').onclick = () => setTourPlaying(!tourPlaying);
 
-  function clearPlacePin(fromTour = false) {
-    if (!fromTour && tourPlaying) setTourPlaying(false);
-    activePlace = null; targetDim = 0; holoGroup.visible = false;
+  function setFilmPlaying(flag) {
+    filmPlaying = flag;
+    const btn = document.getElementById('tourBtn');
+    if (btn) {
+      btn.innerHTML = filmPlaying ? PAUSE_SVG : PLAY_SVG;
+      btn.classList.toggle('playing', filmPlaying);
+    }
+    if (filmPlaying) {
+      if (!activePlan) rebuildPlan();
+      activePlace = null;
+      if (!filmActive || curT >= (activePlan.duration || 75) - 0.15) curT = 0;
+      filmActive = true;
+      syncFilmTime(curT, false);
+    } else {
+      lastAudioEvKey = '';
+      paperAudio.syncDrone(false, curT, activePlan?.duration || 80);
+    }
+  }
+  document.getElementById('tourBtn').onclick = () => setFilmPlaying(!filmPlaying);
+
+  function exitFilmToExplore() {
+    if (filmPlaying) setFilmPlaying(false);
+    if (!studioActive) {
+      filmActive = false;
+      document.getElementById('railPlayhead')?.classList.remove('show');
+      if (Math.abs(camera.fov - 33.5) > 0.05) { camera.fov = 33.5; camera.updateProjectionMatrix(); }
+    }
+  }
+
+  function clearPlacePin() {
+    exitFilmToExplore();
+    activePlace = null; targetDim = 0; holoGroup.visible = false; setHoloOpacity(1.0);
     document.querySelectorAll('.ev-dot-hit').forEach(x => x.classList.remove('active'));
     syncMapNodeHighlight(null);
   }
 
-  function focusMapNode(label, fromTour = false) {
-    if (!fromTour && tourPlaying) setTourPlaying(false);
-    clearPlacePin(fromTour);
+  function focusMapNode(label) {
+    if (studioActive) {
+      setFilmPlaying(false);
+      const m = (activePlan?.maps || []).find(hm => {
+        const match = hm.file?.match(/(\d{4})/);
+        const lbl = hm.file?.includes('modern') ? '2026' : (match ? match[1] : '');
+        return lbl === label;
+      });
+      if (m) syncFilmTime(Math.min(activePlan.duration || 75, (m.t || 0) + (m.fadeDur || 0) * 0.8), true);
+      return;
+    }
+    clearPlacePin();
     setEraExplorer(label, true);
     const idx = timelineStops.findIndex(s => s.kind === 'map' && s.label === curEra);
     if (idx >= 0) activeStopIdx = idx;
@@ -814,10 +1051,18 @@ async function init() {
     syncViewSeg(false);
   }
 
-  function focusPlace(pl, fromTour = false) {
-    if (!fromTour && tourPlaying) setTourPlaying(false);
+  function focusPlace(pl) {
+    if (studioActive) {
+      const ev = matchPlaceEvent(pl, activePlan?.events);
+      if (ev) {
+        setFilmPlaying(false);
+        syncFilmTime(Math.min(ev.tEnd - 0.6, ev.tStart + 0.85), true);
+      }
+      return;
+    }
+    exitFilmToExplore();
     if (beforePlaceFocusHook) beforePlaceFocusHook();
-    activePlace = pl; targetDim = 1.0;
+    activePlace = pl; targetDim = 1.0; setHoloOpacity(1.0);
     const stopIdx = timelineStops.findIndex(s => s.kind === 'event' && s.place === pl);
     if (stopIdx >= 0) activeStopIdx = stopIdx;
     document.querySelectorAll('.ev-dot-hit').forEach(d => d.classList.toggle('active', d._place === pl));
@@ -830,13 +1075,52 @@ async function init() {
     paperAudio.playCaptionTyping(pl.caption, Math.max(0, places.indexOf(pl)));
   }
 
-  function focusStop(idx, fromTour = false) {
+  function focusStop(idx) {
     if (!timelineStops.length) return;
     activeStopIdx = ((idx % timelineStops.length) + timelineStops.length) % timelineStops.length;
     const stop = timelineStops[activeStopIdx];
-    if (stop.kind === 'map') focusMapNode(stop.label, fromTour);
-    else focusPlace(stop.place, fromTour);
+    if (stop.kind === 'map') focusMapNode(stop.label);
+    else focusPlace(stop.place);
   }
+
+  // Universal Pacing Popover (1x button on right end of shared bottom dock)
+  const paceBtn = document.getElementById('paceBtn');
+  const pacePop = document.getElementById('pacePop');
+  const paceSpdRng = document.getElementById('paceSpdRng');
+  const paceHoldRng = document.getElementById('paceHoldRng');
+  const paceSpdVal = document.getElementById('paceSpdVal');
+  const paceHoldVal = document.getElementById('paceHoldVal');
+  function syncPacingUI() {
+    const spd = pacing.cameraSpeed, hold = pacing.captionHold;
+    const spdLabel = `${Number(spd).toFixed(spd % 1 === 0 ? 0 : (spd * 2 % 1 === 0 ? 1 : 2))}×`;
+    if (paceBtn) {
+      paceBtn.textContent = spdLabel;
+      const isCustom = Math.abs(spd - DEFAULT_PACING.cameraSpeed) > 0.01 || Math.abs(hold - DEFAULT_PACING.captionHold) > 0.05;
+      paceBtn.classList.toggle('custom', isCustom);
+    }
+    if (paceSpdRng) paceSpdRng.value = String(spd);
+    if (paceSpdVal) paceSpdVal.textContent = `${Number(spd).toFixed(spd % 1 === 0 ? 1 : 2)}×`;
+    if (paceHoldRng) paceHoldRng.value = String(hold);
+    if (paceHoldVal) paceHoldVal.textContent = `${Number(hold).toFixed(1)}s`;
+  }
+  function updateGlobalPacing(next) {
+    const prevDur = Math.max(1, activePlan?.duration || 75);
+    const frac = curT / prevDur;
+    pacing = saveGlobalPacing({ ...pacing, ...next });
+    syncPacingUI();
+    rebuildPlan();
+    if (filmActive || studioActive) syncFilmTime(frac * (activePlan?.duration || 75), !filmPlaying);
+  }
+  if (paceBtn && pacePop) {
+    paceBtn.onclick = e => { e.stopPropagation(); settingsPop?.classList.remove('open'); aboutPop?.classList.remove('open'); pacePop.classList.toggle('open'); };
+    pacePop.onclick = e => e.stopPropagation();
+    window.addEventListener('click', () => pacePop.classList.remove('open'), { signal });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') pacePop.classList.remove('open'); }, { signal });
+    paceSpdRng.oninput = e => updateGlobalPacing({ cameraSpeed: parseFloat(e.target.value) });
+    paceHoldRng.oninput = e => updateGlobalPacing({ captionHold: parseFloat(e.target.value) });
+    document.getElementById('paceResetBtn').onclick = () => updateGlobalPacing({ ...DEFAULT_PACING });
+  }
+  syncPacingUI();
 
   // Build Unified Horizontal Map + Event Dot Timeline along bottom
   function renderHorizonTimeline() {
@@ -853,7 +1137,6 @@ async function init() {
     const nMaps = mapEntries.length;
     const mapPcts = mapEntries.map((_, i) => nMaps === 1 ? 50 : firstMapPct + (i / (nMaps - 1)) * (padR - firstMapPct));
 
-    // Subtle dashed pre-map rail segment for events older than the first USGS survey
     const railLine = document.getElementById('railLine');
     const railPre = document.getElementById('railPre');
     if (hasPre) {
@@ -873,6 +1156,7 @@ async function init() {
       btn.className = `ev-dot-hit ${isPre ? 'pre' : ''} ${activePlace === pl ? 'active' : ''}`;
       btn.style.left = `${pct}%`;
       btn._place = pl;
+      btn._pct = pct;
       btn.innerHTML = '<span class="ev-dot"></span>';
       const fullCap = `${pl.year ? pl.year + ' ' : ''}${pl.caption}`;
       btn.onmouseenter = () => {
@@ -887,17 +1171,16 @@ async function init() {
         tip.style.left = `${clampedX}px`;
       };
       btn.onmouseleave = () => tip.classList.remove('show');
-      btn.onclick = () => focusPlace(pl);
+      btn.onmousedown = e => e.stopPropagation();
+      btn.onclick = e => { e.stopPropagation(); focusPlace(pl); };
       rail.appendChild(btn);
     };
 
-    // Place pre-map event dots evenly along dashed left segment
     preEvents.forEach((pl, i) => {
       const pct = padL + ((i + 0.6) / (preEvents.length + 0.8)) * (firstMapPct - padL - 3.5);
       addDot(pl, pct, true);
     });
 
-    // Place in-era event dots evenly inside each map span
     for (let mi = 0; mi < nMaps; mi++) {
       const yrA = mapEntries[mi].yearNum;
       const yrB = mi < nMaps - 1 ? mapEntries[mi + 1].yearNum : 9999;
@@ -911,20 +1194,39 @@ async function init() {
       }
     }
 
-    // Place larger labeled Map Edition Nodes (starts neutral — only highlights orange when explicitly clicked/stepped!)
     mapEntries.forEach((m, i) => {
       const b = document.createElement('button');
       b.className = 'map-node';
       b.dataset.era = m.label;
+      b._pct = mapPcts[i];
       b.textContent = m.label;
       b.style.left = `${mapPcts[i]}%`;
       b.title = `Switch to ${m.label} map`;
-      b.onclick = () => focusMapNode(m.label);
+      b.onmousedown = e => e.stopPropagation();
+      b.onclick = e => { e.stopPropagation(); focusMapNode(m.label); };
       rail.appendChild(b);
     });
     rebuildTimelineStops();
+    rebuildPlan();
   }
   renderHorizonTimeline();
+
+  // Direct rail scrubbing on the shared bottom timeline (works in both Explore and Video Studio!)
+  const horizonRailEl = document.getElementById('horizonRail');
+  let railScrubbing = false;
+  const scrubRailAt = e => {
+    const r = horizonRailEl.getBoundingClientRect();
+    const pct = clamp(((e.clientX - r.left) / Math.max(1, r.width)) * 100, 3, 97);
+    syncFilmTime(railPctToTime(pct), true);
+  };
+  horizonRailEl.onmousedown = e => {
+    if (e.target !== horizonRailEl && !e.target.classList.contains('rail-line') && !e.target.classList.contains('rail-pre')) return;
+    railScrubbing = true;
+    setFilmPlaying(false);
+    scrubRailAt(e);
+  };
+  window.addEventListener('mousemove', e => { if (railScrubbing) scrubRailAt(e); }, { signal });
+  window.addEventListener('mouseup', () => { railScrubbing = false; }, { signal });
 
   function syncViewSeg(isTop) {
     document.getElementById('overheadBtn').classList.toggle('active', isTop);
@@ -933,15 +1235,15 @@ async function init() {
   document.getElementById('overheadBtn').onclick = () => { clearPlacePin(); syncViewSeg(true); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0; tgt.dist = 25.5; tgt.elev = 89.4; tgt.azim = 0; };
   document.getElementById('view3dBtn').onclick = () => { clearPlacePin(); syncViewSeg(false); tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48; tgt.azim = 0; };
 
-  // Keyboard navigation along the timeline (Left/Right arrows step BOTH Map Editions & Event Dots, Space toggles auto-tour, Esc dismisses)
+  // Keyboard navigation along the timeline (Left/Right arrows step stops, Space toggles unified film play, Esc dismisses)
   window.addEventListener('keydown', e => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
-    if (e.key === 'Escape' && (activePlace || tourPlaying)) { clearPlacePin(); return; }
+    if (e.key === 'Escape' && (activePlace || filmPlaying)) { clearPlacePin(); return; }
     if (e.code === 'Space' && !document.getElementById('horizonDock').classList.contains('hidden')) {
-      e.preventDefault(); setTourPlaying(!tourPlaying); return;
+      e.preventDefault(); setFilmPlaying(!filmPlaying); return;
     }
-    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && timelineStops.length) {
+    if (!studioActive && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && timelineStops.length) {
       e.preventDefault();
       if (activeStopIdx < 0) {
         if (e.key === 'ArrowRight') {
@@ -956,12 +1258,12 @@ async function init() {
     }
   }, { signal });
 
-  // Smooth 60fps Free-Explore Pan / Orbit / Zoom (grabbing the model pauses auto-tour; single click dismisses caption!)
+  // Smooth 60fps Free-Explore Pan / Orbit / Zoom (grabbing the model pauses film playback; single click dismisses caption!)
   let drag = null, dragHook = null, wheelHook = null, animateHook = null;
   canvas.oncontextmenu = e => e.preventDefault();
   canvas.onmousedown = e => {
-    if (tourPlaying) setTourPlaying(false);
     if (dragHook && dragHook.onDown(e)) return;
+    if (filmPlaying || filmActive) exitFilmToExplore();
     drag = { x: e.clientX, y: e.clientY, moved: false, orbit: e.shiftKey || e.button === 2, lx0: tgt.lx, lz0: tgt.lz, az0: tgt.azim, el0: tgt.elev };
   };
   window.onmousemove = e => {
@@ -986,6 +1288,7 @@ async function init() {
     e.preventDefault();
     const factor = Math.exp(e.deltaY * 0.0012);
     if (wheelHook && wheelHook(factor)) return;
+    if (filmPlaying || filmActive) exitFilmToExplore();
     tgt.dist = clamp(tgt.dist * factor, 3.2, 34.0);
   };
 
@@ -1098,43 +1401,89 @@ async function init() {
   ro.observe(viewportEl);
   applyPrefs(true);
 
-  // Local Studio toggle: ONLY appears when running local studio.mjs (NEVER on static GitHub Pages / Zipline!)
-  if (isLocalServer) {
-    const slot = document.getElementById('topCenterSlot');
-    const qBase = pq ? `${pq}&` : '?';
-    slot.innerHTML = `
-      <div class="glass seg">
-        <a href="${pq ? `./${pq}` : './'}" class="seg-btn ${!editMode ? 'active' : ''}" style="text-decoration:none;">Explore</a>
-        <a href="./${qBase}edit=1" class="seg-btn ${editMode ? 'active' : ''}" style="text-decoration:none;">Video Studio</a>
-      </div>
-    `;
-  }
+  // Discreet Top-Right Studio Toggle -> Expanded Video Production Console (local studio.mjs ONLY!)
+  const studioToggleBtn = document.getElementById('studioToggleBtn');
+  const studioConsoleSlot = document.getElementById('studioConsoleSlot');
+  if (studioToggleBtn && !thumbMode) studioToggleBtn.style.display = isLocalServer ? 'inline-flex' : 'none';
+  if (studioConsoleSlot) studioConsoleSlot.innerHTML = '';
 
-  // Optional modular Studio Editor (loaded ONLY when ?edit=1 on local studio.mjs!)
-  if (editMode && isLocalServer) {
-    try {
-      const { mountEditor } = await import('./editor.js');
-      mountEditor({
-        THREE, scene, elevAtKm, paperAudio,
-        getStory: () => story, setStory: s => { story = s; },
-        places, cam, tgt, camera, KM_TO_WORLD, mapTexByFile, xfadeUniforms, holoGroup, renderHoloPanel, setHoloOpacity,
-        clearPlacePin, renderHorizonTimeline,
-        setForcedAspect: r => { forcedAspect = r; syncViewportSize(); },
-        getStageRect: () => stageRect,
-        setTargetDim: v => { targetDim = v; },
-        setBeforePlaceFocusHook: fn => { beforePlaceFocusHook = fn; },
-        setDragHook: h => { dragHook = h; },
-        setWheelHook: h => { wheelHook = h; },
-        setAnimateHook: h => { animateHook = h; },
-        pq,
-      });
-    } catch (e) { console.error('Editor module failed:', e); }
+  async function setStudioMode(flag) {
+    if (!isLocalServer) return;
+    if (flag === studioActive) return;
+    setFilmPlaying(false);
+    if (flag) {
+      studioActive = true;
+      activePlace = null; targetDim = 0; holoGroup.visible = false; setHoloOpacity(1.0);
+      if (viewSeg) viewSeg.style.display = 'none';
+      if (studioToggleBtn) studioToggleBtn.style.display = 'none';
+      try {
+        const u = new URL(window.location.href); u.searchParams.set('edit', '1');
+        history.replaceState(history.state, '', u.pathname + u.search);
+      } catch {}
+      try {
+        const { mountEditor } = await import('./editor.js');
+        if (!studioActive) return;
+        editorCleanup = mountEditor({
+          THREE, scene, elevAtKm, paperAudio, consoleSlot: studioConsoleSlot,
+          getStory: () => story, setStory: s => { story = s; },
+          places, cam, tgt, camera, KM_TO_WORLD,
+          getPlan: () => activePlan,
+          getPacing: () => ({ ...pacing }),
+          getCurT: () => curT,
+          rebuildPlan, syncFilmTime, setFilmPlaying,
+          setStudioFilter: fn => { studioFilterFn = fn; syncDotExclusionUI(); },
+          setStudioTimeSync: fn => { studioOnTimeSync = fn; },
+          setStudioPlanHook: fn => { studioOnPlanRebuilt = fn; },
+          setStudioPathOverview: v => { studioPathOverview = Boolean(v); },
+          setForcedAspect: r => { forcedAspect = r; syncViewportSize(); },
+          getStageRect: () => stageRect,
+          setDragHook: h => { dragHook = h; },
+          setWheelHook: h => { wheelHook = h; },
+          onExitStudio: () => setStudioMode(false),
+          pq,
+        });
+      } catch (e) {
+        console.error('Editor module failed:', e);
+        studioActive = false;
+        if (viewSeg && !thumbMode) viewSeg.style.display = '';
+        if (studioToggleBtn && !thumbMode) studioToggleBtn.style.display = 'inline-flex';
+      }
+    } else {
+      studioActive = false;
+      if (editorCleanup) { try { editorCleanup(); } catch {} editorCleanup = null; }
+      if (studioConsoleSlot) studioConsoleSlot.innerHTML = '';
+      studioFilterFn = null; studioOnTimeSync = null; studioOnPlanRebuilt = null; studioPathOverview = false;
+      dragHook = null; wheelHook = null;
+      forcedAspect = null; syncViewportSize();
+      camera.fov = 33.5; camera.updateProjectionMatrix();
+      filmActive = false;
+      document.getElementById('railPlayhead')?.classList.remove('show');
+      if (viewSeg && !thumbMode) viewSeg.style.display = '';
+      if (studioToggleBtn && !thumbMode) studioToggleBtn.style.display = 'inline-flex';
+      try {
+        const u = new URL(window.location.href); u.searchParams.delete('edit');
+        history.replaceState(history.state, '', u.pathname + u.search);
+      } catch {}
+      syncDotExclusionUI();
+      rebuildPlan();
+      clearPlacePin();
+      Object.assign(tgt, restCam);
+      syncViewSeg(false);
+    }
   }
+  if (studioToggleBtn) studioToggleBtn.onclick = () => setStudioMode(true);
+  if (editMode && isLocalServer && !thumbMode) await setStudioMode(true);
 
   let rafId = 0, last = performance.now();
   function renderFrame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    const handled = animateHook && animateHook(dt);
+    let handled = false;
+    if (filmPlaying && activePlan) {
+      let nextT = curT + dt;
+      if (nextT >= (activePlan.duration || 75)) nextT = 0;
+      syncFilmTime(nextT, !studioPathOverview);
+      handled = !studioPathOverview;
+    }
     if (!handled) {
       const k = 1 - Math.exp(-9.0 * dt);
       cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
@@ -1175,7 +1524,10 @@ async function init() {
 
   return function cleanup() {
     cancelAnimationFrame(rafId);
-    clearInterval(tourTimer);
+    setFilmPlaying(false);
+    if (editorCleanup) { try { editorCleanup(); } catch {} editorCleanup = null; }
+    if (studioConsoleSlot) studioConsoleSlot.innerHTML = '';
+    if (studioToggleBtn) studioToggleBtn.style.display = 'none';
     ac.abort();
     ro.disconnect();
     canvas.onmousedown = null;
@@ -1191,7 +1543,7 @@ async function init() {
   } // end mountPlace
 
   // Browser Back / Forward support for seamless Home <-> Place navigation
-  if (!editMode && placesList.length >= 2) {
+  if (placesList.length >= 2) {
     window.addEventListener('popstate', () => {
       const pid = new URLSearchParams(window.location.search).get('place');
       if (pid) openPlace(pid, false, 0);

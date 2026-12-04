@@ -202,6 +202,7 @@ const server = http.createServer((req, res) => {
   else if (u.pathname === '/editor.js') filePath = path.join(SKILL_DIR, 'resources', 'editor.js');
   else if (u.pathname === '/audio.js') filePath = path.join(SKILL_DIR, 'resources', 'audio.js');
   else if (u.pathname === '/home.js') filePath = path.join(SKILL_DIR, 'resources', 'home.js');
+  else if (u.pathname === '/flight.js') filePath = path.join(SKILL_DIR, 'resources', 'flight.js');
   else if (u.pathname === '/viewer') filePath = path.join(SKILL_DIR, 'resources', 'viewer.html');
   else if (u.pathname === '/story.json' && active) filePath = active.story;
   else if (u.pathname.startsWith('/vendor/') || u.pathname.startsWith('/fonts/')) filePath = path.join(SKILL_DIR, 'resources', u.pathname);
