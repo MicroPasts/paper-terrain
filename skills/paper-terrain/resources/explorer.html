@@ -1154,6 +1154,8 @@ async function init() {
     syncMapNodeHighlight(null);
   }
 
+  const shortestAzim = (from, to) => from + ((((to - from) % 360) + 540) % 360 - 180);
+
   function focusMapNode(label) {
     if (studioActive) {
       setFilmPlaying(false);
@@ -1169,7 +1171,8 @@ async function init() {
     setEraExplorer(label, true);
     const idx = timelineStops.findIndex(s => s.kind === 'map' && s.label === curEra);
     if (idx >= 0) activeStopIdx = idx;
-    tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48; tgt.azim = 0;
+    tgt.lx = 0; tgt.lz = 0; tgt.ly = 0.05; tgt.dist = 19.5; tgt.elev = 48;
+    tgt.azim = shortestAzim(cam.azim, 0);
     syncViewSeg(false);
   }
 
@@ -1191,10 +1194,20 @@ async function init() {
     const targetEra = mapTexByLabel.has(pl.era) ? pl.era : (mapEntries.find(m => m.yearNum >= pl.yearNum)?.label || mapEntries[mapEntries.length - 1]?.label);
     if (targetEra) setEraExplorer(targetEra, false);
     else syncMapNodeHighlight(null);
-    const clear = findClearView(pl.xKm, pl.zKm, pl.azim ?? 0, pl.elev ?? 26, 4.5, elevAtKm, KM_TO_WORLD, 0);
-    tgt.lx = pl.xKm * KM_TO_WORLD; tgt.lz = pl.zKm * KM_TO_WORLD; tgt.ly = clear.ly;
-    tgt.dist = 4.5; tgt.elev = clear.elev; tgt.azim = clear.az;
-    renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, clear.az, 1.0);
+    const ev = matchPlaceEvent(pl, activePlan?.events);
+    if (ev && activePlan?.flightPath?.length) {
+      const fc = sampleFlightCam(activePlan.flightPath, (ev.tStart + ev.tEnd) * 0.5, KM_TO_WORLD);
+      const goalAz = shortestAzim(cam.azim, fc.azim);
+      tgt.lx = fc.lx; tgt.lz = fc.lz; tgt.ly = fc.ly;
+      tgt.dist = fc.dist; tgt.elev = fc.elev; tgt.azim = goalAz;
+      renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, goalAz, 1.0);
+    } else {
+      const clear = findClearView(pl.xKm, pl.zKm, pl.azim ?? 0, pl.elev ?? 26, 4.5, elevAtKm, KM_TO_WORLD, 0);
+      const goalAz = shortestAzim(cam.azim, clear.az);
+      tgt.lx = pl.xKm * KM_TO_WORLD; tgt.lz = pl.zKm * KM_TO_WORLD; tgt.ly = clear.ly;
+      tgt.dist = 4.5; tgt.elev = clear.elev; tgt.azim = goalAz;
+      renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, goalAz, 1.0);
+    }
     paperAudio.playCaptionTyping(pl.caption, Math.max(0, places.indexOf(pl)));
   }
 
