@@ -45,6 +45,8 @@
   .city-wrap { position: relative; }
   .city-btn { border: 0; border-radius: 0; padding: 3px 0; font-family: 'GSM', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; gap: 5px; color: rgba(20, 18, 16, 0.90); background: transparent; border-bottom: 1px solid rgba(24, 22, 20, 0.34); line-height: 1.2; transition: color 0.14s, border-color 0.14s; }
   .city-btn:hover { background: transparent; color: #0E0D0C; border-bottom-color: rgba(16, 15, 14, 0.82); }
+  .nav-pill.on-home .city-btn { color: rgba(24, 22, 20, 0.46); border-bottom-color: rgba(24, 22, 20, 0.22); }
+  .nav-pill.on-home .city-btn:hover { color: rgba(16, 15, 14, 0.92); border-bottom-color: rgba(16, 15, 14, 0.72); }
   .city-btn.static { cursor: default; border-bottom-color: transparent; }
   .city-btn.static:hover { border-bottom-color: transparent; }
   .viewport.studio-matte .city-btn { color: #F5F2EC; border-bottom-color: rgba(245, 242, 236, 0.36); }
@@ -311,18 +313,20 @@ async function init() {
   function renderCityMenu(activeId) {
     if (placesList.length < 2) return;
     cityMenu.innerHTML = '';
-    const homeItem = document.createElement('button');
-    homeItem.className = 'city-item';
-    homeItem.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
-    homeItem.style.marginBottom = '3px';
-    homeItem.style.paddingBottom = '8px';
-    homeItem.innerHTML = `<span style="color:#9A958E;font-family:'GSM',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;">All Locations</span>`;
-    homeItem.onclick = () => {
-      cityMenu.classList.remove('open');
-      if (editMode) window.location.href = './';
-      else openHome(true);
-    };
-    cityMenu.appendChild(homeItem);
+    if (activeId) {
+      const homeItem = document.createElement('button');
+      homeItem.className = 'city-item';
+      homeItem.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
+      homeItem.style.marginBottom = '3px';
+      homeItem.style.paddingBottom = '8px';
+      homeItem.innerHTML = `<span style="color:#9A958E;font-family:'GSM',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;">All Locations</span>`;
+      homeItem.onclick = () => {
+        cityMenu.classList.remove('open');
+        if (editMode) window.location.href = './';
+        else openHome(true);
+      };
+      cityMenu.appendChild(homeItem);
+    }
     for (const p of placesList) {
       const item = document.createElement('button');
       item.className = `city-item ${p.id === activeId ? 'active' : ''}`;
@@ -391,11 +395,13 @@ async function init() {
     }
     document.title = 'Paper Terrain — 3D Historical Map Gallery';
     const cityWrap = document.querySelector('.city-wrap');
-    if (cityWrap) cityWrap.style.display = 'none';
+    if (cityWrap) cityWrap.style.display = '';
     const navSep = document.getElementById('navSep');
-    if (navSep) navSep.style.display = 'none';
+    if (navSep) navSep.style.display = '';
     const navPill = document.getElementById('navPill');
     if (navPill) navPill.classList.add('on-home');
+    document.getElementById('placeTitle').textContent = `${placesList.length} Places`;
+    renderCityMenu('');
     const viewSeg = document.getElementById('viewSeg');
     if (viewSeg) viewSeg.style.display = 'none';
     const setWrap = document.querySelector('.settings-wrap');
