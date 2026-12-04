@@ -30,17 +30,17 @@ const EDITOR_CSS = `
   .ev-pop-hdr { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.09); font-size: 11px; color: #9A958E; text-transform: uppercase; letter-spacing: 0.05em; display: flex; justify-content: space-between; align-items: center; }
   .ev-pop-list { overflow-y: auto; padding: 6px 0; }
   .ev-pop-list.dimmed { opacity: 0.36; pointer-events: none; }
-  .ev-pop-row { padding: 7px 12px; display: grid; grid-template-columns: 18px 54px 1fr; gap: 8px; align-items: start; font-size: 11.5px; }
+  .ev-pop-row { padding: 7px 12px; display: grid; grid-template-columns: 18px 54px 1fr; gap: 8px; align-items: start; font-size: 12.5px; }
   .ev-pop-row:hover { background: rgba(255,255,255,0.04); }
-  .ev-pop-yr { font-family: 'GSM', monospace; font-size: 10.5px; color: #9A958E; padding-top: 2px; }
+  .ev-pop-yr { font-family: 'GSM', monospace; font-size: 11.5px; color: #9A958E; padding-top: 2px; }
   .ev-pop-cap { color: #E2DDD4; line-height: 1.35; outline: none; }
   .ev-pop-cap:focus { color: #FFF; background: rgba(255,255,255,0.07); padding: 1px 4px; border-radius: 2px; }
 
   /* Export Video Popover (opens downward from top-right console) */
   .render-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 256px; padding: 12px 14px; display: none; flex-direction: column; gap: 10px; z-index: 55; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
   .render-pop.open { display: flex; }
-  .sp-hdr { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #EAE5DC; }
-  .sp-hdr-sub { font-family: 'GSM', monospace; font-size: 10.5px; color: #8A857E; }
+  .sp-hdr { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #EAE5DC; }
+  .sp-hdr-sub { font-family: 'GSM', monospace; font-size: 11.5px; color: #8A857E; }
   .rp-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: #181818; padding: 2px; border-radius: 5px; border: 1px solid #262626; }
   .rp-seg.two { grid-template-columns: repeat(2, 1fr); }
   .rp-opt { border: 0; border-radius: 4px; padding: 5px 4px; font-family: 'GSM', monospace; font-size: 11px; color: #A8A298; background: transparent; }
