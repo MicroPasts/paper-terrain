@@ -344,7 +344,7 @@ export async function mountHomeGallery({
       .row-caret.left { left: 20px; }
       .row-caret.right { right: 20px; }
       .row-caret.off { opacity: 0.18; pointer-events: none; }
-      .row-counter { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 28; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.18em; color: rgba(24,22,20,0.52); pointer-events: none; transition: opacity 0.18s; }
+      .row-counter { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 28; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.18em; color: rgba(24,22,20,0.52); pointer-events: none; transition: opacity 0.18s; }
       .grid-scroll-track { position: absolute; top: 76px; bottom: 28px; right: 12px; width: 4px; border-radius: 99px; background: rgba(24,22,20,0.08); z-index: 26; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
       .grid-scroll-track.show { opacity: 1; }
       .grid-scroll-thumb { position: absolute; left: 0; right: 0; border-radius: 99px; background: rgba(24,22,20,0.34); min-height: 28px; }
@@ -361,7 +361,7 @@ export async function mountHomeGallery({
   viewportEl.appendChild(navOverlay);
 
   const getBaseDist = () => {
-    const aspect = Math.max(0.75, viewportEl.clientWidth / Math.max(1, viewportEl.clientHeight));
+    const aspect = Math.max(0.45, viewportEl.clientWidth / Math.max(1, viewportEl.clientHeight));
     return 29.5 * Math.max(1.0, 1.38 / aspect);
   };
 
@@ -369,7 +369,7 @@ export async function mountHomeGallery({
 
   function getGridMetrics(cols = activeGridCols) {
     const numRows = Math.max(1, Math.ceil(tiles.length / cols));
-    const aspect = Math.max(0.65, viewportEl.clientWidth / Math.max(1, viewportEl.clientHeight));
+    const aspect = Math.max(0.45, viewportEl.clientWidth / Math.max(1, viewportEl.clientHeight));
     const fovV = camera.fov * Math.PI / 180;
     const fovH = 2 * Math.atan(Math.tan(fovV * 0.5) * aspect);
     const totalW = cols * GRID_STRIDE_X;
@@ -550,6 +550,8 @@ export async function mountHomeGallery({
   const pointer = new THREE.Vector2();
 
   canvas.style.cursor = 'default';
+  canvas.style.touchAction = 'none';
+  let lastTouchEndAt = 0;
   canvas.addEventListener('mousemove', e => {
     if (entering || morph) return;
     const r = canvas.getBoundingClientRect();
@@ -564,7 +566,7 @@ export async function mountHomeGallery({
     if (!entering) { canvas.style.cursor = 'default'; hoveredIdx = -1; }
   }, { signal });
   canvas.addEventListener('click', e => {
-    if (entering || morph) return;
+    if (entering || morph || performance.now() - lastTouchEndAt < 400) return;
     const r = canvas.getBoundingClientRect();
     pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
@@ -572,6 +574,47 @@ export async function mountHomeGallery({
     const hits = raycaster.intersectObjects(allHitMeshes, false);
     if (hits.length) enterPlace(hits[0].object.userData.tileIdx);
   }, { signal });
+
+  // Mobile / tablet touch navigation: Grid vertical drag-scroll, Row horizontal swipe, tap to open
+  let homeTouch = null;
+  canvas.addEventListener('touchstart', e => {
+    if (entering || morph || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    homeTouch = { startX: t.clientX, startY: t.clientY, moved: false, swiped: false, gridZ0: gridScrollTgt };
+  }, { passive: true, signal });
+  canvas.addEventListener('touchmove', e => {
+    if (!homeTouch || entering || morph || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - homeTouch.startX, dy = t.clientY - homeTouch.startY;
+    if (Math.hypot(dx, dy) > 8) homeTouch.moved = true;
+    if (viewMode === 'grid') {
+      e.preventDefault();
+      userStepped = true;
+      const gm = getGridMetrics();
+      const worldPerPx = gm.visZ / Math.max(1, viewportEl.clientHeight);
+      gridScrollTgt = clamp(homeTouch.gridZ0 - dy * worldPerPx * 1.15, gm.minZ, gm.maxZ);
+      tgt.lz = gridScrollTgt;
+    } else if (!homeTouch.swiped && Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+      e.preventDefault();
+      homeTouch.swiped = true;
+      stepRow(dx < 0 ? 1 : -1);
+    }
+  }, { passive: false, signal });
+  canvas.addEventListener('touchend', e => {
+    if (!homeTouch) return;
+    const wasTap = !homeTouch.moved && !homeTouch.swiped;
+    const sx = homeTouch.startX, sy = homeTouch.startY;
+    homeTouch = null;
+    lastTouchEndAt = performance.now();
+    if (wasTap && !entering && !morph) {
+      const r = canvas.getBoundingClientRect();
+      pointer.x = ((sx - r.left) / r.width) * 2 - 1;
+      pointer.y = -((sy - r.top) / r.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(allHitMeshes, false);
+      if (hits.length) enterPlace(hits[0].object.userData.tileIdx);
+    }
+  }, { passive: true, signal });
 
   let wheelLock = 0;
   canvas.addEventListener('wheel', e => {

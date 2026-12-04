@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Paper Terrain — 3D Historical Map Explorer</title>
 <style>
   @font-face { font-family: 'GS'; src: url('./fonts/GoogleSans-Medium.ttf') format('truetype'); font-weight: 500; }
@@ -10,7 +10,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #101010; font-family: 'GS', -apple-system, sans-serif; color: #F5F2EC; user-select: none; }
 
-  .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; overflow: hidden; }
+  .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; }
   .viewport { flex: 1; min-width: 0; min-height: 0; position: relative; background: #B8B5AF; overflow: hidden; }
   .viewport.studio-matte { background: #0E0D0C; }
   #glCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
@@ -59,7 +59,7 @@
   .city-btn.static:hover { border-bottom-color: transparent; }
   .viewport.studio-matte .city-btn { color: #F5F2EC; border-bottom-color: rgba(245, 242, 236, 0.36); }
   .viewport.studio-matte .city-btn:hover { color: #FFF; border-bottom-color: rgba(255, 255, 255, 0.85); }
-  .city-menu { position: absolute; top: calc(100% + 10px); left: 0; min-width: 220px; padding: 4px; display: none; flex-direction: column; gap: 2px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+  .city-menu { position: absolute; top: calc(100% + 10px); left: 0; min-width: 220px; max-height: min(65dvh, 460px); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px; display: none; flex-direction: column; gap: 2px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
   .city-menu.open { display: flex; }
   .city-item { width: 100%; justify-content: space-between; border: 0; border-radius: 4px; padding: 7px 10px; font-size: 13px; color: #CBC5BB; text-align: left; }
   .city-item:hover { background: rgba(255,255,255,0.09); color: #FFF; }
@@ -157,6 +157,30 @@
   .tilt-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
   .tilt-btn.is-top { background: rgba(245, 242, 236, 0.14); color: #FFF; }
   #compassNeedle { transform-origin: 12px 12px; transition: opacity 0.16s; }
+
+  /* Mobile & touch refinements (desktop untouched) */
+  @media (max-width: 767px), (hover: none) and (pointer: coarse) {
+    #studioToggleBtn { display: none !important; }
+  }
+  @media (max-width: 640px) {
+    .top-left { top: max(15px, env(safe-area-inset-top)); left: 12px; max-width: calc(100vw - 134px); }
+    .top-right { top: max(10px, env(safe-area-inset-top)); right: 12px; gap: 5px; }
+    .nav-pill { gap: 6px; }
+    .brand-mark, .nav-sep, .city-btn { font-size: 11px; letter-spacing: 0.06em; }
+    #placeTitle { max-width: 124px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: bottom; }
+    .horizon-dock { width: calc(100vw - 16px); bottom: max(12px, env(safe-area-inset-bottom)); min-height: 48px; gap: 8px; padding-right: 10px; }
+    .tour-btn { width: 44px; height: 48px; }
+    .tour-btn .ico { width: 20px; height: 20px; }
+    .rewind-btn { width: 38px; height: 48px; }
+    .rewind-btn .ico { width: 16px; height: 16px; }
+    .dock-tc { display: none; }
+    .map-node { font-size: 9.5px; padding: 3px 5px; }
+    .pace-pill { padding: 4px 6px; min-width: 34px; font-size: 10.5px; }
+    .map-nav-ctrl { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 60px); right: 10px; }
+    .map-nav-ctrl .icon-btn, .tilt-btn { width: 32px; height: 32px; }
+    .about-pop, .settings-pop { width: min(268px, calc(100vw - 24px)); }
+    .pace-pop { width: min(264px, calc(100vw - 24px)); }
+  }
 </style>
 </head>
 <body>
@@ -1371,22 +1395,36 @@ async function init() {
   }
   renderHorizonTimeline();
 
-  // Direct rail scrubbing on the shared bottom timeline (works in both Explore and Video Studio!)
+  // Direct rail scrubbing on the shared bottom timeline (mouse + touch, works in Explore & Export!)
   const horizonRailEl = document.getElementById('horizonRail');
   let railScrubbing = false;
-  const scrubRailAt = e => {
+  const scrubRailAtX = clientX => {
     const r = horizonRailEl.getBoundingClientRect();
-    const pct = clamp(((e.clientX - r.left) / Math.max(1, r.width)) * 100, 3, 97);
+    const pct = clamp(((clientX - r.left) / Math.max(1, r.width)) * 100, 3, 97);
     syncFilmTime(railPctToTime(pct), true);
   };
   horizonRailEl.onmousedown = e => {
     if (e.target !== horizonRailEl && !e.target.classList.contains('rail-line') && !e.target.classList.contains('rail-pre')) return;
     railScrubbing = true;
     setFilmPlaying(false);
-    scrubRailAt(e);
+    scrubRailAtX(e.clientX);
   };
-  window.addEventListener('mousemove', e => { if (railScrubbing) scrubRailAt(e); }, { signal });
+  window.addEventListener('mousemove', e => { if (railScrubbing) scrubRailAtX(e.clientX); }, { signal });
   window.addEventListener('mouseup', () => { railScrubbing = false; }, { signal });
+  horizonRailEl.addEventListener('touchstart', e => {
+    if (!e.touches.length) return;
+    if (e.target !== horizonRailEl && !e.target.classList.contains('rail-line') && !e.target.classList.contains('rail-pre')) return;
+    e.preventDefault();
+    railScrubbing = true;
+    setFilmPlaying(false);
+    scrubRailAtX(e.touches[0].clientX);
+  }, { passive: false, signal });
+  window.addEventListener('touchmove', e => {
+    if (!railScrubbing || !e.touches.length) return;
+    e.preventDefault();
+    scrubRailAtX(e.touches[0].clientX);
+  }, { passive: false, signal });
+  window.addEventListener('touchend', () => { railScrubbing = false; }, { signal });
 
   const tiltToggleBtn = document.getElementById('tiltToggleBtn');
   function syncViewSeg(isTop) {
