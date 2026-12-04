@@ -98,13 +98,11 @@
 
   /* Discrete (?) About Popover */
   .about-wrap { position: relative; }
-  .about-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 256px; padding: 12px 14px; display: none; flex-direction: column; gap: 8px; z-index: 46; box-shadow: 0 12px 32px rgba(0,0,0,0.48); font-size: 11.5px; line-height: 1.5; color: #CFC9BF; }
+  .about-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 236px; padding: 12px 14px; display: none; flex-direction: column; gap: 9px; z-index: 46; box-shadow: 0 12px 32px rgba(0,0,0,0.48); font-size: 11.5px; line-height: 1.5; color: #CFC9BF; }
   .about-pop.open { display: flex; }
-  .about-hdr { font-family: 'GSM', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #9A958E; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.09); }
   .about-pop p { margin: 0; }
   .about-pop a { color: #F5F2EC; text-decoration: none; border-bottom: 1px solid rgba(245,242,236,0.32); transition: border-color 0.14s, color 0.14s; }
   .about-pop a:hover { color: #FFF; border-bottom-color: #FFF; }
-  .about-by { padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.07); color: #9A958E; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -158,10 +156,9 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-4h2v2h-2v-2zm1.61-9.96c-2.06-.3-3.88.97-4.43 2.79-.18.58.26 1.17.87 1.17h.2c.41 0 .74-.29.88-.67.32-.89 1.27-1.5 2.3-1.28.95.2 1.65 1.13 1.57 2.1-.1 1.34-1.62 1.63-2.45 2.88-.18.29-.29.66-.29 1.07h2c0-.42.11-.77.28-1.07.17-.29.42-.56.66-.81.96-.91 2.26-1.65 1.99-3.56-.24-1.74-1.61-3.21-3.35-3.47z"/></svg>
         </button>
         <div id="aboutPop" class="glass about-pop">
-          <div class="about-hdr">Paper Terrain</div>
-          <p>Built with public elevation and historical topographic map data from the <a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">U.S. Geological Survey (USGS)</a>.</p>
-          <p>Code is open source on <a href="https://github.com/alexanderchen/paper-terrain" target="_blank" rel="noopener">GitHub</a> (MIT License).</p>
-          <p class="about-by">Made by <a href="https://x.com/alexanderchen" target="_blank" rel="noopener">@alexanderchen</a></p>
+          <p>Public elevation and historical map data from the <a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">U.S. Geological Survey</a>.</p>
+          <p><a href="https://github.com/alexanderchen/paper-terrain" target="_blank" rel="noopener">Code is open source.</a></p>
+          <p>Made by <a href="https://x.com/alexanderchen" target="_blank" rel="noopener">@alexanderchen</a></p>
         </div>
       </div>
     </div>
