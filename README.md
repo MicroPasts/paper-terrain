@@ -1,19 +1,19 @@
+[![Paper Terrain — 3D Historical Map Gallery](./docs/previews/hero_home.jpg)](https://alexanderchen.github.io/paper-terrain/)
+
 # Paper Terrain
 
 Open-source 3D historical map explorer and agent skill built from public data and archived maps.
 
-[![Paper Terrain — 3D Historical Map Gallery](./docs/previews/hero_home.jpg)](https://alexanderchen.github.io/paper-terrain/)
-
-**Live Demo → [alexanderchen.github.io/paper-terrain](https://alexanderchen.github.io/paper-terrain/)**
+**[Live Demo](https://alexanderchen.github.io/paper-terrain/)** · [Agent Skill](./skills/paper-terrain/) · [Process Log](./PROCESS_LOG.md) · [Performance Log](./PERFORMANCE_LOG.md)
 
 - View places as 3D paper terrain in row or overhead grid layouts
 - Switch between historical map editions or play a guided flight with generative sound
 - Open Studio in the browser to choose landmarks, set aspect ratios, and export MP4 videos
-- Fork the repo or use the included agent skill ([`skills/paper-terrain`](./skills/paper-terrain/)) to add new locations
+- Fork the repo or use the included agent skill to generate new locations
 
 ---
 
-## Curated Collection (23 Places)
+## Places
 
 | | | | |
 | :---: | :---: | :---: | :---: |
@@ -26,35 +26,33 @@ Open-source 3D historical map explorer and agent skill built from public data an
 
 ---
 
-## Local Explorer & Video Studio
+## Quick Start
 
-Run the zero-dependency local server to explore all places or toggle the **Video Studio** console in-place:
+Zero `npm install`, zero `pip install`, and zero API keys. Run the local server with Node (v18+):
 
 ```bash
 node skills/paper-terrain/scripts/studio.mjs --places-dir docs/places --default westport-ma --port 4173
 ```
 
-- **Explorer & Home Gallery**: `http://127.0.0.1:4173/`
-- **Rebuild lightweight Home previews** (after adding new places):
-  ```bash
-  node skills/paper-terrain/scripts/build_previews.mjs --places-dir docs/places --places-json docs/places.json
-  ```
+Open `http://127.0.0.1:4173/` to explore all places or open **Studio** with 2-way saving to `story.json`.
+
+After adding new places, rebuild the lightweight Home previews:
+
+```bash
+node skills/paper-terrain/scripts/build_previews.mjs --places-dir docs/places --places-json docs/places.json
+```
 
 ---
 
-## Agent Skill (`skills/paper-terrain`)
+## Agent Skill
 
-This repository ships a self-contained, zero-dependency Agent Skill in [`skills/paper-terrain/`](./skills/paper-terrain/) for creating new places, fetching USGS 3DEP elevation + historical USGS topographic maps, and rendering `1440p` documentary films with `48 kHz` analog-tape audio.
+[`skills/paper-terrain/`](./skills/paper-terrain/) is a self-contained Agent Skill for generating new places from public USGS elevation and historical map archives, and rendering `1440p` MP4s with `48 kHz` audio.
 
-![Paper Terrain Skill Architecture](./docs/paper_terrain_16x9.png)
-
-### Install the Skill
 ```bash
+# Install skill
 cp -R skills/paper-terrain ~/.gemini/config/skills/paper-terrain
-```
 
-### Render a Documentary MP4 via CLI
-```bash
+# Render a documentary MP4 via CLI (requires node, chrome/chromium, ffmpeg, python3, curl)
 node skills/paper-terrain/scripts/render.mjs \
   --story docs/places/westport-ma/story.json \
   --assets docs/places/westport-ma/assets \
@@ -62,17 +60,11 @@ node skills/paper-terrain/scripts/render.mjs \
   --out westport_1440p.mp4
 ```
 
-Requires only system `node` (v18+), `google-chrome` / `chromium`, `ffmpeg`, `python3` (stdlib), and `curl`.
+![Paper Terrain Skill Architecture](./docs/paper_terrain_16x9.png)
 
 ---
 
-## Process & Performance Logs
-
-- **[PROCESS_LOG.md](./PROCESS_LOG.md)** — Visual design evolution from initial prototypes to the 3D museum gallery.
-- **[PERFORMANCE_LOG.md](./PERFORMANCE_LOG.md)** — Real hardware-accelerated Apple M1 Pro Metal benchmarks over time (`417 ms` first frame, locked `60 fps`, `16×` less VRAM).
-
 ## Data & License
 
-- **Map & Elevation Data**: Public-domain elevation and historical topographic map archives from the [U.S. Geological Survey (USGS)](https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past).
-- **Code**: Released under the [MIT License](./LICENSE).
-- **Author**: Made by [@alexanderchen](https://x.com/alexanderchen).
+- **Maps & Elevation**: Public-domain archives from the [U.S. Geological Survey (USGS)](https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past).
+- **License**: [MIT](./LICENSE) — made by [@alexanderchen](https://x.com/alexanderchen).
