@@ -2,7 +2,7 @@
   "title": "Honolulu, HI",
   "lat": 21.296,
   "lon": -157.822,
-  "halfKm": 5.0,
+  "halfKm": 5,
   "duration": 77.7,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
@@ -30,12 +30,12 @@
       "fadeDur": 1.7
     },
     {
-      "t": 32.0,
+      "t": 32,
       "file": "layers/historical/usgs_1969.webp",
       "fadeDur": 1.7
     },
     {
-      "t": 50.0,
+      "t": 50,
       "file": "layers/historical/usgs_1983.webp",
       "fadeDur": 1.7
     },
@@ -55,11 +55,11 @@
       1959
     ],
     [
-      34.0,
+      34,
       1969
     ],
     [
-      52.0,
+      52,
       1983
     ],
     [
@@ -115,7 +115,7 @@
       "zKm": 1.26,
       "panelYawDeg": -48,
       "isAreaWide": false,
-      "tStart": 41.0,
+      "tStart": 41,
       "tEnd": 44.82,
       "highlightWords": [],
       "accentKind": 0
@@ -175,6 +175,13 @@
       "era": "1952"
     },
     {
+      "year": "1918:",
+      "caption": "Lyon Arboretum begins reforesting upper Manoa Valley.",
+      "xKm": 2.13,
+      "zKm": -4.12,
+      "era": "1952"
+    },
+    {
       "year": "1926:",
       "caption": "Aloha Tower welcomes steamships at Honolulu Harbor.",
       "xKm": -4.54,
@@ -196,24 +203,17 @@
       "era": "1952"
     },
     {
-      "year": "1928:",
-      "caption": "Ala Wai Canal drains Waikiki duck ponds and marshes.",
-      "xKm": -0.41,
-      "zKm": 1.67,
-      "era": "1952"
-    },
-    {
-      "year": "1928:",
+      "year": "1927:",
       "caption": "Saltwater War Memorial Natatorium opens at Kaimana Beach.",
       "xKm": 0.02,
       "zKm": 3.61,
       "era": "1952"
     },
     {
-      "year": "1931:",
-      "caption": "Lyon Arboretum expands watershed forest in upper Manoa.",
-      "xKm": 2.13,
-      "zKm": -4.12,
+      "year": "1928:",
+      "caption": "Ala Wai Canal drains Waikiki duck ponds and marshes.",
+      "xKm": -0.41,
+      "zKm": 1.67,
       "era": "1952"
     },
     {
@@ -269,7 +269,7 @@
   "camShots": [],
   "flightPath": [
     {
-      "t": 0.0,
+      "t": 0,
       "elevDeg": 89.4,
       "azimDeg": 0,
       "dist": 26.8,
@@ -283,7 +283,7 @@
       "t": 2.8,
       "elevDeg": 52,
       "azimDeg": 0,
-      "dist": 16.0,
+      "dist": 16,
       "lxKm": 0,
       "ly": 0.08,
       "lzKm": 0,
@@ -309,7 +309,7 @@
       "lxKm": 1.67,
       "ly": 0.14,
       "lzKm": 3.8,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -331,14 +331,14 @@
       "lxKm": -0.16,
       "ly": 0.06,
       "lzKm": 0.67,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
       "t": 17.8,
       "elevDeg": 54,
       "azimDeg": 12,
-      "dist": 15.0,
+      "dist": 15,
       "lxKm": -0.35,
       "ly": 0.12,
       "lzKm": 1.42,
@@ -353,7 +353,7 @@
       "lxKm": -0.41,
       "ly": 0.14,
       "lzKm": 1.67,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -386,7 +386,7 @@
       "lxKm": -2.52,
       "ly": 0.14,
       "lzKm": -1.84,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -408,7 +408,7 @@
       "lxKm": -1.02,
       "ly": 0.06,
       "lzKm": 0.5,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
@@ -426,11 +426,11 @@
       "t": 42.91,
       "elevDeg": 54,
       "azimDeg": -48,
-      "dist": 14.0,
+      "dist": 14,
       "lxKm": -2.54,
       "ly": 0.14,
       "lzKm": 1.26,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -459,11 +459,11 @@
       "t": 53.71,
       "elevDeg": 28,
       "azimDeg": 32,
-      "dist": 12.0,
+      "dist": 12,
       "lxKm": 1.71,
       "ly": 0.14,
       "lzKm": 3.56,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -485,7 +485,7 @@
       "lxKm": -1.46,
       "ly": 0.06,
       "lzKm": -0.51,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
@@ -507,14 +507,14 @@
       "lxKm": -3.66,
       "ly": 0.14,
       "lzKm": -1.27,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
       "t": 68.22,
       "elevDeg": 54,
       "azimDeg": -8,
-      "dist": 15.0,
+      "dist": 15,
       "lxKm": -2.75,
       "ly": 0.1,
       "lzKm": -0.95,
@@ -525,18 +525,18 @@
       "t": 71.2,
       "elevDeg": 60,
       "azimDeg": 4,
-      "dist": 22.0,
+      "dist": 22,
       "lxKm": 0,
       "ly": 0.04,
       "lzKm": 0,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
       "t": 74.8,
       "elevDeg": 89.4,
       "azimDeg": 0,
-      "dist": 28.0,
+      "dist": 28,
       "lxKm": 0,
       "ly": 0,
       "lzKm": 0,

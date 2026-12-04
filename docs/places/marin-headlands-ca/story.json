@@ -2,7 +2,7 @@
   "title": "Marin Headlands, CA",
   "lat": 37.845,
   "lon": -122.495,
-  "halfKm": 5.0,
+  "halfKm": 5,
   "duration": 77.7,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
@@ -30,12 +30,12 @@
       "fadeDur": 1.7
     },
     {
-      "t": 30.0,
+      "t": 30,
       "file": "layers/historical/usgs_1950.webp",
       "fadeDur": 1.7
     },
     {
-      "t": 49.0,
+      "t": 49,
       "file": "layers/historical/usgs_1973.webp",
       "fadeDur": 1.7
     },
@@ -51,15 +51,15 @@
       1895
     ],
     [
-      17.0,
+      17,
       1915
     ],
     [
-      32.0,
+      32,
       1950
     ],
     [
-      51.0,
+      51,
       1973
     ],
     [
@@ -115,7 +115,7 @@
       "zKm": -2.39,
       "panelYawDeg": -48,
       "isAreaWide": false,
-      "tStart": 41.0,
+      "tStart": 41,
       "tEnd": 44.82,
       "highlightWords": [],
       "accentKind": 0
@@ -124,7 +124,7 @@
       "year": "1972:",
       "caption": "Golden Gate National Recreation Area protects the Headlands.",
       "xKm": -0.4,
-      "zKm": 2.0,
+      "zKm": 2,
       "panelYawDeg": 32,
       "isAreaWide": false,
       "tStart": 51.8,
@@ -182,8 +182,8 @@
       "era": "1915"
     },
     {
-      "year": "1907:",
-      "caption": "Rodeo Lagoon garrison connects through Baker-Barry Tunnel.",
+      "year": "1918:",
+      "caption": "Baker-Barry Tunnel links Fort Baker to Rodeo Lagoon.",
       "xKm": -3.6,
       "zKm": 1.5,
       "era": "1915"
@@ -196,17 +196,17 @@
       "era": "1950"
     },
     {
+      "year": "1940:",
+      "caption": "Battery Townsley hides sixteen-inch guns inside coastal cliffs.",
+      "xKm": -3.43,
+      "zKm": 1.73,
+      "era": "1950"
+    },
+    {
       "year": "1942:",
       "caption": "Marinship wartime shipyard rises along Sausalito's waterfront.",
       "xKm": 0.13,
       "zKm": -2.39,
-      "era": "1950"
-    },
-    {
-      "year": "1943:",
-      "caption": "Battery Townsley hides sixteen-inch guns inside coastal cliffs.",
-      "xKm": -3.43,
-      "zKm": 1.73,
       "era": "1950"
     },
     {
@@ -227,7 +227,7 @@
       "year": "1972:",
       "caption": "Golden Gate National Recreation Area protects the Headlands.",
       "xKm": -0.4,
-      "zKm": 2.0,
+      "zKm": 2,
       "era": "1973"
     },
     {
@@ -262,7 +262,7 @@
   "camShots": [],
   "flightPath": [
     {
-      "t": 0.0,
+      "t": 0,
       "elevDeg": 89.4,
       "azimDeg": 0,
       "dist": 26.8,
@@ -276,7 +276,7 @@
       "t": 2.8,
       "elevDeg": 52,
       "azimDeg": 0,
-      "dist": 16.0,
+      "dist": 16,
       "lxKm": 0,
       "ly": 0.08,
       "lzKm": 0,
@@ -302,7 +302,7 @@
       "lxKm": -3.03,
       "ly": 0.14,
       "lzKm": 3.27,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -324,14 +324,14 @@
       "lxKm": 0.58,
       "ly": 0.06,
       "lzKm": 0.42,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
       "t": 17.8,
       "elevDeg": 54,
       "azimDeg": 12,
-      "dist": 15.0,
+      "dist": 15,
       "lxKm": 1.23,
       "ly": 0.12,
       "lzKm": 0.9,
@@ -346,7 +346,7 @@
       "lxKm": 1.45,
       "ly": 0.14,
       "lzKm": 1.06,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -379,7 +379,7 @@
       "lxKm": 1.36,
       "ly": 0.14,
       "lzKm": 1.89,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -401,7 +401,7 @@
       "lxKm": 0.05,
       "ly": 0.06,
       "lzKm": -0.96,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
@@ -419,11 +419,11 @@
       "t": 42.91,
       "elevDeg": 54,
       "azimDeg": -48,
-      "dist": 14.0,
+      "dist": 14,
       "lxKm": 0.13,
       "ly": 0.14,
       "lzKm": -2.39,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -452,11 +452,11 @@
       "t": 53.71,
       "elevDeg": 28,
       "azimDeg": 32,
-      "dist": 12.0,
+      "dist": 12,
       "lxKm": -0.4,
       "ly": 0.14,
-      "lzKm": 2.0,
-      "fov": 32.0,
+      "lzKm": 2,
+      "fov": 32,
       "hold": false
     },
     {
@@ -478,7 +478,7 @@
       "lxKm": -0.95,
       "ly": 0.06,
       "lzKm": 0.79,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
@@ -500,14 +500,14 @@
       "lxKm": -2.37,
       "ly": 0.14,
       "lzKm": 1.98,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
       "t": 68.22,
       "elevDeg": 54,
       "azimDeg": -8,
-      "dist": 15.0,
+      "dist": 15,
       "lxKm": -1.78,
       "ly": 0.1,
       "lzKm": 1.48,
@@ -518,18 +518,18 @@
       "t": 71.2,
       "elevDeg": 60,
       "azimDeg": 4,
-      "dist": 22.0,
+      "dist": 22,
       "lxKm": 0,
       "ly": 0.04,
       "lzKm": 0,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
       "t": 74.8,
       "elevDeg": 89.4,
       "azimDeg": 0,
-      "dist": 28.0,
+      "dist": 28,
       "lxKm": 0,
       "ly": 0,
       "lzKm": 0,

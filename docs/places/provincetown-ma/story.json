@@ -2,7 +2,7 @@
   "title": "Provincetown, MA",
   "lat": 42.056,
   "lon": -70.185,
-  "halfKm": 5.0,
+  "halfKm": 5,
   "duration": 77.7,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
@@ -30,12 +30,12 @@
       "fadeDur": 1.7
     },
     {
-      "t": 30.0,
+      "t": 30,
       "file": "layers/historical/usgs_1958.webp",
       "fadeDur": 1.7
     },
     {
-      "t": 49.0,
+      "t": 49,
       "file": "layers/historical/usgs_1974.webp",
       "fadeDur": 1.7
     },
@@ -51,15 +51,15 @@
       1887
     ],
     [
-      17.0,
+      17,
       1944
     ],
     [
-      32.0,
+      32,
       1958
     ],
     [
-      51.0,
+      51,
       1974
     ],
     [
@@ -115,7 +115,7 @@
       "zKm": 0.38,
       "panelYawDeg": -48,
       "isAreaWide": false,
-      "tStart": 41.0,
+      "tStart": 41,
       "tEnd": 44.82,
       "highlightWords": [],
       "accentKind": 0
@@ -210,17 +210,10 @@
       "era": "1944"
     },
     {
-      "year": "1915:",
-      "caption": "Provincetown Players stage Eugene O'Neill on Lewis Wharf.",
+      "year": "1916:",
+      "caption": "Provincetown Players premiere Eugene O'Neill on Lewis Wharf.",
       "xKm": 0.54,
       "zKm": -0.06,
-      "era": "1944"
-    },
-    {
-      "year": "1930:",
-      "caption": "MacMillan Wharf becomes the center of the fishing fleet.",
-      "xKm": 0.12,
-      "zKm": 0.72,
       "era": "1944"
     },
     {
@@ -229,6 +222,13 @@
       "xKm": -3.01,
       "zKm": -1.77,
       "era": "1958"
+    },
+    {
+      "year": "1957:",
+      "caption": "MacMillan Wharf replaces Railroad Wharf for the fishing fleet.",
+      "xKm": 0.12,
+      "zKm": 0.72,
+      "era": "1944"
     },
     {
       "year": "1961:",
@@ -245,7 +245,7 @@
       "era": "1974"
     },
     {
-      "year": "1975:",
+      "year": "1976:",
       "caption": "Center for Coastal Studies launches whale research from harbor.",
       "xKm": 0.07,
       "zKm": 0.69,
@@ -262,7 +262,7 @@
   "camShots": [],
   "flightPath": [
     {
-      "t": 0.0,
+      "t": 0,
       "elevDeg": 89.4,
       "azimDeg": 0,
       "dist": 26.8,
@@ -276,7 +276,7 @@
       "t": 2.8,
       "elevDeg": 52,
       "azimDeg": 0,
-      "dist": 16.0,
+      "dist": 16,
       "lxKm": 0,
       "ly": 0.08,
       "lzKm": 0,
@@ -302,7 +302,7 @@
       "lxKm": 1.03,
       "ly": 0.14,
       "lzKm": -2.95,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -324,14 +324,14 @@
       "lxKm": 0.54,
       "ly": 0.06,
       "lzKm": 1.02,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
       "t": 17.8,
       "elevDeg": 54,
       "azimDeg": 12,
-      "dist": 15.0,
+      "dist": 15,
       "lxKm": 1.14,
       "ly": 0.12,
       "lzKm": 2.16,
@@ -346,7 +346,7 @@
       "lxKm": 1.34,
       "ly": 0.14,
       "lzKm": 2.54,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -379,7 +379,7 @@
       "lxKm": -1.65,
       "ly": 0.14,
       "lzKm": -1.95,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -401,7 +401,7 @@
       "lxKm": -0.12,
       "ly": 0.06,
       "lzKm": 0.15,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
@@ -419,11 +419,11 @@
       "t": 42.91,
       "elevDeg": 54,
       "azimDeg": -48,
-      "dist": 14.0,
+      "dist": 14,
       "lxKm": -0.3,
       "ly": 0.14,
       "lzKm": 0.38,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -452,11 +452,11 @@
       "t": 53.71,
       "elevDeg": 28,
       "azimDeg": 32,
-      "dist": 12.0,
+      "dist": 12,
       "lxKm": -0.83,
       "ly": 0.14,
       "lzKm": -2.23,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -478,7 +478,7 @@
       "lxKm": -1.6,
       "ly": 0.06,
       "lzKm": -0.6,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
@@ -500,14 +500,14 @@
       "lxKm": -4.01,
       "ly": 0.14,
       "lzKm": -1.5,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
       "t": 68.22,
       "elevDeg": 54,
       "azimDeg": -8,
-      "dist": 15.0,
+      "dist": 15,
       "lxKm": -3.01,
       "ly": 0.1,
       "lzKm": -1.12,
@@ -518,18 +518,18 @@
       "t": 71.2,
       "elevDeg": 60,
       "azimDeg": 4,
-      "dist": 22.0,
+      "dist": 22,
       "lxKm": 0,
       "ly": 0.04,
       "lzKm": 0,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
       "t": 74.8,
       "elevDeg": 89.4,
       "azimDeg": 0,
-      "dist": 28.0,
+      "dist": 28,
       "lxKm": 0,
       "ly": 0,
       "lzKm": 0,

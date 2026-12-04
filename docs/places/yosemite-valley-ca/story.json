@@ -24,12 +24,12 @@
       "fadeDur": 0
     },
     {
-      "t": 22.0,
+      "t": 22,
       "file": "layers/historical/usgs_1956.webp",
       "fadeDur": 1.8
     },
     {
-      "t": 48.0,
+      "t": 48,
       "file": "layers/historical/usgs_1992.webp",
       "fadeDur": 1.8
     },
@@ -45,11 +45,11 @@
       1903
     ],
     [
-      24.0,
+      24,
       1956
     ],
     [
-      50.0,
+      50,
       1992
     ],
     [
@@ -105,7 +105,7 @@
       "zKm": -0.45,
       "panelYawDeg": -48,
       "isAreaWide": false,
-      "tStart": 41.0,
+      "tStart": 41,
       "tEnd": 44.82,
       "highlightWords": [],
       "accentKind": 0
@@ -242,8 +242,8 @@
       "era": "1992"
     },
     {
-      "year": "2016:",
-      "caption": "Restoration rebuilds trails around Bridalveil Fall.",
+      "year": "2023:",
+      "caption": "Restoration reopens rebuilt trails around Bridalveil Fall.",
       "xKm": -5.42,
       "zKm": 2.82,
       "era": "2026"
@@ -252,7 +252,7 @@
   "camShots": [],
   "flightPath": [
     {
-      "t": 0.0,
+      "t": 0,
       "elevDeg": 89.4,
       "azimDeg": 0,
       "dist": 26.8,
@@ -266,7 +266,7 @@
       "t": 2.8,
       "elevDeg": 52,
       "azimDeg": 0,
-      "dist": 16.0,
+      "dist": 16,
       "lxKm": 0,
       "ly": 0.08,
       "lzKm": 0,
@@ -292,7 +292,7 @@
       "lxKm": -0.76,
       "ly": 0.14,
       "lzKm": -0.4,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -314,14 +314,14 @@
       "lxKm": 1.82,
       "ly": 0.06,
       "lzKm": -0.17,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
       "t": 17.8,
       "elevDeg": 54,
       "azimDeg": 12,
-      "dist": 15.0,
+      "dist": 15,
       "lxKm": 3.88,
       "ly": 0.12,
       "lzKm": -0.37,
@@ -336,7 +336,7 @@
       "lxKm": 4.56,
       "ly": 0.14,
       "lzKm": -0.43,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -369,7 +369,7 @@
       "lxKm": 0.97,
       "ly": 0.14,
       "lzKm": 1.78,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -391,7 +391,7 @@
       "lxKm": 0.38,
       "ly": 0.06,
       "lzKm": -0.18,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
@@ -409,11 +409,11 @@
       "t": 42.91,
       "elevDeg": 54,
       "azimDeg": -48,
-      "dist": 14.0,
+      "dist": 14,
       "lxKm": 0.95,
       "ly": 0.14,
       "lzKm": -0.45,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -442,11 +442,11 @@
       "t": 53.71,
       "elevDeg": 28,
       "azimDeg": 32,
-      "dist": 12.0,
+      "dist": 12,
       "lxKm": -4.64,
       "ly": 0.14,
       "lzKm": 0.88,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
@@ -468,7 +468,7 @@
       "lxKm": 0.35,
       "ly": 0.06,
       "lzKm": 0.02,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
@@ -490,14 +490,14 @@
       "lxKm": 0.88,
       "ly": 0.14,
       "lzKm": 0.06,
-      "fov": 32.0,
+      "fov": 32,
       "hold": false
     },
     {
       "t": 68.22,
       "elevDeg": 54,
       "azimDeg": -8,
-      "dist": 15.0,
+      "dist": 15,
       "lxKm": 0.66,
       "ly": 0.1,
       "lzKm": 0.04,
@@ -508,18 +508,18 @@
       "t": 71.2,
       "elevDeg": 60,
       "azimDeg": 4,
-      "dist": 22.0,
+      "dist": 22,
       "lxKm": 0,
       "ly": 0.04,
       "lzKm": 0,
-      "fov": 33.0,
+      "fov": 33,
       "hold": false
     },
     {
       "t": 74.8,
       "elevDeg": 89.4,
       "azimDeg": 0,
-      "dist": 28.0,
+      "dist": 28,
       "lxKm": 0,
       "ly": 0,
       "lzKm": 0,
