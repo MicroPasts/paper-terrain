@@ -1213,7 +1213,9 @@ async function init() {
 
   function focusStop(idx) {
     if (!timelineStops.length) return;
-    activeStopIdx = ((idx % timelineStops.length) + timelineStops.length) % timelineStops.length;
+    const clamped = clamp(idx, 0, timelineStops.length - 1);
+    if (clamped === activeStopIdx) return;
+    activeStopIdx = clamped;
     const stop = timelineStops[activeStopIdx];
     if (stop.kind === 'map') focusMapNode(stop.label);
     else focusPlace(stop.place);

@@ -20,6 +20,8 @@ const docsDir = path.resolve(getArg('--docs', 'docs'));
 const outDir = path.resolve(getArg('--out', 'renders'));
 const aspect = getArg('--aspect', '1:1');
 const res = getArg('--res', '1440');
+const driveFolder = getArg('--drive-folder', '');
+const skipExisting = args.includes('--skip-existing');
 const allFlag = args.includes('--all');
 const placesArg = getArg('--places', '');
 
@@ -124,12 +126,36 @@ await send('Runtime.enable');
 await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: outDir });
 
 const aspectTag = aspect.replace(':', 'x');
+const uploadQueue = [];
+const uploadErrors = [];
+let activeUploads = 0;
+let uploadedCount = 0;
+const runNextUpload = () => {
+  while (activeUploads < 2 && uploadQueue.length) {
+    const job = uploadQueue.shift();
+    activeUploads++;
+    const up = spawn('gdrive', ['mutate', 'upload', job.file, '--parent', driveFolder], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '', err = '';
+    up.stdout.on('data', d => out += d);
+    up.stderr.on('data', d => err += d);
+    up.on('close', code => {
+      activeUploads--;
+      if (code === 0) { uploadedCount++; console.log(`  [Drive ${uploadedCount}] ${out.trim()}`); }
+      else { console.error(`  [Drive ERR] ${job.file}: ${err.trim()}`); uploadErrors.push(`${job.file}: ${err.trim()}`); }
+      runNextUpload();
+    });
+  }
+};
 
 try {
   for (let i = 0; i < slugs.length; i++) {
     const slug = slugs[i];
     const expectedName = `${slug}_${aspectTag}_${res}p.mp4`;
     const outFile = path.join(outDir, expectedName);
+    if (skipExisting && fs.existsSync(outFile) && fs.statSync(outFile).size > 50000) {
+      console.log(`[${i + 1}/${slugs.length}] ${slug} -> skipped (already exists)`);
+      continue;
+    }
     if (fs.existsSync(outFile)) fs.unlinkSync(outFile);
 
     const t0 = Date.now();
@@ -177,6 +203,18 @@ try {
     const sec = ((Date.now() - t0) / 1000).toFixed(1);
     const mb = (fs.statSync(outFile).size / 1048576).toFixed(1);
     console.log(`OK (${mb} MB in ${sec}s) -> ${probe}`);
+    if (driveFolder) {
+      uploadQueue.push({ file: outFile });
+      runNextUpload();
+    }
+  }
+  if (driveFolder) {
+    console.log(`Waiting for remaining Google Drive uploads (active=${activeUploads}, queued=${uploadQueue.length})...`);
+    while (activeUploads > 0 || uploadQueue.length > 0) {
+      await new Promise(r => setTimeout(r, 500));
+    }
+    if (uploadErrors.length) throw new Error(`Drive upload errors:\n${uploadErrors.join('\n')}`);
+    console.log(`All ${uploadedCount} Google Drive uploads complete!`);
   }
 } finally {
   ws.close();
