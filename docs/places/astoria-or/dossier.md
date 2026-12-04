@@ -1,0 +1,22 @@
+# Place Dossier — Astoria, OR
+
+**Map Frame**: `46.1850° N, 123.8300° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1927 → 1953 → 1971 → 1996 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1877–2026)
+- **1877** — Salmon canneries line pilings along the Columbia River shore. (`46.1912, -123.8165`)
+- **1885** — Flavel House Queen Anne mansion rises in downtown Astoria. (`46.1878, -123.8342`)
+- **1898** — Astoria and Columbia River Railroad links port to Portland. (`46.1905, -123.8220`)
+- **1914** — Port of Astoria opens deep-water piers at Smith Point. (`46.1885, -123.8565`)
+- **1921** — Youngs Bay Drawbridge opens southern coast highway. (`46.1715, -123.8475`)
+- **1922** — December fire destroys downtown, prompting concrete rebuilding. (`46.1888, -123.8315`)
+- **1925** — Liberty Theatre opens in the rebuilt commercial core. (`46.1891, -123.8310`)
+- **1926** — Astoria Column painted frieze rises atop Coxcomb Hill. (`46.1814, -123.8174`)
+- **1939** — Tongue Point Naval Air Station expands on eastern peninsula. (`46.2080, -123.7630`)
+- **1946** — Mothball Reserve Fleet anchors hundreds of ships in Cathlamet Bay. (`46.2040, -123.7750`)
+- **1962** — Columbia River Maritime Museum opens along the waterfront. (`46.1906, -123.8235`)
+- **1966** — Four-mile Astoria-Megler Bridge spans the Columbia River mouth. (`46.1945, -123.8510`)
+- **1974** — Bumble Bee Cannery No. 1 preserves historic riverfront pilings. (`46.1942, -123.7975`)
+- **1999** — Astoria Riverwalk converts rail bed into waterfront trolley path. (`46.1915, -123.8260`)
+- **2002** — New maritime museum pavilion opens beside Lightship Columbia. (`46.1908, -123.8232`)
+- **2015** — Former Fort George auto building anchors craft brewery block. (`46.1892, -123.8275`)

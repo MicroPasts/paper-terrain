@@ -3,12 +3,12 @@
   "lat": 40.737,
   "lon": -74.011,
   "halfKm": 2.5,
-  "duration": 167.7,
+  "duration": 106.05,
   "showPlaceSign": false,
   "captionStyle": "holo3d",
   "captionHardCutOut": false,
   "todayLabel": false,
-  "liveOverlayStart": 161.1,
+  "liveOverlayStart": 102.75,
   "fadeOutSec": 1.8,
   "timelineYears": [
     1947,
@@ -24,24 +24,24 @@
       "fadeDur": 0
     },
     {
-      "t": 32.7,
+      "t": 15.55,
       "file": "layers/historical/usgs_1955.webp",
-      "fadeDur": 1.7
+      "fadeDur": 1.2
     },
     {
-      "t": 82.9,
+      "t": 51.95,
       "file": "layers/historical/usgs_1967.webp",
-      "fadeDur": 1.7
+      "fadeDur": 1.2
     },
     {
-      "t": 136.95,
+      "t": 85.35,
       "file": "layers/historical/usgs_1982.webp",
-      "fadeDur": 1.7
+      "fadeDur": 1.2
     },
     {
-      "t": 161.1,
+      "t": 102.75,
       "file": "layers/historical/usgs_modern_topo.webp",
-      "fadeDur": 1.9
+      "fadeDur": 1.34
     }
   ],
   "yearKeys": [
@@ -50,23 +50,23 @@
       1947
     ],
     [
-      41.05,
+      25.95,
       1955
     ],
     [
-      87.4,
+      55.27,
       1967
     ],
     [
-      106.39,
+      67.28,
       1982
     ],
     [
-      148.13,
+      93.67,
       2026
     ],
     [
-      167.7,
+      106.05,
       2026
     ]
   ],
@@ -78,8 +78,8 @@
       "zKm": -0.601,
       "panelYawDeg": 31,
       "isAreaWide": false,
-      "tStart": 8.48,
-      "tEnd": 12.3,
+      "tStart": 4.28,
+      "tEnd": 8.1,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -90,8 +90,8 @@
       "zKm": 0.223,
       "panelYawDeg": 69,
       "isAreaWide": false,
-      "tStart": 17.33,
-      "tEnd": 21.15,
+      "tStart": 10.48,
+      "tEnd": 14.3,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -100,10 +100,10 @@
       "caption": "Chelsea Piers ocean-liner terminals open.",
       "xKm": 0.21,
       "zKm": -0.98,
-      "panelYawDeg": 107,
+      "panelYawDeg": 50.5,
       "isAreaWide": false,
-      "tStart": 26.18,
-      "tEnd": 30,
+      "tStart": 19.18,
+      "tEnd": 23,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -112,10 +112,10 @@
       "caption": "Pennsylvania Station opens on Seventh Avenue.",
       "xKm": 1.476,
       "zKm": -1.514,
-      "panelYawDeg": 57,
+      "panelYawDeg": 0.5,
       "isAreaWide": false,
-      "tStart": 37.93,
-      "tEnd": 41.75,
+      "tStart": 26.83,
+      "tEnd": 30.65,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -124,10 +124,10 @@
       "caption": "Titanic survivors land at Pier 54.",
       "xKm": 0.101,
       "zKm": -0.534,
-      "panelYawDeg": 95,
+      "panelYawDeg": 38.5,
       "isAreaWide": false,
-      "tStart": 46.78,
-      "tEnd": 50.6,
+      "tStart": 33.03,
+      "tEnd": 36.85,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -136,10 +136,10 @@
       "caption": "Frank Sinatra is born on Monroe Street in Hoboken.",
       "xKm": -2.067,
       "zKm": -0.579,
-      "panelYawDeg": 133,
+      "panelYawDeg": 76.5,
       "isAreaWide": false,
-      "tStart": 55.63,
-      "tEnd": 59.45,
+      "tStart": 39.23,
+      "tEnd": 43.05,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -148,22 +148,10 @@
       "caption": "Holland Tunnel opens beneath the Hudson River.",
       "xKm": 0,
       "zKm": 1.057,
-      "panelYawDeg": 83,
+      "panelYawDeg": 26.5,
       "isAreaWide": false,
-      "tStart": 67.38,
-      "tEnd": 71.2,
-      "highlightWords": [],
-      "accentKind": 0
-    },
-    {
-      "year": "1932:",
-      "caption": "111 Eighth Ave opens as a freight terminal.",
-      "xKm": 0.78,
-      "zKm": -0.43,
-      "panelYawDeg": 121,
-      "isAreaWide": false,
-      "tStart": 76.23,
-      "tEnd": 80.05,
+      "tStart": 46.88,
+      "tEnd": 50.7,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -172,10 +160,10 @@
       "caption": "Village Vanguard jazz club opens on Seventh Avenue South.",
       "xKm": 0.784,
       "zKm": 0.111,
-      "panelYawDeg": 63.5,
+      "panelYawDeg": 29.4,
       "isAreaWide": false,
-      "tStart": 90.08,
-      "tEnd": 93.9,
+      "tStart": 55.58,
+      "tEnd": 59.4,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -184,10 +172,10 @@
       "caption": "Washington Square Park becomes a car-free pedestrian plaza.",
       "xKm": 1.156,
       "zKm": 0.69,
-      "panelYawDeg": 13.5,
+      "panelYawDeg": 67.4,
       "isAreaWide": false,
-      "tStart": 101.83,
-      "tEnd": 105.65,
+      "tStart": 61.78,
+      "tEnd": 65.6,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -196,10 +184,10 @@
       "caption": "Bell Labs complex becomes Westbeth artists housing.",
       "xKm": 0.21,
       "zKm": 0.01,
-      "panelYawDeg": 51.5,
+      "panelYawDeg": 17.4,
       "isAreaWide": false,
-      "tStart": 110.68,
-      "tEnd": 114.5,
+      "tStart": 69.43,
+      "tEnd": 73.25,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -208,10 +196,10 @@
       "caption": "The Joyce Theater opens on 8th Avenue.",
       "xKm": 0.89,
       "zKm": -0.64,
-      "panelYawDeg": 35.6,
+      "panelYawDeg": 55.4,
       "isAreaWide": false,
-      "tStart": 124.53,
-      "tEnd": 128.35,
+      "tStart": 75.63,
+      "tEnd": 79.45,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -220,10 +208,10 @@
       "caption": "Nabisco factory reopens as Chelsea Market.",
       "xKm": 0.413,
       "zKm": -0.601,
-      "panelYawDeg": 23.6,
+      "panelYawDeg": 67.4,
       "isAreaWide": false,
-      "tStart": 130.28,
-      "tEnd": 134.1,
+      "tStart": 80.28,
+      "tEnd": 84.1,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -232,10 +220,10 @@
       "caption": "The High Line reopens as an elevated park.",
       "xKm": 0.26,
       "zKm": -0.58,
-      "panelYawDeg": 28.7,
+      "panelYawDeg": -5.9,
       "isAreaWide": false,
-      "tStart": 144.13,
-      "tEnd": 147.95,
+      "tStart": 88.98,
+      "tEnd": 92.8,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -244,10 +232,10 @@
       "caption": "Whitney Museum opens on Gansevoort Street.",
       "xKm": 0.24,
       "zKm": -0.27,
-      "panelYawDeg": 40.7,
+      "panelYawDeg": 6.1,
       "isAreaWide": false,
-      "tStart": 149.88,
-      "tEnd": 153.7,
+      "tStart": 93.63,
+      "tEnd": 97.45,
       "highlightWords": [],
       "accentKind": 0
     },
@@ -256,10 +244,10 @@
       "caption": "Little Island opens over Pier 55.",
       "xKm": 0.06,
       "zKm": -0.57,
-      "panelYawDeg": 28.7,
+      "panelYawDeg": 18.1,
       "isAreaWide": false,
-      "tStart": 155.63,
-      "tEnd": 159.45,
+      "tStart": 98.28,
+      "tEnd": 102.1,
       "highlightWords": [],
       "accentKind": 0
     }
@@ -903,7 +891,7 @@
       "hold": true
     },
     {
-      "t": 2.8,
+      "t": 1.4,
       "elevDeg": 52,
       "azimDeg": 0,
       "dist": 15.6,
@@ -914,7 +902,7 @@
       "hold": false
     },
     {
-      "t": 5.3,
+      "t": 2.65,
       "elevDeg": 48,
       "azimDeg": 14,
       "dist": 13.8,
@@ -925,7 +913,7 @@
       "hold": false
     },
     {
-      "t": 8.4,
+      "t": 4.2,
       "elevDeg": 26,
       "azimDeg": 24,
       "dist": 4.9,
@@ -936,7 +924,7 @@
       "hold": true
     },
     {
-      "t": 11.95,
+      "t": 7.75,
       "elevDeg": 25.5,
       "azimDeg": 38,
       "dist": 4.8,
@@ -947,7 +935,7 @@
       "hold": true
     },
     {
-      "t": 14.45,
+      "t": 9,
       "elevDeg": 24,
       "azimDeg": 60,
       "dist": 6.4,
@@ -958,7 +946,7 @@
       "hold": false
     },
     {
-      "t": 17.25,
+      "t": 10.4,
       "elevDeg": 26,
       "azimDeg": 76,
       "dist": 4.9,
@@ -969,7 +957,7 @@
       "hold": true
     },
     {
-      "t": 20.8,
+      "t": 13.95,
       "elevDeg": 25.5,
       "azimDeg": 62,
       "dist": 4.8,
@@ -980,20 +968,42 @@
       "hold": true
     },
     {
-      "t": 23.3,
-      "elevDeg": 24,
-      "azimDeg": 84,
-      "dist": 6.4,
-      "lxKm": -0.334,
-      "ly": 0.18,
-      "lzKm": -0.491,
-      "fov": 31.4,
+      "t": 15.15,
+      "elevDeg": 89.4,
+      "azimDeg": 15.5,
+      "dist": 17.6,
+      "lxKm": 0.42,
+      "ly": 0,
+      "lzKm": -0.175,
+      "fov": 32.8,
       "hold": false
     },
     {
-      "t": 26.1,
+      "t": 16.75,
+      "elevDeg": 89.4,
+      "azimDeg": 15.5,
+      "dist": 17.6,
+      "lxKm": 0.175,
+      "ly": 0,
+      "lzKm": 0.42,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 17.95,
+      "elevDeg": 48,
+      "azimDeg": 33.5,
+      "dist": 10.2,
+      "lxKm": 0.193,
+      "ly": 0.12,
+      "lzKm": -0.28,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 19.1,
       "elevDeg": 26,
-      "azimDeg": 100,
+      "azimDeg": 43.5,
       "dist": 4.9,
       "lxKm": 0.21,
       "ly": 0.24,
@@ -1002,9 +1012,9 @@
       "hold": true
     },
     {
-      "t": 29.65,
+      "t": 22.65,
       "elevDeg": 25.5,
-      "azimDeg": 114,
+      "azimDeg": 57.5,
       "dist": 4.8,
       "lxKm": 0.21,
       "ly": 0.24,
@@ -1013,9 +1023,9 @@
       "hold": true
     },
     {
-      "t": 31.95,
+      "t": 23.8,
       "elevDeg": 54,
-      "azimDeg": 102,
+      "azimDeg": 45.5,
       "dist": 14.8,
       "lxKm": 0.45,
       "ly": 0.06,
@@ -1024,9 +1034,9 @@
       "hold": false
     },
     {
-      "t": 35.05,
+      "t": 25.35,
       "elevDeg": 50,
-      "azimDeg": 74,
+      "azimDeg": 17.5,
       "dist": 14.2,
       "lxKm": -0.55,
       "ly": 0.06,
@@ -1035,9 +1045,9 @@
       "hold": false
     },
     {
-      "t": 37.85,
+      "t": 26.75,
       "elevDeg": 26,
-      "azimDeg": 64,
+      "azimDeg": 7.5,
       "dist": 4.9,
       "lxKm": 1.476,
       "ly": 0.24,
@@ -1046,9 +1056,9 @@
       "hold": true
     },
     {
-      "t": 41.4,
+      "t": 30.3,
       "elevDeg": 25.5,
-      "azimDeg": 50,
+      "azimDeg": -6.5,
       "dist": 4.8,
       "lxKm": 1.476,
       "ly": 0.24,
@@ -1057,9 +1067,9 @@
       "hold": true
     },
     {
-      "t": 43.9,
+      "t": 31.55,
       "elevDeg": 24,
-      "azimDeg": 72,
+      "azimDeg": 15.5,
       "dist": 6.4,
       "lxKm": 0.518,
       "ly": 0.18,
@@ -1068,9 +1078,9 @@
       "hold": false
     },
     {
-      "t": 46.7,
+      "t": 32.95,
       "elevDeg": 26,
-      "azimDeg": 88,
+      "azimDeg": 31.5,
       "dist": 4.9,
       "lxKm": 0.101,
       "ly": 0.24,
@@ -1079,9 +1089,9 @@
       "hold": true
     },
     {
-      "t": 50.25,
+      "t": 36.5,
       "elevDeg": 25.5,
-      "azimDeg": 102,
+      "azimDeg": 45.5,
       "dist": 4.8,
       "lxKm": 0.101,
       "ly": 0.24,
@@ -1090,9 +1100,9 @@
       "hold": true
     },
     {
-      "t": 52.75,
+      "t": 37.75,
       "elevDeg": 24,
-      "azimDeg": 124,
+      "azimDeg": 67.5,
       "dist": 6.4,
       "lxKm": -1.163,
       "ly": 0.18,
@@ -1101,9 +1111,9 @@
       "hold": false
     },
     {
-      "t": 55.55,
+      "t": 39.15,
       "elevDeg": 26,
-      "azimDeg": 140,
+      "azimDeg": 83.5,
       "dist": 4.9,
       "lxKm": -2.067,
       "ly": 0.24,
@@ -1112,9 +1122,9 @@
       "hold": true
     },
     {
-      "t": 59.1,
+      "t": 42.7,
       "elevDeg": 25.5,
-      "azimDeg": 126,
+      "azimDeg": 69.5,
       "dist": 4.8,
       "lxKm": -2.067,
       "ly": 0.24,
@@ -1123,9 +1133,9 @@
       "hold": true
     },
     {
-      "t": 61.4,
+      "t": 43.85,
       "elevDeg": 54,
-      "azimDeg": 114,
+      "azimDeg": 57.5,
       "dist": 14.8,
       "lxKm": 0.55,
       "ly": 0.06,
@@ -1134,9 +1144,9 @@
       "hold": false
     },
     {
-      "t": 64.5,
+      "t": 45.4,
       "elevDeg": 50,
-      "azimDeg": 86,
+      "azimDeg": 29.5,
       "dist": 14.2,
       "lxKm": -0.45,
       "ly": 0.06,
@@ -1145,9 +1155,9 @@
       "hold": false
     },
     {
-      "t": 67.3,
+      "t": 46.8,
       "elevDeg": 26,
-      "azimDeg": 76,
+      "azimDeg": 19.5,
       "dist": 4.9,
       "lxKm": 0,
       "ly": 0.24,
@@ -1156,9 +1166,9 @@
       "hold": true
     },
     {
-      "t": 70.85,
+      "t": 50.35,
       "elevDeg": 25.5,
-      "azimDeg": 90,
+      "azimDeg": 33.5,
       "dist": 4.8,
       "lxKm": 0,
       "ly": 0.24,
@@ -1167,75 +1177,42 @@
       "hold": true
     },
     {
-      "t": 73.35,
-      "elevDeg": 24,
-      "azimDeg": 112,
-      "dist": 6.4,
-      "lxKm": 0.165,
-      "ly": 0.18,
-      "lzKm": 0.516,
-      "fov": 31.4,
-      "hold": false
-    },
-    {
-      "t": 76.15,
-      "elevDeg": 26,
-      "azimDeg": 128,
-      "dist": 4.9,
-      "lxKm": 0.78,
-      "ly": 0.24,
-      "lzKm": -0.43,
-      "fov": 31,
-      "hold": true
-    },
-    {
-      "t": 79.7,
-      "elevDeg": 25.5,
-      "azimDeg": 114,
-      "dist": 4.8,
-      "lxKm": 0.78,
-      "ly": 0.24,
-      "lzKm": -0.43,
-      "fov": 31,
-      "hold": true
-    },
-    {
-      "t": 82.1,
+      "t": 51.55,
       "elevDeg": 89.4,
-      "azimDeg": 28.5,
+      "azimDeg": 8.4,
       "dist": 17.6,
-      "lxKm": -0.455,
+      "lxKm": -0.35,
       "ly": 0,
-      "lzKm": -0.35,
+      "lzKm": 0.315,
       "fov": 32.8,
       "hold": false
     },
     {
-      "t": 85.3,
+      "t": 53.15,
       "elevDeg": 89.4,
-      "azimDeg": 28.5,
+      "azimDeg": 8.4,
       "dist": 17.6,
-      "lxKm": 0.385,
+      "lxKm": 0.315,
       "ly": 0,
-      "lzKm": -0.245,
+      "lzKm": -0.315,
       "fov": 32.8,
       "hold": false
     },
     {
-      "t": 87.7,
+      "t": 54.35,
       "elevDeg": 48,
-      "azimDeg": 46.5,
+      "azimDeg": 26.4,
       "dist": 10.2,
-      "lxKm": 0.585,
+      "lxKm": 0.549,
       "ly": 0.12,
-      "lzKm": -0.067,
+      "lzKm": -0.102,
       "fov": 31.8,
       "hold": false
     },
     {
-      "t": 90,
+      "t": 55.5,
       "elevDeg": 26,
-      "azimDeg": 56.5,
+      "azimDeg": 36.4,
       "dist": 4.9,
       "lxKm": 0.784,
       "ly": 0.24,
@@ -1244,9 +1221,9 @@
       "hold": true
     },
     {
-      "t": 93.55,
+      "t": 59.05,
       "elevDeg": 25.5,
-      "azimDeg": 70.5,
+      "azimDeg": 22.4,
       "dist": 4.8,
       "lxKm": 0.784,
       "ly": 0.24,
@@ -1255,9 +1232,42 @@
       "hold": true
     },
     {
-      "t": 95.85,
+      "t": 60.3,
+      "elevDeg": 24,
+      "azimDeg": 44.4,
+      "dist": 6.4,
+      "lxKm": 0.677,
+      "ly": 0.18,
+      "lzKm": 0.175,
+      "fov": 31.4,
+      "hold": false
+    },
+    {
+      "t": 61.7,
+      "elevDeg": 26,
+      "azimDeg": 60.4,
+      "dist": 4.9,
+      "lxKm": 1.156,
+      "ly": 0.24,
+      "lzKm": 0.69,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 65.25,
+      "elevDeg": 25.5,
+      "azimDeg": 74.4,
+      "dist": 4.8,
+      "lxKm": 1.156,
+      "ly": 0.24,
+      "lzKm": 0.69,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 66.4,
       "elevDeg": 54,
-      "azimDeg": 58.5,
+      "azimDeg": 62.4,
       "dist": 14.8,
       "lxKm": 0.6,
       "ly": 0.06,
@@ -1266,9 +1276,9 @@
       "hold": false
     },
     {
-      "t": 98.95,
+      "t": 67.95,
       "elevDeg": 50,
-      "azimDeg": 30.5,
+      "azimDeg": 34.4,
       "dist": 14.2,
       "lxKm": 0.25,
       "ly": 0.06,
@@ -1277,174 +1287,119 @@
       "hold": false
     },
     {
-      "t": 101.75,
+      "t": 69.35,
       "elevDeg": 26,
-      "azimDeg": 20.5,
+      "azimDeg": 24.4,
       "dist": 4.9,
-      "lxKm": 1.156,
+      "lxKm": 0.21,
       "ly": 0.24,
-      "lzKm": 0.69,
+      "lzKm": 0.01,
       "fov": 31,
       "hold": true
     },
     {
-      "t": 105.3,
+      "t": 72.9,
       "elevDeg": 25.5,
-      "azimDeg": 6.5,
+      "azimDeg": 10.4,
       "dist": 4.8,
-      "lxKm": 1.156,
+      "lxKm": 0.21,
       "ly": 0.24,
-      "lzKm": 0.69,
+      "lzKm": 0.01,
       "fov": 31,
       "hold": true
     },
     {
-      "t": 107.8,
+      "t": 74.15,
       "elevDeg": 24,
-      "azimDeg": 28.5,
+      "azimDeg": 32.4,
       "dist": 6.4,
-      "lxKm": 0.885,
+      "lxKm": 0.753,
       "ly": 0.18,
-      "lzKm": 0.598,
+      "lzKm": -0.067,
       "fov": 31.4,
       "hold": false
     },
     {
-      "t": 110.6,
+      "t": 75.55,
       "elevDeg": 26,
-      "azimDeg": 44.5,
+      "azimDeg": 48.4,
       "dist": 4.9,
-      "lxKm": 0.21,
+      "lxKm": 0.89,
       "ly": 0.24,
-      "lzKm": 0.01,
+      "lzKm": -0.64,
       "fov": 31,
       "hold": true
     },
     {
-      "t": 114.15,
+      "t": 79.1,
       "elevDeg": 25.5,
-      "azimDeg": 58.5,
+      "azimDeg": 62.4,
       "dist": 4.8,
-      "lxKm": 0.21,
+      "lxKm": 0.89,
       "ly": 0.24,
-      "lzKm": 0.01,
+      "lzKm": -0.64,
       "fov": 31,
       "hold": true
     },
     {
-      "t": 116.55,
-      "elevDeg": 89.4,
-      "azimDeg": 14.6,
-      "dist": 17.6,
-      "lxKm": -0.42,
-      "ly": 0,
-      "lzKm": 0.245,
-      "fov": 32.8,
-      "hold": false
+      "t": 80.2,
+      "elevDeg": 26,
+      "azimDeg": 74.4,
+      "dist": 4.9,
+      "lxKm": 0.413,
+      "ly": 0.24,
+      "lzKm": -0.601,
+      "fov": 31,
+      "hold": true
     },
     {
-      "t": 119.75,
+      "t": 83.75,
+      "elevDeg": 25.5,
+      "azimDeg": 60.4,
+      "dist": 4.8,
+      "lxKm": 0.413,
+      "ly": 0.24,
+      "lzKm": -0.601,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 84.95,
       "elevDeg": 89.4,
-      "azimDeg": 14.6,
+      "azimDeg": 15.1,
       "dist": 17.6,
-      "lxKm": -0.21,
+      "lxKm": -0.28,
       "ly": 0,
       "lzKm": -0.385,
       "fov": 32.8,
       "hold": false
     },
     {
-      "t": 122.15,
-      "elevDeg": 48,
-      "azimDeg": 32.6,
-      "dist": 10.2,
-      "lxKm": 0.34,
-      "ly": 0.12,
-      "lzKm": -0.512,
-      "fov": 31.8,
-      "hold": false
-    },
-    {
-      "t": 124.45,
-      "elevDeg": 26,
-      "azimDeg": 42.6,
-      "dist": 4.9,
-      "lxKm": 0.89,
-      "ly": 0.24,
-      "lzKm": -0.64,
-      "fov": 31,
-      "hold": true
-    },
-    {
-      "t": 128,
-      "elevDeg": 25.5,
-      "azimDeg": 28.6,
-      "dist": 4.8,
-      "lxKm": 0.89,
-      "ly": 0.24,
-      "lzKm": -0.64,
-      "fov": 31,
-      "hold": true
-    },
-    {
-      "t": 130.2,
-      "elevDeg": 26,
-      "azimDeg": 16.6,
-      "dist": 4.9,
-      "lxKm": 0.413,
-      "ly": 0.24,
-      "lzKm": -0.601,
-      "fov": 31,
-      "hold": true
-    },
-    {
-      "t": 133.75,
-      "elevDeg": 25.5,
-      "azimDeg": 30.6,
-      "dist": 4.8,
-      "lxKm": 0.413,
-      "ly": 0.24,
-      "lzKm": -0.601,
-      "fov": 31,
-      "hold": true
-    },
-    {
-      "t": 136.15,
+      "t": 86.55,
       "elevDeg": 89.4,
-      "azimDeg": 7.7,
+      "azimDeg": 15.1,
       "dist": 17.6,
       "lxKm": 0.385,
       "ly": 0,
-      "lzKm": 0.21,
+      "lzKm": 0.175,
       "fov": 32.8,
       "hold": false
     },
     {
-      "t": 139.35,
-      "elevDeg": 89.4,
-      "azimDeg": 7.7,
-      "dist": 17.6,
-      "lxKm": -0.315,
-      "ly": 0,
-      "lzKm": -0.245,
-      "fov": 32.8,
-      "hold": false
-    },
-    {
-      "t": 141.75,
+      "t": 87.75,
       "elevDeg": 48,
-      "azimDeg": 25.7,
+      "azimDeg": -2.9,
       "dist": 10.2,
-      "lxKm": -0.027,
+      "lxKm": 0.323,
       "ly": 0.12,
-      "lzKm": -0.412,
+      "lzKm": -0.202,
       "fov": 31.8,
       "hold": false
     },
     {
-      "t": 144.05,
+      "t": 88.9,
       "elevDeg": 26,
-      "azimDeg": 35.7,
+      "azimDeg": -12.9,
       "dist": 4.9,
       "lxKm": 0.26,
       "ly": 0.24,
@@ -1453,9 +1408,9 @@
       "hold": true
     },
     {
-      "t": 147.6,
+      "t": 92.45,
       "elevDeg": 25.5,
-      "azimDeg": 21.7,
+      "azimDeg": 1.1,
       "dist": 4.8,
       "lxKm": 0.26,
       "ly": 0.24,
@@ -1464,9 +1419,9 @@
       "hold": true
     },
     {
-      "t": 149.8,
+      "t": 93.55,
       "elevDeg": 26,
-      "azimDeg": 33.7,
+      "azimDeg": 13.1,
       "dist": 4.9,
       "lxKm": 0.24,
       "ly": 0.24,
@@ -1475,9 +1430,9 @@
       "hold": true
     },
     {
-      "t": 153.35,
+      "t": 97.1,
       "elevDeg": 25.5,
-      "azimDeg": 47.7,
+      "azimDeg": -0.9,
       "dist": 4.8,
       "lxKm": 0.24,
       "ly": 0.24,
@@ -1486,9 +1441,9 @@
       "hold": true
     },
     {
-      "t": 155.55,
+      "t": 98.2,
       "elevDeg": 26,
-      "azimDeg": 35.7,
+      "azimDeg": 11.1,
       "dist": 4.9,
       "lxKm": 0.06,
       "ly": 0.24,
@@ -1497,9 +1452,9 @@
       "hold": true
     },
     {
-      "t": 159.1,
+      "t": 101.75,
       "elevDeg": 25.5,
-      "azimDeg": 21.7,
+      "azimDeg": 25.1,
       "dist": 4.8,
       "lxKm": 0.06,
       "ly": 0.24,
@@ -1508,9 +1463,9 @@
       "hold": true
     },
     {
-      "t": 161.6,
+      "t": 103,
       "elevDeg": 52,
-      "azimDeg": 8.7,
+      "azimDeg": 10,
       "dist": 14.6,
       "lxKm": -0.25,
       "ly": 0.06,
@@ -1519,7 +1474,7 @@
       "hold": false
     },
     {
-      "t": 164.5,
+      "t": 104.45,
       "elevDeg": 58,
       "azimDeg": 0,
       "dist": 16.4,
@@ -1530,7 +1485,7 @@
       "hold": false
     },
     {
-      "t": 167.7,
+      "t": 106.05,
       "elevDeg": 89.4,
       "azimDeg": 0,
       "dist": 28.8,
@@ -1540,5 +1495,10 @@
       "fov": 33.5,
       "hold": true
     }
-  ]
+  ],
+  "studioSettings": {
+    "cameraSpeed": 2,
+    "captionHold": 3.55,
+    "showPlaces": true
+  }
 }

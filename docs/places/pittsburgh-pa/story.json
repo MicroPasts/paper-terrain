@@ -1,0 +1,551 @@
+{
+  "title": "Pittsburgh, PA",
+  "lat": 40.4406,
+  "lon": -79.9959,
+  "halfKm": 5.0,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1904,
+    1928,
+    1951,
+    1969,
+    1993,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1904.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 15.2,
+      "file": "layers/historical/usgs_1951.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 30.0,
+      "file": "layers/historical/usgs_1969.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 49.0,
+      "file": "layers/historical/usgs_1993.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.9
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1904
+    ],
+    [
+      17.0,
+      1951
+    ],
+    [
+      32.0,
+      1969
+    ],
+    [
+      51.0,
+      1993
+    ],
+    [
+      71.1,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1877:",
+      "caption": "Duquesne Incline opens above the Three Rivers confluence.",
+      "xKm": -1.84,
+      "zKm": 0.08,
+      "panelYawDeg": -28,
+      "isAreaWide": false,
+      "tStart": 8.5,
+      "tEnd": 12.32,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1893:",
+      "caption": "Phipps Conservatory glasshouse opens in Schenley Park.",
+      "xKm": 4.09,
+      "zKm": 0.17,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 19.2,
+      "tEnd": 23.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1924:",
+      "caption": "Twin Liberty Tunnels bore straight through Mount Washington.",
+      "xKm": -0.52,
+      "zKm": 2.07,
+      "panelYawDeg": 62,
+      "isAreaWide": false,
+      "tStart": 30.2,
+      "tEnd": 34.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1926:",
+      "caption": "Three Sisters suspension spans cross the Allegheny River.",
+      "xKm": -0.39,
+      "zKm": -0.66,
+      "panelYawDeg": -48,
+      "isAreaWide": false,
+      "tStart": 41.0,
+      "tEnd": 44.82,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1974:",
+      "caption": "Point State Park replaces rail yards at the confluence.",
+      "xKm": -1.43,
+      "zKm": -0.13,
+      "panelYawDeg": 32,
+      "isAreaWide": false,
+      "tStart": 51.8,
+      "tEnd": 55.62,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1994:",
+      "caption": "Warhol Museum opens in a 1911 North Shore warehouse.",
+      "xKm": -0.56,
+      "zKm": -0.87,
+      "panelYawDeg": -18,
+      "isAreaWide": false,
+      "tStart": 63.2,
+      "tEnd": 67.02,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1870:",
+      "caption": "Monongahela Incline climbs the face of Mount Washington.",
+      "xKm": -0.82,
+      "zKm": 0.89,
+      "era": "1904"
+    },
+    {
+      "year": "1877:",
+      "caption": "Duquesne Incline opens above the Three Rivers confluence.",
+      "xKm": -1.84,
+      "zKm": 0.08,
+      "era": "1904"
+    },
+    {
+      "year": "1883:",
+      "caption": "Smithfield Street Bridge spans the Monongahela River.",
+      "xKm": -0.53,
+      "zKm": 0.55,
+      "era": "1904"
+    },
+    {
+      "year": "1889:",
+      "caption": "Mary Schenley donates hillside acres for Schenley Park.",
+      "xKm": 4.1,
+      "zKm": 0.68,
+      "era": "1904"
+    },
+    {
+      "year": "1893:",
+      "caption": "Phipps Conservatory glasshouse opens in Schenley Park.",
+      "xKm": 4.09,
+      "zKm": 0.17,
+      "era": "1904"
+    },
+    {
+      "year": "1895:",
+      "caption": "Carnegie Institute and Library opens in Oakland.",
+      "xKm": 3.97,
+      "zKm": -0.35,
+      "era": "1904"
+    },
+    {
+      "year": "1900:",
+      "caption": "Wholesale produce warehouses expand along the Strip District.",
+      "xKm": 1.09,
+      "zKm": -1.32,
+      "era": "1904"
+    },
+    {
+      "year": "1909:",
+      "caption": "Concrete-and-steel Forbes Field opens in Oakland.",
+      "xKm": 3.53,
+      "zKm": -0.14,
+      "era": "1904"
+    },
+    {
+      "year": "1924:",
+      "caption": "Twin Liberty Tunnels bore straight through Mount Washington.",
+      "xKm": -0.52,
+      "zKm": 2.07,
+      "era": "1951"
+    },
+    {
+      "year": "1926:",
+      "caption": "Three Sisters suspension spans cross the Allegheny River.",
+      "xKm": -0.39,
+      "zKm": -0.66,
+      "era": "1951"
+    },
+    {
+      "year": "1928:",
+      "caption": "Grandview Overlook frames downtown from Mount Washington.",
+      "xKm": -1.28,
+      "zKm": 0.53,
+      "era": "1951"
+    },
+    {
+      "year": "1937:",
+      "caption": "Cathedral of Learning rises over the Oakland campus.",
+      "xKm": 3.62,
+      "zKm": -0.41,
+      "era": "1951"
+    },
+    {
+      "year": "1959:",
+      "caption": "Fort Pitt Bridge and Tunnel link the Point southward.",
+      "xKm": -1.3,
+      "zKm": 0.18,
+      "era": "1969"
+    },
+    {
+      "year": "1974:",
+      "caption": "Point State Park replaces rail yards at the confluence.",
+      "xKm": -1.43,
+      "zKm": -0.13,
+      "era": "1993"
+    },
+    {
+      "year": "1994:",
+      "caption": "Warhol Museum opens in a 1911 North Shore warehouse.",
+      "xKm": -0.56,
+      "zKm": -0.87,
+      "era": "1993"
+    },
+    {
+      "year": "2001:",
+      "caption": "Riverfront greenway opens along the North Shore.",
+      "xKm": -1.07,
+      "zKm": -0.55,
+      "era": "2026"
+    }
+  ],
+  "camShots": [],
+  "flightPath": [
+    {
+      "t": 0.0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 26.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 2.8,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 16.0,
+      "lxKm": 0,
+      "ly": 0.08,
+      "lzKm": 0,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 7.1,
+      "elevDeg": 42,
+      "azimDeg": -40,
+      "dist": 14.2,
+      "lxKm": -1.56,
+      "ly": 0.12,
+      "lzKm": 0.07,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 10.41,
+      "elevDeg": 34,
+      "azimDeg": -28,
+      "dist": 12.6,
+      "lxKm": -1.84,
+      "ly": 0.14,
+      "lzKm": 0.08,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 13.52,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 14.4,
+      "lxKm": -1.38,
+      "ly": 0.1,
+      "lzKm": 0.06,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 15.6,
+      "elevDeg": 78,
+      "azimDeg": 9.6,
+      "dist": 21.5,
+      "lxKm": 1.64,
+      "ly": 0.06,
+      "lzKm": 0.07,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 17.8,
+      "elevDeg": 54,
+      "azimDeg": 12,
+      "dist": 15.0,
+      "lxKm": 3.48,
+      "ly": 0.12,
+      "lzKm": 0.14,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 21.11,
+      "elevDeg": 46,
+      "azimDeg": 24,
+      "dist": 13.4,
+      "lxKm": 4.09,
+      "ly": 0.14,
+      "lzKm": 0.17,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 24.22,
+      "elevDeg": 56,
+      "azimDeg": 34,
+      "dist": 15.200000000000001,
+      "lxKm": 3.07,
+      "ly": 0.1,
+      "lzKm": 0.13,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 28.8,
+      "elevDeg": 34,
+      "azimDeg": 50,
+      "dist": 13.4,
+      "lxKm": -0.44,
+      "ly": 0.12,
+      "lzKm": 1.76,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 32.11,
+      "elevDeg": 26,
+      "azimDeg": 62,
+      "dist": 11.8,
+      "lxKm": -0.52,
+      "ly": 0.14,
+      "lzKm": 2.07,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 35.22,
+      "elevDeg": 36,
+      "azimDeg": 72,
+      "dist": 13.600000000000001,
+      "lxKm": -0.39,
+      "ly": 0.1,
+      "lzKm": 1.55,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 37.4,
+      "elevDeg": 78,
+      "azimDeg": -19.2,
+      "dist": 21.5,
+      "lxKm": -0.16,
+      "ly": 0.06,
+      "lzKm": -0.26,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 39.6,
+      "elevDeg": 62,
+      "azimDeg": -60,
+      "dist": 15.6,
+      "lxKm": -0.33,
+      "ly": 0.12,
+      "lzKm": -0.56,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 42.91,
+      "elevDeg": 54,
+      "azimDeg": -48,
+      "dist": 14.0,
+      "lxKm": -0.39,
+      "ly": 0.14,
+      "lzKm": -0.66,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 46.02,
+      "elevDeg": 64,
+      "azimDeg": -38,
+      "dist": 15.8,
+      "lxKm": -0.29,
+      "ly": 0.1,
+      "lzKm": -0.49,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 50.4,
+      "elevDeg": 36,
+      "azimDeg": 20,
+      "dist": 13.6,
+      "lxKm": -1.22,
+      "ly": 0.12,
+      "lzKm": -0.11,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 53.71,
+      "elevDeg": 28,
+      "azimDeg": 32,
+      "dist": 12.0,
+      "lxKm": -1.43,
+      "ly": 0.14,
+      "lzKm": -0.13,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 56.82,
+      "elevDeg": 38,
+      "azimDeg": 42,
+      "dist": 13.8,
+      "lxKm": -1.07,
+      "ly": 0.1,
+      "lzKm": -0.1,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 59.6,
+      "elevDeg": 78,
+      "azimDeg": -7.2,
+      "dist": 21.5,
+      "lxKm": -0.22,
+      "ly": 0.06,
+      "lzKm": -0.35,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 61.8,
+      "elevDeg": 52,
+      "azimDeg": -30,
+      "dist": 14.799999999999999,
+      "lxKm": -0.48,
+      "ly": 0.12,
+      "lzKm": -0.74,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 65.11,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 13.2,
+      "lxKm": -0.56,
+      "ly": 0.14,
+      "lzKm": -0.87,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 68.22,
+      "elevDeg": 54,
+      "azimDeg": -8,
+      "dist": 15.0,
+      "lxKm": -0.42,
+      "ly": 0.1,
+      "lzKm": -0.65,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 71.2,
+      "elevDeg": 60,
+      "azimDeg": 4,
+      "dist": 22.0,
+      "lxKm": 0,
+      "ly": 0.04,
+      "lzKm": 0,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 74.8,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.0,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 77.7,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    }
+  ]
+}

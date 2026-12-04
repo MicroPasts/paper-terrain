@@ -1,0 +1,551 @@
+{
+  "title": "Hudson Highlands, NY",
+  "lat": 41.4,
+  "lon": -73.965,
+  "halfKm": 5.0,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1892,
+    1920,
+    1938,
+    1957,
+    1981,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1892.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 15.2,
+      "file": "layers/historical/usgs_1938.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 30.0,
+      "file": "layers/historical/usgs_1957.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 49.0,
+      "file": "layers/historical/usgs_1981.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.9
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1892
+    ],
+    [
+      17.0,
+      1938
+    ],
+    [
+      32.0,
+      1957
+    ],
+    [
+      51.0,
+      1981
+    ],
+    [
+      71.1,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1861:",
+      "caption": "West Point Foundry casts Parrott cannons at Cold Spring.",
+      "xKm": 1.17,
+      "zKm": -1.67,
+      "panelYawDeg": -28,
+      "isAreaWide": false,
+      "tStart": 8.5,
+      "tEnd": 12.32,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1897:",
+      "caption": "Battle Monument rises atop Trophy Point overlooking the river.",
+      "xKm": 0.73,
+      "zKm": 0.58,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 19.2,
+      "tEnd": 23.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1922:",
+      "caption": "Storm King Highway carves a ledge along sheer cliffs.",
+      "xKm": -1.59,
+      "zKm": -2.78,
+      "panelYawDeg": 62,
+      "isAreaWide": false,
+      "tStart": 30.2,
+      "tEnd": 34.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1963:",
+      "caption": "Scenic Hudson forms to protect Storm King Mountain.",
+      "xKm": -1.75,
+      "zKm": -3.12,
+      "panelYawDeg": -48,
+      "isAreaWide": false,
+      "tStart": 41.0,
+      "tEnd": 44.82,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1970:",
+      "caption": "Hudson Highlands State Park preserves east-shore granite peaks.",
+      "xKm": 0.25,
+      "zKm": -4.4,
+      "panelYawDeg": 32,
+      "isAreaWide": false,
+      "tStart": 51.8,
+      "tEnd": 55.62,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "2013:",
+      "caption": "West Point Foundry Preserve opens as an outdoor museum.",
+      "xKm": 1.29,
+      "zKm": -1.73,
+      "panelYawDeg": -18,
+      "isAreaWide": false,
+      "tStart": 63.2,
+      "tEnd": 67.02,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1851:",
+      "caption": "Hudson River Railroad opens along the eastern cliffside.",
+      "xKm": 0.46,
+      "zKm": -2.0,
+      "era": "1892"
+    },
+    {
+      "year": "1861:",
+      "caption": "West Point Foundry casts Parrott cannons at Cold Spring.",
+      "xKm": 1.17,
+      "zKm": -1.67,
+      "era": "1892"
+    },
+    {
+      "year": "1883:",
+      "caption": "West Shore Railroad bores tunnels beneath West Point.",
+      "xKm": 0.92,
+      "zKm": 1.0,
+      "era": "1892"
+    },
+    {
+      "year": "1897:",
+      "caption": "Battle Monument rises atop Trophy Point overlooking the river.",
+      "xKm": 0.73,
+      "zKm": 0.58,
+      "era": "1892"
+    },
+    {
+      "year": "1902:",
+      "caption": "Pollepel Island castle rises north of Storm King.",
+      "xKm": -1.96,
+      "zKm": -4.4,
+      "era": "1938"
+    },
+    {
+      "year": "1908:",
+      "caption": "Constitution Island joins West Point military reservation.",
+      "xKm": 1.46,
+      "zKm": -0.17,
+      "era": "1938"
+    },
+    {
+      "year": "1910:",
+      "caption": "Cadet Chapel crowns the granite ridge above West Point.",
+      "xKm": 0.21,
+      "zKm": 0.95,
+      "era": "1938"
+    },
+    {
+      "year": "1922:",
+      "caption": "Storm King Highway carves a ledge along sheer cliffs.",
+      "xKm": -1.59,
+      "zKm": -2.78,
+      "era": "1938"
+    },
+    {
+      "year": "1924:",
+      "caption": "Bear Mountain Bridge spans the southern Highlands gorge.",
+      "xKm": -1.54,
+      "zKm": 4.4,
+      "era": "1938"
+    },
+    {
+      "year": "1928:",
+      "caption": "Black Rock Forest opens for woodland research above Cornwall.",
+      "xKm": -3.92,
+      "zKm": -0.45,
+      "era": "1938"
+    },
+    {
+      "year": "1936:",
+      "caption": "Breakneck Ridge tunnel carries Route 9D along the east shore.",
+      "xKm": -1.13,
+      "zKm": -4.4,
+      "era": "1938"
+    },
+    {
+      "year": "1963:",
+      "caption": "Scenic Hudson forms to protect Storm King Mountain.",
+      "xKm": -1.75,
+      "zKm": -3.12,
+      "era": "1957"
+    },
+    {
+      "year": "1970:",
+      "caption": "Hudson Highlands State Park preserves east-shore granite peaks.",
+      "xKm": 0.25,
+      "zKm": -4.4,
+      "era": "1981"
+    },
+    {
+      "year": "1980:",
+      "caption": "Storm King preservation settlement halts pumped-storage power plant.",
+      "xKm": -1.46,
+      "zKm": -2.95,
+      "era": "1981"
+    },
+    {
+      "year": "1995:",
+      "caption": "Foundry Cove Superfund marshland cleanup restores tidal bay.",
+      "xKm": 1.0,
+      "zKm": -1.45,
+      "era": "2026"
+    },
+    {
+      "year": "2013:",
+      "caption": "West Point Foundry Preserve opens as an outdoor museum.",
+      "xKm": 1.29,
+      "zKm": -1.73,
+      "era": "2026"
+    }
+  ],
+  "camShots": [],
+  "flightPath": [
+    {
+      "t": 0.0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 26.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 2.8,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 16.0,
+      "lxKm": 0,
+      "ly": 0.08,
+      "lzKm": 0,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 7.1,
+      "elevDeg": 42,
+      "azimDeg": -40,
+      "dist": 14.2,
+      "lxKm": 0.99,
+      "ly": 0.12,
+      "lzKm": -1.42,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 10.41,
+      "elevDeg": 34,
+      "azimDeg": -28,
+      "dist": 12.6,
+      "lxKm": 1.17,
+      "ly": 0.14,
+      "lzKm": -1.67,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 13.52,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 14.4,
+      "lxKm": 0.88,
+      "ly": 0.1,
+      "lzKm": -1.25,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 15.6,
+      "elevDeg": 78,
+      "azimDeg": 9.6,
+      "dist": 21.5,
+      "lxKm": 0.29,
+      "ly": 0.06,
+      "lzKm": 0.23,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 17.8,
+      "elevDeg": 54,
+      "azimDeg": 12,
+      "dist": 15.0,
+      "lxKm": 0.62,
+      "ly": 0.12,
+      "lzKm": 0.49,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 21.11,
+      "elevDeg": 46,
+      "azimDeg": 24,
+      "dist": 13.4,
+      "lxKm": 0.73,
+      "ly": 0.14,
+      "lzKm": 0.58,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 24.22,
+      "elevDeg": 56,
+      "azimDeg": 34,
+      "dist": 15.200000000000001,
+      "lxKm": 0.55,
+      "ly": 0.1,
+      "lzKm": 0.43,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 28.8,
+      "elevDeg": 34,
+      "azimDeg": 50,
+      "dist": 13.4,
+      "lxKm": -1.35,
+      "ly": 0.12,
+      "lzKm": -2.36,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 32.11,
+      "elevDeg": 26,
+      "azimDeg": 62,
+      "dist": 11.8,
+      "lxKm": -1.59,
+      "ly": 0.14,
+      "lzKm": -2.78,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 35.22,
+      "elevDeg": 36,
+      "azimDeg": 72,
+      "dist": 13.600000000000001,
+      "lxKm": -1.19,
+      "ly": 0.1,
+      "lzKm": -2.08,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 37.4,
+      "elevDeg": 78,
+      "azimDeg": -19.2,
+      "dist": 21.5,
+      "lxKm": -0.7,
+      "ly": 0.06,
+      "lzKm": -1.25,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 39.6,
+      "elevDeg": 62,
+      "azimDeg": -60,
+      "dist": 15.6,
+      "lxKm": -1.49,
+      "ly": 0.12,
+      "lzKm": -2.65,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 42.91,
+      "elevDeg": 54,
+      "azimDeg": -48,
+      "dist": 14.0,
+      "lxKm": -1.75,
+      "ly": 0.14,
+      "lzKm": -3.12,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 46.02,
+      "elevDeg": 64,
+      "azimDeg": -38,
+      "dist": 15.8,
+      "lxKm": -1.31,
+      "ly": 0.1,
+      "lzKm": -2.34,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 50.4,
+      "elevDeg": 36,
+      "azimDeg": 20,
+      "dist": 13.6,
+      "lxKm": 0.21,
+      "ly": 0.12,
+      "lzKm": -3.74,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 53.71,
+      "elevDeg": 28,
+      "azimDeg": 32,
+      "dist": 12.0,
+      "lxKm": 0.25,
+      "ly": 0.14,
+      "lzKm": -4.4,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 56.82,
+      "elevDeg": 38,
+      "azimDeg": 42,
+      "dist": 13.8,
+      "lxKm": 0.19,
+      "ly": 0.1,
+      "lzKm": -3.3,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 59.6,
+      "elevDeg": 78,
+      "azimDeg": -7.2,
+      "dist": 21.5,
+      "lxKm": 0.52,
+      "ly": 0.06,
+      "lzKm": -0.69,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 61.8,
+      "elevDeg": 52,
+      "azimDeg": -30,
+      "dist": 14.799999999999999,
+      "lxKm": 1.1,
+      "ly": 0.12,
+      "lzKm": -1.47,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 65.11,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 13.2,
+      "lxKm": 1.29,
+      "ly": 0.14,
+      "lzKm": -1.73,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 68.22,
+      "elevDeg": 54,
+      "azimDeg": -8,
+      "dist": 15.0,
+      "lxKm": 0.97,
+      "ly": 0.1,
+      "lzKm": -1.3,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 71.2,
+      "elevDeg": 60,
+      "azimDeg": 4,
+      "dist": 22.0,
+      "lxKm": 0,
+      "ly": 0.04,
+      "lzKm": 0,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 74.8,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.0,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 77.7,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    }
+  ]
+}

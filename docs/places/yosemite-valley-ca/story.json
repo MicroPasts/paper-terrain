@@ -1,0 +1,541 @@
+{
+  "title": "Yosemite Valley, CA",
+  "lat": 37.742,
+  "lon": -119.585,
+  "halfKm": 7.5,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1903,
+    1930,
+    1956,
+    1992,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1903.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 22.0,
+      "file": "layers/historical/usgs_1956.webp",
+      "fadeDur": 1.8
+    },
+    {
+      "t": 48.0,
+      "file": "layers/historical/usgs_1992.webp",
+      "fadeDur": 1.8
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.9
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1903
+    ],
+    [
+      24.0,
+      1956
+    ],
+    [
+      50.0,
+      1992
+    ],
+    [
+      71.1,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1864:",
+      "caption": "Lincoln signs Yosemite Grant protecting the valley.",
+      "xKm": -0.76,
+      "zKm": -0.4,
+      "panelYawDeg": -28,
+      "isAreaWide": false,
+      "tStart": 8.5,
+      "tEnd": 12.32,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1875:",
+      "caption": "George Anderson drills first route up Half Dome.",
+      "xKm": 4.56,
+      "zKm": -0.43,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 19.2,
+      "tEnd": 23.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1903:",
+      "caption": "Roosevelt and Muir camp above Glacier Point.",
+      "xKm": 0.97,
+      "zKm": 1.78,
+      "panelYawDeg": 62,
+      "isAreaWide": false,
+      "tStart": 30.2,
+      "tEnd": 34.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1927:",
+      "caption": "The Ahwahnee Hotel opens beneath Royal Arches.",
+      "xKm": 0.95,
+      "zKm": -0.45,
+      "panelYawDeg": -48,
+      "isAreaWide": false,
+      "tStart": 41.0,
+      "tEnd": 44.82,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1958:",
+      "caption": "Climbers complete first ascent of El Capitan's Nose.",
+      "xKm": -4.64,
+      "zKm": 0.88,
+      "panelYawDeg": 32,
+      "isAreaWide": false,
+      "tStart": 51.8,
+      "tEnd": 55.62,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1997:",
+      "caption": "Merced River flood reshapes campgrounds near Stoneman Bridge.",
+      "xKm": 0.88,
+      "zKm": 0.06,
+      "panelYawDeg": -18,
+      "isAreaWide": false,
+      "tStart": 63.2,
+      "tEnd": 67.02,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1855:",
+      "caption": "First touring party enters via Inspiration Point.",
+      "xKm": -6.6,
+      "zKm": 2.89,
+      "era": "1903"
+    },
+    {
+      "year": "1864:",
+      "caption": "Lincoln signs Yosemite Grant protecting the valley.",
+      "xKm": -0.76,
+      "zKm": -0.4,
+      "era": "1903"
+    },
+    {
+      "year": "1869:",
+      "caption": "John Muir studies glacial carving by Yosemite Creek.",
+      "xKm": -1.08,
+      "zKm": -1.61,
+      "era": "1903"
+    },
+    {
+      "year": "1872:",
+      "caption": "Four Mile Trail climbs to Glacier Point overlook.",
+      "xKm": 1.05,
+      "zKm": 1.51,
+      "era": "1903"
+    },
+    {
+      "year": "1875:",
+      "caption": "George Anderson drills first route up Half Dome.",
+      "xKm": 4.56,
+      "zKm": -0.43,
+      "era": "1903"
+    },
+    {
+      "year": "1879:",
+      "caption": "Wood-frame chapel opens beneath Sentinel Rock.",
+      "xKm": -0.56,
+      "zKm": 0.09,
+      "era": "1903"
+    },
+    {
+      "year": "1890:",
+      "caption": "Congress surrounds the valley with a national park.",
+      "xKm": -0.31,
+      "zKm": -0.72,
+      "era": "1903"
+    },
+    {
+      "year": "1899:",
+      "caption": "Camp Curry pitches canvas tents below Glacier Point.",
+      "xKm": 1.16,
+      "zKm": 0.53,
+      "era": "1903"
+    },
+    {
+      "year": "1903:",
+      "caption": "Roosevelt and Muir camp above Glacier Point.",
+      "xKm": 0.97,
+      "zKm": 1.78,
+      "era": "1903"
+    },
+    {
+      "year": "1915:",
+      "caption": "Stone steps open Mist Trail beside Vernal Fall.",
+      "xKm": 3.61,
+      "zKm": 1.6,
+      "era": "1956"
+    },
+    {
+      "year": "1926:",
+      "caption": "First National Park museum opens in Yosemite Village.",
+      "xKm": -0.33,
+      "zKm": -0.76,
+      "era": "1956"
+    },
+    {
+      "year": "1927:",
+      "caption": "The Ahwahnee Hotel opens beneath Royal Arches.",
+      "xKm": 0.95,
+      "zKm": -0.45,
+      "era": "1956"
+    },
+    {
+      "year": "1933:",
+      "caption": "Wawona Tunnel frames Tunnel View across the valley.",
+      "xKm": -6.78,
+      "zKm": 2.94,
+      "era": "1956"
+    },
+    {
+      "year": "1958:",
+      "caption": "Climbers complete first ascent of El Capitan's Nose.",
+      "xKm": -4.64,
+      "zKm": 0.88,
+      "era": "1956"
+    },
+    {
+      "year": "1997:",
+      "caption": "Merced River flood reshapes campgrounds near Stoneman Bridge.",
+      "xKm": 0.88,
+      "zKm": 0.06,
+      "era": "1992"
+    },
+    {
+      "year": "2016:",
+      "caption": "Restoration rebuilds trails around Bridalveil Fall.",
+      "xKm": -5.42,
+      "zKm": 2.82,
+      "era": "2026"
+    }
+  ],
+  "camShots": [],
+  "flightPath": [
+    {
+      "t": 0.0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 26.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 2.8,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 16.0,
+      "lxKm": 0,
+      "ly": 0.08,
+      "lzKm": 0,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 7.1,
+      "elevDeg": 42,
+      "azimDeg": -40,
+      "dist": 14.2,
+      "lxKm": -0.65,
+      "ly": 0.12,
+      "lzKm": -0.34,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 10.41,
+      "elevDeg": 34,
+      "azimDeg": -28,
+      "dist": 12.6,
+      "lxKm": -0.76,
+      "ly": 0.14,
+      "lzKm": -0.4,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 13.52,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 14.4,
+      "lxKm": -0.57,
+      "ly": 0.1,
+      "lzKm": -0.3,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 15.6,
+      "elevDeg": 78,
+      "azimDeg": 9.6,
+      "dist": 21.5,
+      "lxKm": 1.82,
+      "ly": 0.06,
+      "lzKm": -0.17,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 17.8,
+      "elevDeg": 54,
+      "azimDeg": 12,
+      "dist": 15.0,
+      "lxKm": 3.88,
+      "ly": 0.12,
+      "lzKm": -0.37,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 21.11,
+      "elevDeg": 46,
+      "azimDeg": 24,
+      "dist": 13.4,
+      "lxKm": 4.56,
+      "ly": 0.14,
+      "lzKm": -0.43,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 24.22,
+      "elevDeg": 56,
+      "azimDeg": 34,
+      "dist": 15.200000000000001,
+      "lxKm": 3.42,
+      "ly": 0.1,
+      "lzKm": -0.32,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 28.8,
+      "elevDeg": 34,
+      "azimDeg": 50,
+      "dist": 13.4,
+      "lxKm": 0.82,
+      "ly": 0.12,
+      "lzKm": 1.51,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 32.11,
+      "elevDeg": 26,
+      "azimDeg": 62,
+      "dist": 11.8,
+      "lxKm": 0.97,
+      "ly": 0.14,
+      "lzKm": 1.78,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 35.22,
+      "elevDeg": 36,
+      "azimDeg": 72,
+      "dist": 13.600000000000001,
+      "lxKm": 0.73,
+      "ly": 0.1,
+      "lzKm": 1.33,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 37.4,
+      "elevDeg": 78,
+      "azimDeg": -19.2,
+      "dist": 21.5,
+      "lxKm": 0.38,
+      "ly": 0.06,
+      "lzKm": -0.18,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 39.6,
+      "elevDeg": 62,
+      "azimDeg": -60,
+      "dist": 15.6,
+      "lxKm": 0.81,
+      "ly": 0.12,
+      "lzKm": -0.38,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 42.91,
+      "elevDeg": 54,
+      "azimDeg": -48,
+      "dist": 14.0,
+      "lxKm": 0.95,
+      "ly": 0.14,
+      "lzKm": -0.45,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 46.02,
+      "elevDeg": 64,
+      "azimDeg": -38,
+      "dist": 15.8,
+      "lxKm": 0.71,
+      "ly": 0.1,
+      "lzKm": -0.34,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 50.4,
+      "elevDeg": 36,
+      "azimDeg": 20,
+      "dist": 13.6,
+      "lxKm": -3.94,
+      "ly": 0.12,
+      "lzKm": 0.75,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 53.71,
+      "elevDeg": 28,
+      "azimDeg": 32,
+      "dist": 12.0,
+      "lxKm": -4.64,
+      "ly": 0.14,
+      "lzKm": 0.88,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 56.82,
+      "elevDeg": 38,
+      "azimDeg": 42,
+      "dist": 13.8,
+      "lxKm": -3.48,
+      "ly": 0.1,
+      "lzKm": 0.66,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 59.6,
+      "elevDeg": 78,
+      "azimDeg": -7.2,
+      "dist": 21.5,
+      "lxKm": 0.35,
+      "ly": 0.06,
+      "lzKm": 0.02,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 61.8,
+      "elevDeg": 52,
+      "azimDeg": -30,
+      "dist": 14.799999999999999,
+      "lxKm": 0.75,
+      "ly": 0.12,
+      "lzKm": 0.05,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 65.11,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 13.2,
+      "lxKm": 0.88,
+      "ly": 0.14,
+      "lzKm": 0.06,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 68.22,
+      "elevDeg": 54,
+      "azimDeg": -8,
+      "dist": 15.0,
+      "lxKm": 0.66,
+      "ly": 0.1,
+      "lzKm": 0.04,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 71.2,
+      "elevDeg": 60,
+      "azimDeg": 4,
+      "dist": 22.0,
+      "lxKm": 0,
+      "ly": 0.04,
+      "lzKm": 0,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 74.8,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.0,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 77.7,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    }
+  ]
+}

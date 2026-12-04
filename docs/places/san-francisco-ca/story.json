@@ -1,0 +1,566 @@
+{
+  "title": "San Francisco, CA",
+  "lat": 37.768,
+  "lon": -122.448,
+  "halfKm": 5.0,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1899,
+    1915,
+    1935,
+    1950,
+    1970,
+    1995,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1899.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 15.2,
+      "file": "layers/historical/usgs_1915.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 28.0,
+      "file": "layers/historical/usgs_1947.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 48.0,
+      "file": "layers/historical/usgs_1968.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.9
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1899
+    ],
+    [
+      16.8,
+      1915
+    ],
+    [
+      30.0,
+      1947
+    ],
+    [
+      49.8,
+      1968
+    ],
+    [
+      71.1,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1870:",
+      "caption": "Gardeners plant Golden Gate Park over dunes.",
+      "xKm": -3.36,
+      "zKm": -0.16,
+      "panelYawDeg": -28,
+      "isAreaWide": false,
+      "tStart": 8.5,
+      "tEnd": 12.32,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1906:",
+      "caption": "Earthquake and fire reshape the city core.",
+      "xKm": 4.1,
+      "zKm": -2.42,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 19.2,
+      "tEnd": 23.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1915:",
+      "caption": "Palace of Fine Arts rises on Marina fill.",
+      "xKm": -0.04,
+      "zKm": -3.89,
+      "panelYawDeg": 62,
+      "isAreaWide": false,
+      "tStart": 30.2,
+      "tEnd": 34.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1918:",
+      "caption": "Twin Peaks Tunnel opens western streetcar neighborhoods.",
+      "xKm": -0.26,
+      "zKm": 1.74,
+      "panelYawDeg": -48,
+      "isAreaWide": false,
+      "tStart": 41.0,
+      "tEnd": 44.82,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1937:",
+      "caption": "Golden Gate Bridge spans the northern strait.",
+      "xKm": -2.38,
+      "zKm": -4.43,
+      "panelYawDeg": 32,
+      "isAreaWide": false,
+      "tStart": 51.8,
+      "tEnd": 55.62,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "2001:",
+      "caption": "Crissy Field airfield returns to tidal marsh.",
+      "xKm": -1.48,
+      "zKm": -4.01,
+      "panelYawDeg": -18,
+      "isAreaWide": false,
+      "tStart": 63.2,
+      "tEnd": 67.02,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1850:",
+      "caption": "Portsmouth Square anchors early Yerba Buena.",
+      "xKm": 3.78,
+      "zKm": -2.95,
+      "era": "1899"
+    },
+    {
+      "year": "1870:",
+      "caption": "Gardeners plant Golden Gate Park over dunes.",
+      "xKm": -3.36,
+      "zKm": -0.16,
+      "era": "1899"
+    },
+    {
+      "year": "1873:",
+      "caption": "First cable car climbs steep Clay Street.",
+      "xKm": 3.19,
+      "zKm": -2.81,
+      "era": "1899"
+    },
+    {
+      "year": "1879:",
+      "caption": "Conservatory of Flowers opens in the park.",
+      "xKm": -1.07,
+      "zKm": -0.51,
+      "era": "1899"
+    },
+    {
+      "year": "1894:",
+      "caption": "Japanese Tea Garden opens for Midwinter Fair.",
+      "xKm": -1.96,
+      "zKm": -0.23,
+      "era": "1899"
+    },
+    {
+      "year": "1896:",
+      "caption": "Sutro Baths opens along Lands End cliffs.",
+      "xKm": -4.6,
+      "zKm": -1.38,
+      "era": "1899"
+    },
+    {
+      "year": "1898:",
+      "caption": "Ferry Building opens at Market Street's foot.",
+      "xKm": 4.53,
+      "zKm": -3.06,
+      "era": "1899"
+    },
+    {
+      "year": "1905:",
+      "caption": "City opens Mission Dolores Park on former cemetery.",
+      "xKm": 1.86,
+      "zKm": 0.94,
+      "era": "1915"
+    },
+    {
+      "year": "1906:",
+      "caption": "Earthquake and fire reshape the city core.",
+      "xKm": 4.1,
+      "zKm": -2.42,
+      "era": "1915"
+    },
+    {
+      "year": "1915:",
+      "caption": "Palace of Fine Arts rises on Marina fill.",
+      "xKm": -0.04,
+      "zKm": -3.89,
+      "era": "1915"
+    },
+    {
+      "year": "1918:",
+      "caption": "Twin Peaks Tunnel opens western streetcar neighborhoods.",
+      "xKm": -0.26,
+      "zKm": 1.74,
+      "era": "1947"
+    },
+    {
+      "year": "1933:",
+      "caption": "Coit Tower crowns the crest of Telegraph Hill.",
+      "xKm": 3.71,
+      "zKm": -3.83,
+      "era": "1947"
+    },
+    {
+      "year": "1934:",
+      "caption": "Concrete cross rises atop Mount Davidson's summit.",
+      "xKm": -0.59,
+      "zKm": 3.31,
+      "era": "1947"
+    },
+    {
+      "year": "1936:",
+      "caption": "Bay Bridge links Rincon Hill across the bay.",
+      "xKm": 4.6,
+      "zKm": -2.28,
+      "era": "1947"
+    },
+    {
+      "year": "1937:",
+      "caption": "Golden Gate Bridge spans the northern strait.",
+      "xKm": -2.38,
+      "zKm": -4.43,
+      "era": "1947"
+    },
+    {
+      "year": "1973:",
+      "caption": "Sutro Tower rises between Twin Peaks and Sutro.",
+      "xKm": -0.42,
+      "zKm": 1.42,
+      "era": "1968"
+    },
+    {
+      "year": "2001:",
+      "caption": "Crissy Field airfield returns to tidal marsh.",
+      "xKm": -1.48,
+      "zKm": -4.01,
+      "era": "2026"
+    },
+    {
+      "year": "2022:",
+      "caption": "Presidio Tunnel Tops opens over highway bores.",
+      "xKm": -0.86,
+      "zKm": -3.76,
+      "era": "2026"
+    }
+  ],
+  "camShots": [],
+  "flightPath": [
+    {
+      "t": 0.0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 26.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 2.8,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 16.0,
+      "lxKm": 0,
+      "ly": 0.08,
+      "lzKm": 0,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 7.1,
+      "elevDeg": 42,
+      "azimDeg": -40,
+      "dist": 14.2,
+      "lxKm": -2.86,
+      "ly": 0.12,
+      "lzKm": -0.14,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 10.41,
+      "elevDeg": 34,
+      "azimDeg": -28,
+      "dist": 12.6,
+      "lxKm": -3.36,
+      "ly": 0.14,
+      "lzKm": -0.16,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 13.52,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 14.4,
+      "lxKm": -2.52,
+      "ly": 0.1,
+      "lzKm": -0.12,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 15.6,
+      "elevDeg": 78,
+      "azimDeg": 9.6,
+      "dist": 21.5,
+      "lxKm": 1.64,
+      "ly": 0.06,
+      "lzKm": -0.97,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 17.8,
+      "elevDeg": 54,
+      "azimDeg": 12,
+      "dist": 15.0,
+      "lxKm": 3.48,
+      "ly": 0.12,
+      "lzKm": -2.06,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 21.11,
+      "elevDeg": 46,
+      "azimDeg": 24,
+      "dist": 13.4,
+      "lxKm": 4.1,
+      "ly": 0.14,
+      "lzKm": -2.42,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 24.22,
+      "elevDeg": 56,
+      "azimDeg": 34,
+      "dist": 15.200000000000001,
+      "lxKm": 3.07,
+      "ly": 0.1,
+      "lzKm": -1.81,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 28.8,
+      "elevDeg": 34,
+      "azimDeg": 50,
+      "dist": 13.4,
+      "lxKm": -0.03,
+      "ly": 0.12,
+      "lzKm": -3.31,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 32.11,
+      "elevDeg": 26,
+      "azimDeg": 62,
+      "dist": 11.8,
+      "lxKm": -0.04,
+      "ly": 0.14,
+      "lzKm": -3.89,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 35.22,
+      "elevDeg": 36,
+      "azimDeg": 72,
+      "dist": 13.600000000000001,
+      "lxKm": -0.03,
+      "ly": 0.1,
+      "lzKm": -2.92,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 37.4,
+      "elevDeg": 78,
+      "azimDeg": -19.2,
+      "dist": 21.5,
+      "lxKm": -0.1,
+      "ly": 0.06,
+      "lzKm": 0.7,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 39.6,
+      "elevDeg": 62,
+      "azimDeg": -60,
+      "dist": 15.6,
+      "lxKm": -0.22,
+      "ly": 0.12,
+      "lzKm": 1.48,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 42.91,
+      "elevDeg": 54,
+      "azimDeg": -48,
+      "dist": 14.0,
+      "lxKm": -0.26,
+      "ly": 0.14,
+      "lzKm": 1.74,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 46.02,
+      "elevDeg": 64,
+      "azimDeg": -38,
+      "dist": 15.8,
+      "lxKm": -0.2,
+      "ly": 0.1,
+      "lzKm": 1.3,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 50.4,
+      "elevDeg": 36,
+      "azimDeg": 20,
+      "dist": 13.6,
+      "lxKm": -2.02,
+      "ly": 0.12,
+      "lzKm": -3.77,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 53.71,
+      "elevDeg": 28,
+      "azimDeg": 32,
+      "dist": 12.0,
+      "lxKm": -2.38,
+      "ly": 0.14,
+      "lzKm": -4.43,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 56.82,
+      "elevDeg": 38,
+      "azimDeg": 42,
+      "dist": 13.8,
+      "lxKm": -1.78,
+      "ly": 0.1,
+      "lzKm": -3.32,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 59.6,
+      "elevDeg": 78,
+      "azimDeg": -7.2,
+      "dist": 21.5,
+      "lxKm": -0.59,
+      "ly": 0.06,
+      "lzKm": -1.6,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 61.8,
+      "elevDeg": 52,
+      "azimDeg": -30,
+      "dist": 14.799999999999999,
+      "lxKm": -1.26,
+      "ly": 0.12,
+      "lzKm": -3.41,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 65.11,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 13.2,
+      "lxKm": -1.48,
+      "ly": 0.14,
+      "lzKm": -4.01,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 68.22,
+      "elevDeg": 54,
+      "azimDeg": -8,
+      "dist": 15.0,
+      "lxKm": -1.11,
+      "ly": 0.1,
+      "lzKm": -3.01,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 71.2,
+      "elevDeg": 60,
+      "azimDeg": 4,
+      "dist": 22.0,
+      "lxKm": 0,
+      "ly": 0.04,
+      "lzKm": 0,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 74.8,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.0,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 77.7,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    }
+  ]
+}

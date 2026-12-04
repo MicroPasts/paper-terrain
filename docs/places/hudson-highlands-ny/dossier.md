@@ -1,0 +1,22 @@
+# Place Dossier — Hudson Highlands, NY
+
+**Map Frame**: `41.4000° N, 73.9650° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1892 → 1938 → 1957 → 1981 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1842–2026)
+- **1851** — Hudson River Railroad opens along the eastern cliffside. (`41.4180, -73.9595`)
+- **1861** — West Point Foundry casts Parrott cannons at Cold Spring. (`41.4150, -73.9510`)
+- **1883** — West Shore Railroad bores tunnels beneath West Point. (`41.3910, -73.9540`)
+- **1897** — Battle Monument rises atop Trophy Point overlooking the river. (`41.3948, -73.9562`)
+- **1902** — Pollepel Island castle rises north of Storm King. (`41.4550, -73.9885`)
+- **1908** — Constitution Island joins West Point military reservation. (`41.4015, -73.9475`)
+- **1910** — Cadet Chapel crowns the granite ridge above West Point. (`41.3915, -73.9625`)
+- **1922** — Storm King Highway carves a ledge along sheer cliffs. (`41.4250, -73.9840`)
+- **1924** — Bear Mountain Bridge spans the southern Highlands gorge. (`41.3202, -73.9835`)
+- **1928** — Black Rock Forest opens for woodland research above Cornwall. (`41.4040, -74.0120`)
+- **1936** — Breakneck Ridge tunnel carries Route 9D along the east shore. (`41.4450, -73.9785`)
+- **1963** — Scenic Hudson forms to protect Storm King Mountain. (`41.4280, -73.9860`)
+- **1970** — Hudson Highlands State Park preserves east-shore granite peaks. (`41.4420, -73.9620`)
+- **1980** — Storm King preservation settlement halts pumped-storage power plant. (`41.4265, -73.9825`)
+- **1995** — Foundry Cove Superfund marshland cleanup restores tidal bay. (`41.4130, -73.9530`)
+- **2013** — West Point Foundry Preserve opens as an outdoor museum. (`41.4155, -73.9495`)

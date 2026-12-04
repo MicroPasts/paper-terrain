@@ -1,0 +1,551 @@
+{
+  "title": "Duluth, MN",
+  "lat": 46.792,
+  "lon": -92.105,
+  "halfKm": 5.0,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1895,
+    1920,
+    1953,
+    1975,
+    1993,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1895.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 15.2,
+      "file": "layers/historical/usgs_1953.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 30.0,
+      "file": "layers/historical/usgs_1975.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 49.0,
+      "file": "layers/historical/usgs_1993.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.9
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1895
+    ],
+    [
+      17.0,
+      1953
+    ],
+    [
+      32.0,
+      1975
+    ],
+    [
+      51.0,
+      1993
+    ],
+    [
+      71.1,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1871:",
+      "caption": "Residents dig Duluth Ship Canal straight through Minnesota Point.",
+      "xKm": 0.93,
+      "zKm": 1.45,
+      "panelYawDeg": -28,
+      "isAreaWide": false,
+      "tStart": 8.5,
+      "tEnd": 12.32,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1891:",
+      "caption": "Incline Railway climbs six hundred feet up the basalt bluff.",
+      "xKm": -0.27,
+      "zKm": 0.61,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 19.2,
+      "tEnd": 23.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1901:",
+      "caption": "Skyline Parkway traces the ancient Glacial Lake Duluth shoreline.",
+      "xKm": -0.99,
+      "zKm": -0.67,
+      "panelYawDeg": 62,
+      "isAreaWide": false,
+      "tStart": 30.2,
+      "tEnd": 34.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1930:",
+      "caption": "Aerial Lift Bridge converts to vertical-lift steel span.",
+      "xKm": 0.93,
+      "zKm": 1.45,
+      "panelYawDeg": -48,
+      "isAreaWide": false,
+      "tStart": 41.0,
+      "tEnd": 44.82,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1959:",
+      "caption": "St. Lawrence Seaway opens Duluth Harbor to ocean freighters.",
+      "xKm": 0.53,
+      "zKm": 2.23,
+      "panelYawDeg": 32,
+      "isAreaWide": false,
+      "tStart": 51.8,
+      "tEnd": 55.62,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1986:",
+      "caption": "Lakewalk timber promenade opens along Canal Park's shore.",
+      "xKm": 1.07,
+      "zKm": 1.0,
+      "panelYawDeg": -18,
+      "isAreaWide": false,
+      "tStart": 63.2,
+      "tEnd": 67.02,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1870:",
+      "caption": "Lake Superior and Mississippi Railroad reaches Duluth's waterfront.",
+      "xKm": 0.04,
+      "zKm": 1.06,
+      "era": "1895"
+    },
+    {
+      "year": "1871:",
+      "caption": "Residents dig Duluth Ship Canal straight through Minnesota Point.",
+      "xKm": 0.93,
+      "zKm": 1.45,
+      "era": "1895"
+    },
+    {
+      "year": "1891:",
+      "caption": "Incline Railway climbs six hundred feet up the basalt bluff.",
+      "xKm": -0.27,
+      "zKm": 0.61,
+      "era": "1895"
+    },
+    {
+      "year": "1892:",
+      "caption": "Union Depot Romanesque rail station opens downtown.",
+      "xKm": 0.0,
+      "zKm": 1.17,
+      "era": "1895"
+    },
+    {
+      "year": "1893:",
+      "caption": "Iron ore docks expand along Rice's Point and harbor.",
+      "xKm": -0.76,
+      "zKm": 3.78,
+      "era": "1895"
+    },
+    {
+      "year": "1901:",
+      "caption": "Skyline Parkway traces the ancient Glacial Lake Duluth shoreline.",
+      "xKm": -0.99,
+      "zKm": -0.67,
+      "era": "1895"
+    },
+    {
+      "year": "1905:",
+      "caption": "Aerial Transfer Bridge carries passengers across the ship canal.",
+      "xKm": 0.93,
+      "zKm": 1.45,
+      "era": "1895"
+    },
+    {
+      "year": "1908:",
+      "caption": "Glensheen Estate rises along Lake Superior's eastern shore.",
+      "xKm": 4.04,
+      "zKm": -2.56,
+      "era": "1895"
+    },
+    {
+      "year": "1930:",
+      "caption": "Aerial Lift Bridge converts to vertical-lift steel span.",
+      "xKm": 0.93,
+      "zKm": 1.45,
+      "era": "1953"
+    },
+    {
+      "year": "1939:",
+      "caption": "Enger Tower stone observatory crowns the western bluff.",
+      "xKm": -1.56,
+      "zKm": 1.78,
+      "era": "1953"
+    },
+    {
+      "year": "1959:",
+      "caption": "St. Lawrence Seaway opens Duluth Harbor to ocean freighters.",
+      "xKm": 0.53,
+      "zKm": 2.23,
+      "era": "1953"
+    },
+    {
+      "year": "1961:",
+      "caption": "Blatnik Bridge arches across St. Louis Bay to Superior.",
+      "xKm": 0.15,
+      "zKm": 4.4,
+      "era": "1975"
+    },
+    {
+      "year": "1973:",
+      "caption": "Lake Superior Marine Museum opens beside the ship canal.",
+      "xKm": 0.95,
+      "zKm": 1.36,
+      "era": "1975"
+    },
+    {
+      "year": "1986:",
+      "caption": "Lakewalk timber promenade opens along Canal Park's shore.",
+      "xKm": 1.07,
+      "zKm": 1.0,
+      "era": "1993"
+    },
+    {
+      "year": "1992:",
+      "caption": "Interstate 35 tunnels cap downtown's lakefront parklands.",
+      "xKm": 1.11,
+      "zKm": 0.11,
+      "era": "1993"
+    },
+    {
+      "year": "2016:",
+      "caption": "Lincoln Park craft district revitalizes West Superior Street.",
+      "xKm": -1.49,
+      "zKm": 2.62,
+      "era": "2026"
+    }
+  ],
+  "camShots": [],
+  "flightPath": [
+    {
+      "t": 0.0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 26.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 2.8,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 16.0,
+      "lxKm": 0,
+      "ly": 0.08,
+      "lzKm": 0,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 7.1,
+      "elevDeg": 42,
+      "azimDeg": -40,
+      "dist": 14.2,
+      "lxKm": 0.79,
+      "ly": 0.12,
+      "lzKm": 1.23,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 10.41,
+      "elevDeg": 34,
+      "azimDeg": -28,
+      "dist": 12.6,
+      "lxKm": 0.93,
+      "ly": 0.14,
+      "lzKm": 1.45,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 13.52,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 14.4,
+      "lxKm": 0.7,
+      "ly": 0.1,
+      "lzKm": 1.09,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 15.6,
+      "elevDeg": 78,
+      "azimDeg": 9.6,
+      "dist": 21.5,
+      "lxKm": -0.11,
+      "ly": 0.06,
+      "lzKm": 0.24,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 17.8,
+      "elevDeg": 54,
+      "azimDeg": 12,
+      "dist": 15.0,
+      "lxKm": -0.23,
+      "ly": 0.12,
+      "lzKm": 0.52,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 21.11,
+      "elevDeg": 46,
+      "azimDeg": 24,
+      "dist": 13.4,
+      "lxKm": -0.27,
+      "ly": 0.14,
+      "lzKm": 0.61,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 24.22,
+      "elevDeg": 56,
+      "azimDeg": 34,
+      "dist": 15.200000000000001,
+      "lxKm": -0.2,
+      "ly": 0.1,
+      "lzKm": 0.46,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 28.8,
+      "elevDeg": 34,
+      "azimDeg": 50,
+      "dist": 13.4,
+      "lxKm": -0.84,
+      "ly": 0.12,
+      "lzKm": -0.57,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 32.11,
+      "elevDeg": 26,
+      "azimDeg": 62,
+      "dist": 11.8,
+      "lxKm": -0.99,
+      "ly": 0.14,
+      "lzKm": -0.67,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 35.22,
+      "elevDeg": 36,
+      "azimDeg": 72,
+      "dist": 13.600000000000001,
+      "lxKm": -0.74,
+      "ly": 0.1,
+      "lzKm": -0.5,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 37.4,
+      "elevDeg": 78,
+      "azimDeg": -19.2,
+      "dist": 21.5,
+      "lxKm": 0.37,
+      "ly": 0.06,
+      "lzKm": 0.58,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 39.6,
+      "elevDeg": 62,
+      "azimDeg": -60,
+      "dist": 15.6,
+      "lxKm": 0.79,
+      "ly": 0.12,
+      "lzKm": 1.23,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 42.91,
+      "elevDeg": 54,
+      "azimDeg": -48,
+      "dist": 14.0,
+      "lxKm": 0.93,
+      "ly": 0.14,
+      "lzKm": 1.45,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 46.02,
+      "elevDeg": 64,
+      "azimDeg": -38,
+      "dist": 15.8,
+      "lxKm": 0.7,
+      "ly": 0.1,
+      "lzKm": 1.09,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 50.4,
+      "elevDeg": 36,
+      "azimDeg": 20,
+      "dist": 13.6,
+      "lxKm": 0.45,
+      "ly": 0.12,
+      "lzKm": 1.9,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 53.71,
+      "elevDeg": 28,
+      "azimDeg": 32,
+      "dist": 12.0,
+      "lxKm": 0.53,
+      "ly": 0.14,
+      "lzKm": 2.23,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 56.82,
+      "elevDeg": 38,
+      "azimDeg": 42,
+      "dist": 13.8,
+      "lxKm": 0.4,
+      "ly": 0.1,
+      "lzKm": 1.67,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 59.6,
+      "elevDeg": 78,
+      "azimDeg": -7.2,
+      "dist": 21.5,
+      "lxKm": 0.43,
+      "ly": 0.06,
+      "lzKm": 0.4,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 61.8,
+      "elevDeg": 52,
+      "azimDeg": -30,
+      "dist": 14.799999999999999,
+      "lxKm": 0.91,
+      "ly": 0.12,
+      "lzKm": 0.85,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 65.11,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 13.2,
+      "lxKm": 1.07,
+      "ly": 0.14,
+      "lzKm": 1.0,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 68.22,
+      "elevDeg": 54,
+      "azimDeg": -8,
+      "dist": 15.0,
+      "lxKm": 0.8,
+      "ly": 0.1,
+      "lzKm": 0.75,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 71.2,
+      "elevDeg": 60,
+      "azimDeg": 4,
+      "dist": 22.0,
+      "lxKm": 0,
+      "ly": 0.04,
+      "lzKm": 0,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 74.8,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.0,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 77.7,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    }
+  ]
+}

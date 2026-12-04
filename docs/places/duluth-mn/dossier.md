@@ -1,0 +1,22 @@
+# Place Dossier — Duluth, MN
+
+**Map Frame**: `46.7920° N, 92.1050° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1895 → 1953 → 1975 → 1993 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1845–2026)
+- **1870** — Lake Superior and Mississippi Railroad reaches Duluth's waterfront. (`46.7825, -92.1045`)
+- **1871** — Residents dig Duluth Ship Canal straight through Minnesota Point. (`46.7790, -92.0928`)
+- **1891** — Incline Railway climbs six hundred feet up the basalt bluff. (`46.7865, -92.1085`)
+- **1892** — Union Depot Romanesque rail station opens downtown. (`46.7815, -92.1050`)
+- **1893** — Iron ore docks expand along Rice's Point and harbor. (`46.7580, -92.1150`)
+- **1901** — Skyline Parkway traces the ancient Glacial Lake Duluth shoreline. (`46.7980, -92.1180`)
+- **1905** — Aerial Transfer Bridge carries passengers across the ship canal. (`46.7790, -92.0928`)
+- **1908** — Glensheen Estate rises along Lake Superior's eastern shore. (`46.8150, -92.0520`)
+- **1930** — Aerial Lift Bridge converts to vertical-lift steel span. (`46.7790, -92.0928`)
+- **1939** — Enger Tower stone observatory crowns the western bluff. (`46.7760, -92.1255`)
+- **1959** — St. Lawrence Seaway opens Duluth Harbor to ocean freighters. (`46.7720, -92.0980`)
+- **1961** — Blatnik Bridge arches across St. Louis Bay to Superior. (`46.7510, -92.1030`)
+- **1973** — Lake Superior Marine Museum opens beside the ship canal. (`46.7798, -92.0925`)
+- **1986** — Lakewalk timber promenade opens along Canal Park's shore. (`46.7830, -92.0910`)
+- **1992** — Interstate 35 tunnels cap downtown's lakefront parklands. (`46.7910, -92.0905`)
+- **2016** — Lincoln Park craft district revitalizes West Superior Street. (`46.7685, -92.1245`)

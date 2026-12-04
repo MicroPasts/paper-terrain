@@ -1,0 +1,22 @@
+# Place Dossier — Boulder, CO
+
+**Map Frame**: `40.0200° N, 105.2800° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1902 → 1942 → 1966 → 1979 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1852–2026)
+- **1859** — Gold prospectors lay out Boulder beside Boulder Creek. (`40.0150, -105.2780`)
+- **1876** — University of Colorado builds Old Main on southern bluff. (`40.0085, -105.2735`)
+- **1898** — Colorado Chautauqua opens beneath the tilted Flatirons. (`39.9985, -105.2815`)
+- **1899** — City acquires Flagstaff Mountain slopes for mountain parks. (`40.0015, -105.3075`)
+- **1907** — Hotel Boulderado opens two blocks off Pearl Street. (`40.0195, -105.2795`)
+- **1919** — Architect Charles Klauder designs Tuscan-stone university campus. (`40.0076, -105.2659`)
+- **1924** — Folsom Field stadium opens along Boulder Creek's ridge. (`40.0095, -105.2669`)
+- **1936** — Civilian Conservation Corps builds Sunrise Amphitheater on Flagstaff. (`40.0010, -105.3085`)
+- **1952** — Denver-Boulder Turnpike links the foothills town to Denver. (`40.0020, -105.2520`)
+- **1954** — National Bureau of Standards opens laboratories along Broadway. (`39.9950, -105.2625`)
+- **1959** — Blue Line ordinance halts water mains above foothills elevation. (`40.0080, -105.2950`)
+- **1967** — Voters pass first municipal open-space sales tax in America. (`40.0360, -105.2990`)
+- **1967** — I.M. Pei's NCAR Mesa Lab opens on Table Mesa. (`39.9785, -105.2745`)
+- **1977** — Pearl Street Mall converts four downtown blocks for pedestrians. (`40.0176, -105.2797`)
+- **1984** — Boulder Creek Path opens continuous riparian bikeway. (`40.0138, -105.2845`)
+- **2013** — Front Range flood reshapes creek banks through Boulder Canyon. (`40.0145, -105.2980`)

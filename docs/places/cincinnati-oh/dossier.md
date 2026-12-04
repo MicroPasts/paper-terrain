@@ -1,0 +1,22 @@
+# Place Dossier — Cincinnati, OH
+
+**Map Frame**: `39.1080° N, 84.5150° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1898 → 1953 → 1970 → 1987 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1848–2026)
+- **1855** — Findlay Market iron market house opens in Over-the-Rhine. (`39.1155, -84.5190`)
+- **1867** — Roebling Suspension Bridge links Cincinnati to Covington. (`39.0925, -84.5095`)
+- **1870** — Eden Park reservoirs and gardens open atop Mount Adams. (`39.1145, -84.4920`)
+- **1872** — Mount Auburn Incline climbs the steep northern bluff. (`39.1180, -84.5130`)
+- **1875** — Cincinnati Zoo opens in the Clifton hills. (`39.1446, -84.5086`)
+- **1878** — Music Hall brick auditorium opens beside Washington Park. (`39.1095, -84.5190`)
+- **1880** — Rookwood Pottery opens overlooking the Ohio River valley. (`39.1078, -84.4995`)
+- **1886** — Cincinnati Art Museum opens on Mount Adams's crest. (`39.1140, -84.4970`)
+- **1893** — University of Cincinnati moves into hilltop Burnet Woods. (`39.1329, -84.5150`)
+- **1928** — Central Parkway replaces the filled Miami and Erie Canal. (`39.1075, -84.5165`)
+- **1931** — Carew Tower Art Deco skyscraper rises downtown. (`39.1003, -84.5136`)
+- **1933** — Cincinnati Union Terminal opens in Queensgate valley. (`39.1099, -84.5377`)
+- **1937** — Record Ohio River flood crests eighty feet above downtown. (`39.0955, -84.5080`)
+- **1970** — Riverfront Stadium opens along the public landing. (`39.0968, -84.5082`)
+- **1999** — Purple People Bridge converts rail span into pedestrian walkway. (`39.0992, -84.4968`)
+- **2012** — Smale Riverfront Park reconnects downtown to the Ohio River. (`39.0958, -84.5112`)

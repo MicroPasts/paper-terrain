@@ -1,0 +1,551 @@
+{
+  "title": "Seattle, WA",
+  "lat": 47.622,
+  "lon": -122.34,
+  "halfKm": 5.0,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1894,
+    1909,
+    1930,
+    1949,
+    1983,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1894.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 15.2,
+      "file": "layers/historical/usgs_1909.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 30.0,
+      "file": "layers/historical/usgs_1949.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 49.0,
+      "file": "layers/historical/usgs_1983.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.9
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1894
+    ],
+    [
+      17.0,
+      1909
+    ],
+    [
+      32.0,
+      1949
+    ],
+    [
+      51.0,
+      1983
+    ],
+    [
+      71.1,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1889:",
+      "caption": "Great Fire reshapes downtown into raised brick blocks.",
+      "xKm": 0.51,
+      "zKm": 2.2,
+      "panelYawDeg": -28,
+      "isAreaWide": false,
+      "tStart": 8.5,
+      "tEnd": 12.32,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1907:",
+      "caption": "Pike Place Market opens along Elliott Bay bluff.",
+      "xKm": -0.17,
+      "zKm": 1.37,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 19.2,
+      "tEnd": 23.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1911:",
+      "caption": "Hydraulic sluicing flattens Denny Hill into the bay.",
+      "xKm": -0.41,
+      "zKm": 0.5,
+      "panelYawDeg": 62,
+      "isAreaWide": false,
+      "tStart": 30.2,
+      "tEnd": 34.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1917:",
+      "caption": "Montlake Cut links Lake Washington to Puget Sound.",
+      "xKm": 2.64,
+      "zKm": -2.81,
+      "panelYawDeg": -48,
+      "isAreaWide": false,
+      "tStart": 41.0,
+      "tEnd": 44.82,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1962:",
+      "caption": "Space Needle rises for Century 21 Exposition.",
+      "xKm": -0.7,
+      "zKm": 0.17,
+      "panelYawDeg": 32,
+      "isAreaWide": false,
+      "tStart": 51.8,
+      "tEnd": 55.62,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1975:",
+      "caption": "Former coal plant reopens as Gas Works Park.",
+      "xKm": 0.42,
+      "zKm": -2.63,
+      "panelYawDeg": -18,
+      "isAreaWide": false,
+      "tStart": 63.2,
+      "tEnd": 67.02,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1852:",
+      "caption": "Timber settlers relocate to sheltered Pioneer Square.",
+      "xKm": 0.45,
+      "zKm": 2.28,
+      "era": "1894"
+    },
+    {
+      "year": "1889:",
+      "caption": "Great Fire reshapes downtown into raised brick blocks.",
+      "xKm": 0.51,
+      "zKm": 2.2,
+      "era": "1894"
+    },
+    {
+      "year": "1893:",
+      "caption": "Olmsted-planned Volunteer Park crowns Capitol Hill.",
+      "xKm": 1.88,
+      "zKm": -0.9,
+      "era": "1894"
+    },
+    {
+      "year": "1906:",
+      "caption": "Coal gasification plant opens on north Lake Union.",
+      "xKm": 0.42,
+      "zKm": -2.63,
+      "era": "1909"
+    },
+    {
+      "year": "1907:",
+      "caption": "Pike Place Market opens along Elliott Bay bluff.",
+      "xKm": -0.17,
+      "zKm": 1.37,
+      "era": "1909"
+    },
+    {
+      "year": "1909:",
+      "caption": "Dredged tideflats form artificial Harbor Island.",
+      "xKm": -0.9,
+      "zKm": 4.6,
+      "era": "1909"
+    },
+    {
+      "year": "1911:",
+      "caption": "Hydraulic sluicing flattens Denny Hill into the bay.",
+      "xKm": -0.41,
+      "zKm": 0.5,
+      "era": "1909"
+    },
+    {
+      "year": "1914:",
+      "caption": "Smith Tower rises over Pioneer Square.",
+      "xKm": 0.62,
+      "zKm": 2.24,
+      "era": "1909"
+    },
+    {
+      "year": "1917:",
+      "caption": "Montlake Cut links Lake Washington to Puget Sound.",
+      "xKm": 2.64,
+      "zKm": -2.81,
+      "era": "1949"
+    },
+    {
+      "year": "1932:",
+      "caption": "Aurora Bridge spans the Ship Canal between Queen Anne and Fremont.",
+      "xKm": -0.56,
+      "zKm": -2.85,
+      "era": "1949"
+    },
+    {
+      "year": "1936:",
+      "caption": "Washington Park Arboretum opens along Union Bay.",
+      "xKm": 3.41,
+      "zKm": -1.98,
+      "era": "1949"
+    },
+    {
+      "year": "1953:",
+      "caption": "Alaskan Way Viaduct opens along Elliott Bay.",
+      "xKm": -0.06,
+      "zKm": 1.76,
+      "era": "1983"
+    },
+    {
+      "year": "1962:",
+      "caption": "Space Needle rises for Century 21 Exposition.",
+      "xKm": -0.7,
+      "zKm": 0.17,
+      "era": "1983"
+    },
+    {
+      "year": "1975:",
+      "caption": "Former coal plant reopens as Gas Works Park.",
+      "xKm": 0.42,
+      "zKm": -2.63,
+      "era": "1983"
+    },
+    {
+      "year": "1976:",
+      "caption": "Freeway Park bridges concrete terraces over Interstate 5.",
+      "xKm": 0.72,
+      "zKm": 1.4,
+      "era": "1983"
+    },
+    {
+      "year": "2007:",
+      "caption": "Olympic Sculpture Park opens on former fuel terminal.",
+      "xKm": -1.15,
+      "zKm": 0.6,
+      "era": "2026"
+    }
+  ],
+  "camShots": [],
+  "flightPath": [
+    {
+      "t": 0.0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 26.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 2.8,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 16.0,
+      "lxKm": 0,
+      "ly": 0.08,
+      "lzKm": 0,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 7.1,
+      "elevDeg": 42,
+      "azimDeg": -40,
+      "dist": 14.2,
+      "lxKm": 0.43,
+      "ly": 0.12,
+      "lzKm": 1.87,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 10.41,
+      "elevDeg": 34,
+      "azimDeg": -28,
+      "dist": 12.6,
+      "lxKm": 0.51,
+      "ly": 0.14,
+      "lzKm": 2.2,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 13.52,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 14.4,
+      "lxKm": 0.38,
+      "ly": 0.1,
+      "lzKm": 1.65,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 15.6,
+      "elevDeg": 78,
+      "azimDeg": 9.6,
+      "dist": 21.5,
+      "lxKm": -0.07,
+      "ly": 0.06,
+      "lzKm": 0.55,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 17.8,
+      "elevDeg": 54,
+      "azimDeg": 12,
+      "dist": 15.0,
+      "lxKm": -0.14,
+      "ly": 0.12,
+      "lzKm": 1.16,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 21.11,
+      "elevDeg": 46,
+      "azimDeg": 24,
+      "dist": 13.4,
+      "lxKm": -0.17,
+      "ly": 0.14,
+      "lzKm": 1.37,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 24.22,
+      "elevDeg": 56,
+      "azimDeg": 34,
+      "dist": 15.200000000000001,
+      "lxKm": -0.13,
+      "ly": 0.1,
+      "lzKm": 1.03,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 28.8,
+      "elevDeg": 34,
+      "azimDeg": 50,
+      "dist": 13.4,
+      "lxKm": -0.35,
+      "ly": 0.12,
+      "lzKm": 0.42,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 32.11,
+      "elevDeg": 26,
+      "azimDeg": 62,
+      "dist": 11.8,
+      "lxKm": -0.41,
+      "ly": 0.14,
+      "lzKm": 0.5,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 35.22,
+      "elevDeg": 36,
+      "azimDeg": 72,
+      "dist": 13.600000000000001,
+      "lxKm": -0.31,
+      "ly": 0.1,
+      "lzKm": 0.38,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 37.4,
+      "elevDeg": 78,
+      "azimDeg": -19.2,
+      "dist": 21.5,
+      "lxKm": 1.06,
+      "ly": 0.06,
+      "lzKm": -1.12,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 39.6,
+      "elevDeg": 62,
+      "azimDeg": -60,
+      "dist": 15.6,
+      "lxKm": 2.24,
+      "ly": 0.12,
+      "lzKm": -2.39,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 42.91,
+      "elevDeg": 54,
+      "azimDeg": -48,
+      "dist": 14.0,
+      "lxKm": 2.64,
+      "ly": 0.14,
+      "lzKm": -2.81,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 46.02,
+      "elevDeg": 64,
+      "azimDeg": -38,
+      "dist": 15.8,
+      "lxKm": 1.98,
+      "ly": 0.1,
+      "lzKm": -2.11,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 50.4,
+      "elevDeg": 36,
+      "azimDeg": 20,
+      "dist": 13.6,
+      "lxKm": -0.59,
+      "ly": 0.12,
+      "lzKm": 0.14,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 53.71,
+      "elevDeg": 28,
+      "azimDeg": 32,
+      "dist": 12.0,
+      "lxKm": -0.7,
+      "ly": 0.14,
+      "lzKm": 0.17,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 56.82,
+      "elevDeg": 38,
+      "azimDeg": 42,
+      "dist": 13.8,
+      "lxKm": -0.52,
+      "ly": 0.1,
+      "lzKm": 0.13,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 59.6,
+      "elevDeg": 78,
+      "azimDeg": -7.2,
+      "dist": 21.5,
+      "lxKm": 0.17,
+      "ly": 0.06,
+      "lzKm": -1.05,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 61.8,
+      "elevDeg": 52,
+      "azimDeg": -30,
+      "dist": 14.799999999999999,
+      "lxKm": 0.36,
+      "ly": 0.12,
+      "lzKm": -2.24,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 65.11,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 13.2,
+      "lxKm": 0.42,
+      "ly": 0.14,
+      "lzKm": -2.63,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 68.22,
+      "elevDeg": 54,
+      "azimDeg": -8,
+      "dist": 15.0,
+      "lxKm": 0.32,
+      "ly": 0.1,
+      "lzKm": -1.97,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 71.2,
+      "elevDeg": 60,
+      "azimDeg": 4,
+      "dist": 22.0,
+      "lxKm": 0,
+      "ly": 0.04,
+      "lzKm": 0,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 74.8,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.0,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 77.7,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    }
+  ]
+}

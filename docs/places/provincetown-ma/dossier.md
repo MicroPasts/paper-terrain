@@ -1,0 +1,22 @@
+# Place Dossier — Provincetown, MA
+
+**Map Frame**: `42.0560° N, 70.1850° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1887 → 1944 → 1958 → 1974 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1837–2026)
+- **1853** — Pilgrims' harbor grows into a bustling whaling and cod port. (`42.0505, -70.1845`)
+- **1872** — Peaked Hill Bars Lifesaving Station guards outer Atlantic shoals. (`42.0825, -70.1725`)
+- **1873** — Old Colony Railroad reaches Provincetown Harbor wharves. (`42.0525, -70.1860`)
+- **1875** — Long Point Lighthouse guides vessels around the sand spit. (`42.0332, -70.1688`)
+- **1876** — Race Point Lighthouse rebuilds on the shifting outer tip. (`42.0623, -70.2435`)
+- **1893** — Province Lands dunes come under state forest stabilization. (`42.0735, -70.2050`)
+- **1899** — Charles Hawthorne opens Cape Cod School of Art. (`42.0490, -70.1945`)
+- **1910** — Granite Pilgrim Monument rises atop High Pole Hill. (`42.0526, -70.1886`)
+- **1914** — Provincetown Art Association opens gallery on Commercial Street. (`42.0575, -70.1765`)
+- **1915** — Provincetown Players stage Eugene O'Neill on Lewis Wharf. (`42.0565, -70.1785`)
+- **1930** — MacMillan Wharf becomes the center of the fishing fleet. (`42.0495, -70.1835`)
+- **1948** — Provincetown Municipal Airport opens amid outer beach marshes. (`42.0719, -70.2214`)
+- **1961** — Cape Cod National Seashore protects the parabolic dune fields. (`42.0760, -70.1950`)
+- **1967** — Province Lands Bike Trail winds through Hatches Harbor dunes. (`42.0680, -70.2290`)
+- **1975** — Center for Coastal Studies launches whale research from harbor. (`42.0498, -70.1842`)
+- **1999** — Hatches Harbor dike opens to restore salt marsh tides. (`42.0695, -70.2335`)

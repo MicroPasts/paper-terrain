@@ -76,3 +76,20 @@ Chronological creative log of **Paper Terrain** (`2026-11-25` → present), form
 - Checked Diamond Head, Punchbowl, and Koʻolau ridges in 3DEP relief. `[img](screenshots/2026-12-03/18_research_honolulu_3dep_hillshade.png)`
 - Pulled 1904 Mount Desert Island showing Sieur de Monts National Monument. `[img](screenshots/2026-12-03/19_research_acadia_1904_topo.png)`
 - Audited Crater Lake’s volcanic caldera bowl and Wizard Island in 3DEP. `[img](screenshots/2026-12-03/20_research_crater_lake_3dep_hillshade.png)`
+
+## 2026-12-04 — Scouting Offbeat & Lesser-Known Topographies
+
+- Explored Butte, Montana where the Berkeley Pit swallowed entire neighborhoods. `[img](screenshots/2026-12-04/01a_research_butte-mt_early_topo.png)`
+- Audited the terraced open-pit copper crater carved beside Butte in 3DEP. `[img](screenshots/2026-12-04/01b_research_butte-mt_3dep_hillshade.png)`
+- Pulled an 1887 coastal chart of Provincetown and the curling Cape Cod hook. `[img](screenshots/2026-12-04/02a_research_provincetown-ma_early_topo.png)`
+- Examined Provincetown’s wind-sculpted parabolic dunes in 3DEP hillshade. `[img](screenshots/2026-12-04/02b_research_provincetown-ma_3dep_hillshade.png)`
+- Inspected car-free Mackinac Island rising out of the Straits of Mackinac. `[img](screenshots/2026-12-04/03a_research_mackinac-island-mi_early_topo.png)`
+- Checked Mackinac’s wave-cut limestone cliffs in bare-earth 3DEP relief. `[img](screenshots/2026-12-04/03b_research_mackinac-island-mi_3dep_hillshade.png)`
+- Pulled 1902 ochre Mule Mountains contours around Old Bisbee, Arizona. `[img](screenshots/2026-12-04/04a_research_bisbee-az_early_topo.png)`
+- Audited Bisbee’s steep canyons and terraced Lavender Pit in 3DEP hillshade. `[img](screenshots/2026-12-04/04b_research_bisbee-az_3dep_hillshade.png)`
+- Explored 1927 Astoria where the four-mile Columbia River meets the Pacific. `[img](screenshots/2026-12-04/05a_research_astoria-or_early_topo.png)`
+- Checked Astoria’s timbered peninsula and Youngs Bay in 3DEP hillshade. `[img](screenshots/2026-12-04/05b_research_astoria-or_3dep_hillshade.png)`
+- Pulled 1897 sepia contours of Telluride wedged inside its glacial box canyon. `[img](screenshots/2026-12-04/06a_research_telluride-co_early_topo.png)`
+- Audited 4,700 feet of box-canyon walls framing Telluride in 3DEP relief. `[img](screenshots/2026-12-04/06b_research_telluride-co_3dep_hillshade.png)`
+- Explored Savannah’s geometric ward squares meeting braided tidal marshes. `[img](screenshots/2026-12-04/07a_research_savannah-ga_early_topo.png)`
+- Inspected Savannah and Hutchinson Island’s subtle coastal channels in 3DEP. `[img](screenshots/2026-12-04/07b_research_savannah-ga_3dep_hillshade.png)`

@@ -1,0 +1,551 @@
+{
+  "title": "Hollywood Hills, CA",
+  "lat": 34.105,
+  "lon": -118.295,
+  "halfKm": 5.0,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1894,
+    1915,
+    1926,
+    1953,
+    1972,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1894.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 15.2,
+      "file": "layers/historical/usgs_1926.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 30.0,
+      "file": "layers/historical/usgs_1953.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 49.0,
+      "file": "layers/historical/usgs_1972.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.9
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1894
+    ],
+    [
+      17.0,
+      1926
+    ],
+    [
+      32.0,
+      1953
+    ],
+    [
+      51.0,
+      1972
+    ],
+    [
+      71.1,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1896:",
+      "caption": "Griffith J. Griffith donates three thousand canyon acres.",
+      "xKm": 0.07,
+      "zKm": -3.51,
+      "panelYawDeg": -28,
+      "isAreaWide": false,
+      "tStart": 8.5,
+      "tEnd": 12.32,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1907:",
+      "caption": "Silver Lake Reservoir fills in eastern valley basin.",
+      "xKm": 2.77,
+      "zKm": 1.28,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 19.2,
+      "tEnd": 23.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1921:",
+      "caption": "Frank Lloyd Wright completes Hollyhock House on Olive Hill.",
+      "xKm": 0.04,
+      "zKm": 0.57,
+      "panelYawDeg": 62,
+      "isAreaWide": false,
+      "tStart": 30.2,
+      "tEnd": 34.02,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1923:",
+      "caption": "Hollywoodland hillside sign rises along Mount Lee.",
+      "xKm": -2.44,
+      "zKm": -3.24,
+      "panelYawDeg": -48,
+      "isAreaWide": false,
+      "tStart": 41.0,
+      "tEnd": 44.82,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1935:",
+      "caption": "Griffith Observatory opens atop Mount Hollywood's south slope.",
+      "xKm": -0.5,
+      "zKm": -1.49,
+      "panelYawDeg": 32,
+      "isAreaWide": false,
+      "tStart": 51.8,
+      "tEnd": 55.62,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1962:",
+      "caption": "Dodger Stadium opens in sculpted Chavez Ravine.",
+      "xKm": 4.4,
+      "zKm": 3.46,
+      "panelYawDeg": -18,
+      "isAreaWide": false,
+      "tStart": 63.2,
+      "tEnd": 67.02,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1886:",
+      "caption": "Elysian Park opens across eastern hillside canyons.",
+      "xKm": 4.4,
+      "zKm": 2.36,
+      "era": "1894"
+    },
+    {
+      "year": "1887:",
+      "caption": "Wilcox family subdivides Hollywood orchards along Prospect Avenue.",
+      "xKm": -2.92,
+      "zKm": 0.38,
+      "era": "1894"
+    },
+    {
+      "year": "1896:",
+      "caption": "Griffith J. Griffith donates three thousand canyon acres.",
+      "xKm": 0.07,
+      "zKm": -3.51,
+      "era": "1894"
+    },
+    {
+      "year": "1907:",
+      "caption": "Silver Lake Reservoir fills in eastern valley basin.",
+      "xKm": 2.77,
+      "zKm": 1.28,
+      "era": "1926"
+    },
+    {
+      "year": "1911:",
+      "caption": "Nestor Film Company opens first Hollywood movie studio.",
+      "xKm": -2.4,
+      "zKm": 0.78,
+      "era": "1926"
+    },
+    {
+      "year": "1921:",
+      "caption": "Frank Lloyd Wright completes Hollyhock House on Olive Hill.",
+      "xKm": 0.04,
+      "zKm": 0.57,
+      "era": "1926"
+    },
+    {
+      "year": "1922:",
+      "caption": "Hollywood Bowl amphitheater opens in Bolton Canyon.",
+      "xKm": -4.06,
+      "zKm": -0.8,
+      "era": "1926"
+    },
+    {
+      "year": "1923:",
+      "caption": "Hollywoodland hillside sign rises along Mount Lee.",
+      "xKm": -2.44,
+      "zKm": -3.24,
+      "era": "1926"
+    },
+    {
+      "year": "1927:",
+      "caption": "Grauman's Chinese Theatre opens on Hollywood Boulevard.",
+      "xKm": -4.23,
+      "zKm": 0.33,
+      "era": "1926"
+    },
+    {
+      "year": "1930:",
+      "caption": "Greek Theatre opens inside Vermont Canyon.",
+      "xKm": -0.12,
+      "zKm": -1.64,
+      "era": "1953"
+    },
+    {
+      "year": "1935:",
+      "caption": "Griffith Observatory opens atop Mount Hollywood's south slope.",
+      "xKm": -0.5,
+      "zKm": -1.49,
+      "era": "1953"
+    },
+    {
+      "year": "1938:",
+      "caption": "Concrete channelization reshapes the Los Angeles River.",
+      "xKm": 2.58,
+      "zKm": -1.89,
+      "era": "1953"
+    },
+    {
+      "year": "1954:",
+      "caption": "Hollywood Freeway opens through Cahuenga Pass.",
+      "xKm": -1.94,
+      "zKm": -0.11,
+      "era": "1953"
+    },
+    {
+      "year": "1956:",
+      "caption": "Capitol Records circular tower rises near Vine Street.",
+      "xKm": -2.88,
+      "zKm": 0.21,
+      "era": "1972"
+    },
+    {
+      "year": "1962:",
+      "caption": "Dodger Stadium opens in sculpted Chavez Ravine.",
+      "xKm": 4.4,
+      "zKm": 3.46,
+      "era": "1972"
+    },
+    {
+      "year": "1999:",
+      "caption": "Red Line subway links Hollywood Boulevard beneath the hills.",
+      "xKm": -2.77,
+      "zKm": 0.38,
+      "era": "2026"
+    }
+  ],
+  "camShots": [],
+  "flightPath": [
+    {
+      "t": 0.0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 26.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 2.8,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 16.0,
+      "lxKm": 0,
+      "ly": 0.08,
+      "lzKm": 0,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 7.1,
+      "elevDeg": 42,
+      "azimDeg": -40,
+      "dist": 14.2,
+      "lxKm": 0.06,
+      "ly": 0.12,
+      "lzKm": -2.98,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 10.41,
+      "elevDeg": 34,
+      "azimDeg": -28,
+      "dist": 12.6,
+      "lxKm": 0.07,
+      "ly": 0.14,
+      "lzKm": -3.51,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 13.52,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 14.4,
+      "lxKm": 0.05,
+      "ly": 0.1,
+      "lzKm": -2.63,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 15.6,
+      "elevDeg": 78,
+      "azimDeg": 9.6,
+      "dist": 21.5,
+      "lxKm": 1.11,
+      "ly": 0.06,
+      "lzKm": 0.51,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 17.8,
+      "elevDeg": 54,
+      "azimDeg": 12,
+      "dist": 15.0,
+      "lxKm": 2.35,
+      "ly": 0.12,
+      "lzKm": 1.09,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 21.11,
+      "elevDeg": 46,
+      "azimDeg": 24,
+      "dist": 13.4,
+      "lxKm": 2.77,
+      "ly": 0.14,
+      "lzKm": 1.28,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 24.22,
+      "elevDeg": 56,
+      "azimDeg": 34,
+      "dist": 15.200000000000001,
+      "lxKm": 2.08,
+      "ly": 0.1,
+      "lzKm": 0.96,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 28.8,
+      "elevDeg": 34,
+      "azimDeg": 50,
+      "dist": 13.4,
+      "lxKm": 0.03,
+      "ly": 0.12,
+      "lzKm": 0.48,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 32.11,
+      "elevDeg": 26,
+      "azimDeg": 62,
+      "dist": 11.8,
+      "lxKm": 0.04,
+      "ly": 0.14,
+      "lzKm": 0.57,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 35.22,
+      "elevDeg": 36,
+      "azimDeg": 72,
+      "dist": 13.600000000000001,
+      "lxKm": 0.03,
+      "ly": 0.1,
+      "lzKm": 0.43,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 37.4,
+      "elevDeg": 78,
+      "azimDeg": -19.2,
+      "dist": 21.5,
+      "lxKm": -0.98,
+      "ly": 0.06,
+      "lzKm": -1.3,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 39.6,
+      "elevDeg": 62,
+      "azimDeg": -60,
+      "dist": 15.6,
+      "lxKm": -2.07,
+      "ly": 0.12,
+      "lzKm": -2.75,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 42.91,
+      "elevDeg": 54,
+      "azimDeg": -48,
+      "dist": 14.0,
+      "lxKm": -2.44,
+      "ly": 0.14,
+      "lzKm": -3.24,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 46.02,
+      "elevDeg": 64,
+      "azimDeg": -38,
+      "dist": 15.8,
+      "lxKm": -1.83,
+      "ly": 0.1,
+      "lzKm": -2.43,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 50.4,
+      "elevDeg": 36,
+      "azimDeg": 20,
+      "dist": 13.6,
+      "lxKm": -0.42,
+      "ly": 0.12,
+      "lzKm": -1.27,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 53.71,
+      "elevDeg": 28,
+      "azimDeg": 32,
+      "dist": 12.0,
+      "lxKm": -0.5,
+      "ly": 0.14,
+      "lzKm": -1.49,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 56.82,
+      "elevDeg": 38,
+      "azimDeg": 42,
+      "dist": 13.8,
+      "lxKm": -0.38,
+      "ly": 0.1,
+      "lzKm": -1.12,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 59.6,
+      "elevDeg": 78,
+      "azimDeg": -7.2,
+      "dist": 21.5,
+      "lxKm": 1.76,
+      "ly": 0.06,
+      "lzKm": 1.38,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 61.8,
+      "elevDeg": 52,
+      "azimDeg": -30,
+      "dist": 14.799999999999999,
+      "lxKm": 3.74,
+      "ly": 0.12,
+      "lzKm": 2.94,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 65.11,
+      "elevDeg": 44,
+      "azimDeg": -18,
+      "dist": 13.2,
+      "lxKm": 4.4,
+      "ly": 0.14,
+      "lzKm": 3.46,
+      "fov": 32.0,
+      "hold": false
+    },
+    {
+      "t": 68.22,
+      "elevDeg": 54,
+      "azimDeg": -8,
+      "dist": 15.0,
+      "lxKm": 3.3,
+      "ly": 0.1,
+      "lzKm": 2.59,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 71.2,
+      "elevDeg": 60,
+      "azimDeg": 4,
+      "dist": 22.0,
+      "lxKm": 0,
+      "ly": 0.04,
+      "lzKm": 0,
+      "fov": 33.0,
+      "hold": false
+    },
+    {
+      "t": 74.8,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.0,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 77.7,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 28.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0,
+      "fov": 33.5,
+      "hold": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Place Dossier — Marin Headlands, CA
+
+**Map Frame**: `37.8450° N, 122.4950° W` (`halfKm = 5.0 km`, `10 × 10 km` Tier 2 Standard Atlas)  
+**Map Lineage**: `1895 → 1915 → 1950 → 1973 → 2026` (hydro-flattened USGS 3DEP Bare-Earth LiDAR)
+
+## Verified Landmarks & Dates (50-Year Horizon: 1845–2026)
+- **1855** — Point Bonita Lighthouse warns ships entering the Golden Gate. (`37.8156, -122.5295`)
+- **1868** — Sausalito Land and Ferry Company links Marin to San Francisco. (`37.8565, -122.4790`)
+- **1875** — North Pacific Coast Railroad opens along Richardson Bay. (`37.8780, -122.5120`)
+- **1897** — Fort Baker coastal artillery posts rise at Horseshoe Bay. (`37.8355, -122.4785`)
+- **1904** — Fort Barry expands across the coastal Marin Headlands valleys. (`37.8275, -122.5210`)
+- **1907** — Rodeo Lagoon garrison connects through Baker-Barry Tunnel. (`37.8315, -122.5360`)
+- **1937** — Golden Gate Bridge and Waldo Tunnel open Marin to cars. (`37.8280, -122.4795`)
+- **1942** — Marinship wartime shipyard rises along Sausalito's waterfront. (`37.8665, -122.4935`)
+- **1943** — Battery Townsley hides sixteen-inch guns inside coastal cliffs. (`37.8295, -122.5340`)
+- **1954** — Nike missile site SF-88 opens above Rodeo Valley. (`37.8282, -122.5292`)
+- **1957** — Bay Model hydraulic basin opens in a Marinship warehouse. (`37.8645, -122.4945`)
+- **1972** — Golden Gate National Recreation Area protects the Headlands. (`37.8270, -122.4995`)
+- **1975** — Marine Mammal Center opens rescue hospital in Marin Headlands. (`37.8355, -122.5315`)
+- **1986** — Headlands Center for the Arts restores Fort Barry barracks. (`37.8272, -122.5220`)
+- **2008** — Cavallo Point lodge restores historic Fort Baker parade ground. (`37.8365, -122.4790`)
+- **2012** — Point Bonita suspension footbridge reopens to coastal visitors. (`37.8158, -122.5290`)
