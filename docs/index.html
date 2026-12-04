@@ -71,12 +71,12 @@
   .seg-btn.active { background: #F5F2EC; color: #121212; }
 
   /* Unified Bottom Horizontal Map + Event Dot Timeline */
-  .horizon-dock { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 25; width: min(92vw, 960px); min-height: 54px; padding: 0 14px 0 0; display: flex; align-items: center; gap: 14px; }
+  .horizon-dock { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 25; width: min(92vw, 960px); min-height: 54px; padding: 0 14px 0 0; border: 0; box-shadow: 0 8px 28px rgba(0,0,0,0.24); display: flex; align-items: center; gap: 14px; }
   .horizon-dock.hidden { display: none; }
-  .tour-btn { width: 52px; height: 54px; flex-shrink: 0; padding: 0; border: 0; border-right: 1px solid rgba(255,255,255,0.12); border-radius: 5px 0 0 5px; background: transparent; color: #F5F2EC; }
+  .tour-btn { width: 52px; height: 54px; flex-shrink: 0; padding: 0; border: 0; border-right: 1px solid rgba(255,255,255,0.10); border-radius: 6px 0 0 6px; background: transparent; color: #F5F2EC; }
   .tour-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
-  .tour-btn.playing { background: #DA623E; border-right-color: rgba(255,255,255,0.14); color: #FFF; }
-  .tour-btn.playing:hover { background: #E46D48; color: #FFF; }
+  .tour-btn.playing { background: transparent; color: #FFF; }
+  .tour-btn.playing:hover { background: rgba(255,255,255,0.10); color: #FFF; }
   .tour-btn .ico { width: 22px; height: 22px; }
   .dock-tc { font-family: 'GSM', monospace; font-size: 11px; color: #9A958E; flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
   .dock-tc .tc-cur { color: #EAE5DC; }
@@ -191,7 +191,7 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
         </button>
       </div>
-      <button id="studioToggleBtn" class="glass studio-toggle-btn" title="Frame & export video" style="display:none;">Export</button>
+      <button id="studioToggleBtn" class="glass studio-toggle-btn" title="Frame & export video" style="display:none;"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18-5.5 5.5 1.41 1.41L11 5.83V16h2V5.83l3.09 3.08L17.5 7.5 12 2z"/></svg><span>Export</span></button>
       <button id="muteBtn" class="glass icon-btn" title="Mute / Unmute audio" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);"></button>
       <div class="settings-wrap">
         <button id="settingsBtn" class="glass icon-btn" title="Display & Performance Settings" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);">

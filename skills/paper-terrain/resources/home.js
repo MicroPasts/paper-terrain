@@ -234,7 +234,9 @@ export async function mountHomeGallery({
       lat: p.lat ?? 42.4604, lon: p.lon ?? -71.3489, maxElev,
       rowX, rowZ, gx: initX, gz: initZ,
       group: tileGroup, slabGroup, dropY, isReturnTarget,
-      loaded: false, loadedAt: -1, topMat: null, sideMat: null, sign,
+      loaded: false, loadedAt: -1, riseP: isReturnTarget ? 1.0 : 0.0,
+      morphStartY: 0, morphStartOp: 1, morphStartTxt: 1, enterStartY: 0,
+      topMat: null, sideMat: null, sign,
     };
   });
 
@@ -397,8 +399,13 @@ export async function mountHomeGallery({
   // Unified sink-and-emerge morph state for Row <-> Grid switching & Grid column-count resize (zero sideways sliding!)
   let morph = null; // { phase: 'sink'|'rise', t: 0, sinkDur, riseDur, onSwap }
   function startSinkRiseMorph(onSwap, sinkDur = 0.26, riseDur = 0.85) {
-    if (entering) return;
+    if (entering || morph) return;
     userStepped = true;
+    for (const t of tiles) {
+      t.morphStartY = t.slabGroup.position.y;
+      t.morphStartOp = t.sign.topMat.opacity;
+      t.morphStartTxt = t.sign.textMat.opacity;
+    }
     morph = { phase: 'sink', t: 0, sinkDur, riseDur, onSwap };
   }
 
@@ -453,7 +460,7 @@ export async function mountHomeGallery({
   }
 
   function setHomeViewMode(nextMode) {
-    if (entering || nextMode === viewMode) return;
+    if (entering || morph || nextMode === viewMode) return;
     try { localStorage.setItem(VIEW_KEY, nextMode); } catch {}
     if (paperAudio?.playHoverGlow) paperAudio.playHoverGlow(nextMode === 'grid' ? 1 : -1);
     startSinkRiseMorph(() => {
@@ -476,7 +483,7 @@ export async function mountHomeGallery({
   syncModeChrome();
 
   function stepRow(delta) {
-    if (entering || !tiles.length || viewMode !== 'row') return;
+    if (entering || morph || !tiles.length || viewMode !== 'row') return;
     const next = clamp(rowIdx + delta, 0, tiles.length - 1);
     if (next === rowIdx) return;
     userStepped = true;
@@ -487,8 +494,10 @@ export async function mountHomeGallery({
   }
 
   function enterPlace(idx) {
-    if (entering || idx < 0 || !tiles[idx]) return;
+    if (entering || morph || idx < 0 || !tiles[idx]) return;
+    if (!tiles[idx].loaded || tiles[idx].riseP < 0.22) return;
     entering = true; enterT = 0; enterTile = tiles[idx]; rowIdx = idx; morph = null;
+    for (const t of tiles) t.enterStartY = t.slabGroup.position.y;
     navOverlay.style.opacity = '0'; navOverlay.style.pointerEvents = 'none';
     const ex = enterTile.group.position.x, ez = enterTile.group.position.z;
     tgt.lx = ex; tgt.lz = ez; tgt.ly = 0.05;
@@ -547,7 +556,7 @@ export async function mountHomeGallery({
 
   let wheelLock = 0;
   canvas.addEventListener('wheel', e => {
-    if (entering) return;
+    if (entering || morph) return;
     e.preventDefault();
     if (viewMode === 'grid') {
       userStepped = true;
@@ -564,7 +573,7 @@ export async function mountHomeGallery({
   }, { passive: false, signal });
 
   window.addEventListener('keydown', e => {
-    if (entering) return;
+    if (entering || morph) return;
     if (viewMode === 'grid') {
       const gm = getGridMetrics();
       if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); userStepped = true; gridScrollTgt = clamp(gridScrollTgt + GRID_STRIDE_Z, gm.minZ, gm.maxZ); tgt.lz = gridScrollTgt; }
@@ -629,22 +638,27 @@ export async function mountHomeGallery({
     const isGrid = viewMode === 'grid';
 
     // Advance unified sink-and-emerge morph (Row <-> Grid or Grid column reflow)
-    let morphRiseY = null;
+    let morphPhase = null, morphP = 0;
     if (morph) {
       morph.t += dt;
       if (morph.phase === 'sink') {
-        const p = clamp01(morph.t / morph.sinkDur);
-        morphRiseY = 1.0 - easeRise(p); // 1 -> 0 (sinking below floor)
-        if (p >= 1.0) {
+        morphPhase = 'sink';
+        morphP = clamp01(morph.t / morph.sinkDur);
+        if (morphP >= 1.0) {
           morph.onSwap();
           morph.phase = 'rise';
           morph.t = 0;
-          morphRiseY = 0.0;
+          morphPhase = 'rise';
+          morphP = 0.0;
         }
       } else {
-        const p = clamp01(morph.t / morph.riseDur);
-        morphRiseY = easeRise(p); // 0 -> 1 (emerging cleanly through grey floor)
-        if (p >= 1.0) morph = null;
+        morphPhase = 'rise';
+        morphP = clamp01(morph.t / morph.riseDur);
+        if (morphP >= 1.0) {
+          for (const t of tiles) { if (t.loaded) t.riseP = 1.0; }
+          morph = null;
+          morphPhase = null;
+        }
       }
     }
 
@@ -654,6 +668,14 @@ export async function mountHomeGallery({
 
     for (let i = 0; i < tiles.length; i++) {
       const t = tiles[i];
+      // Advance monotonic riseP even if culled, so scrolling mid-intro never pops slabs!
+      if (!entering && !morphPhase && !t.isReturnTarget && t.loaded) {
+        const baseStart = isReturn ? 0.04 : (0.06 + Math.min(i, 12) * 0.12);
+        if (userStepped || introElapsed >= baseStart) {
+          const dur = userStepped ? 0.55 : RISE_DUR;
+          t.riseP = Math.min(1.0, t.riseP + dt / dur);
+        }
+      }
       const inView = entering
         ? (t === enterTile || (Math.abs(t.gx - cam.lx) < cullX && Math.abs(t.gz - cam.lz) < cullZ))
         : (Math.abs(t.gx - cam.lx) < cullX && Math.abs(t.gz - cam.lz) < cullZ);
@@ -661,22 +683,26 @@ export async function mountHomeGallery({
       if (!inView) continue;
 
       if (!entering) {
-        if (morphRiseY !== null) {
-          t.slabGroup.position.y = lerp(-t.dropY, 0, morphRiseY);
-          t.sign.topMat.opacity = morphRiseY;
-          t.sign.edgeMat.opacity = morphRiseY;
-          t.sign.textMat.opacity = morphRiseY;
+        if (morphPhase === 'sink') {
+          const s = easeRise(morphP);
+          t.slabGroup.position.y = lerp(t.morphStartY, -t.dropY, s);
+          t.sign.topMat.opacity = lerp(t.morphStartOp, 0, s);
+          t.sign.edgeMat.opacity = lerp(t.morphStartOp, 0, s);
+          t.sign.textMat.opacity = lerp(t.morphStartTxt, 0, s);
+        } else if (morphPhase === 'rise') {
+          const r = easeRise(morphP);
+          t.slabGroup.position.y = lerp(-t.dropY, 0, r);
+          t.sign.topMat.opacity = r;
+          t.sign.edgeMat.opacity = r;
+          t.sign.textMat.opacity = r;
         } else if (t.isReturnTarget) {
           t.slabGroup.position.y = 0;
           t.sign.topMat.opacity = 1.0; t.sign.edgeMat.opacity = 1.0; t.sign.textMat.opacity = 1.0;
         } else {
-          const baseStart = isReturn ? 0.04 : (0.06 + Math.min(i, 12) * 0.12);
-          const effectiveStart = t.loaded ? Math.max(baseStart, t.loadedAt) : 1e9;
-          const rawP = t.loaded ? (userStepped ? clamp01((introElapsed - t.loadedAt) / 0.55) : clamp01((introElapsed - effectiveStart) / RISE_DUR)) : 0;
-          const lift = easeRise(rawP);
+          const lift = easeRise(t.riseP);
           t.slabGroup.position.y = lerp(-t.dropY, 0, lift);
           t.sign.topMat.opacity = 1.0; t.sign.edgeMat.opacity = 1.0;
-          t.sign.textMat.opacity = smoothstep(0.28, 0.92, rawP);
+          t.sign.textMat.opacity = smoothstep(0.28, 0.92, t.riseP);
         }
         t.sign.group.visible = t.sign.topMat.opacity > 0.01;
       }
@@ -726,7 +752,9 @@ export async function mountHomeGallery({
     }
 
     if (!entering) {
-      navOverlay.style.opacity = String((!morph && (userStepped || isReturn || introU >= 0.72)) ? 1 : 0);
+      const showNav = !morph && (userStepped || isReturn || introU >= 0.72);
+      navOverlay.style.opacity = showNav ? '1' : '0';
+      navOverlay.style.pointerEvents = showNav ? '' : 'none';
     }
     const focusIdx = isGrid ? hoveredIdx : rowIdx;
     const sel = focusIdx >= 0 ? tiles[focusIdx] : null;
@@ -760,13 +788,16 @@ export async function mountHomeGallery({
       fill.intensity = lerp(BASE_FILL, 0.72, 1 - fade);
       amb.intensity = lerp(BASE_AMB, 0.28, 1 - fade);
 
+      const enterRiseP = easeRise(smoothstep(0.0, 0.35, enterT));
       for (const t of tiles) {
         t.sign.topMat.opacity = signFade;
         t.sign.edgeMat.opacity = signFade;
         t.sign.textMat.opacity = signFade;
         t.sign.group.visible = signFade > 0.005;
-        if (t !== enterTile) {
-          t.slabGroup.position.y = lerp(0, -t.dropY, recedeP);
+        if (t === enterTile) {
+          t.slabGroup.position.y = lerp(t.enterStartY, 0, enterRiseP);
+        } else {
+          t.slabGroup.position.y = lerp(t.enterStartY, -t.dropY, recedeP);
         }
       }
     } else {
