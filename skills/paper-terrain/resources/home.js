@@ -357,20 +357,19 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   };
   let rowIdx = 0; // Land cleanly on the first tile on the far left!
   const startX = (tiles[rowIdx]?.gx || 0);
-  const lastX = (tiles[tiles.length - 1]?.gx || 0);
   const BASE_ELEV = 68.0;
-  const INTRO_DUR = 5.2;
-  const RISE_DUR = 0.56;
+  const INTRO_DUR = 5.8;
+  const RISE_DUR = 2.4;
   const camera = new THREE.PerspectiveCamera(33.5, viewportEl.clientWidth / viewportEl.clientHeight, 0.2, 340);
 
-  // Low-angle cinematic establishing shot looking down the entire column of tiles from the right end toward the left
+  // Serene diagonal establishing angle (bottom-left -> upper-right) already drifting peacefully from frame 0
   const introStart = {
-    lx: Math.max(startX, lastX - STRIDE_X * 0.45),
-    ly: 0.36,
-    lz: -0.25,
-    dist: 17.6,
-    elev: 14.0,
-    azim: 56.0,
+    lx: startX + STRIDE_X * 1.15,
+    ly: 0.16,
+    lz: -0.6,
+    dist: Math.max(35.0, getBaseDist() * 1.24),
+    elev: 28.0,
+    azim: -48.0,
   };
   const cam = { ...introStart };
   const tgt = { lx: startX, ly: 0.08, lz: 0.45, dist: getBaseDist(), elev: BASE_ELEV, azim: 0.0 };
@@ -504,8 +503,9 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
   syncSize();
 
   let rafId = 0, last = performance.now(), introElapsed = 0, enterElapsed = 0;
-  const easeOutQuart = x => 1 - Math.pow(1 - clamp01(x), 4);
-  const easeInOutCubic = x => { const u = clamp01(x); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+  // Already drifting smoothly on frame 0 (non-zero initial velocity) and settling weightlessly into place!
+  const easeDrift = x => 1 - Math.pow(1 - clamp01(x), 3.1);
+  const easePeacefulRise = x => { const u = clamp01(x); return u * u * (3 - 2 * u) * 0.45 + (1 - Math.pow(1 - u, 2.6)) * 0.55; };
 
   function animate(now) {
     rafId = requestAnimationFrame(animate);
@@ -515,44 +515,42 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     const inIntro = !entering && !userStepped && introElapsed < INTRO_DUR;
     const introU = clamp01(introElapsed / INTRO_DUR);
 
-    // 1. Staggered hydraulic mini-elevator rise from each softly lit square floor well (right -> left wave!)
+    // 1. Peaceful, unhurried architectural rise from each softly lit square floor well (gentle wave receding up the diagonal)
     const nTiles = tiles.length;
     for (let i = 0; i < nTiles; i++) {
       const t = tiles[i];
-      const orderFromRight = nTiles > 1 ? (nTiles - 1 - i) / (nTiles - 1) : 0;
-      const tStart = 0.14 + orderFromRight * 3.15;
+      const tStart = 0.06 + i * 0.28;
       const rawP = (userStepped || entering) ? 1.0 : clamp01((introElapsed - tStart) / RISE_DUR);
-      const lift = easeOutQuart(rawP);
+      const lift = easePeacefulRise(rawP);
       t.slabGroup.position.y = lerp(-t.dropY, 0, lift);
       // Softly dim the recessed floor well glow as the tile rises flush into place
-      const glow = 1.0 - smoothstep(0.55, 1.0, rawP);
-      t.well.botMat.emissiveIntensity = 0.42 * glow;
-      t.well.wallMat.emissiveIntensity = 0.16 * glow;
-      t.well.rimMat.opacity = 0.40 * glow;
+      const glow = 1.0 - smoothstep(0.62, 1.0, rawP);
+      t.well.botMat.emissiveIntensity = 0.46 * glow;
+      t.well.wallMat.emissiveIntensity = 0.18 * glow;
+      t.well.rimMat.opacity = 0.42 * glow;
       t.well.group.visible = !entering;
-      // Archival museum placard card gently settles onto the floor right after its tile arrives
+      // Archival museum placard card gently settles onto the floor as its tile arrives
       if (!entering) {
-        const cardP = (userStepped) ? 1.0 : smoothstep(tStart + RISE_DUR * 0.65, tStart + RISE_DUR + 0.36, introElapsed);
-        t.sign.group.position.y = lerp(-0.06, 0.0, cardP);
+        const cardP = (userStepped) ? 1.0 : smoothstep(tStart + RISE_DUR * 0.62, tStart + RISE_DUR + 0.85, introElapsed);
+        t.sign.group.position.y = lerp(-0.05, 0.0, cardP);
         t.sign.topMat.opacity = cardP;
         t.sign.edgeMat.opacity = cardP;
         t.sign.group.visible = cardP > 0.005;
       }
     }
 
-    // 2. Low-angle cinematic zip down the column -> smooth crane pull-up onto the leftmost tile
+    // 2. Serene continuous drift from the diagonal bottom-left -> upper-right view into the final hero framing
     if (inIntro) {
-      const uTrack = easeInOutCubic(smoothstep(0.0, 0.90, introU));
-      const uPull = easeInOutCubic(smoothstep(0.24, 1.0, introU));
-      const uAzim = easeInOutCubic(smoothstep(0.14, 0.98, introU));
-      cam.lx = lerp(introStart.lx, tgt.lx, uTrack);
-      cam.ly = lerp(introStart.ly, tgt.ly, uPull);
-      cam.lz = lerp(introStart.lz, tgt.lz, uPull);
-      cam.dist = lerp(introStart.dist, tgt.dist, uPull);
-      cam.elev = lerp(introStart.elev, tgt.elev, uPull);
-      cam.azim = lerp(introStart.azim, tgt.azim, uAzim);
-      scene.fog.near = lerp(76, 52, uPull);
-      scene.fog.far = lerp(210, 140, uPull);
+      const uDrift = easeDrift(introU);
+      const uElev = easeDrift(clamp01((introU - 0.04) / 0.96));
+      cam.lx = lerp(introStart.lx, tgt.lx, uDrift);
+      cam.ly = lerp(introStart.ly, tgt.ly, uDrift);
+      cam.lz = lerp(introStart.lz, tgt.lz, uDrift);
+      cam.dist = lerp(introStart.dist, tgt.dist, uDrift);
+      cam.elev = lerp(introStart.elev, tgt.elev, uElev);
+      cam.azim = lerp(introStart.azim, tgt.azim, uDrift);
+      scene.fog.near = lerp(76, 52, uDrift);
+      scene.fog.far = lerp(210, 140, uDrift);
     } else {
       const damp = entering ? 6.2 : 5.4;
       const k = 1 - Math.exp(-damp * dt);
@@ -566,13 +564,13 @@ export async function mountHomeGallery({ THREE, renderer, placesList, isLocalSer
     sun.position.set(cam.lx - 27.0, 15.2, 10.4);
     sunTarget.position.set(cam.lx, 0, 0);
 
-    // Reveal subtle < / > carets & white floor keyline smoothly as the camera lands on tile 0
+    // Reveal subtle < / > carets & white floor keyline gently as the camera settles on tile 0
     if (!entering) {
-      const navVis = (userStepped || introU >= 0.82) ? 1 : 0;
+      const navVis = (userStepped || introU >= 0.80) ? 1 : 0;
       navOverlay.style.opacity = String(navVis);
     }
     const sel = tiles[rowIdx];
-    const targetKeyVis = entering ? 0.0 : (userStepped ? 1.0 : smoothstep(0.76, 0.96, introU));
+    const targetKeyVis = entering ? 0.0 : (userStepped ? 1.0 : smoothstep(0.68, 0.98, introU));
     keyVis = lerp(keyVis, targetKeyVis, 1 - Math.exp(-9.0 * dt));
     if (sel) {
       const kp = 1 - Math.exp(-10.0 * dt);
