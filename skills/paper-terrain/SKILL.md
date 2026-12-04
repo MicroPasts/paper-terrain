@@ -38,7 +38,8 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
 4. **Research, Editorial Voice & Place Curation**:
    - **50-Year Horizon**: Drop events older than `earliest_map_year - 50` (keep date ranges whose end year is within 50 years, e.g., `1819–1882`).
    - **Spatial Coverage & Accurate Pinning**: Center the tile on the named town/neighborhood and anchor the core story there, but spread pins across **all four quadrants** within `[-halfKm * 0.88, +halfKm * 0.88]` (keeping pins off the outer clipped edge). Every pin's `(xKm, zKm)` must correspond to a real, verified geographic coordinate on the map—never floating town-wide trivia.
-   - **Dry, Place-Anchored, Action-First Captions**: Curate **12–25 Explorer dots** (`explorePlaces`) and **6–8 video milestones** (`historicalEvents`), each a concise 4–8 word present-tense sentence (`[Subject] [verb] [specific place].`) with no separate title vs. subtitle.
+   - **Dry, Place-Anchored, Action-First Captions**: Curate **10–25 Explorer dots** (`explorePlaces`) and **6–8 video milestones** (`historicalEvents`), each a concise 4–8 word present-tense sentence (`[Subject] [verb] [specific place].`) with no separate title vs. subtitle.
+   - **Fact-Verify Before Writing `story.json`**: Run 1–2 batched `search_web` queries (6–8 landmarks per query) confirming exact **opening/completion years**—never rely on memory for local parks, preserves, bridges, or rural towns. Never nudge a date to fill an empty decade on the timeline; if a milestone's exact year cannot be verified, drop it (**10–12 verified dots beat 16 padded ones**).
    - **Tone & Selection**: Favor local institutions, craft, conservation, and adaptive reuse; describe infrastructure neutrally (never editorializing/negative); avoid recent big-box retailers or megacorp HQs (historical industrial factories like 1898 Nabisco are great); include natural disasters only when they notably reshaped the physical landscape (e.g., 1938 Hurricane).
 5. **Continuous Zero-Cut Flight Path & Captions**:
    - **Flight Curve (`flightPath`)**: Monotone C¹ Hermite spline smoothed with a 7-tap C∞ Gaussian gimbal filter — symmetrical overhead-to-3D opening descent (`azim = 0°`), unpredictable 3-phrase organic flight (`high_overhead` `89.4°`, `low_swerve` `24°`, `mid_orbit` `52°`), era crossfades during elevated sweeps, and symmetrical finale pullback.
@@ -50,7 +51,7 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
 
 ## Workflow
 1. **Research**: Verify real `(lat, lon)` coordinates and historical USGS map years; author `docs/places/<slug>/story.json` following the editorial & 50-year horizon rules above.
-2. **Fetch Open Data**: Export 3×3 hydro-flattened USGS 3DEP LiDAR DEM (`elevation.nationalmap.gov`) + `meta.json` + `EPSG:3857` historical USGS (`historical1.arcgis.com`, `Map_Scale <= 65000`) & modern *US Topo* (`basemap.nationalmap.gov`). Register `<slug>` in `docs/places.json`.
+2. **Fetch Open Data & Build Home Previews**: Export 3×3 hydro-flattened USGS 3DEP LiDAR DEM (`elevation.nationalmap.gov`) + `meta.json` + `EPSG:3857` historical USGS (`historical1.arcgis.com`, `Map_Scale <= 65000`) & modern *US Topo* (`basemap.nationalmap.gov`), then run `node <skillDir>/scripts/build_previews.mjs --places-dir docs/places --places-json docs/places.json` to generate `512px` `preview_map.webp` + `64×64` `preview_dem.png` and register `<slug>` in `docs/places.json`.
 3. **Explore & Direct (`localhost:4173`)**:
    ```bash
    node <skillDir>/scripts/studio.mjs --places-dir docs/places --port 4173
