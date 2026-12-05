@@ -265,24 +265,36 @@ export async function renderBrowserMp4({
         const xFor = yr => x0 + uForYear(yr) * (x1 - x0);
         const curX = xFor(curYr);
 
-        // Draw floating white keyline (solid on active decades, crisp dashed on compressed empty gaps)
+        // Draw floating white keyline: ALWAYS solid on the ends, with a crisp short centered 3-dash time-skip break inside compressed gaps!
         octx.lineCap = 'round';
         for (const s of railSegs) {
           const sx0 = x0 + s.u0 * (x1 - x0), sx1 = x0 + s.u1 * (x1 - x0);
-          octx.save();
-          if (s.dashed) octx.setLineDash([4, 6]);
-          octx.strokeStyle = `rgba(255,255,255,${((s.dashed ? 0.30 : 0.38) * railA).toFixed(3)})`;
-          octx.lineWidth = s.dashed ? 1.5 : 1.8;
-          octx.beginPath(); octx.moveTo(sx0, yRail); octx.lineTo(sx1, yRail); octx.stroke();
-
-          // Matching orange fill up to curX (dashed inside compressed gap, solid on active decades)
-          if (curX > sx0 + 0.5) {
-            const fx1 = Math.min(curX, sx1);
-            octx.strokeStyle = `rgba(224,104,68,${(0.96 * railA).toFixed(3)})`;
-            octx.lineWidth = s.dashed ? 2.4 : 3.0;
-            octx.beginPath(); octx.moveTo(sx0, yRail); octx.lineTo(fx1, yRail); octx.stroke();
+          const drawSpan = (ax0, ax1, isDash) => {
+            if (ax1 <= ax0 + 0.5) return;
+            octx.save();
+            if (isDash) octx.setLineDash([3.5, 5.5]);
+            octx.strokeStyle = `rgba(255,255,255,${((isDash ? 0.34 : 0.38) * railA).toFixed(3)})`;
+            octx.lineWidth = isDash ? 1.5 : 1.8;
+            octx.beginPath(); octx.moveTo(ax0, yRail); octx.lineTo(ax1, yRail); octx.stroke();
+            if (curX > ax0 + 0.5) {
+              const fx1 = Math.min(curX, ax1);
+              octx.strokeStyle = `rgba(224,104,68,${(0.96 * railA).toFixed(3)})`;
+              octx.lineWidth = isDash ? 2.4 : 3.0;
+              octx.beginPath(); octx.moveTo(ax0, yRail); octx.lineTo(fx1, yRail); octx.stroke();
+            }
+            octx.restore();
+          };
+          if (!s.dashed) {
+            drawSpan(sx0, sx1, false);
+          } else {
+            // Solid lead-in -> small space -> crisp ~30px 3-dash skip -> small space -> solid lead-out!
+            const mid = (sx0 + sx1) * 0.5;
+            const halfSkip = Math.min(18, Math.max(10, (sx1 - sx0) * 0.16));
+            const pad = 7;
+            drawSpan(sx0, mid - halfSkip - pad, false);
+            drawSpan(mid - halfSkip, mid + halfSkip, true);
+            drawSpan(mid + halfSkip + pad, sx1, false);
           }
-          octx.restore();
         }
 
         // Consistent decade tick marks (no event dots, no rectangular year buttons)

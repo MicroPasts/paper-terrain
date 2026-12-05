@@ -142,7 +142,8 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
     let lastPhrase = '';
     for (let idx = 0; idx < events.length; idx++) {
       const ev = events[idx];
-      const targetAz = unwrapAz(curAz, azSpectrum[idx % azSpectrum.length]);
+      const rawTargetAz = (typeof ev.azim === 'number') ? ev.azim : azSpectrum[idx % azSpectrum.length];
+      const targetAz = unwrapAz(curAz, rawTargetAz);
       const azAt = frac => rnd1(curAz + (targetAz - curAz) * frac);
 
       if (idx === 0) {
@@ -196,7 +197,8 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
 
       const arriveT = rnd2(t), departT = rnd2(t + capHold);
       const orbitDelta = (idx % 2 === 0) ? 14.0 : -14.0;
-      const clear = findClearView(ev.xKm, ev.zKm, curAz, 26.0, 4.9, elevAtKm, kmToWorld, orbitDelta);
+      const baseElev = (typeof ev.elev === 'number') ? ev.elev : 26.0;
+      const clear = findClearView(ev.xKm, ev.zKm, curAz, baseElev, 4.9, elevAtKm, kmToWorld, orbitDelta);
       const startAz = clear.az;
       const endAz = rnd1(startAz + orbitDelta);
 

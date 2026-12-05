@@ -221,7 +221,9 @@
       "caption": "Abbe Museum opens to preserve Wabanaki craft.",
       "xKm": 3.38,
       "zKm": -2.38,
-      "era": "1942"
+      "era": "1942",
+      "azim": 152,
+      "elev": 32
     },
     {
       "year": "1931:",
