@@ -255,15 +255,16 @@ export async function renderBrowserMp4({
       if (railA > 0.01) {
         const curYr = sampleYear(t);
         const isPortrait = V_H > V_W;
-        const gradH = isPortrait ? 185 : 142;
+        const pScale = isPortrait ? 1.75 : 1.0;
+        const gradH = isPortrait ? 230 : 142;
         const bgGrad = octx.createLinearGradient(0, V_H - gradH, 0, V_H);
         bgGrad.addColorStop(0.0, 'rgba(20,17,14,0)');
-        bgGrad.addColorStop(0.55, `rgba(20,17,14,${(0.14 * railA).toFixed(3)})`);
-        bgGrad.addColorStop(1.0, `rgba(20,17,14,${(0.36 * railA).toFixed(3)})`);
+        bgGrad.addColorStop(0.55, `rgba(20,17,14,${(0.16 * railA).toFixed(3)})`);
+        bgGrad.addColorStop(1.0, `rgba(20,17,14,${(0.42 * railA).toFixed(3)})`);
         octx.fillStyle = bgGrad;
         octx.fillRect(0, V_H - gradH, V_W, gradH);
 
-        const yRail = V_H - (isPortrait ? 96 : 64);
+        const yRail = V_H - (isPortrait ? 116 : 64);
         const marginX = isPortrait ? 64 : 88;
         const x0 = marginX, x1 = V_W - marginX;
         const xFor = yr => x0 + uForYear(yr) * (x1 - x0);
@@ -276,14 +277,14 @@ export async function renderBrowserMp4({
           const drawSpan = (ax0, ax1, isDash) => {
             if (ax1 <= ax0 + 0.5) return;
             octx.save();
-            if (isDash) octx.setLineDash([3.5, 5.5]);
-            octx.strokeStyle = `rgba(255,255,255,${((isDash ? 0.34 : 0.38) * railA).toFixed(3)})`;
-            octx.lineWidth = isDash ? 1.5 : 1.8;
+            if (isDash) octx.setLineDash([3.5 * pScale, 5.5 * pScale]);
+            octx.strokeStyle = `rgba(255,255,255,${((isDash ? 0.36 : 0.40) * railA).toFixed(3)})`;
+            octx.lineWidth = (isDash ? 1.5 : 1.8) * (isPortrait ? 1.45 : 1.0);
             octx.beginPath(); octx.moveTo(ax0, yRail); octx.lineTo(ax1, yRail); octx.stroke();
             if (curX > ax0 + 0.5) {
               const fx1 = Math.min(curX, ax1);
               octx.strokeStyle = `rgba(224,104,68,${(0.96 * railA).toFixed(3)})`;
-              octx.lineWidth = isDash ? 2.4 : 3.0;
+              octx.lineWidth = (isDash ? 2.4 : 3.0) * (isPortrait ? 1.5 : 1.0);
               octx.beginPath(); octx.moveTo(ax0, yRail); octx.lineTo(fx1, yRail); octx.stroke();
             }
             octx.restore();
@@ -291,10 +292,10 @@ export async function renderBrowserMp4({
           if (!s.dashed) {
             drawSpan(sx0, sx1, false);
           } else {
-            // Solid lead-in -> small space -> crisp ~30px 3-dash skip -> small space -> solid lead-out!
+            // Solid lead-in -> small space -> crisp centered 3-dash skip -> small space -> solid lead-out!
             const mid = (sx0 + sx1) * 0.5;
-            const halfSkip = Math.min(18, Math.max(10, (sx1 - sx0) * 0.16));
-            const pad = 7;
+            const halfSkip = Math.min(18 * pScale, Math.max(10 * pScale, (sx1 - sx0) * 0.17));
+            const pad = 7 * (isPortrait ? 1.3 : 1.0);
             drawSpan(sx0, mid - halfSkip - pad, false);
             drawSpan(mid - halfSkip, mid + halfSkip, true);
             drawSpan(mid + halfSkip + pad, sx1, false);
@@ -305,26 +306,26 @@ export async function renderBrowserMp4({
         for (const yr of allTicks) {
           const tx = xFor(yr);
           const isMajor = labeledSet.has(yr);
-          const halfH = isMajor ? 5.0 : 3.0;
-          octx.strokeStyle = `rgba(255,255,255,${((isMajor ? 0.62 : 0.34) * railA).toFixed(3)})`;
-          octx.lineWidth = isMajor ? 1.2 : 0.95;
+          const halfH = (isMajor ? 5.0 : 3.0) * (isPortrait ? 1.55 : 1.0);
+          octx.strokeStyle = `rgba(255,255,255,${((isMajor ? 0.65 : 0.36) * railA).toFixed(3)})`;
+          octx.lineWidth = (isMajor ? 1.2 : 0.95) * (isPortrait ? 1.45 : 1.0);
           octx.beginPath(); octx.moveTo(tx, yRail - halfH); octx.lineTo(tx, yRail + halfH); octx.stroke();
         }
 
         // Clean white text labels below the rail (including start year and most recent year at end)
-        octx.font = '500 12px GSM, monospace';
+        octx.font = `500 ${(12 * pScale).toFixed(1)}px GSM, monospace`;
         octx.textAlign = 'center';
         octx.textBaseline = 'top';
-        octx.fillStyle = `rgba(255,255,255,${(0.88 * railA).toFixed(3)})`;
+        octx.fillStyle = `rgba(255,255,255,${(0.92 * railA).toFixed(3)})`;
         for (const yr of labeledYears) {
-          octx.fillText(String(yr), xFor(yr), yRail + 11);
+          octx.fillText(String(yr), xFor(yr), yRail + (isPortrait ? 18 : 11));
         }
 
-        // Bold glowing orange playhead dot (2x presence as it glides across the decades)
+        // Bold glowing orange playhead dot (scaled 1.75x on portrait 9:16 for phone legibility)
         octx.fillStyle = `rgba(224,104,68,${(0.98 * railA).toFixed(3)})`;
-        octx.beginPath(); octx.arc(curX, yRail, 7.5, 0, Math.PI * 2); octx.fill();
+        octx.beginPath(); octx.arc(curX, yRail, 7.5 * pScale, 0, Math.PI * 2); octx.fill();
         octx.fillStyle = `rgba(255,255,255,${(0.96 * railA).toFixed(3)})`;
-        octx.beginPath(); octx.arc(curX, yRail, 2.6, 0, Math.PI * 2); octx.fill();
+        octx.beginPath(); octx.arc(curX, yRail, 2.6 * pScale, 0, Math.PI * 2); octx.fill();
       }
 
       // 1.0s fade-out at the end (follows 3.0s still hold on closing shot)
