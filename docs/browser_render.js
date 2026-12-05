@@ -151,21 +151,82 @@ export async function renderBrowserMp4({
     return maxY;
   };
 
-  // Consistent decade/interval tick marks across [minY, maxY] + clean white text labels (no boxes, no dots!)
-  const spanY = Math.max(10, maxY - minY);
-  const tickStep = spanY > 260 ? 25 : (spanY > 180 ? 20 : 10);
-  const labelStep = spanY > 260 ? 100 : (spanY > 180 ? 40 : (spanY > 95 ? 20 : 10));
-  const firstDecade = Math.ceil(minY / tickStep) * tickStep;
-  const decadeTicks = [];
-  for (let y = firstDecade; y <= maxY; y += tickStep) decadeTicks.push(y);
+  // Dynamic piecewise broken-axis timeline:
+  // Detects any huge empty gap (>= 55 yrs AND >= 30% of total span) between chronological stops
+  // and compresses it into a crisp dashed break (~14% of rail width) so active decades get full breathing room!
+  const stopYears = Array.from(new Set([
+    minY,
+    ...evList.map(ev => parseYr(ev.year)).filter(y => y !== null && y >= minY && y <= maxY),
+    maxY,
+  ])).sort((a, b) => a - b);
+
+  const totalSpanY = Math.max(10, maxY - minY);
+  const rawSegs = [];
+  let segStart = minY;
+  for (let i = 0; i < stopYears.length - 1; i++) {
+    const yA = stopYears[i], yB = stopYears[i + 1];
+    const gap = yB - yA;
+    if (gap >= 55 && gap / totalSpanY >= 0.30) {
+      // Close any preceding solid segment up to yA
+      if (yA > segStart) rawSegs.push({ y0: segStart, y1: yA, dashed: false });
+      // Snap resume of solid rail to the clean decade right before yB (if > yA + 15)
+      const resumeY = Math.max(yA + 10, Math.min(yB, Math.floor(yB / 10) * 10));
+      rawSegs.push({ y0: yA, y1: resumeY, dashed: true });
+      segStart = resumeY;
+    }
+  }
+  if (maxY > segStart || !rawSegs.length) rawSegs.push({ y0: segStart, y1: maxY, dashed: false });
+
+  // Assign normalized horizontal fractions [u0, u1] across 0..1
+  const dashedCount = rawSegs.filter(s => s.dashed).length;
+  const dashedFracEach = dashedCount ? Math.min(0.15, 0.28 / dashedCount) : 0;
+  const solidTotalY = rawSegs.filter(s => !s.dashed).reduce((acc, s) => acc + Math.max(1, s.y1 - s.y0), 0);
+  const solidBudget = Math.max(0.4, 1.0 - dashedCount * dashedFracEach);
+  let uCursor = 0;
+  const railSegs = rawSegs.map(s => {
+    const w = s.dashed ? dashedFracEach : solidBudget * (Math.max(1, s.y1 - s.y0) / Math.max(1, solidTotalY));
+    const out = { ...s, u0: uCursor, u1: Math.min(1, uCursor + w) };
+    uCursor = out.u1;
+    return out;
+  });
+  if (railSegs.length) railSegs[railSegs.length - 1].u1 = 1.0;
+
+  const uForYear = yr => {
+    if (yr <= minY) return 0;
+    if (yr >= maxY) return 1;
+    for (const s of railSegs) {
+      if (yr >= s.y0 && yr <= s.y1) {
+        const f = clamp01((yr - s.y0) / Math.max(1e-5, s.y1 - s.y0));
+        return s.u0 + f * (s.u1 - s.u0);
+      }
+    }
+    return 1;
+  };
+
+  // Build clean decade ticks & white labels ONLY on solid segments (plus minY & maxY endpoints)
+  const solidSpanY = Math.max(10, solidTotalY);
+  const tickStep = solidSpanY > 180 ? 20 : 10;
+  const labelStep = solidSpanY > 150 ? 30 : (solidSpanY > 85 ? 20 : 10);
+  const tickYearsSet = new Set([minY, maxY]);
   const labeledYears = [minY];
-  const minGapY = spanY * 0.11;
-  for (const y of decadeTicks) {
-    if (y % labelStep === 0 && (y - minY) >= minGapY && (maxY - y) >= minGapY) {
-      labeledYears.push(y);
+  const minLabelDu = 0.085;
+  for (const s of railSegs) {
+    if (s.dashed) continue;
+    const firstD = Math.ceil(s.y0 / tickStep) * tickStep;
+    for (let y = firstD; y <= s.y1; y += tickStep) {
+      tickYearsSet.add(y);
+      if (y % labelStep === 0) {
+        const u = uForYear(y);
+        const lastU = uForYear(labeledYears[labeledYears.length - 1]);
+        if (u - lastU >= minLabelDu && (1.0 - u) >= minLabelDu) {
+          labeledYears.push(y);
+        }
+      }
     }
   }
   if (maxY !== minY) labeledYears.push(maxY);
+  const allTicks = Array.from(tickYearsSet).sort((a, b) => a - b);
+  const labeledSet = new Set(labeledYears);
 
   beginExport?.(W, H);
   try {
@@ -201,23 +262,30 @@ export async function renderBrowserMp4({
         octx.fillRect(0, V_H - 142, V_W, 142);
 
         const yRail = V_H - 64, x0 = 88, x1 = V_W - 88;
-        const xFor = yr => x0 + clamp01((yr - minY) / Math.max(1, maxY - minY)) * (x1 - x0);
+        const xFor = yr => x0 + uForYear(yr) * (x1 - x0);
         const curX = xFor(curYr);
 
-        // Single thin floating white keyline
-        octx.strokeStyle = `rgba(255,255,255,${(0.36 * railA).toFixed(3)})`;
-        octx.lineWidth = 1.8;
+        // Draw floating white keyline (solid on active decades, crisp dashed on compressed empty gaps)
         octx.lineCap = 'round';
-        octx.beginPath(); octx.moveTo(x0, yRail); octx.lineTo(x1, yRail); octx.stroke();
+        for (const s of railSegs) {
+          const sx0 = x0 + s.u0 * (x1 - x0), sx1 = x0 + s.u1 * (x1 - x0);
+          octx.save();
+          if (s.dashed) octx.setLineDash([4, 6]);
+          octx.strokeStyle = `rgba(255,255,255,${((s.dashed ? 0.30 : 0.38) * railA).toFixed(3)})`;
+          octx.lineWidth = s.dashed ? 1.5 : 1.8;
+          octx.beginPath(); octx.moveTo(sx0, yRail); octx.lineTo(sx1, yRail); octx.stroke();
 
-        // Warm orange fill line progressing smoothly across
-        octx.strokeStyle = `rgba(224,104,68,${(0.96 * railA).toFixed(3)})`;
-        octx.lineWidth = 3.0;
-        octx.beginPath(); octx.moveTo(x0, yRail); octx.lineTo(curX, yRail); octx.stroke();
+          // Matching orange fill up to curX (dashed inside compressed gap, solid on active decades)
+          if (curX > sx0 + 0.5) {
+            const fx1 = Math.min(curX, sx1);
+            octx.strokeStyle = `rgba(224,104,68,${(0.96 * railA).toFixed(3)})`;
+            octx.lineWidth = s.dashed ? 2.4 : 3.0;
+            octx.beginPath(); octx.moveTo(sx0, yRail); octx.lineTo(fx1, yRail); octx.stroke();
+          }
+          octx.restore();
+        }
 
         // Consistent decade tick marks (no event dots, no rectangular year buttons)
-        const labeledSet = new Set(labeledYears);
-        const allTicks = Array.from(new Set([minY, ...decadeTicks, maxY])).sort((a, b) => a - b);
         for (const yr of allTicks) {
           const tx = xFor(yr);
           const isMajor = labeledSet.has(yr);
