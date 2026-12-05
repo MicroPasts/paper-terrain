@@ -142,6 +142,10 @@ const runNextUpload = () => {
     up.on('close', code => {
       activeUploads--;
       if (code === 0) { uploadedCount++; console.log(`  [Drive ${uploadedCount}] ${out.trim()}`); }
+      else if ((job.retries || 0) < 2) {
+        console.warn(`  [Drive RETRY] ${path.basename(job.file)} in 6s...`);
+        setTimeout(() => { uploadQueue.push({ file: job.file, retries: (job.retries || 0) + 1 }); runNextUpload(); }, 6000);
+      }
       else { console.error(`  [Drive ERR] ${job.file}: ${err.trim()}`); uploadErrors.push(`${job.file}: ${err.trim()}`); }
       runNextUpload();
     });
