@@ -13,7 +13,7 @@
   "timelineYears": [
     1898,
     1925,
-    1953,
+    1961,
     1970,
     1987,
     2026
@@ -26,7 +26,7 @@
     },
     {
       "t": 15.2,
-      "file": "layers/historical/usgs_1953.webp",
+      "file": "layers/historical/usgs_1961.webp",
       "fadeDur": 1.7
     },
     {
@@ -52,7 +52,7 @@
     ],
     [
       17,
-      1953
+      1961
     ],
     [
       32,
@@ -214,28 +214,28 @@
       "caption": "Central Parkway opens over old canal.",
       "xKm": -0.13,
       "zKm": 0.06,
-      "era": "1953"
+      "era": "1961"
     },
     {
       "year": "1931:",
       "caption": "Carew Tower Art Deco skyscraper rises downtown.",
       "xKm": 0.12,
       "zKm": 0.86,
-      "era": "1953"
+      "era": "1961"
     },
     {
       "year": "1933:",
       "caption": "Cincinnati Union Terminal opens.",
       "xKm": -1.96,
       "zKm": -0.21,
-      "era": "1953"
+      "era": "1961"
     },
     {
       "year": "1937:",
       "caption": "Great Ohio River flood hits downtown.",
       "xKm": 0.6,
       "zKm": 1.39,
-      "era": "1953"
+      "era": "1961"
     },
     {
       "year": "1970:",
