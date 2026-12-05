@@ -15,13 +15,14 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
 - **System tools**: `node` (v18+), `google-chrome` / `chromium`, `ffmpeg`, `python3` (stdlib), `curl`.
 - **Where places live**: `docs/places/<slug>/story.json` + `docs/places/<slug>/assets/` (`meta.json`, `terrarium_{0..2}_{0..2}.png`, `layers/historical/usgs_*.webp`), registered in `docs/places.json`.
 - **`resources/`**:
-  - `explorer.html`: Static 3D Explorer with unified Swiss monospace breadcrumb (`PAPER TERRAIN / CITY ⌄`), engraved floor scale bar, `Tilt-Shift` & `High Resolution` settings popover, `?` About popover, neutral initial timeline (`→` starts on first event dot), and zero-flash SPA navigation.
-  - `home.js`: Near-aerial (`74°`) 3D Museum Gallery on `/` with physical 3D archival museum placard cards below each tile, subtle hover spotlight halo + projected white floor keyline, and ~3.0s low-angle 3D arrival settle.
-  - `editor.js`: Local Video Studio (`?edit=1` only) with letterboxed `1:1 | 16:9 | 4:3 | 9:16` WYSIWYG stage, `[ Camera | 3D Path ]` visualizer, `Pacing` (`Camera Speed 0.5×–4.0×` + `Caption Hold 1.5s–6.0s`), non-destructive `Places` master toggle & checklist, `Save`/`Revert`, and 1-click **Render MP4**.
-  - `audio.js`: Native Web Audio engine mirroring `generate_audio.py` 1:1 (auto-unlocks on first gesture; never queues audio while suspended/hidden).
-  - `viewer.html`: 1440p HDR tilt-shift MP4 renderer + `--thumb` canonical hero still mode.
-  - `vendor/` (Three.js r170), `fonts/` (Google Sans + Google Sans Mono).
-- **`scripts/`**: `studio.mjs` (local Explorer + Studio + `/api/render` into `renders/YYYY-MM-DD/`), `render.mjs` (headless Chrome + `ffmpeg` multi-aspect renderer), `generate_audio.py` (`48 kHz` deterministic `(lat, lon)` analog-tape drone + wooden tonal SFX).
+  - `explorer.html`: Static 3D Explorer (desktop + responsive `100dvh` mobile) with unified Swiss monospace breadcrumb (`PAPER TERRAIN / CITY ⌄`), persistent 3D archival museum Place Card in front of the slab, engraved floor scale bar, `Tilt-Shift` & `High Resolution` settings popover, `?` About popover, borderless floating bottom dock with Play/Pause resume + Rewind + `1×` Pacing popover, and zero-flash SPA navigation.
+  - `home.js`: Scalable 3D Museum Gallery on `/` (Row & 4-across overhead Grid with touch scroll/swipe) over an unbroken matte G3 Dove Grey studio floor, physical 3D museum placard cards, sink-and-emerge transitions, persistent in-memory preview cache, and CDN-resilient streaming (`Promise.allSettled` + retries).
+  - `flight.js`: Shared C∞ flight choreographer + 6-sample terrain sightline clearance (`findClearView`), weighted front/sides azimuth spectrum with 1–2 hero reverse angles, slow living opening push-in, gentle closing deceleration, and global `1×` pacing store.
+  - `editor.js`: Browser **Export** mode (`?edit=1`, desktop only) with letterboxed `1:1 | 16:9 | 4:3 | 9:16` WYSIWYG stage, `[ Camera | 3D Path ]` visualizer, non-destructive `Places` master toggle & checklist, `Save`/`Revert`, and 1-click **Render MP4**.
+  - `browser_render.js`: Deterministic offline in-browser WebCodecs H.264 + `OfflineAudioContext` 48 kHz AAC MP4 exporter (`mp4-muxer`) with minimalist floating decade-tick timeline rail (dynamic dashed breaks for large empty gaps, smoothstep caption-synced playhead, clean finale fade-out).
+  - `audio.js`: Native Web Audio engine + `renderOfflineAudio()` mirroring `generate_audio.py` 1:1.
+  - `viewer.html`, `vendor/` (Three.js r170 + `mp4-muxer`), `fonts/` (Google Sans + Google Sans Mono).
+- **`scripts/`**: `studio.mjs` (local Explorer + Export + `/api/render`), `batch_export.mjs` (zero-dep headless batch 1440p MP4 exporter matching browser Export 1:1 + optional `--drive-folder`), `build_previews.mjs` (`512px` WebP + `64×64` DEM preview generator), `render.mjs`, `generate_audio.py`.
 
 ## Core Visual, Scale, Elevation & Research Principles
 1. **3-Tier Canonical Scale Standard**: Always snap tiles to one of three architectural model scales (`halfKm` = `2.5 | 5.0 | 7.5`):
@@ -58,9 +59,8 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
    ```
    - `/` — 3D Museum Gallery Home Screen (clicking any tile or card transitions seamlessly to `/?place=<slug>`).
    - `/?place=<slug>&edit=1` — Local Video Studio (`Pacing`, `Places` toggle & checklist, `3D Path` visualizer, `Save`/`Revert`, 1-click **Render MP4**).
-4. **CLI Render / Hero Still**:
+4. **CLI Batch Export (exact browser Export look)**:
    ```bash
-   node <skillDir>/scripts/render.mjs --story docs/places/<slug>/story.json --assets docs/places/<slug>/assets \
-     --res 1440 --aspect 1:1 --out renders/YYYY-MM-DD/<slug>_1440p.mp4
-   # Canonical hero thumbnail: add --qa-only --qa-frames 0 --thumb --qa-dir /tmp/thumb
+   node <skillDir>/scripts/batch_export.mjs --out renders/YYYY-MM-DD --aspect 1:1 --res 1440 --places <slug>
+   # Or render all registered places: --all [--skip-existing] [--drive-folder <FOLDER_ID>]
    ```
