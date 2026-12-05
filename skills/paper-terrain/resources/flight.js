@@ -99,11 +99,14 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
     [[-0.20,  0.18], [ 0.18, -0.18]],
   ];
 
-  const tOpen1 = rnd2(leg(2.8)), tOpen2 = rnd2(leg(5.3));
+  const openHold = 2.0;
+  const openLz = rnd(halfKm * 0.08);
+  const tOpen1 = rnd2(openHold + leg(2.8)), tOpen2 = rnd2(openHold + leg(5.3));
   const fp = [
-    { t: 0.0,    elevDeg: 89.4, azimDeg: 0.0,  dist: 26.8, lxKm: 0.0, ly: 0.0,  lzKm: 0.0, fov: 33.5, hold: true },
-    { t: tOpen1, elevDeg: 52.0, azimDeg: 0.0,  dist: 15.6, lxKm: 0.0, ly: 0.06, lzKm: rnd(-halfKm * 0.06), fov: 32.4, hold: false },
-    { t: tOpen2, elevDeg: 48.0, azimDeg: 14.0, dist: 13.8, lxKm: rnd(halfKm * 0.16), ly: 0.07, lzKm: rnd(-halfKm * 0.18), fov: 32.2, hold: false },
+    { t: 0.0,      elevDeg: 89.4, azimDeg: 0.0,  dist: 31.5, lxKm: 0.0, ly: 0.0,  lzKm: openLz, fov: 33.5, hold: true },
+    { t: openHold, elevDeg: 89.4, azimDeg: 0.0,  dist: 31.5, lxKm: 0.0, ly: 0.0,  lzKm: openLz, fov: 33.5, hold: true },
+    { t: tOpen1,   elevDeg: 52.0, azimDeg: 0.0,  dist: 15.6, lxKm: 0.0, ly: 0.06, lzKm: rnd(-halfKm * 0.06), fov: 32.4, hold: false },
+    { t: tOpen2,   elevDeg: 48.0, azimDeg: 14.0, dist: 13.8, lxKm: rnd(halfKm * 0.16), ly: 0.07, lzKm: rnd(-halfKm * 0.18), fov: 32.2, hold: false },
   ];
 
   let t = tOpen2, curAz = 14.0;
@@ -213,8 +216,11 @@ export function buildFlightPlan(rawEvents, story, opts = {}) {
   fp.push({ t: rnd2(t), elevDeg: 52.0, azimDeg: midOutAz, dist: 14.6, lxKm: rnd(-halfKm * 0.10), ly: 0.06, lzKm: rnd(halfKm * 0.10), fov: 32.2, hold: false });
   t += leg(2.9);
   fp.push({ t: rnd2(t), elevDeg: 58.0, azimDeg: finalAz, dist: 16.4, lxKm: 0.0, ly: 0.05, lzKm: 0.0, fov: 32.6, hold: false });
-  t += leg(3.2); const totalDur = rnd2(t);
-  fp.push({ t: totalDur, elevDeg: 89.4, azimDeg: finalAz, dist: 28.8, lxKm: 0.0, ly: 0.0, lzKm: 0.0, fov: 33.5, hold: true });
+  t += leg(3.2); const closeArriveT = rnd2(t);
+  fp.push({ t: closeArriveT, elevDeg: 89.4, azimDeg: finalAz, dist: 31.5, lxKm: 0.0, ly: 0.0, lzKm: openLz, fov: 33.5, hold: true });
+  // Hold still for 3.0s on the closing wide shot + 1.0s fade-out (4.0s total rest)
+  const totalDur = rnd2(closeArriveT + 4.0);
+  fp.push({ t: totalDur, elevDeg: 89.4, azimDeg: finalAz, dist: 31.5, lxKm: 0.0, ly: 0.0, lzKm: openLz, fov: 33.5, hold: true });
 
   const fadeScale = Math.sqrt(effSpd);
   if (maps.length >= 2) {

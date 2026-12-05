@@ -159,17 +159,17 @@ export async function renderBrowserMp4({
       octx.drawImage(canvas, 0, 0, W, H);
       octx.setTransform(S, 0, 0, S, 0, 0);
 
-      const railA = smoothstep(1.6, 2.3, t);
+      const railA = smoothstep(2.2, 2.9, t);
       if (railA > 0.01) {
         const curYr = sampleYear(t);
-        const bgGrad = octx.createLinearGradient(0, V_H - 118, 0, V_H);
+        const bgGrad = octx.createLinearGradient(0, V_H - 142, 0, V_H);
         bgGrad.addColorStop(0.0, 'rgba(20,17,14,0)');
-        bgGrad.addColorStop(0.58, `rgba(20,17,14,${(0.14 * railA).toFixed(3)})`);
+        bgGrad.addColorStop(0.55, `rgba(20,17,14,${(0.14 * railA).toFixed(3)})`);
         bgGrad.addColorStop(1.0, `rgba(20,17,14,${(0.36 * railA).toFixed(3)})`);
         octx.fillStyle = bgGrad;
-        octx.fillRect(0, V_H - 118, V_W, 118);
+        octx.fillRect(0, V_H - 142, V_W, 142);
 
-        const yRail = V_H - 42, x0 = 88, x1 = V_W - 88;
+        const yRail = V_H - 64, x0 = 88, x1 = V_W - 88;
         const xFor = yr => x0 + clamp01((yr - minY) / Math.max(1, maxY - minY)) * (x1 - x0);
         const curX = xFor(curYr);
 
@@ -212,8 +212,8 @@ export async function renderBrowserMp4({
         octx.beginPath(); octx.arc(curX, yRail, 1.6, 0, Math.PI * 2); octx.fill();
       }
 
-      // Gentle end fade-out
-      const fadeOut = smoothstep(dur - 1.4, dur, t);
+      // 1.0s fade-out at the end (follows 3.0s still hold on closing shot)
+      const fadeOut = smoothstep(dur - 1.0, dur, t);
       if (fadeOut > 0.005) {
         octx.setTransform(1, 0, 0, 1, 0, 0);
         octx.fillStyle = `rgba(0,0,0,${fadeOut.toFixed(3)})`;
