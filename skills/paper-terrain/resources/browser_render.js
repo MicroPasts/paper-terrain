@@ -107,12 +107,14 @@ export async function renderBrowserMp4({
     fadeDur: Number(m.fadeDur || 1.2),
     yr: m.file.includes('modern') ? 2026 : (parseYr(m.file) || 2026),
   })).sort((a, b) => a.yr - b.yr);
-  const minY = mapEntries.length ? mapEntries[0].yr : 1900;
+  const evList = (plan?.events || []).slice().sort((a, b) => (a.tStart || 0) - (b.tStart || 0));
+  const firstMapYr = mapEntries.length ? mapEntries[0].yr : 1900;
+  const firstEvYr = evList.map(ev => parseYr(ev.year)).find(y => y !== null) ?? null;
+  const minY = (firstEvYr !== null) ? Math.min(firstMapYr, firstEvYr) : firstMapYr;
   const maxY = mapEntries.length ? mapEntries[mapEntries.length - 1].yr : 2026;
 
   // Anchor points: [t, year] — monotonic in both t and year, with hold segments during each caption!
   const rawAnchors = [{ t: 0, yr: minY, hold: false }];
-  const evList = (plan?.events || []).slice().sort((a, b) => (a.tStart || 0) - (b.tStart || 0));
   for (const ev of evList) {
     const ey = parseYr(ev.year);
     if (ey === null) continue;
@@ -149,15 +151,15 @@ export async function renderBrowserMp4({
     return maxY;
   };
 
-  // Consistent decade tick marks across [minY, maxY] + clean white text labels (no boxes, no dots!)
+  // Consistent decade/interval tick marks across [minY, maxY] + clean white text labels (no boxes, no dots!)
   const spanY = Math.max(10, maxY - minY);
-  const tickStep = spanY > 180 ? 20 : 10;
-  const labelStep = spanY > 150 ? 30 : (spanY > 95 ? 20 : 10);
+  const tickStep = spanY > 260 ? 25 : (spanY > 180 ? 20 : 10);
+  const labelStep = spanY > 260 ? 100 : (spanY > 180 ? 40 : (spanY > 95 ? 20 : 10));
   const firstDecade = Math.ceil(minY / tickStep) * tickStep;
   const decadeTicks = [];
   for (let y = firstDecade; y <= maxY; y += tickStep) decadeTicks.push(y);
   const labeledYears = [minY];
-  const minGapY = spanY * 0.10;
+  const minGapY = spanY * 0.11;
   for (const y of decadeTicks) {
     if (y % labelStep === 0 && (y - minY) >= minGapY && (maxY - y) >= minGapY) {
       labeledYears.push(y);
