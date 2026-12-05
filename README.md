@@ -4,7 +4,7 @@
 
 Explore centuries of historic maps in 3D. Open-source map explorer and agent skill built from public data.
 
-> **[→ Open Live Demo](https://alexanderchen.github.io/paper-terrain/)**
+**[→ Open Live Demo](https://alexanderchen.github.io/paper-terrain/)**
 
 - View 28 places as 3D paper terrain in row or overhead grid layouts
 - Switch between historical map editions or play a guided flight with generative sound
