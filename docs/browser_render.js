@@ -99,25 +99,52 @@ export async function renderBrowserMp4({
   const clamp01 = x => Math.max(0, Math.min(1, x));
   const smoothstep = (e0, e1, x) => { const d = e1 - e0; const u = clamp01(Math.abs(d) < 1e-9 ? (x >= e0 ? 1 : 0) : (x - e0) / d); return u * u * (3 - 2 * u); };
 
-  // Build monotonic chronological year curve from maps + events (for smooth orange fill progression)
+  // Build smoothstep-eased, mathematically synced chronological year curve:
+  // Every caption event holds steadily on its exact year while visible, and eases smoothly between stops!
   const parseYr = s => { const m = String(s || '').match(/\d{4}/); return m ? parseInt(m[0], 10) : null; };
   const mapEntries = (plan?.maps || []).filter(m => m.file && m.file !== '__plaster__').map(m => ({
     t: Number(m.t || 0),
+    fadeDur: Number(m.fadeDur || 1.2),
     yr: m.file.includes('modern') ? 2026 : (parseYr(m.file) || 2026),
   })).sort((a, b) => a.yr - b.yr);
   const minY = mapEntries.length ? mapEntries[0].yr : 1900;
   const maxY = mapEntries.length ? mapEntries[mapEntries.length - 1].yr : 2026;
-  const yrKeys = [[0, minY]];
-  for (const m of mapEntries) {
-    if (m.t > 0.2 && m.yr > yrKeys[yrKeys.length - 1][1]) yrKeys.push([m.t, m.yr]);
+
+  // Anchor points: [t, year] — monotonic in both t and year, with hold segments during each caption!
+  const rawAnchors = [{ t: 0, yr: minY, hold: false }];
+  const evList = (plan?.events || []).slice().sort((a, b) => (a.tStart || 0) - (b.tStart || 0));
+  for (const ev of evList) {
+    const ey = parseYr(ev.year);
+    if (ey === null) continue;
+    const clampedYr = Math.max(minY, Math.min(maxY, ey));
+    const tS = Math.max(0.1, Number(ev.tStart || 0));
+    const tE = Math.max(tS + 0.2, Number(ev.tEnd || tS + 2.5));
+    rawAnchors.push({ t: tS, yr: clampedYr, hold: true });
+    rawAnchors.push({ t: tE, yr: clampedYr, hold: true });
   }
-  if (yrKeys[yrKeys.length - 1][1] < maxY) yrKeys.push([Math.max(1, dur - 4.5), maxY]);
-  yrKeys.push([dur, maxY]);
+  // Finish at maxY right as the modern map arrives (before the finale pull-back fades out the rail)
+  const modernMap = mapEntries[mapEntries.length - 1];
+  const tEndYr = modernMap && modernMap.t > 1 ? Math.min(dur - 5.2, modernMap.t + modernMap.fadeDur * 0.7) : Math.max(1, dur - 5.8);
+  rawAnchors.push({ t: tEndYr, yr: maxY, hold: false });
+  rawAnchors.push({ t: dur, yr: maxY, hold: false });
+
+  // Enforce strict monotonicity in t and non-decreasing year
+  rawAnchors.sort((a, b) => a.t - b.t);
+  const yrKeys = [[0, minY]];
+  for (const a of rawAnchors) {
+    const [pt, py] = yrKeys[yrKeys.length - 1];
+    if (a.t <= pt + 0.02) continue;
+    yrKeys.push([a.t, Math.max(py, a.yr)]);
+  }
   const sampleYear = t => {
     if (t <= yrKeys[0][0]) return yrKeys[0][1];
     for (let i = 0; i < yrKeys.length - 1; i++) {
       const [t0, y0] = yrKeys[i], [t1, y1] = yrKeys[i + 1];
-      if (t >= t0 && t <= t1) return y0 + (y1 - y0) * clamp01((t - t0) / Math.max(1e-5, t1 - t0));
+      if (t >= t0 && t <= t1) {
+        if (Math.abs(y1 - y0) < 1e-4) return y0;
+        const u = smoothstep(t0, t1, t);
+        return y0 + (y1 - y0) * u;
+      }
     }
     return maxY;
   };
@@ -159,7 +186,9 @@ export async function renderBrowserMp4({
       octx.drawImage(canvas, 0, 0, W, H);
       octx.setTransform(S, 0, 0, S, 0, 0);
 
-      const railA = smoothstep(2.2, 2.9, t);
+      const railIn = smoothstep(2.2, 2.9, t);
+      const railOut = 1.0 - smoothstep(Math.max(3.5, dur - 6.0), Math.max(4.5, dur - 4.4), t);
+      const railA = railIn * railOut;
       if (railA > 0.01) {
         const curYr = sampleYear(t);
         const bgGrad = octx.createLinearGradient(0, V_H - 142, 0, V_H);
@@ -174,14 +203,14 @@ export async function renderBrowserMp4({
         const curX = xFor(curYr);
 
         // Single thin floating white keyline
-        octx.strokeStyle = `rgba(255,255,255,${(0.34 * railA).toFixed(3)})`;
-        octx.lineWidth = 1.5;
+        octx.strokeStyle = `rgba(255,255,255,${(0.36 * railA).toFixed(3)})`;
+        octx.lineWidth = 1.8;
         octx.lineCap = 'round';
         octx.beginPath(); octx.moveTo(x0, yRail); octx.lineTo(x1, yRail); octx.stroke();
 
         // Warm orange fill line progressing smoothly across
         octx.strokeStyle = `rgba(224,104,68,${(0.96 * railA).toFixed(3)})`;
-        octx.lineWidth = 2.2;
+        octx.lineWidth = 3.0;
         octx.beginPath(); octx.moveTo(x0, yRail); octx.lineTo(curX, yRail); octx.stroke();
 
         // Consistent decade tick marks (no event dots, no rectangular year buttons)
@@ -190,26 +219,26 @@ export async function renderBrowserMp4({
         for (const yr of allTicks) {
           const tx = xFor(yr);
           const isMajor = labeledSet.has(yr);
-          const halfH = isMajor ? 4.5 : 2.6;
-          octx.strokeStyle = `rgba(255,255,255,${((isMajor ? 0.58 : 0.32) * railA).toFixed(3)})`;
-          octx.lineWidth = isMajor ? 1.15 : 0.9;
+          const halfH = isMajor ? 5.0 : 3.0;
+          octx.strokeStyle = `rgba(255,255,255,${((isMajor ? 0.62 : 0.34) * railA).toFixed(3)})`;
+          octx.lineWidth = isMajor ? 1.2 : 0.95;
           octx.beginPath(); octx.moveTo(tx, yRail - halfH); octx.lineTo(tx, yRail + halfH); octx.stroke();
         }
 
         // Clean white text labels below the rail (including start year and most recent year at end)
-        octx.font = '500 11.5px GSM, monospace';
+        octx.font = '500 12px GSM, monospace';
         octx.textAlign = 'center';
         octx.textBaseline = 'top';
-        octx.fillStyle = `rgba(255,255,255,${(0.86 * railA).toFixed(3)})`;
+        octx.fillStyle = `rgba(255,255,255,${(0.88 * railA).toFixed(3)})`;
         for (const yr of labeledYears) {
-          octx.fillText(String(yr), xFor(yr), yRail + 9);
+          octx.fillText(String(yr), xFor(yr), yRail + 11);
         }
 
-        // Crisp orange playhead dot
+        // Bold glowing orange playhead dot (2x presence as it glides across the decades)
         octx.fillStyle = `rgba(224,104,68,${(0.98 * railA).toFixed(3)})`;
-        octx.beginPath(); octx.arc(curX, yRail, 4.0, 0, Math.PI * 2); octx.fill();
-        octx.fillStyle = `rgba(255,255,255,${(0.95 * railA).toFixed(3)})`;
-        octx.beginPath(); octx.arc(curX, yRail, 1.6, 0, Math.PI * 2); octx.fill();
+        octx.beginPath(); octx.arc(curX, yRail, 7.5, 0, Math.PI * 2); octx.fill();
+        octx.fillStyle = `rgba(255,255,255,${(0.96 * railA).toFixed(3)})`;
+        octx.beginPath(); octx.arc(curX, yRail, 2.6, 0, Math.PI * 2); octx.fill();
       }
 
       // 1.0s fade-out at the end (follows 3.0s still hold on closing shot)
