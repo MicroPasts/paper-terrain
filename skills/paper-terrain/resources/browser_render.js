@@ -254,14 +254,18 @@ export async function renderBrowserMp4({
       const railA = railIn * railOut;
       if (railA > 0.01) {
         const curYr = sampleYear(t);
-        const bgGrad = octx.createLinearGradient(0, V_H - 142, 0, V_H);
+        const isPortrait = V_H > V_W;
+        const gradH = isPortrait ? 185 : 142;
+        const bgGrad = octx.createLinearGradient(0, V_H - gradH, 0, V_H);
         bgGrad.addColorStop(0.0, 'rgba(20,17,14,0)');
         bgGrad.addColorStop(0.55, `rgba(20,17,14,${(0.14 * railA).toFixed(3)})`);
         bgGrad.addColorStop(1.0, `rgba(20,17,14,${(0.36 * railA).toFixed(3)})`);
         octx.fillStyle = bgGrad;
-        octx.fillRect(0, V_H - 142, V_W, 142);
+        octx.fillRect(0, V_H - gradH, V_W, gradH);
 
-        const yRail = V_H - 64, x0 = 88, x1 = V_W - 88;
+        const yRail = V_H - (isPortrait ? 96 : 64);
+        const marginX = isPortrait ? 64 : 88;
+        const x0 = marginX, x1 = V_W - marginX;
         const xFor = yr => x0 + uForYear(yr) * (x1 - x0);
         const curX = xFor(curYr);
 

@@ -1115,6 +1115,13 @@ async function init() {
     return activePlan;
   }
 
+  const portraitDistScale = d => {
+    if (camera.aspect >= 0.92) return 1.0;
+    const wideScale = clamp(0.72 / camera.aspect, 1.0, 1.38);
+    const closeScale = clamp(0.66 / camera.aspect, 1.0, 1.22);
+    return lerp(closeScale, wideScale, smoothstep(8.0, 26.0, d));
+  };
+
   function syncFilmTime(t, instant = false) {
     if (!activePlan) rebuildPlan();
     const dur = activePlan.duration || 75;
@@ -1124,7 +1131,7 @@ async function init() {
     if (studioOnTimeSync) studioOnTimeSync(curT, c);
 
     if (!studioPathOverview) {
-      tgt.elev = c.elev; tgt.azim = c.azim; tgt.dist = c.dist;
+      tgt.elev = c.elev; tgt.azim = c.azim; tgt.dist = c.dist * portraitDistScale(c.dist);
       tgt.lx = c.lx; tgt.ly = c.ly; tgt.lz = c.lz;
       if (Math.abs(camera.fov - c.fov) > 0.01) {
         camera.fov = c.fov; camera.updateProjectionMatrix();
@@ -1784,7 +1791,8 @@ async function init() {
     camera.lookAt(cam.lx, cam.ly, cam.lz);
     if (holoGroup.visible) {
       const camToPin = camera.position.distanceTo(holoGroup.position);
-      holoGroup.scale.setScalar(clamp(camToPin / 4.75, 0.72, 3.6));
+      const portraitCapScale = camera.aspect < 0.92 ? clamp(camera.aspect * 1.32, 0.74, 1.0) : 1.0;
+      holoGroup.scale.setScalar(clamp(camToPin / 4.75, 0.72, 3.6) * portraitCapScale);
     }
     if (dofRT) {
       dofMat.uniforms.uFocusDist.value = cam.dist;
@@ -1927,7 +1935,8 @@ async function init() {
     // Distance-normalize 3D caption scale so captions stay identically readable at any camera distance or tile scale!
     if (holoGroup.visible) {
       const camToPin = camera.position.distanceTo(holoGroup.position);
-      holoGroup.scale.setScalar(clamp(camToPin / 4.75, 0.72, 3.6));
+      const portraitCapScale = camera.aspect < 0.92 ? clamp(camera.aspect * 1.32, 0.74, 1.0) : 1.0;
+      holoGroup.scale.setScalar(clamp(camToPin / 4.75, 0.72, 3.6) * portraitCapScale);
     }
     if (dofEnabled && dofRT) {
       const dofFadeIn = handoffCam ? smoothstep(0.0, 0.45, mountElapsed) : 1.0;
