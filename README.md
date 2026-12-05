@@ -2,7 +2,7 @@
 
 # Paper Terrain
 
-Open-source 3D historical map explorer and agent skill built from public data and archived maps.
+Explore centuries of historic maps in 3D. Open-source map explorer and agent skill built from public data.
 
 > **[→ Open Live Demo](https://alexanderchen.github.io/paper-terrain/)**
 
