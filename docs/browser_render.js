@@ -90,7 +90,54 @@ export async function renderBrowserMp4({
     audioEncoder.configure({ codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 });
   }
 
-  // 3. Step every frame deterministically (0 dropped frames!)
+  // 3. Step every frame deterministically (0 dropped frames!) + composite floating documentary timeline rail
+  const compCanvas = document.createElement('canvas');
+  compCanvas.width = W; compCanvas.height = H;
+  const octx = compCanvas.getContext('2d');
+  const S = Math.min(W, H) / 1080;
+  const V_W = W / S, V_H = H / S;
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const smoothstep = (e0, e1, x) => { const d = e1 - e0; const u = clamp01(Math.abs(d) < 1e-9 ? (x >= e0 ? 1 : 0) : (x - e0) / d); return u * u * (3 - 2 * u); };
+
+  // Build monotonic chronological year curve from maps + events (for smooth orange fill progression)
+  const parseYr = s => { const m = String(s || '').match(/\d{4}/); return m ? parseInt(m[0], 10) : null; };
+  const mapEntries = (plan?.maps || []).filter(m => m.file && m.file !== '__plaster__').map(m => ({
+    t: Number(m.t || 0),
+    yr: m.file.includes('modern') ? 2026 : (parseYr(m.file) || 2026),
+  })).sort((a, b) => a.yr - b.yr);
+  const minY = mapEntries.length ? mapEntries[0].yr : 1900;
+  const maxY = mapEntries.length ? mapEntries[mapEntries.length - 1].yr : 2026;
+  const yrKeys = [[0, minY]];
+  for (const m of mapEntries) {
+    if (m.t > 0.2 && m.yr > yrKeys[yrKeys.length - 1][1]) yrKeys.push([m.t, m.yr]);
+  }
+  if (yrKeys[yrKeys.length - 1][1] < maxY) yrKeys.push([Math.max(1, dur - 4.5), maxY]);
+  yrKeys.push([dur, maxY]);
+  const sampleYear = t => {
+    if (t <= yrKeys[0][0]) return yrKeys[0][1];
+    for (let i = 0; i < yrKeys.length - 1; i++) {
+      const [t0, y0] = yrKeys[i], [t1, y1] = yrKeys[i + 1];
+      if (t >= t0 && t <= t1) return y0 + (y1 - y0) * clamp01((t - t0) / Math.max(1e-5, t1 - t0));
+    }
+    return maxY;
+  };
+
+  // Consistent decade tick marks across [minY, maxY] + clean white text labels (no boxes, no dots!)
+  const spanY = Math.max(10, maxY - minY);
+  const tickStep = spanY > 180 ? 20 : 10;
+  const labelStep = spanY > 150 ? 30 : (spanY > 95 ? 20 : 10);
+  const firstDecade = Math.ceil(minY / tickStep) * tickStep;
+  const decadeTicks = [];
+  for (let y = firstDecade; y <= maxY; y += tickStep) decadeTicks.push(y);
+  const labeledYears = [minY];
+  const minGapY = spanY * 0.10;
+  for (const y of decadeTicks) {
+    if (y % labelStep === 0 && (y - minY) >= minGapY && (maxY - y) >= minGapY) {
+      labeledYears.push(y);
+    }
+  }
+  if (maxY !== minY) labeledYears.push(maxY);
+
   beginExport?.(W, H);
   try {
     const frameDurUs = Math.round(1_000_000 / fps);
@@ -107,7 +154,73 @@ export async function renderBrowserMp4({
       const t = f / fps;
       renderExactFrame(t);
 
-      const vf = new VideoFrame(canvas, {
+      // Composite WebGL frame + minimalist floating white keyline timeline + orange fill
+      octx.setTransform(1, 0, 0, 1, 0, 0);
+      octx.drawImage(canvas, 0, 0, W, H);
+      octx.setTransform(S, 0, 0, S, 0, 0);
+
+      const railA = smoothstep(1.6, 2.3, t);
+      if (railA > 0.01) {
+        const curYr = sampleYear(t);
+        const bgGrad = octx.createLinearGradient(0, V_H - 118, 0, V_H);
+        bgGrad.addColorStop(0.0, 'rgba(20,17,14,0)');
+        bgGrad.addColorStop(0.58, `rgba(20,17,14,${(0.14 * railA).toFixed(3)})`);
+        bgGrad.addColorStop(1.0, `rgba(20,17,14,${(0.36 * railA).toFixed(3)})`);
+        octx.fillStyle = bgGrad;
+        octx.fillRect(0, V_H - 118, V_W, 118);
+
+        const yRail = V_H - 42, x0 = 88, x1 = V_W - 88;
+        const xFor = yr => x0 + clamp01((yr - minY) / Math.max(1, maxY - minY)) * (x1 - x0);
+        const curX = xFor(curYr);
+
+        // Single thin floating white keyline
+        octx.strokeStyle = `rgba(255,255,255,${(0.34 * railA).toFixed(3)})`;
+        octx.lineWidth = 1.5;
+        octx.lineCap = 'round';
+        octx.beginPath(); octx.moveTo(x0, yRail); octx.lineTo(x1, yRail); octx.stroke();
+
+        // Warm orange fill line progressing smoothly across
+        octx.strokeStyle = `rgba(224,104,68,${(0.96 * railA).toFixed(3)})`;
+        octx.lineWidth = 2.2;
+        octx.beginPath(); octx.moveTo(x0, yRail); octx.lineTo(curX, yRail); octx.stroke();
+
+        // Consistent decade tick marks (no event dots, no rectangular year buttons)
+        const labeledSet = new Set(labeledYears);
+        const allTicks = Array.from(new Set([minY, ...decadeTicks, maxY])).sort((a, b) => a - b);
+        for (const yr of allTicks) {
+          const tx = xFor(yr);
+          const isMajor = labeledSet.has(yr);
+          const halfH = isMajor ? 4.5 : 2.6;
+          octx.strokeStyle = `rgba(255,255,255,${((isMajor ? 0.58 : 0.32) * railA).toFixed(3)})`;
+          octx.lineWidth = isMajor ? 1.15 : 0.9;
+          octx.beginPath(); octx.moveTo(tx, yRail - halfH); octx.lineTo(tx, yRail + halfH); octx.stroke();
+        }
+
+        // Clean white text labels below the rail (including start year and most recent year at end)
+        octx.font = '500 11.5px GSM, monospace';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'top';
+        octx.fillStyle = `rgba(255,255,255,${(0.86 * railA).toFixed(3)})`;
+        for (const yr of labeledYears) {
+          octx.fillText(String(yr), xFor(yr), yRail + 9);
+        }
+
+        // Crisp orange playhead dot
+        octx.fillStyle = `rgba(224,104,68,${(0.98 * railA).toFixed(3)})`;
+        octx.beginPath(); octx.arc(curX, yRail, 4.0, 0, Math.PI * 2); octx.fill();
+        octx.fillStyle = `rgba(255,255,255,${(0.95 * railA).toFixed(3)})`;
+        octx.beginPath(); octx.arc(curX, yRail, 1.6, 0, Math.PI * 2); octx.fill();
+      }
+
+      // Gentle end fade-out
+      const fadeOut = smoothstep(dur - 1.4, dur, t);
+      if (fadeOut > 0.005) {
+        octx.setTransform(1, 0, 0, 1, 0, 0);
+        octx.fillStyle = `rgba(0,0,0,${fadeOut.toFixed(3)})`;
+        octx.fillRect(0, 0, W, H);
+      }
+
+      const vf = new VideoFrame(compCanvas, {
         timestamp: Math.round((f * 1_000_000) / fps),
         duration: frameDurUs,
       });

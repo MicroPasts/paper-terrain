@@ -517,6 +517,8 @@ export async function mountHomeGallery({
     if (!tiles[idx].loaded || tiles[idx].riseP < 0.22) return;
     entering = true; enterT = 0; enterTile = tiles[idx]; rowIdx = idx; morph = null;
     for (const t of tiles) t.enterStartY = t.slabGroup.position.y;
+    enterTile.enterSignScale = enterTile.sign.group.scale.x;
+    enterTile.enterSignZ = enterTile.sign.group.position.z;
     navOverlay.style.opacity = '0'; navOverlay.style.pointerEvents = 'none';
     const ex = enterTile.group.position.x, ez = enterTile.group.position.z;
     tgt.lx = ex; tgt.lz = ez; tgt.ly = 0.05;
@@ -853,14 +855,22 @@ export async function mountHomeGallery({
       amb.intensity = lerp(BASE_AMB, 0.28, 1 - fade);
 
       const enterRiseP = easeRise(smoothstep(0.0, 0.35, enterT));
+      const signNormP = easeRise(smoothstep(0.0, 0.78, enterT));
       for (const t of tiles) {
-        t.sign.topMat.opacity = signFade;
-        t.sign.edgeMat.opacity = signFade;
-        t.sign.textMat.opacity = signFade;
-        t.sign.group.visible = signFade > 0.005;
         if (t === enterTile) {
           t.slabGroup.position.y = lerp(t.enterStartY, 0, enterRiseP);
+          // Persist the entered place's museum card seamlessly into Place mode (easing Grid scale -> Row scale!)
+          t.sign.topMat.opacity = 1.0;
+          t.sign.edgeMat.opacity = 1.0;
+          t.sign.textMat.opacity = 1.0;
+          t.sign.group.visible = true;
+          t.sign.group.scale.setScalar(lerp(t.enterSignScale ?? 1.0, 1.0, signNormP));
+          t.sign.group.position.z = lerp(t.enterSignZ ?? (SLAB_SIZE * 0.5 + 1.05), SLAB_SIZE * 0.5 + 1.05, signNormP);
         } else {
+          t.sign.topMat.opacity = signFade;
+          t.sign.edgeMat.opacity = signFade;
+          t.sign.textMat.opacity = signFade;
+          t.sign.group.visible = signFade > 0.005;
           t.slabGroup.position.y = lerp(t.enterStartY, -t.dropY, recedeP);
         }
       }

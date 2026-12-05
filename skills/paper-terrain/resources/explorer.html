@@ -689,6 +689,55 @@ async function init() {
   floor.rotation.x = -Math.PI / 2; floor.position.y = Y_TABLE; floor.receiveShadow = true;
   scene.add(floor);
 
+  // Persistent 3D Museum Place Card in front of the South edge (exact proportional Row-mode size & placement!)
+  if (!thumbMode && story.title) {
+    const label = String(story.title).toUpperCase();
+    const sRatio = SLAB_SIZE / 10.8;
+    const tc = document.createElement('canvas');
+    const tctx = tc.getContext('2d');
+    const fSz = 34, padX = 42, padY = 26, tracking = 4.2;
+    tctx.font = `500 ${fSz}px GSM, monospace`;
+    let fullTextW = 0;
+    for (let i = 0; i < label.length; i++) fullTextW += tctx.measureText(label[i]).width + (i < label.length - 1 ? tracking : 0);
+    const cw = Math.max(360, Math.min(1024, Math.ceil(fullTextW + padX * 2)));
+    const ch = Math.ceil(padY * 2 + fSz * 1.25);
+    tc.width = cw; tc.height = ch;
+    tctx.font = `500 ${fSz}px GSM, monospace`;
+    tctx.textAlign = 'left'; tctx.textBaseline = 'middle';
+    tctx.fillStyle = '#242220';
+    let txX = (cw - fullTextW) * 0.5;
+    for (let i = 0; i < label.length; i++) {
+      tctx.fillText(label[i], txX, ch * 0.5 + 1);
+      txX += tctx.measureText(label[i]).width + tracking;
+    }
+    const inkTx = new THREE.CanvasTexture(tc); inkTx.colorSpace = THREE.SRGBColorSpace; inkTx.anisotropy = 8;
+
+    const bc = document.createElement('canvas'); bc.width = 128; bc.height = 64;
+    const bg = bc.getContext('2d');
+    bg.fillStyle = '#F5F2EC'; bg.fillRect(0, 0, 128, 64);
+    bg.fillStyle = 'rgba(120, 112, 100, 0.04)';
+    for (let y = 0; y < 64; y += 4) bg.fillRect(0, y, 128, 1);
+    const paperTx = new THREE.CanvasTexture(bc); paperTx.colorSpace = THREE.SRGBColorSpace;
+
+    const pxToW = 0.0080 * sRatio;
+    const cardW = cw * pxToW, cardD = ch * pxToW, cardH = 0.11 * sRatio;
+    const topMat = new THREE.MeshStandardMaterial({ map: paperTx, roughness: 0.90, metalness: 0.0 });
+    const edgeMat = new THREE.MeshStandardMaterial({ map: paperEdgeTex, roughness: 0.88, metalness: 0.0 });
+    const cardMesh = new THREE.Mesh(new THREE.BoxGeometry(cardW, cardH, cardD), [edgeMat, edgeMat, topMat, edgeMat, edgeMat, edgeMat]);
+    cardMesh.position.set(0, Y_TABLE + cardH * 0.5, SLAB_SIZE * 0.5 + 1.05 * sRatio);
+    cardMesh.castShadow = true; cardMesh.receiveShadow = true;
+    scene.add(cardMesh);
+
+    const textMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(cardW, cardD),
+      new THREE.MeshBasicMaterial({ map: inkTx, transparent: true, opacity: 1.0, depthWrite: false })
+    );
+    textMesh.rotation.x = -Math.PI / 2;
+    textMesh.position.set(0, Y_TABLE + cardH + 0.003, SLAB_SIZE * 0.5 + 1.05 * sRatio);
+    textMesh.renderOrder = 4;
+    scene.add(textMesh);
+  }
+
   const slabGeo = new THREE.PlaneGeometry(SLAB_SIZE, SLAB_SIZE, GRID - 1, GRID - 1);
   slabGeo.rotateX(-Math.PI / 2);
   const pos = slabGeo.attributes.position;
