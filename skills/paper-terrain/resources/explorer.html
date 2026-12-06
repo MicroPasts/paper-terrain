@@ -1447,9 +1447,9 @@ async function init() {
     const group = new THREE.Group();
     for (const feature of features) {
       const linePositions = [];
-      const geometry = feature.geometry;
-      const polygons = geometry?.type === 'Polygon' ? [geometry.coordinates]
-        : geometry?.type === 'MultiPolygon' ? geometry.coordinates : [];
+      const featureGeometry = feature.geometry;
+      const polygons = featureGeometry?.type === 'Polygon' ? [featureGeometry.coordinates]
+        : featureGeometry?.type === 'MultiPolygon' ? featureGeometry.coordinates : [];
       for (const polygon of polygons) {
         const outer = polygon[0]?.map(point => [
           (point[0] - heritageData.worldHeritageEasting) / 1000 * KM_TO_WORLD,
