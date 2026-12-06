@@ -1,0 +1,76 @@
+{
+  "title": "Shrewsbury Flaxmill",
+  "lat": 52.719693,
+  "lon": -2.743659,
+  "halfKm": 2.5,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [1900, 1935, 1955, 1987, 2005, 2014, 2022, 2026],
+  "historicalMaps": [
+    {"t": 0, "file": "layers/historical/nls_6inch_1900_personal.webp", "fadeDur": 0},
+    {"t": 10.0, "file": "layers/historical/nls_api_one-inch-1900_1900.webp", "fadeDur": 1.7},
+    {"t": 30.0, "file": "layers/historical/nls_1inch_1935_personal.webp", "fadeDur": 1.7},
+    {"t": 36.0, "file": "layers/historical/nls_api_popular-1940_1940.webp", "fadeDur": 1.7},
+    {"t": 50.0, "file": "layers/historical/nls_25k_1955_personal.webp", "fadeDur": 1.7},
+    {"t": 71.1, "file": "layers/historical/open_topo_modern.webp", "fadeDur": 1.9}
+  ],
+  "proceduralTrails": [
+    {"name": "Canal to Flaxmill", "color": "#73BFD1", "points": [[1.7,-0.2],[0.9,-0.12],[0.4,-0.08],[0,0]]},
+    {"name": "Railway to castle and town", "color": "#D78B4A", "points": [[-0.422,0.875],[-0.426,0.937],[-0.501,1.018],[-0.743,1.359]]},
+    {"name": "Severn bridge circuit", "color": "#E8B65C", "points": [[-0.986,1.047],[-0.72,1.43],[-0.283,1.456],[0.15,1.24],[-0.022,1.343]]}
+  ],
+  "yearKeys": [[0, 1900], [30, 1935], [50, 1955], [57, 2005], [71.1, 2026], [77.7, 2026]],
+  "historicalEvents": [
+    {"year": "1886:", "caption": "Marshall closes the Shrewsbury flax business.", "xKm": 0, "zKm": 0, "panelYawDeg": 8, "isAreaWide": false, "tStart": 5, "tEnd": 8.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1897:", "caption": "Maltsters convert the mill complex.", "xKm": 0.022, "zKm": -0.034, "panelYawDeg": -18, "isAreaWide": false, "tStart": 14, "tEnd": 17.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1933:", "caption": "The maltings survives William Jones's bankruptcy.", "xKm": 0.022, "zKm": -0.034, "panelYawDeg": 24, "isAreaWide": false, "tStart": 23, "tEnd": 26.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1948:", "caption": "Ansells acquires the Shropshire Maltings.", "xKm": 0, "zKm": 0, "panelYawDeg": -28, "isAreaWide": false, "tStart": 32, "tEnd": 35.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1987:", "caption": "Commercial malting closes at Ditherington.", "xKm": 0, "zKm": 0, "panelYawDeg": 16, "isAreaWide": false, "tStart": 41, "tEnd": 44.8, "highlightWords": [], "accentKind": 0},
+    {"year": "2005:", "caption": "English Heritage acquires the endangered complex.", "xKm": 0, "zKm": 0, "panelYawDeg": -10, "isAreaWide": false, "tStart": 50, "tEnd": 53.8, "highlightWords": [], "accentKind": 0},
+    {"year": "2014:", "caption": "Major structural conservation begins.", "xKm": 0, "zKm": 0, "panelYawDeg": 10, "isAreaWide": false, "tStart": 59, "tEnd": 62.8, "highlightWords": [], "accentKind": 0},
+    {"year": "2022:", "caption": "Restored Flaxmill Maltings reopens publicly.", "xKm": 0, "zKm": 0, "panelYawDeg": -6, "isAreaWide": false, "tStart": 67, "tEnd": 70.8, "highlightWords": [], "accentKind": 0}
+  ],
+  "explorePlaces": [
+    {"year": "1953:", "caption": "Spinning mill houses the pioneering iron frame.", "xKm": 0, "zKm": 0, "era": "1900"},
+    {"year": "1987:", "caption": "Dyehouse and Stove House served linen finishing.", "xKm": -0.027, "zKm": -0.021, "era": "1900"},
+    {"year": "1987:", "caption": "Cross Building aligns with the main mill.", "xKm": -0.006, "zKm": -0.043, "era": "1900"},
+    {"year": "1995:", "caption": "Flax Warehouse stores the site's industrial scale.", "xKm": 0.024, "zKm": -0.048, "era": "2026"},
+    {"year": "1995:", "caption": "Malting Kiln marks the site's later industry.", "xKm": 0.022, "zKm": -0.034, "era": "2026"},
+    {"year": "1987:", "caption": "Apprentice House housed mill workers.", "xKm": 0.023, "zKm": -0.076, "era": "1900"},
+    {"year": "1969:", "caption": "Shrewsbury Station connects the railway town.", "xKm": -0.422, "zKm": 0.875, "era": "1900"},
+    {"year": "1953:", "caption": "Shrewsbury Castle guards the northern approach.", "xKm": -0.426, "zKm": 0.937, "era": "1900"},
+    {"year": "1953:", "caption": "Library occupies Shrewsbury's former school.", "xKm": -0.501, "zKm": 1.018, "era": "2026"},
+    {"year": "1953:", "caption": "Abbey church rises beyond the Severn loop.", "xKm": -0.022, "zKm": 1.343, "era": "1900"},
+    {"year": "1953:", "caption": "Old Market Hall anchors the medieval town centre.", "xKm": -0.743, "zKm": 1.359, "era": "1900"},
+    {"year": "1953:", "caption": "St Chad's church defines Quarry-facing streets.", "xKm": -1.047, "zKm": 1.387, "era": "1900"},
+    {"year": "1953:", "caption": "English Bridge crosses Shrewsbury's eastern Severn.", "xKm": -0.283, "zKm": 1.456, "era": "1900"},
+    {"year": "1953:", "caption": "Welsh Bridge links Frankwell to the centre.", "xKm": -0.986, "zKm": 1.047, "era": "1900"},
+    {"year": "1953:", "caption": "Council House gates frame castle gardens.", "xKm": -0.455, "zKm": 1.084, "era": "1900"}
+  ],
+  "sources": [
+    {"name": "Historic England NHLE Open Data", "url": "https://historicengland.org.uk/listing/the-list/data-downloads/"},
+    {"name": "History of Shrewsbury Flaxmill Maltings", "url": "https://www.english-heritage.org.uk/visit/places/shrewsbury-flaxmill-maltings/history/"},
+    {"name": "National Library of Scotland georeferenced maps", "url": "https://maps.nls.uk/guides/georeferencing/"}
+  ],
+  "fieldNotes": {
+    "summary": "A compact Ditherington frame links the world's first multi-storey iron-framed mill to its canal, railway, castle, abbey, and Shrewsbury's medieval river bridges.",
+    "facts": [
+      "Charles Bage's main mill was completed around 1800 with a structural cast-iron frame.",
+      "The complex became a maltings in 1897, closed in 1987, and reopened after major conservation in 2022.",
+      "Building pins and listing dates come from Historic England NHLE records."
+    ]
+  },
+  "hiddenLandscapeTour": [
+      {"caption": "Read the iron frame beneath Flaxmill's roof.", "xKm": 0, "zKm": 0, "era": "1900", "elev": 25},
+      {"caption": "The canal carried coal into Ditherington.", "xKm": 0.023, "zKm": -0.076, "era": "1935", "elev": 23},
+      {"caption": "Railway lines redraw the northern town edge.", "xKm": -0.422, "zKm": 0.875, "era": "1935", "elev": 24},
+      {"caption": "Castle, library, and abbey form a civic arc.", "xKm": -0.426, "zKm": 0.937, "era": "1955", "elev": 25},
+      {"caption": "The Severn loop concentrates Shrewsbury's bridges.", "xKm": -0.283, "zKm": 1.456, "era": "1955", "elev": 22},
+      {"caption": "New uses return light to the malt floors.", "xKm": 0.022, "zKm": -0.034, "era": "2026", "elev": 23}
+  ]
+}

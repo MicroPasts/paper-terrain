@@ -3,10 +3,10 @@
  * Minimalist 2-Way Live Explorer & Shot Timeline Server for Place Story (zero external dependencies).
  *
  * Single-place mode:
- *   node scripts/studio.mjs --story <place>/story.json --assets <place>/assets [--port 4173]
+ *   node scripts/studio.mjs --story <place>/story.json --assets <place>/assets [--host 127.0.0.1] [--port 4173]
  *
  * Multi-place collection mode (auto-discovers subfolders with story.json + assets/meta.json):
- *   node scripts/studio.mjs --places-dir <places_dir> [--default <slug>] [--port 4173]
+ *   node scripts/studio.mjs --places-dir <places_dir> [--default <slug>] [--host 127.0.0.1] [--port 4173]
  */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -14,22 +14,24 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { providerSummary } from './providers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_DIR = path.resolve(__dirname, '..');
 
 function parseArgs(argv) {
-  const out = { port: 4173 };
+  const out = { host: '127.0.0.1', port: 4173 };
   for (let i = 2; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--story') out.story = path.resolve(argv[++i]);
     else if (k === '--assets') out.assets = path.resolve(argv[++i]);
     else if (k === '--places-dir') out.placesDir = path.resolve(argv[++i]);
     else if (k === '--default') out.defaultPlace = argv[++i];
+    else if (k === '--host') out.host = argv[++i];
     else if (k === '--port') out.port = parseInt(argv[++i], 10);
   }
   if (!out.placesDir && (!out.story || !out.assets)) {
-    console.error('Usage: node studio.mjs (--places-dir <dir> | --story <story.json> --assets <assets_dir>) [--port 4173]');
+    console.error('Usage: node studio.mjs (--places-dir <dir> | --story <story.json> --assets <assets_dir>) [--host 127.0.0.1] [--port 4173]');
     process.exit(1);
   }
   return out;
@@ -92,7 +94,8 @@ const mime = {
 const renderState = { running: false, pct: 0, frame: 0, total: 0, stage: 'idle', outPath: null, fileName: null, error: null };
 
 const server = http.createServer((req, res) => {
-  const u = new URL(req.url, `http://127.0.0.1:${args.port}`);
+  const requestHost = req.headers.host || `${args.host}:${args.port}`;
+  const u = new URL(req.url, `http://${requestHost}`);
   const placeSlug = u.searchParams.get('place');
   const active = resolvePlace(placeSlug);
 
@@ -116,6 +119,85 @@ const server = http.createServer((req, res) => {
     });
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
     res.end(JSON.stringify({ places, defaultId: active?.id || null }));
+    return;
+  }
+
+  if (req.method === 'GET' && u.pathname === '/api/providers') {
+    const lat = Number(u.searchParams.get('lat'));
+    const lon = Number(u.searchParams.get('lon'));
+    const provider = Number.isFinite(lat) && Number.isFinite(lon) ? providerSummary(lat, lon) : null;
+    res.writeHead(provider ? 200 : 400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(provider ? {
+      ...provider,
+      nlsApiAvailable: Boolean(process.env.MAPTILER_KEY),
+    } : { error: 'Valid lat and lon are required' }));
+    return;
+  }
+
+  if (req.method === 'GET' && u.pathname === '/api/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ ok: true, createPlace: Boolean(args.placesDir), mapTilerKey: Boolean(process.env.MAPTILER_KEY) }));
+    return;
+  }
+
+  if (req.method === 'POST' && u.pathname === '/api/places') {
+    if (!args.placesDir) {
+      res.writeHead(409, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Place creation requires --places-dir mode' }));
+      return;
+    }
+    let body = '';
+    req.on('data', chunk => { body += chunk; if (body.length > 100000) req.destroy(); });
+    req.on('end', () => {
+      let payload;
+      try { payload = JSON.parse(body); } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid JSON' }));
+        return;
+      }
+      const validationError = !String(payload.title || '').trim()
+        ? 'Place name is required'
+        : !Number.isFinite(Number(payload.lat)) || Number(payload.lat) < -85.05112878 || Number(payload.lat) > 85.05112878
+          ? 'Latitude must be between -85.0511 and 85.0511'
+          : !Number.isFinite(Number(payload.lon)) || Number(payload.lon) < -180 || Number(payload.lon) > 180
+            ? 'Longitude must be between -180 and 180'
+            : ![2.5, 5, 7.5].includes(Number(payload.halfKm))
+              ? 'Frame size must be 2.5, 5, or 7.5 km'
+              : null;
+      if (validationError) {
+        res.writeHead(422, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: validationError }));
+        return;
+      }
+      if (!payload.personal) {
+        const provider = providerSummary(Number(payload.lat), Number(payload.lon));
+        if (provider?.id === 'GB-ENG' && !process.env.MAPTILER_KEY) {
+          res.writeHead(422, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Authenticated UK creation requires MAPTILER_KEY in the Studio environment' }));
+          return;
+        }
+      }
+      const argv = [
+        path.join(SKILL_DIR, 'scripts', 'create_place.mjs'),
+        '--title', String(payload.title || ''),
+        '--lat', String(payload.lat),
+        '--lon', String(payload.lon),
+        '--half-km', String(payload.halfKm || 5),
+        '--places-dir', args.placesDir,
+      ];
+      if (payload.personal) argv.push('--personal');
+      const child = spawn(process.execPath, argv, { env: process.env });
+      let output = '';
+      child.stdout.on('data', chunk => { output += chunk; });
+      child.stderr.on('data', chunk => { output += chunk; });
+      child.on('exit', code => {
+        const createdSlug = output.match(/^Created ([a-z0-9-]+)/m)?.[1];
+        res.writeHead(code === 0 ? 201 : 422, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(code === 0
+          ? { ok: true, message: output.trim(), slug: createdSlug }
+          : { error: output.trim() || `Creator exited with code ${code}` }));
+      });
+    });
     return;
   }
 
@@ -227,6 +309,7 @@ const server = http.createServer((req, res) => {
   else if (u.pathname === '/browser_render.js') filePath = path.join(SKILL_DIR, 'resources', 'browser_render.js');
   else if (u.pathname === '/viewer') filePath = path.join(SKILL_DIR, 'resources', 'viewer.html');
   else if (u.pathname === '/story.json' && active) filePath = active.story;
+  else if (u.pathname === '/dossier.md' && active) filePath = path.join(path.dirname(active.story), 'dossier.md');
   else if (u.pathname.startsWith('/vendor/') || u.pathname.startsWith('/fonts/')) filePath = path.join(SKILL_DIR, 'resources', u.pathname);
   else if (u.pathname.startsWith('/assets/') && active) filePath = path.join(active.assets, u.pathname.slice('/assets/'.length));
 
@@ -240,9 +323,11 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(filePath).pipe(res);
 });
 
-server.listen(args.port, '127.0.0.1', () => {
-  console.log(`Place Story Explorer -> http://127.0.0.1:${args.port}`);
-  console.log(`Place Story Studio   -> http://127.0.0.1:${args.port}/?edit=1`);
+server.listen(args.port, args.host, () => {
+  const displayHost = args.host === '0.0.0.0' ? 'localhost' : args.host;
+  console.log(`Place Story Explorer -> http://${displayHost}:${args.port}`);
+  console.log(`Place Story Studio   -> http://${displayHost}:${args.port}/?edit=1`);
+  if (args.host === '0.0.0.0') console.log('Listening on all IPv4 interfaces (0.0.0.0).');
   if (args.placesDir) {
     console.log(`Collection mode -> ${args.placesDir} (${listPlaces().map(p => p.id).join(', ')})`);
   } else {

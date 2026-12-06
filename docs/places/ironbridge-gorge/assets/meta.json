@@ -1,0 +1,28 @@
+{
+  "slug": "ironbridge-gorge",
+  "name": "Ironbridge Gorge, Shropshire",
+  "lat0": 52.6279,
+  "lon0": -2.4853,
+  "zoom": 13,
+  "xt": 4039,
+  "yt": 2682,
+  "pinPx": 370.0781511111418,
+  "pinPy": 401.5524554653093,
+  "mPerPx": 11.599107503237072,
+  "kmPerLat": 111.32,
+  "kmPerLon": 67.57000769014778,
+  "halfKm": 2.5,
+  "mapCredits": {
+    "historical": "Reproduced with the permission of the National Library of Scotland. Personal/local demo only; do not publish without an appropriate licence.",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  },
+  "gazetteerSource": "Historic England National Heritage List for England Open Data, Open Government Licence v3.0",
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "eudem/eudem_dem_5deg_n50w005.tif",
+    "uk_lidar/LIDAR-DTM-2M-SJ60.tif",
+    "uk_lidar/LIDAR-DTM-2M-SJ70.tif",
+    "uk_lidar/LIDAR-DTM-2M-SO69.tif",
+    "uk_lidar/LIDAR-DTM-2M-SO79.tif"
+  ]
+}

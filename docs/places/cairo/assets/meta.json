@@ -1,0 +1,39 @@
+{
+  "slug": "cairo",
+  "name": "Cairo",
+  "lat0": 30.0444,
+  "lon0": 31.2357,
+  "zoom": 12,
+  "xt": 2403,
+  "yt": 1689,
+  "pinPx": 356.57045333331916,
+  "pinPy": 339.10099567333236,
+  "mPerPx": 33.083385942212004,
+  "kmPerLat": 111.32,
+  "kmPerLon": 96.3627866155877,
+  "halfKm": 7.5,
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "etopo1/ETOPO1_Bed_g.tif",
+    "eudem/eudem_dem_5deg_n30e030.tif",
+    "gmted/10N030E_20101117_gmted_mea075.tif",
+    "gmted/10N030E_20101117_gmted_mea300.tif",
+    "gmted/30N030E_20101117_gmted_mea075.tif",
+    "gmted/30N030E_20101117_gmted_mea300.tif",
+    "srtm/N29E031.tif",
+    "srtm/N30E031.tif"
+  ],
+  "dataRegion": "GLOBAL",
+  "providerZone": "Global fallback",
+  "providers": {
+    "elevation": "mapzen-terrarium",
+    "modernMap": "opentopomap",
+    "historicalMaps": [],
+    "heritage": "manual"
+  },
+  "publicationMode": "authenticated-api",
+  "mapCredits": {
+    "historical": "",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  }
+}

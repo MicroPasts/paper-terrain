@@ -1,0 +1,38 @@
+{
+  "slug": "chengdu-china",
+  "name": "Chengdu, China",
+  "lat0": 30.66,
+  "lon0": 104.06,
+  "zoom": 12,
+  "xt": 3231,
+  "yt": 1681,
+  "pinPx": 504.7182222221745,
+  "pinPy": 309.21751110279,
+  "mPerPx": 32.87589027271577,
+  "kmPerLat": 111.32,
+  "kmPerLon": 95.75840890895725,
+  "halfKm": 7.5,
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "gmted/30N090E_20101117_gmted_mea075.tif",
+    "srtm/N30E103.tif",
+    "srtm/N30E104.tif"
+  ],
+  "dataRegion": "GLOBAL",
+  "providerZone": "Global fallback",
+  "providers": {
+    "elevation": "mapzen-terrarium",
+    "modernMap": "opentopomap",
+    "historicalMaps": [
+      "oldmapsonline-discovery",
+      "openhistoricalmap-conditional",
+      "david-rumsey-curated"
+    ],
+    "heritage": "wikipedia-wikidata"
+  },
+  "publicationMode": "personal-local",
+  "mapCredits": {
+    "historical": "",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  }
+}

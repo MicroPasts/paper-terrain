@@ -1,0 +1,32 @@
+{
+  "slug": "stonehenge-world-heritage",
+  "name": "Stonehenge World Heritage Site",
+  "lat0": 51.1789,
+  "lon0": -1.8262,
+  "zoom": 12,
+  "xt": 2027,
+  "yt": 1368,
+  "pinPx": 312.80696888890816,
+  "pinPy": 258.0582164481748,
+  "mPerPx": 23.958833810799927,
+  "kmPerLat": 111.32,
+  "kmPerLon": 69.78548066697901,
+  "halfKm": 5,
+  "mapCredits": {
+    "historical": "Reproduced with the permission of the National Library of Scotland. Personal/local demo only; do not publish without an appropriate licence.",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  },
+  "gazetteerSource": "Historic England National Heritage List for England Open Data, Open Government Licence v3.0",
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "eudem/eudem_dem_5deg_n50w005.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU02.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU03.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU04.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU12.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU13.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU14.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU23.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU24.tif"
+  ]
+}

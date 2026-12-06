@@ -1,0 +1,28 @@
+{
+  "slug": "shrewsbury-flaxmill",
+  "name": "Shrewsbury Flaxmill",
+  "lat0": 52.719693,
+  "lon0": -2.743659,
+  "zoom": 13,
+  "xt": 4033,
+  "yt": 2679,
+  "pinPx": 401.0278911999194,
+  "pinPy": 287.6668255585246,
+  "mPerPx": 11.574762770294896,
+  "kmPerLat": 111.32,
+  "kmPerLon": 67.42818869315528,
+  "halfKm": 2.5,
+  "mapCredits": {
+    "historical": "Reproduced with the permission of the National Library of Scotland. Personal/local demo only; do not publish without an appropriate licence.",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  },
+  "gazetteerSource": "Historic England National Heritage List for England Open Data, Open Government Licence v3.0",
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "eudem/eudem_dem_5deg_n50w005.tif",
+    "uk_lidar/LIDAR-DTM-2M-SJ40.tif",
+    "uk_lidar/LIDAR-DTM-2M-SJ41.tif",
+    "uk_lidar/LIDAR-DTM-2M-SJ50.tif",
+    "uk_lidar/LIDAR-DTM-2M-SJ51.tif"
+  ]
+}

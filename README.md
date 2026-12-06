@@ -29,11 +29,24 @@ Explore centuries of historic maps in 3D. Open-source map explorer and agent ski
 
 ## Quick Start
 
-Zero `npm install`, zero `pip install`, and zero API keys. Run the local server with Node (v18+):
+Zero `npm install` and `pip install`; the core workflow is keyless. Optional authenticated NLS/MapTiler UK exports use `MAPTILER_KEY`:
 
 ```bash
 node skills/paper-terrain/scripts/studio.mjs --places-dir docs/places --default westport-ma --port 4173
 ```
+
+To make Studio reachable from other devices on the local network, add `--host 0.0.0.0`.
+
+In local collection mode, the Home screen’s **New Place** panel creates a place from a title and coordinates. It detects a geographic provider zone before downloading terrain and maps:
+
+```bash
+node skills/paper-terrain/scripts/create_place.mjs \
+  --title "Stonehenge World Heritage Site" \
+  --lat 51.1789 --lon -1.8262 \
+  --places-dir docs/places --half-km 5 --personal
+```
+
+Omit `--personal` to use authenticated NLS presets instead, after exporting `MAPTILER_KEY` in the Studio/CLI environment. Credentials are never copied into the generated place.
 
 Open `http://127.0.0.1:4173/` to explore all places or open **Export** with 2-way saving to `story.json`.
 
@@ -42,6 +55,8 @@ After adding new places, rebuild the lightweight Home previews:
 ```bash
 node skills/paper-terrain/scripts/build_previews.mjs --places-dir docs/places --places-json docs/places.json
 ```
+
+For experimental UK terrain preparation, the skill also includes a keyless Mapzen Terrarium tile fetcher. It supplies elevation only, not a complete UK place; see the [UK terrain workflow](./skills/paper-terrain/SKILL.md#uk-terrain-preparation-experimental) for source resolution, attribution, and map licensing limitations.
 
 ---
 

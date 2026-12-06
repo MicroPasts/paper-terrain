@@ -1,0 +1,30 @@
+{
+  "slug": "avebury-and-silbury-hill",
+  "name": "Avebury & Silbury Hill, Wiltshire",
+  "lat0": 51.4286,
+  "lon0": -1.8544,
+  "zoom": 12,
+  "xt": 2026,
+  "yt": 1363,
+  "pinPx": 486.6685155555606,
+  "pinPy": 374.72466881910805,
+  "mPerPx": 23.828838909751155,
+  "kmPerLat": 111.32,
+  "kmPerLon": 69.4068413423114,
+  "halfKm": 5,
+  "mapCredits": {
+    "historical": "Reproduced with the permission of the National Library of Scotland. Personal/local demo only; do not publish without an appropriate licence.",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  },
+  "gazetteerSource": "Historic England National Heritage List for England Open Data, Open Government Licence v3.0",
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "eudem/eudem_dem_5deg_n50w005.tif",
+    "uk_lidar/LIDAR-DTM-2M-ST96.tif",
+    "uk_lidar/LIDAR-DTM-2M-ST97.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU06.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU07.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU16.tif",
+    "uk_lidar/LIDAR-DTM-2M-SU17.tif"
+  ]
+}

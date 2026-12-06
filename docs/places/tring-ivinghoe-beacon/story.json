@@ -1,0 +1,74 @@
+{
+  "title": "Tring & Ivinghoe Beacon",
+  "lat": 51.82,
+  "lon": -0.65,
+  "halfKm": 5.0,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [1900, 1935, 1955, 1958, 1984, 1992, 2026],
+  "historicalMaps": [
+    {"t": 0, "file": "layers/historical/nls_6inch_1900_personal.webp", "fadeDur": 0},
+    {"t": 30, "file": "layers/historical/nls_1inch_1935_personal.webp", "fadeDur": 1.7},
+    {"t": 50, "file": "layers/historical/nls_25k_1955_personal.webp", "fadeDur": 1.7},
+    {"t": 71.1, "file": "layers/historical/open_topo_modern.webp", "fadeDur": 1.9}
+  ],
+  "proceduralTrails": [
+    {"name": "Ridgeway skyline", "color": "#E8B65C", "points": [[2.915,-2.491],[2.811,-2.036],[2.35,-1.75],[1.365,-1.33]]},
+    {"name": "Grand Union summit route", "color": "#73BFD1", "points": [[0.319,-3.243],[-0.018,-2.61],[-0.777,-0.888],[-0.282,0.468]]},
+    {"name": "Aylesbury Arm", "color": "#D78B4A", "points": [[-0.282,0.468],[-0.73,0.8],[-1.427,-0.055],[-2.221,-0.126],[-2.668,-0.059]]}
+  ],
+  "yearKeys": [[0, 1900], [30, 1935], [50, 1955], [71.1, 2026], [77.7, 2026]],
+  "historicalEvents": [
+    {"year": "1892:", "caption": "Walter Rothschild opens his Tring museum.", "xKm": -0.718, "zKm": 3.251, "panelYawDeg": 18, "isAreaWide": false, "tStart": 5, "tEnd": 8.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1929:", "caption": "Grand Union Canal joins the regional waterways.", "xKm": -0.282, "zKm": 0.468, "panelYawDeg": -18, "isAreaWide": true, "tStart": 14, "tEnd": 17.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1951:", "caption": "Pitstone Windmill receives Grade II-star protection.", "xKm": 1.365, "zKm": -1.33, "panelYawDeg": 24, "isAreaWide": false, "tStart": 23, "tEnd": 26.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1958:", "caption": "Ivinghoe Beacon hillfort gains scheduling.", "xKm": 2.915, "zKm": -2.491, "panelYawDeg": -28, "isAreaWide": false, "tStart": 32, "tEnd": 35.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1966:", "caption": "Historic churches receive new statutory listings.", "xKm": 1.408, "zKm": -1.83, "panelYawDeg": 10, "isAreaWide": true, "tStart": 41, "tEnd": 44.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1984:", "caption": "Reservoir canal structures enter national listing.", "xKm": -0.777, "zKm": -0.888, "panelYawDeg": -16, "isAreaWide": true, "tStart": 50, "tEnd": 53.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1986:", "caption": "Tring Park joins the registered landscape.", "xKm": -0.228, "zKm": 3.665, "panelYawDeg": 20, "isAreaWide": true, "tStart": 59, "tEnd": 62.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1992:", "caption": "Beacon Hill barrows gain monument protection.", "xKm": 2.811, "zKm": -2.036, "panelYawDeg": -8, "isAreaWide": false, "tStart": 67, "tEnd": 70.8, "highlightWords": [], "accentKind": 0}
+  ],
+  "explorePlaces": [
+    {"year": "1958:", "caption": "Ivinghoe Beacon crowns the chalk escarpment.", "xKm": 2.915, "zKm": -2.491, "era": "1900"},
+    {"year": "1992:", "caption": "Beacon Hill barrows trace the skyline.", "xKm": 2.811, "zKm": -2.036, "era": "2026"},
+    {"year": "1951:", "caption": "Pitstone Windmill survives below Beacon Hill.", "xKm": 1.365, "zKm": -1.33, "era": "1900"},
+    {"year": "1966:", "caption": "Pitstone's St Mary church anchors the village.", "xKm": 1.408, "zKm": -1.83, "era": "1900"},
+    {"year": "1984:", "caption": "Lock 45 borders Tringford reservoir country.", "xKm": -0.282, "zKm": 0.468, "era": "1900"},
+    {"year": "1984:", "caption": "Pumping station feeds the canal summit.", "xKm": -0.777, "zKm": -0.888, "era": "1900"},
+    {"year": "1984:", "caption": "Lock 38 steps beside reservoir water.", "xKm": -0.766, "zKm": -0.909, "era": "1900"},
+    {"year": "1984:", "caption": "Bridge 132 carries tracks beside Startops End.", "xKm": -1.162, "zKm": 0.181, "era": "1900"},
+    {"year": "1986:", "caption": "Startop Farm overlooks the reservoir chain.", "xKm": -1.311, "zKm": 0.29, "era": "1900"},
+    {"year": "1984:", "caption": "Aylesbury Arm leaves the summit canal.", "xKm": -1.427, "zKm": -0.055, "era": "1900"},
+    {"year": "1986:", "caption": "Tring Park preserves Rothschild landscape design.", "xKm": -0.228, "zKm": 3.665, "era": "2026"},
+    {"year": "1986:", "caption": "Rothschild museum gathers a global collection.", "xKm": -0.718, "zKm": 3.251, "era": "2026"},
+    {"year": "1967:", "caption": "Tring church rises beyond the park.", "xKm": -2.985, "zKm": 2.463, "era": "1900"},
+    {"year": "1986:", "caption": "Gammel Bridge crosses the reservoir approach.", "xKm": -0.739, "zKm": 1.223, "era": "1900"},
+    {"year": "1984:", "caption": "Canal bridge 123 follows the southern scarp.", "xKm": 0.319, "zKm": -3.243, "era": "1900"}
+  ],
+  "sources": [
+    {"name": "Historic England NHLE Open Data", "url": "https://historicengland.org.uk/listing/the-list/data-downloads/"},
+    {"name": "Natural History Museum at Tring", "url": "https://www.nhm.ac.uk/visit/tring.html"},
+    {"name": "NLS georeferenced maps", "url": "https://maps.nls.uk/guides/georeferencing/"}
+  ],
+  "fieldNotes": {
+    "summary": "This Chiltern frame joins the Ivinghoe Beacon escarpment, Pitstone village and windmill, canal reservoirs, Grand Union locks, Tring Park, and Walter Rothschild's museum.",
+    "facts": [
+      "NHLE records locate the Ivinghoe hillfort, Beacon Hill barrows, canal structures, churches, park, and museum.",
+      "The Grand Union Canal consolidation dates to 1929; the Aylesbury Arm and reservoir feeders meet within this landscape.",
+      "The frame is 10 km wide and its elevation is sampled at about 23.6 m per pixel."
+    ]
+  },
+  "hiddenLandscapeTour": [
+      {"caption": "Ivinghoe Beacon exposes the Chiltern escarpment.", "xKm": 2.915, "zKm": -2.491, "era": "1900", "elev": 25},
+      {"caption": "Ridgeway and barrows follow the chalk skyline.", "xKm": 2.811, "zKm": -2.036, "era": "1935", "elev": 24},
+      {"caption": "Pitstone Windmill watches the scarp foot.", "xKm": 1.365, "zKm": -1.33, "era": "1955", "elev": 23},
+      {"caption": "Tring reservoirs collect the summit watershed.", "xKm": -0.777, "zKm": -0.888, "era": "1935", "elev": 22},
+      {"caption": "The Aylesbury Arm separates from the summit canal.", "xKm": -1.427, "zKm": -0.055, "era": "1955", "elev": 23},
+      {"caption": "Tring Park and Rothschild museum meet the ridge.", "xKm": -0.228, "zKm": 3.665, "era": "2026", "elev": 26}
+  ]
+}

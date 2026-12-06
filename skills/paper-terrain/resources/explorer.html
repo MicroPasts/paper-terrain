@@ -137,11 +137,17 @@
 
   /* Discrete (?) About Popover */
   .about-wrap { position: relative; }
-  .about-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 268px; padding: 14px 16px; display: none; flex-direction: column; gap: 10px; z-index: 46; box-shadow: 0 12px 32px rgba(0,0,0,0.48); font-size: 13px; line-height: 1.5; color: #CFC9BF; }
+  .about-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 340px; max-height: min(74vh, 640px); overflow-y: auto; padding: 14px 16px; display: none; flex-direction: column; gap: 10px; z-index: 46; box-shadow: 0 12px 32px rgba(0,0,0,0.48); font-size: 13px; line-height: 1.5; color: #CFC9BF; }
   .about-pop.open { display: flex; }
   .about-pop p { margin: 0; }
   .about-pop a { color: #F5F2EC; text-decoration: none; border-bottom: 1px solid rgba(245,242,236,0.32); transition: border-color 0.14s, color 0.14s; }
   .about-pop a:hover { color: #FFF; border-bottom-color: #FFF; }
+  .about-place { padding: 10px 0 2px; border-top: 1px solid rgba(255,255,255,0.09); }
+  .about-place-title { margin: 0 0 6px; color: #F5F2EC; font: 600 10px 'GSM', monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .about-place p { margin: 0 0 7px; }
+  .about-place ul { margin: 6px 0 0; padding-left: 18px; }
+  .about-place li { margin: 3px 0; }
+  .about-source-links { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 8px; font-size: 12px; }
   .about-keys { margin-top: 2px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.09); display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #9A958E; }
   .about-key-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .kbd { font-family: 'GSM', monospace; font-size: 11px; color: #D8D2C8; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 1px 6px; }
@@ -156,6 +162,57 @@
   .tilt-btn { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 4px; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.02em; color: #D8D2C8; background: transparent; }
   .tilt-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
   .tilt-btn.is-top { background: rgba(245, 242, 236, 0.14); color: #FFF; }
+  .lidar-btn.active { color: #FFF; background: rgba(115,191,209,.24); }
+  .trails-btn.active { color: #FFF; background: rgba(240,184,92,.24); }
+  .trail-legend { position: fixed; left: 18px; bottom: 92px; z-index: 29; width: min(310px, calc(100vw - 36px)); display: none; padding: 12px 13px; color: #E8E3DA; }
+  .trail-legend.open { display: block; }
+  .trail-legend h2 { margin: 0 0 6px; font: 600 11px 'GSM', monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .trail-legend-intro { margin: 0 0 9px; color: #AFA9A0; font: 11px/1.45 'GS', sans-serif; }
+  .trail-row { width: 100%; display: flex; align-items: center; gap: 8px; padding: 5px 0; border: 0; background: transparent; color: #E8E3DA; text-align: left; cursor: pointer; font: 11px 'GS', sans-serif; }
+  .trail-row-line { width: 24px; height: 3px; border-radius: 2px; box-shadow: 0 0 5px rgba(255,255,255,.28); }
+  .heritage-btn { font: 9px 'GSM', monospace; letter-spacing: .08em; }
+  .heritage-btn.active { color: #FFF; background: rgba(218,98,62,.24); }
+  .heritage-inspector { position: fixed; z-index: 28; width: min(286px, calc(100vw - 24px)); display: none; padding: 12px 13px; color: #E8E3DA; pointer-events: auto; }
+  .heritage-inspector.open { display: block; }
+  .heritage-inspector-head { display: flex; justify-content: space-between; gap: 12px; }
+  .heritage-inspector h2 { margin: 0; font: 500 13px/1.4 'GS', sans-serif; }
+  .heritage-inspector-meta { margin-top: 7px; color: #9A958E; font: 10px/1.45 'GSM', monospace; letter-spacing: .03em; }
+  .heritage-inspector a { color: #F5F2EC; font: 11px 'GSM', monospace; }
+  .heritage-inspector-kind { margin-bottom: 5px; color: #73BFD1; font: 700 9px 'GSM', monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .heritage-inspector-close { border: 0; background: transparent; color: #CFC9BF; cursor: pointer; font: 18px/1 'GS', sans-serif; }
+  .heritage-legend { display: flex; flex-wrap: wrap; gap: 4px 9px; margin: 10px 0 4px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.09); color: #9A958E; font: 9px 'GSM', monospace; }
+  .heritage-key { display: inline-flex; align-items: center; gap: 4px; }
+  .heritage-swatch { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.45); }
+  .heritage-discovery { position: fixed; left: 18px; bottom: 92px; z-index: 29; width: min(328px, calc(100vw - 36px)); display: none; padding: 13px; color: #E8E3DA; }
+  .heritage-discovery.open { display: block; }
+  .discovery-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .discovery-head h2 { margin: 0; font: 600 11px 'GSM', monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .discovery-search { width: 100%; box-sizing: border-box; margin: 9px 0 7px; padding: 8px 9px; border: 1px solid rgba(255,255,255,.14); border-radius: 4px; background: rgba(0,0,0,.2); color: #F5F2EC; font: 12px 'GS', sans-serif; outline: none; }
+  .discovery-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+  .discovery-filter, .discovery-nearest { border: 1px solid rgba(255,255,255,.13); border-radius: 3px; background: transparent; color: #CFC9BF; padding: 4px 7px; font: 9px 'GSM', monospace; cursor: pointer; }
+  .discovery-filter.active, .discovery-nearest:hover { color: #FFF; background: rgba(218,98,62,.24); }
+  .discovery-summary { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 4px; color: #9A958E; font: 9px 'GSM', monospace; }
+  .discovery-results { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+  .discovery-result { width: 100%; border: 0; border-bottom: 1px solid rgba(255,255,255,.07); background: transparent; color: #E8E3DA; padding: 7px 2px; text-align: left; cursor: pointer; font: 11px/1.35 'GS', sans-serif; }
+  .discovery-result span { display: block; margin-top: 2px; color: #9A958E; font: 9px 'GSM', monospace; }
+  .hidden-tour-btn.active { color: #FFF; background: rgba(218,98,62,.24); }
+  .create-place-btn { display: none; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid rgba(255,255,255,.12); color: #D8D2C8; font: 10px 'GSM', monospace; letter-spacing: .07em; }
+  .create-place-btn svg { width: 15px; height: 15px; }
+  .creator-pop { position: fixed; top: 54px; right: 18px; z-index: 48; width: min(390px, calc(100vw - 24px)); display: none; padding: 16px; color: #E8E3DA; }
+  .creator-pop.open { display: block; }
+  .creator-title { margin: 0 0 4px; font: 600 12px 'GSM', monospace; letter-spacing: .11em; text-transform: uppercase; }
+  .creator-sub { margin: 0 0 13px; color: #9A958E; font: 11px/1.45 'GS', sans-serif; }
+  .creator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .creator-field { display: flex; flex-direction: column; gap: 4px; color: #9A958E; font: 9px 'GSM', monospace; letter-spacing: .05em; }
+  .creator-field.full { grid-column: 1 / -1; }
+  .creator-field input, .creator-field select { box-sizing: border-box; width: 100%; padding: 8px; border: 1px solid rgba(255,255,255,.14); border-radius: 4px; background: rgba(0,0,0,.18); color: #F5F2EC; font: 12px 'GS', sans-serif; }
+  .creator-zone { min-height: 52px; margin: 10px 0; padding: 9px 10px; border-left: 2px solid #73BFD1; background: rgba(115,191,209,.08); color: #CFC9BF; font: 10px/1.5 'GSM', monospace; }
+  .creator-zone strong { color: #F5F2EC; }
+  .creator-actions { display: flex; justify-content: flex-end; gap: 7px; }
+  .creator-actions button { padding: 7px 10px; border: 1px solid rgba(255,255,255,.15); border-radius: 4px; color: #E8E3DA; background: transparent; cursor: pointer; font: 10px 'GSM', monospace; }
+  .creator-actions .primary { color: #171614; background: #F5F2EC; }
+  .creator-actions button:disabled { opacity: .45; cursor: wait; }
+  .creator-error { min-height: 16px; margin-top: 8px; color: #E7A08A; font: 10px 'GSM', monospace; }
   #compassNeedle { transform-origin: 12px 12px; transition: opacity 0.16s; }
 
   /* Mobile & touch refinements (desktop untouched) */
@@ -215,6 +272,15 @@
     <div class="top-right">
       <div id="studioConsoleSlot" class="studio-console-slot"></div>
       <div id="homeViewSeg" class="glass seg" style="display:none;">
+        <select id="homeRegionSelect" title="Filter places by world region" style="margin-right:5px;border:0;border-right:1px solid rgba(255,255,255,.12);padding:4px 8px;color:#D8D2C8;background:transparent;font:10px GSM,monospace;outline:none;">
+          <option value="all">WORLD · ALL</option>
+          <option value="americas">AMERICAS</option>
+          <option value="europe">EUROPE</option>
+          <option value="uk">UNITED KINGDOM</option>
+          <option value="africa">AFRICA</option>
+          <option value="asia">ASIA</option>
+          <option value="oceania">OCEANIA</option>
+        </select>
         <button id="homeRowBtn" class="seg-btn active" title="Horizontal gallery row" style="padding:5px 8px;">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 7h4v10H3V7zm6-2h6v14H9V5zm8 2h4v10h-4V7z"/></svg>
         </button>
@@ -223,6 +289,9 @@
         </button>
       </div>
       <button id="studioToggleBtn" class="glass studio-toggle-btn" title="Frame & export video" style="display:none;"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18-5.5 5.5 1.41 1.41L11 5.83V16h2V5.83l3.09 3.08L17.5 7.5 12 2z"/></svg><span>Export</span></button>
+      <button id="createPlaceBtn" class="glass create-place-btn" title="Create a place from coordinates">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg><span>NEW PLACE</span>
+      </button>
       <button id="muteBtn" class="glass icon-btn" title="Mute / Unmute audio" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);"></button>
       <div class="settings-wrap">
         <button id="settingsBtn" class="glass icon-btn" title="Display & Performance Settings" style="width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);">
@@ -245,9 +314,10 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-4h2v2h-2v-2zm1.61-9.96c-2.06-.3-3.88.97-4.43 2.79-.18.58.26 1.17.87 1.17h.2c.41 0 .74-.29.88-.67.32-.89 1.27-1.5 2.3-1.28.95.2 1.65 1.13 1.57 2.1-.1 1.34-1.62 1.63-2.45 2.88-.18.29-.29.66-.29 1.07h2c0-.42.11-.77.28-1.07.17-.29.42-.56.66-.81.96-.91 2.26-1.65 1.99-3.56-.24-1.74-1.61-3.21-3.35-3.47z"/></svg>
         </button>
         <div id="aboutPop" class="glass about-pop">
-          <p>Public elevation and historical map data from the <a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">U.S. Geological Survey</a>.</p>
+          <p id="dataAttribution">Public elevation and historical map data from the <a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">U.S. Geological Survey</a>.</p>
+          <div id="placeFieldNotes"></div>
           <p>Open-source code with agent skills <a href="https://github.com/alexanderchen/paper-terrain" target="_blank" rel="noopener">available here</a>.</p>
-          <p>Made with Gemini by <a href="https://x.com/alexanderchen" target="_blank" rel="noopener">@alexanderchen</a>.</p>
+          <p>Made with Gemini by <a href="https://x.com/alexanderchen" target="_blank" rel="noopener">@alexanderchen</a>, this version modified by Daniel Pett.</p>
           <div class="about-keys">
             <div class="about-key-row"><span>Navigate</span><span><span class="kbd">←</span> <span class="kbd">→</span></span></div>
             <div class="about-key-row"><span>Play / Open</span><span class="kbd">Space</span></div>
@@ -256,6 +326,20 @@
             <div class="about-key-row"><span>Back / Close</span><span class="kbd">Esc</span></div>
           </div>
         </div>
+        <aside id="creatorPop" class="glass creator-pop">
+          <h2 class="creator-title">Create a place</h2>
+          <p class="creator-sub">Enter coordinates. Paper Terrain resolves the geographic data zone, providers, and publishing constraints.</p>
+          <div class="creator-grid">
+            <label class="creator-field full"><span>Place name</span><input id="creatorName" autocomplete="off" placeholder="Ironbridge Gorge, Shropshire" /></label>
+            <label class="creator-field"><span>Latitude</span><input id="creatorLat" inputmode="decimal" placeholder="52.6279" /></label>
+            <label class="creator-field"><span>Longitude</span><input id="creatorLon" inputmode="decimal" placeholder="-2.4853" /></label>
+            <label class="creator-field"><span>Frame size</span><select id="creatorScale"><option value="2.5">5 × 5 km</option><option value="5" selected>10 × 10 km</option><option value="7.5">15 × 15 km</option></select></label>
+            <label class="creator-field"><span>Map access</span><select id="creatorMode"><option value="personal">Personal / local NLS</option><option value="public">Authenticated NLS API</option></select></label>
+          </div>
+          <div id="creatorZone" class="creator-zone">Enter latitude and longitude to detect the provider zone.</div>
+          <div class="creator-actions"><button id="creatorCancel">Cancel</button><button id="creatorSubmit" class="primary">Create place</button></div>
+          <div id="creatorError" class="creator-error"></div>
+        </aside>
       </div>
     </div>
 
@@ -267,6 +351,9 @@
         </button>
         <button id="rewindBtn" class="rewind-btn" title="Rewind to start">
           <svg class="ico" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button id="hiddenTourBtn" class="rewind-btn hidden-tour-btn" title="Play hidden landscape tour" style="display:none;">
+          <span style="font:8px GSM,monospace;letter-spacing:.08em;">HIDDEN</span>
         </button>
       </div>
       <span id="dockTimecode" class="dock-tc"><span class="tc-cur">0:00</span> / 0:00</span>
@@ -309,6 +396,18 @@
         </button>
         <div class="map-nav-sep"></div>
         <button id="tiltToggleBtn" class="tilt-btn" title="Toggle 2D overhead / 3D perspective">2D</button>
+        <div class="map-nav-sep"></div>
+        <button id="lidarToggleBtn" class="tilt-btn lidar-btn" title="Reveal LiDAR hillshade">LIDAR</button>
+        <div class="map-nav-sep"></div>
+        <button id="trailsBtn" class="tilt-btn trails-btn" title="Toggle cultural trails" style="display:none;">TRAILS</button>
+        <div class="map-nav-sep"></div>
+        <button id="whsBtn" class="tilt-btn heritage-btn" title="Toggle World Heritage boundaries" style="display:none;">WHS</button>
+        <div class="map-nav-sep"></div>
+        <button id="nhleBtn" class="tilt-btn heritage-btn" title="Toggle NHLE heritage points" style="display:none;">NHLE</button>
+        <div class="map-nav-sep"></div>
+        <button id="scheduledBtn" class="tilt-btn heritage-btn" title="Toggle scheduled monument boundaries" style="display:none;">SCHED</button>
+        <div class="map-nav-sep"></div>
+        <button id="discoveryBtn" class="tilt-btn heritage-btn" title="Search and filter NHLE records" style="display:none;">DISC</button>
       </div>
       <div class="glass map-nav-pill">
         <button id="zoomInBtn" class="icon-btn" title="Zoom in (+)">
@@ -320,6 +419,39 @@
         </button>
       </div>
     </div>
+    <aside id="heritageInspector" class="glass heritage-inspector" aria-live="polite">
+      <div class="heritage-inspector-head">
+        <div><div id="heritageKind" class="heritage-inspector-kind"></div><h2 id="heritageName"></h2></div>
+        <button id="heritageClose" class="heritage-inspector-close" title="Close heritage record">×</button>
+      </div>
+      <div id="heritageMeta" class="heritage-inspector-meta"></div>
+      <a id="heritageLink" target="_blank" rel="noopener">View NHLE record ↗</a>
+      <div class="heritage-legend">
+        <span class="heritage-key"><i class="heritage-swatch" style="background:#E9BD58"></i>Listed building</span>
+        <span class="heritage-key"><i class="heritage-swatch" style="background:#E0714B"></i>Scheduled monument</span>
+        <span class="heritage-key"><i class="heritage-swatch" style="background:#69B67E"></i>Park / garden</span>
+        <span class="heritage-key"><i class="heritage-swatch" style="background:#AB88C4"></i>Battlefield</span>
+        <span class="heritage-key"><i class="heritage-swatch" style="background:#73BFD1"></i>World Heritage</span>
+      </div>
+    </aside>
+    <aside id="heritageDiscovery" class="glass heritage-discovery" aria-live="polite">
+      <div class="discovery-head"><h2>NHLE Discovery</h2><button id="discoveryClose" class="heritage-inspector-close" title="Close discovery">×</button></div>
+      <input id="discoverySearch" class="discovery-search" type="search" placeholder="Search names, years, or grades…" />
+      <div class="discovery-filters">
+        <button class="discovery-filter active" data-kind="all">All</button>
+        <button class="discovery-filter" data-kind="Listed building">Buildings</button>
+        <button class="discovery-filter" data-kind="Scheduled monument">Monuments</button>
+        <button class="discovery-filter" data-kind="Park or garden">Parks</button>
+        <button class="discovery-filter" data-kind="Battlefield">Battlefields</button>
+      </div>
+      <div class="discovery-summary"><span id="discoveryCount"></span><button id="discoveryNearest" class="discovery-nearest">Nearest to view</button></div>
+      <div id="discoveryResults" class="discovery-results"></div>
+    </aside>
+    <aside id="trailLegend" class="glass trail-legend" aria-live="polite">
+      <div class="discovery-head"><h2>Cultural trails</h2><button id="trailLegendClose" class="heritage-inspector-close" title="Close trail guide">×</button></div>
+      <p class="trail-legend-intro">Follow highlighted cultural connections. Moving beads show direction. Select a route to focus it; select TRAILS again to hide all routes.</p>
+      <div id="trailRows"></div>
+    </aside>
   </main>
 </div>
 
@@ -369,6 +501,88 @@ async function init() {
   try { await document.fonts.load('500 36px GS'); } catch {}
   try { await document.fonts.load('500 12px GSM'); } catch {}
   const { isLocalServer, placesList, defaultId, editMode, thumbMode, initialPlaceId } = await discoverPlaces();
+  const creatorPop = document.getElementById('creatorPop');
+  const createPlaceBtn = document.getElementById('createPlaceBtn');
+  const creatorLat = document.getElementById('creatorLat');
+  const creatorLon = document.getElementById('creatorLon');
+  const creatorZone = document.getElementById('creatorZone');
+  const creatorSubmit = document.getElementById('creatorSubmit');
+  const creatorError = document.getElementById('creatorError');
+  let creatorTimer = null;
+  const closeCreator = () => creatorPop.classList.remove('open');
+  if (isLocalServer) {
+    const detectZone = async () => {
+      const lat = Number(creatorLat.value), lon = Number(creatorLon.value);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+        creatorZone.textContent = 'Enter latitude and longitude to detect the provider zone.';
+        return;
+      }
+      try {
+        const response = await fetch(`./api/providers?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`);
+        const zone = await response.json();
+        if (!response.ok) throw new Error(zone.error || 'Could not resolve providers');
+        creatorZone.innerHTML =
+          `<strong>${zone.name} · ${zone.id}</strong><br>` +
+          `Elevation: ${zone.elevation}<br>` +
+          `Maps: ${zone.historicalMaps.length ? zone.historicalMaps.join(', ') : 'modern only'}<br>` +
+          `${zone.publishing}<br>` +
+          (zone.id === 'GB-ENG' ? `Authenticated API: ${zone.nlsApiAvailable ? 'key available' : 'set MAPTILER_KEY'}` : '');
+      } catch (error) {
+        creatorZone.textContent = error.message;
+      }
+    };
+    for (const input of [creatorLat, creatorLon]) input.oninput = () => {
+      clearTimeout(creatorTimer);
+      creatorTimer = setTimeout(detectZone, 220);
+    };
+    createPlaceBtn.onclick = e => {
+      e.stopPropagation();
+      creatorPop.classList.toggle('open');
+      if (creatorPop.classList.contains('open')) document.getElementById('creatorName').focus();
+    };
+    creatorPop.onclick = e => e.stopPropagation();
+    document.getElementById('creatorCancel').onclick = closeCreator;
+    creatorSubmit.onclick = async () => {
+      creatorError.textContent = '';
+      const title = document.getElementById('creatorName').value.trim();
+      const lat = Number(creatorLat.value), lon = Number(creatorLon.value);
+      if (!title || !Number.isFinite(lat) || !Number.isFinite(lon)) {
+        creatorError.textContent = 'Name, latitude, and longitude are required.';
+        return;
+      }
+      creatorSubmit.disabled = true;
+      creatorSubmit.textContent = 'Creating…';
+      try {
+        const response = await fetch('./api/places', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title, lat, lon,
+            halfKm: Number(document.getElementById('creatorScale').value),
+            personal: document.getElementById('creatorMode').value === 'personal',
+          }),
+        });
+        const responseText = await response.text();
+        let result;
+        try {
+          result = JSON.parse(responseText);
+        } catch {
+          throw new Error(response.status === 404
+            ? 'Create-place API is unavailable. Restart Studio from the updated repository.'
+            : `Studio returned an invalid response (${response.status}): ${responseText.slice(0, 120)}`);
+        }
+        if (!response.ok) throw new Error(result.error || `Place creation failed (${response.status})`);
+        if (!result.slug) throw new Error('Place was created but its slug was not returned');
+        closeCreator();
+        location.href = `./?place=${encodeURIComponent(result.slug)}`;
+      } catch (error) {
+        creatorError.textContent = error.message;
+      } finally {
+        creatorSubmit.disabled = false;
+        creatorSubmit.textContent = 'Create place';
+      }
+    };
+  }
 
   const viewportEl = document.getElementById('viewport');
   const canvas = document.getElementById('glCanvas');
@@ -497,11 +711,12 @@ async function init() {
     const pq = placeId ? `?place=${encodeURIComponent(placeId)}` : '';
     const storyUrl = isLocalServer ? `./story.json${pq}` : (placeId ? `./places/${placeId}/story.json` : './story.json');
     const assetUrl = rel => isLocalServer ? `./assets/${rel}${pq}` : (placeId ? `./places/${placeId}/assets/${rel}` : `./assets/${rel}`);
-    return { pq, storyUrl, assetUrl };
+    const dossierUrl = isLocalServer ? `./dossier.md${pq}` : (placeId ? `./places/${placeId}/dossier.md` : './dossier.md');
+    return { pq, storyUrl, assetUrl, dossierUrl };
   };
 
   async function preloadPlaceData(placeId) {
-    const { pq, storyUrl, assetUrl } = getPlaceUrls(placeId);
+    const { pq, storyUrl, assetUrl, dossierUrl } = getPlaceUrls(placeId);
     const [story, meta] = await Promise.all([
       fetch(storyUrl).then(r => r.json()),
       fetch(assetUrl('meta.json')).then(r => r.json()),
@@ -517,15 +732,42 @@ async function init() {
       return { label, yearNum, file: m.file, t: m.t, fadeDur: m.fadeDur ?? 1.2 };
     }).sort((a, b) => a.yearNum - b.yearNum);
 
-    const [tileImgs, mapImgs, paperAudio] = await Promise.all([
+    const heritagePromise = fetch(assetUrl('heritage.json')).then(async response =>
+      response.ok ? response.json() : null
+    ).catch(() => null);
+    const [tileImgs, mapImgs, paperAudio, heritageData] = await Promise.all([
       Promise.all([0,1,2].flatMap(dy => [0,1,2].map(dx => loadDemTile(assetUrl(`terrarium_${dx}_${dy}.png`)).then(img => ({ dx, dy, img }))))),
       Promise.all(mapEntries.map(async m => ({ m, img: await loadImage(assetUrl(m.file)) }))),
       createPaperAudio(story.lat ?? meta.lat ?? 42.4604, story.lon ?? meta.lon ?? -71.3489),
+      heritagePromise,
     ]);
-    return { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs, paperAudio };
+    return { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs, paperAudio, dossierUrl, heritageData };
   }
 
   let hasVisitedHome = false, lastVisitedPlaceId = '';
+
+  let homeRegion = 'all';
+  const geographicRegion = place => {
+    const lat = Number(place.lat), lon = Number(place.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return 'all';
+    if (lat >= 49.5 && lat <= 61 && lon >= -9 && lon <= 2) return 'uk';
+    if (lon <= -30) return 'americas';
+    if (lat >= 34 && lat <= 72 && lon > -25 && lon < 45) return 'europe';
+    if (lat >= -40 && lat <= 38 && lon >= -20 && lon <= 55) return 'africa';
+    if (lat >= -15 && lat <= 80 && lon >= 25 && lon <= 180) return 'asia';
+    if (lat < 0 && lon >= 100) return 'oceania';
+    return 'europe';
+  };
+  const homePlacesForRegion = () => homeRegion === 'all'
+    ? placesList
+    : placesList.filter(place => geographicRegion(place) === homeRegion || (homeRegion === 'europe' && geographicRegion(place) === 'uk'));
+  const homeRegionSelect = document.getElementById('homeRegionSelect');
+  if (homeRegionSelect) {
+    homeRegionSelect.onchange = () => {
+      homeRegion = homeRegionSelect.value;
+      openHome(false);
+    };
+  }
 
   async function openHome(pushUrl = false) {
     const seq = ++navSeq;
@@ -537,6 +779,7 @@ async function init() {
       history.pushState({ view: 'home' }, '', u.pathname + u.search);
     }
     document.title = 'Paper Terrain — 3D Historical Map Gallery';
+    if (isLocalServer && createPlaceBtn) createPlaceBtn.style.display = 'inline-flex';
     const cityWrap = document.querySelector('.city-wrap');
     if (cityWrap) cityWrap.style.display = '';
     const navSep = document.getElementById('navSep');
@@ -544,7 +787,8 @@ async function init() {
     const navPill = document.getElementById('navPill');
     if (navPill) { navPill.style.display = ''; navPill.classList.add('on-home'); }
     document.getElementById('studioBackPill')?.classList.remove('show');
-    document.getElementById('placeTitle').textContent = `${placesList.length} Places`;
+    const homePlaces = homePlacesForRegion();
+    document.getElementById('placeTitle').textContent = `${homePlaces.length} ${homeRegion === 'all' ? 'Places' : homeRegion === 'uk' ? 'UK Places' : `${homeRegion[0].toUpperCase()}${homeRegion.slice(1)} Places`}`;
     renderCityMenu('');
     const viewSeg = document.getElementById('viewSeg');
     if (viewSeg) viewSeg.style.display = 'none';
@@ -571,13 +815,15 @@ async function init() {
     if (seq !== navSeq) return;
     if (activeCleanup) { activeCleanup(); activeCleanup = null; }
     activeCleanup = await mountHomeGallery({
-      THREE, renderer, placesList, isLocalServer, viewportEl, canvas, floorTex, paperEdgeTex, paperAudio: homeAudio,
+      THREE, renderer, placesList: homePlaces, isLocalServer, viewportEl, canvas, floorTex, paperEdgeTex, paperAudio: homeAudio,
       isReturn, returnPlaceId: lastVisitedPlaceId,
       onEnterPlace: (id, minDelayMs, getHandoffCam) => openPlace(id, true, minDelayMs, getHandoffCam),
     });
   }
 
   async function openPlace(placeId, pushUrl = false, minDelayMs = 0, getHandoffCam = null) {
+    closeCreator();
+    if (createPlaceBtn) createPlaceBtn.style.display = 'none';
     const seq = ++navSeq;
     lastVisitedPlaceId = placeId;
     const waitDelay = minDelayMs > 0 ? new Promise(r => setTimeout(r, minDelayMs)) : Promise.resolve();
@@ -594,7 +840,7 @@ async function init() {
   }
 
   async function mountPlace(preloaded, handoffCam = null) {
-  let { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs, paperAudio } = preloaded;
+  let { placeId, pq, story, meta, mapEntries, tileImgs, mapImgs, paperAudio, dossierUrl, heritageData } = preloaded;
   const ac = new AbortController();
   const { signal } = ac;
 
@@ -622,6 +868,68 @@ async function init() {
 
   document.title = `${story.title || 'Paper Terrain'} — 3D Historical Map Explorer`;
   document.getElementById('placeTitle').textContent = story.title || 'Paper Terrain';
+  const fieldNotesEl = document.getElementById('placeFieldNotes');
+  const dataAttribution = document.getElementById('dataAttribution');
+  if (fieldNotesEl) {
+    fieldNotesEl.replaceChildren();
+    if (dataAttribution) {
+      dataAttribution.hidden = Boolean(story.fieldNotes);
+    }
+    const section = document.createElement('section');
+    section.className = 'about-place';
+    if (story.fieldNotes) {
+      const heading = document.createElement('h2');
+      heading.className = 'about-place-title';
+      heading.textContent = 'Place field notes';
+      section.appendChild(heading);
+      const summary = document.createElement('p');
+      summary.textContent = story.fieldNotes.summary;
+      section.appendChild(summary);
+      if (story.fieldNotes.facts?.length) {
+        const list = document.createElement('ul');
+        for (const fact of story.fieldNotes.facts) {
+          const item = document.createElement('li');
+          item.textContent = fact;
+          list.appendChild(item);
+        }
+        section.appendChild(list);
+      }
+    }
+    const links = document.createElement('div');
+    links.className = 'about-source-links';
+    for (const source of (story.sources || []).slice(0, 4)) {
+      if (!source?.url || !source?.name) continue;
+      const link = document.createElement('a');
+      link.href = source.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = source.name;
+      links.appendChild(link);
+    }
+    const dossier = document.createElement('a');
+    dossier.href = dossierUrl;
+    dossier.target = '_blank';
+    dossier.rel = 'noopener';
+    dossier.textContent = 'Full dossier';
+    links.appendChild(dossier);
+    section.appendChild(links);
+    fieldNotesEl.appendChild(section);
+  }
+  const existingCredits = document.getElementById('mapDataCredits');
+  if (existingCredits) existingCredits.remove();
+  const mapCredits = Object.values(meta.mapCredits || {}).filter(Boolean).join(' ');
+  if (mapCredits) {
+    const creditEl = document.createElement('div');
+    creditEl.id = 'mapDataCredits';
+    creditEl.textContent = mapCredits;
+    Object.assign(creditEl.style, {
+      position: 'fixed', left: '18px', bottom: '10px', zIndex: '20',
+      maxWidth: 'min(540px, calc(100vw - 36px))', color: 'rgba(232,228,220,0.64)',
+      font: '9px/1.35 GSM, monospace', letterSpacing: '0.015em',
+      textShadow: '0 1px 2px rgba(0,0,0,0.55)', pointerEvents: 'none',
+    });
+    document.body.appendChild(creditEl);
+  }
   const HALF_KM = story.halfKm || 5.4, SLAB_SIZE = 12.8, SLAB_THICK = 0.56;
   const KM_TO_WORLD = (SLAB_SIZE * 0.5) / HALF_KM;
 
@@ -656,6 +964,59 @@ async function init() {
     if (dem[j][i] > demMaxM) demMaxM = dem[j][i];
   }
   const SPAN_M = Math.max(1.0, demMaxM - demMinM);
+  const LIDAR_RES = 768;
+  const lidarHeights = new Float32Array(LIDAR_RES * LIDAR_RES);
+  const lidarHalfPx = (HALF_KM * 1000) / meta.mPerPx;
+  const lidarStartX = meta.pinPx - lidarHalfPx;
+  const lidarStartY = meta.pinPy - lidarHalfPx;
+  const sourceSample = (x, y) => {
+    const x0 = Math.max(0, Math.min(766, Math.floor(x)));
+    const y0 = Math.max(0, Math.min(766, Math.floor(y)));
+    const tx = x - x0, ty = y - y0;
+    const sample = (ix, iy) => {
+      const offset = (iy * 768 + ix) * 4;
+      return Math.max(0, (tData[offset] * 256 + tData[offset + 1] + tData[offset + 2] / 256) - 32768);
+    };
+    return lerp(lerp(sample(x0, y0), sample(x0 + 1, y0), tx), lerp(sample(x0, y0 + 1), sample(x0 + 1, y0 + 1), tx), ty);
+  };
+  for (let j = 0; j < LIDAR_RES; j++) {
+    const sourceY = lidarStartY + (j / (LIDAR_RES - 1)) * lidarHalfPx * 2;
+    for (let i = 0; i < LIDAR_RES; i++) {
+      const sourceX = lidarStartX + (i / (LIDAR_RES - 1)) * lidarHalfPx * 2;
+      lidarHeights[j * LIDAR_RES + i] = sourceSample(sourceX, sourceY);
+    }
+  }
+  const lidarPixels = new Uint8Array(LIDAR_RES * LIDAR_RES * 4);
+  const lidarMetersPerPixel = (HALF_KM * 2000) / (LIDAR_RES - 1);
+  for (let j = 0; j < LIDAR_RES; j++) {
+    for (let i = 0; i < LIDAR_RES; i++) {
+      const at = (ix, iy) => lidarHeights[
+        Math.max(0, Math.min(LIDAR_RES - 1, iy)) * LIDAR_RES +
+        Math.max(0, Math.min(LIDAR_RES - 1, ix))
+      ];
+      const center = at(i, j);
+      const left = at(i - 1, j), right = at(i + 1, j);
+      const north = at(i, j - 1), south = at(i, j + 1);
+      const dzdx = (right - left) / (2 * lidarMetersPerPixel);
+      const dzdy = (south - north) / (2 * lidarMetersPerPixel);
+      const length = Math.sqrt(dzdx * dzdx + dzdy * dzdy + 1);
+      const nx = -dzdx / length, ny = 1 / length, nz = -dzdy / length;
+      const hillshade = clamp01(nx * -0.42 + ny * 0.74 + nz * 0.53);
+      const elevation = Math.pow(clamp01((center - demMinM) / SPAN_M), 0.72);
+      const localRelief = (center - (left + right + north + south) * 0.25) / Math.max(2.0, SPAN_M * 0.035);
+      const value = Math.round(clamp01(0.12 + hillshade * 0.62 + elevation * 0.18 + localRelief * 0.20) * 255);
+      const offset = (j * LIDAR_RES + i) * 4;
+      lidarPixels[offset] = value;
+      lidarPixels[offset + 1] = Math.min(255, value + 3);
+      lidarPixels[offset + 2] = Math.max(0, value - 6);
+      lidarPixels[offset + 3] = 255;
+    }
+  }
+  const lidarTexture = new THREE.DataTexture(lidarPixels, LIDAR_RES, LIDAR_RES, THREE.RGBAFormat);
+  lidarTexture.colorSpace = THREE.SRGBColorSpace;
+  lidarTexture.minFilter = THREE.LinearFilter;
+  lidarTexture.magFilter = THREE.LinearFilter;
+  lidarTexture.needsUpdate = true;
   // Pure physical vertical exaggeration (5.0x) with smooth asymptotic cap for extreme alpine/canyon relief
   const H_CAP = SLAB_SIZE * 0.135;
   const MAX_ELEV = H_CAP * Math.tanh(((SPAN_M / (HALF_KM * 2000)) * SLAB_SIZE * 5.0) / H_CAP);
@@ -752,6 +1113,8 @@ async function init() {
     uModA: { value: isModernEra(curEra) ? 1.0 : 0.0 },
     uModB: { value: isModernEra(curEra) ? 1.0 : 0.0 },
     uMix:  { value: 1.0 },
+    uLidar: { value: lidarTexture },
+    uLidarMix: { value: 0.0 },
   };
   const slabMat = new THREE.MeshStandardMaterial({ map: mapTexByLabel.get(curEra), roughness: 0.88, metalness: 0.0 });
   slabMat.onBeforeCompile = shader => {
@@ -762,8 +1125,8 @@ async function init() {
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec2 vSlabUv;
-        uniform sampler2D uMapA; uniform sampler2D uMapB;
-        uniform float uModA; uniform float uModB; uniform float uMix;
+        uniform sampler2D uMapA; uniform sampler2D uMapB; uniform sampler2D uLidar;
+        uniform float uModA; uniform float uModB; uniform float uMix; uniform float uLidarMix;
         vec3 gradeModern(vec3 c) {
           c *= vec3(0.84, 0.82, 0.76);
           c = pow(max(c, vec3(0.0)), vec3(1.24));
@@ -776,7 +1139,9 @@ async function init() {
         vec4 colB = texture2D(uMapB, vSlabUv);
         if (uModA > 0.5) colA.rgb = gradeModern(colA.rgb);
         if (uModB > 0.5) colB.rgb = gradeModern(colB.rgb);
-        diffuseColor *= mix(colA, colB, uMix);
+        vec4 paperMap = mix(colA, colB, uMix);
+        vec4 lidarMap = texture2D(uLidar, vSlabUv);
+        diffuseColor *= mix(paperMap, lidarMap, smoothstep(0.0, 1.0, uLidarMix));
       `);
   };
   const slabMesh = new THREE.Mesh(slabGeo, slabMat);
@@ -863,6 +1228,38 @@ async function init() {
     holoStem.material.opacity = 0.88 * a;
     pinCore.material.opacity = a;
   };
+  let heritagePoints = null;
+  let disposedHeritageMaterials = null;
+  let whsBoundaries = null;
+  let scheduledBoundaries = null;
+  const heritageRecords = heritageData?.records || [];
+  const whsFeatures = heritageData?.worldHeritage?.features || [];
+  const scheduledFeatures = heritageData?.scheduledMonuments?.features || [];
+  const whsBtn = document.getElementById('whsBtn');
+  const nhleBtn = document.getElementById('nhleBtn');
+  const scheduledBtn = document.getElementById('scheduledBtn');
+  const discoveryBtn = document.getElementById('discoveryBtn');
+  const heritageInspector = document.getElementById('heritageInspector');
+  let resumeHeritageFlight = false;
+  let heritageFlightOnDown = false;
+  const closeHeritage = () => {
+    heritageInspector?.classList.remove('open');
+    if (resumeHeritageFlight) {
+      resumeHeritageFlight = false;
+      requestAnimationFrame(() => setFilmPlaying(true));
+    }
+  };
+  document.getElementById('heritageClose').onclick = closeHeritage;
+  whsBtn.style.display = whsFeatures.length ? '' : 'none';
+  whsBtn.classList.toggle('active', whsFeatures.length > 0);
+  whsBtn.title = `Hide ${whsFeatures.length} World Heritage features`;
+  nhleBtn.style.display = heritageRecords.length ? '' : 'none';
+  nhleBtn.classList.toggle('active', heritageRecords.length > 0);
+  nhleBtn.title = `Hide ${heritageRecords.length} NHLE points`;
+  scheduledBtn.style.display = scheduledFeatures.length ? '' : 'none';
+  scheduledBtn.classList.toggle('active', scheduledFeatures.length > 0);
+  scheduledBtn.title = `Hide ${scheduledFeatures.length} scheduled monument polygons`;
+  discoveryBtn.style.display = heritageRecords.length ? '' : 'none';
 
   function wrapBalancedLines(str, maxSingle = 28) {
     const clean = String(str || '').trim();
@@ -931,6 +1328,302 @@ async function init() {
   }
   const tgt = { ...restCam };
   let activePlace = null, dimAlpha = 0, targetDim = 0;
+  let lidarTarget = 0;
+  const heritageRaycaster = new THREE.Raycaster();
+  const heritagePointer = new THREE.Vector2();
+  heritageRaycaster.params.Points.threshold = 0.12;
+  heritageRaycaster.params.Line.threshold = 0.16;
+  function showHeritageRecord(record, sourceKind = 'NHLE record', clientX = innerWidth * 0.5, clientY = innerHeight * 0.5) {
+    if (!record) return;
+    document.getElementById('heritageKind').textContent = sourceKind;
+    document.getElementById('heritageName').textContent = record.name;
+    document.getElementById('heritageMeta').textContent =
+      ['Historic England', record.kind, record.grade, record.year ? String(record.year) : null].filter(Boolean).join(' · ') +
+      (record.id ? ` · NHLE ${record.id}` : '');
+    const link = document.getElementById('heritageLink');
+    link.href = record.url || heritageData?.sourceUrl || '#';
+    if ((filmPlaying || heritageFlightOnDown) && !heritageInspector.classList.contains('open')) {
+      resumeHeritageFlight = true;
+      setFilmPlaying(false);
+    }
+    heritageInspector.classList.add('open');
+    const width = heritageInspector.offsetWidth || 286;
+    const height = heritageInspector.offsetHeight || 190;
+    const left = Math.max(12, Math.min(innerWidth - width - 12, clientX - width * 0.5));
+    const top = Math.max(12, Math.min(innerHeight - height - 76, clientY - height - 18));
+    heritageInspector.style.left = `${left}px`;
+    heritageInspector.style.top = `${top}px`;
+  }
+  function pickHeritageRecord(clientX, clientY) {
+    if (!canvas.clientWidth || !canvas.clientHeight) return false;
+    const rect = canvas.getBoundingClientRect();
+    heritagePointer.set(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+    heritageRaycaster.setFromCamera(heritagePointer, camera);
+    const candidates = [heritagePoints, whsBoundaries, scheduledBoundaries].filter(object => object?.visible);
+    const hit = heritageRaycaster.intersectObjects(candidates, true)[0];
+    if (!hit) return false;
+    if (hit.object.userData.heritageRecord) {
+      showHeritageRecord(hit.object.userData.heritageRecord, hit.object.userData.sourceKind, clientX, clientY);
+    } else if (hit.object.userData.heritageRecords) {
+      showHeritageRecord(hit.object.userData.heritageRecords, hit.object.userData.sourceKind, clientX, clientY);
+    }
+    return true;
+  }
+  if (heritageRecords.length) {
+    const markerCanvas = document.createElement('canvas');
+    markerCanvas.width = markerCanvas.height = 64;
+    const markerCtx = markerCanvas.getContext('2d');
+    markerCtx.fillStyle = '#FFFFFF';
+    markerCtx.beginPath();
+    markerCtx.moveTo(32, 3);
+    markerCtx.bezierCurveTo(18, 3, 9, 13, 9, 27);
+    markerCtx.bezierCurveTo(9, 43, 25, 57, 32, 62);
+    markerCtx.bezierCurveTo(39, 57, 55, 43, 55, 27);
+    markerCtx.bezierCurveTo(55, 13, 46, 3, 32, 3);
+    markerCtx.fill();
+    markerCtx.fillStyle = '#24211E';
+    markerCtx.beginPath();
+    markerCtx.arc(32, 25, 12, 0, Math.PI * 2);
+    markerCtx.fill();
+    markerCtx.fillStyle = '#FFFFFF';
+    markerCtx.font = 'bold 17px sans-serif';
+    markerCtx.textAlign = 'center';
+    markerCtx.textBaseline = 'middle';
+    markerCtx.fillText('H', 32, 26);
+    const markerTexture = new THREE.CanvasTexture(markerCanvas);
+    markerTexture.colorSpace = THREE.SRGBColorSpace;
+    const palette = {
+      'Listed building': 0xE9BD58,
+      'Scheduled monument': 0xE0714B,
+      'Park or garden': 0x69B67E,
+      Battlefield: 0xAB88C4,
+    };
+    const materials = new Map();
+    heritagePoints = new THREE.Group();
+    heritageRecords.forEach((record, index) => {
+      const color = palette[record.kind] || 0xD8D2C8;
+      if (!materials.has(color)) materials.set(color, new THREE.SpriteMaterial({
+        map: markerTexture, color, transparent: true, depthWrite: false, depthTest: true,
+      }));
+      const marker = new THREE.Sprite(materials.get(color));
+      marker.position.set(
+        record.xKm * KM_TO_WORLD,
+        elevAtKm(record.xKm, record.zKm) + 0.10,
+        record.zKm * KM_TO_WORLD
+      );
+      marker.scale.set(0.12, 0.12, 1);
+      marker.userData.heritageRecord = record;
+      marker.userData.sourceKind = 'NHLE point';
+      heritagePoints.add(marker);
+    });
+    heritagePoints.renderOrder = 8;
+    scene.add(heritagePoints);
+  }
+  const buildBoundaryLines = (features, color) => {
+    if (!heritageData || !features.length) return null;
+    const frame = heritageData.halfKm || HALF_KM;
+    const clipSegment = (a, b) => {
+      let t0 = 0, t1 = 1;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const bounds = [-frame, frame, -frame, frame];
+      const p = [-dx, dx, -dy, dy];
+      const q = [a[0] - bounds[0], bounds[1] - a[0], a[1] - bounds[2], bounds[3] - a[1]];
+      for (let i = 0; i < 4; i++) {
+        if (p[i] === 0 && q[i] < 0) return null;
+        if (p[i] === 0) continue;
+        const r = q[i] / p[i];
+        if (p[i] < 0) t0 = Math.max(t0, r);
+        else t1 = Math.min(t1, r);
+        if (t0 > t1) return null;
+      }
+      return [
+        [a[0] + dx * t0, a[1] + dy * t0],
+        [a[0] + dx * t1, a[1] + dy * t1],
+      ];
+    };
+    const group = new THREE.Group();
+    for (const feature of features) {
+      const linePositions = [];
+      const geometry = feature.geometry;
+      const polygons = geometry?.type === 'Polygon' ? [geometry.coordinates]
+        : geometry?.type === 'MultiPolygon' ? geometry.coordinates : [];
+      for (const polygon of polygons) {
+        const outer = polygon[0]?.map(point => [
+          (point[0] - heritageData.worldHeritageEasting) / 1000 * KM_TO_WORLD,
+          (heritageData.worldHeritageNorthing - point[1]) / 1000 * KM_TO_WORLD,
+        ]);
+        if (outer?.length >= 4) {
+          const shape = new THREE.Shape();
+          outer.forEach((point, index) => index ? shape.lineTo(...point) : shape.moveTo(...point));
+          shape.closePath();
+          for (const hole of polygon.slice(1)) {
+            const points = hole.map(point => new THREE.Vector2(
+              (point[0] - heritageData.worldHeritageEasting) / 1000 * KM_TO_WORLD,
+              (heritageData.worldHeritageNorthing - point[1]) / 1000 * KM_TO_WORLD
+            ));
+            if (points.length >= 4) shape.holes.push(new THREE.Path(points));
+          }
+          const hitGeometry = new THREE.ShapeGeometry(shape);
+          hitGeometry.rotateX(Math.PI / 2);
+          const hitMesh = new THREE.Mesh(hitGeometry, new THREE.MeshBasicMaterial({
+            transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
+          }));
+          hitMesh.userData.heritageRecords = feature.properties;
+          hitMesh.userData.sourceKind = color === 0x73BFD1 ? 'World Heritage boundary' : 'Scheduled Monument boundary';
+          group.add(hitMesh);
+        }
+        for (const ring of polygon) {
+          for (let i = 1; i < ring.length; i++) {
+            const a = ring[i - 1], b = ring[i];
+            if (!Number.isFinite(a?.[0]) || !Number.isFinite(a?.[1]) ||
+                !Number.isFinite(b?.[0]) || !Number.isFinite(b?.[1])) continue;
+            const segment = clipSegment(
+              [(a[0] - heritageData.worldHeritageEasting) / 1000, (heritageData.worldHeritageNorthing - a[1]) / 1000],
+              [(b[0] - heritageData.worldHeritageEasting) / 1000, (heritageData.worldHeritageNorthing - b[1]) / 1000]
+            );
+            if (!segment) continue;
+            for (const point of segment) {
+              linePositions.push(
+                point[0] * KM_TO_WORLD,
+                elevAtKm(point[0], point[1]) + 0.034,
+                point[1] * KM_TO_WORLD
+              );
+            }
+          }
+        }
+      }
+      if (!linePositions.length) continue;
+      const boundaryGeometry = new THREE.BufferGeometry();
+      boundaryGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+      const glow = new THREE.LineSegments(
+        boundaryGeometry,
+        new THREE.LineBasicMaterial({ color: 0xFFF8E8, transparent: true, opacity: 0.68, depthWrite: false })
+      );
+      glow.renderOrder = 9;
+      group.add(glow);
+      const lines = new THREE.LineSegments(
+        boundaryGeometry.clone(),
+        new THREE.LineBasicMaterial({ color, transparent: true, opacity: 1, depthWrite: false })
+      );
+      lines.renderOrder = 10;
+      group.add(lines);
+      glow.userData.heritageRecords = feature.properties;
+      glow.userData.sourceKind = color === 0x73BFD1 ? 'World Heritage boundary' : 'Scheduled Monument boundary';
+      lines.userData.heritageRecords = feature.properties;
+      lines.userData.sourceKind = glow.userData.sourceKind;
+    }
+    if (!group.children.length) return null;
+    scene.add(group);
+    return group;
+  };
+  whsBoundaries = buildBoundaryLines(whsFeatures, 0x73BFD1);
+  scheduledBoundaries = buildBoundaryLines(scheduledFeatures, 0xDA623E);
+  nhleBtn.onclick = () => {
+    if (!heritagePoints) return;
+    heritagePoints.visible = !heritagePoints.visible;
+    nhleBtn.classList.toggle('active', heritagePoints.visible);
+    if (!heritagePoints.visible) closeHeritage();
+    nhleBtn.title = `${heritagePoints.visible ? 'Hide' : 'Show'} ${heritageRecords.length} NHLE points`;
+  };
+  whsBtn.onclick = () => {
+    if (!whsBoundaries) return;
+    whsBoundaries.visible = !whsBoundaries.visible;
+    whsBtn.classList.toggle('active', whsBoundaries.visible);
+    whsBtn.title = `${whsBoundaries.visible ? 'Hide' : 'Show'} World Heritage boundaries`;
+  };
+  scheduledBtn.onclick = () => {
+    if (!scheduledBoundaries) return;
+    scheduledBoundaries.visible = !scheduledBoundaries.visible;
+    scheduledBtn.classList.toggle('active', scheduledBoundaries.visible);
+    scheduledBtn.title = `${scheduledBoundaries.visible ? 'Hide' : 'Show'} scheduled monument boundaries`;
+  };
+  const discoveryPanel = document.getElementById('heritageDiscovery');
+  const discoverySearch = document.getElementById('discoverySearch');
+  const discoveryResults = document.getElementById('discoveryResults');
+  const discoveryCount = document.getElementById('discoveryCount');
+  let discoveryKind = 'all';
+  const discoveryMatches = () => {
+    const query = discoverySearch.value.trim().toLowerCase();
+    return heritageRecords.filter(record =>
+      (discoveryKind === 'all' || record.kind === discoveryKind) &&
+      (!query || `${record.name} ${record.kind} ${record.grade || ''} ${record.year || ''} ${record.id}`.toLowerCase().includes(query))
+    );
+  };
+  const updateHeritageFilters = () => {
+    if (!heritagePoints) return;
+    const matchedIds = new Set(discoveryMatches().map(record => record.id));
+    heritagePoints.children.forEach(marker => {
+      marker.visible = matchedIds.has(marker.userData.heritageRecord.id);
+    });
+  };
+  const openDiscoveryRecord = record => {
+    closeHeritage();
+    const marker = heritagePoints?.children.find(child => child.userData.heritageRecord?.id === record.id);
+    if (marker) marker.visible = true;
+    const clear = findClearView(record.xKm, record.zKm, 0, 30, 5.0, elevAtKm, KM_TO_WORLD, 0);
+    tgt.lx = record.xKm * KM_TO_WORLD;
+    tgt.lz = record.zKm * KM_TO_WORLD;
+    tgt.ly = clear.ly;
+    tgt.dist = 5.0;
+    tgt.elev = clear.elev;
+    tgt.azim = shortestAzim(cam.azim, clear.az);
+    if (filmPlaying) setFilmPlaying(false);
+    showHeritageRecord(record, 'NHLE discovery', innerWidth * 0.5, innerHeight * 0.5);
+  };
+  const renderDiscovery = () => {
+    const matches = discoveryMatches();
+    discoveryCount.textContent = `${matches.length} of ${heritageRecords.length} records`;
+    updateHeritageFilters();
+    discoveryResults.replaceChildren();
+    for (const record of matches.slice(0, 60)) {
+      const button = document.createElement('button');
+      button.className = 'discovery-result';
+      button.textContent = record.name;
+      const meta = document.createElement('span');
+      meta.textContent = `${record.kind}${record.grade ? ` · ${record.grade}` : ''}${record.year ? ` · ${record.year}` : ''} · NHLE ${record.id}`;
+      button.appendChild(meta);
+      button.onclick = () => openDiscoveryRecord(record);
+      discoveryResults.appendChild(button);
+    }
+    if (!matches.length) {
+      const empty = document.createElement('p');
+      empty.className = 'discovery-summary';
+      empty.textContent = 'No records match this filter.';
+      discoveryResults.appendChild(empty);
+    }
+  };
+  discoveryBtn.onclick = () => {
+    const open = !discoveryPanel.classList.contains('open');
+    discoveryPanel.classList.toggle('open', open);
+    discoveryBtn.classList.toggle('active', open);
+    if (open) {
+      heritagePoints.visible = true;
+      nhleBtn.classList.add('active');
+      renderDiscovery();
+      discoverySearch.focus();
+    } else {
+      heritagePoints?.children.forEach(marker => { marker.visible = true; });
+    }
+  };
+  document.getElementById('discoveryClose').onclick = () => discoveryBtn.onclick();
+  discoverySearch.oninput = renderDiscovery;
+  discoveryPanel.querySelectorAll('.discovery-filter').forEach(button => {
+    button.onclick = () => {
+      discoveryKind = button.dataset.kind;
+      discoveryPanel.querySelectorAll('.discovery-filter').forEach(item => item.classList.toggle('active', item === button));
+      renderDiscovery();
+    };
+  });
+  document.getElementById('discoveryNearest').onclick = () => {
+    const matches = [...discoveryMatches()].sort((a, b) =>
+      Math.hypot(a.xKm - cam.lx / KM_TO_WORLD, a.zKm - cam.lz / KM_TO_WORLD) -
+      Math.hypot(b.xKm - cam.lx / KM_TO_WORLD, b.zKm - cam.lz / KM_TO_WORLD)
+    );
+    if (matches[0]) openDiscoveryRecord(matches[0]);
+  };
 
   // Zero-dependency Web Audio engine (pre-created in preloadPlaceData so mountPlace has ZERO async gap!)
   bindMuteBtn(paperAudio);
@@ -1225,7 +1918,55 @@ async function init() {
       paperAudio.syncDrone(false, curT, activePlan?.duration || 80);
     }
   }
-  document.getElementById('tourBtn').onclick = () => setFilmPlaying(!filmPlaying);
+  let hiddenTourTimer = null;
+  let hiddenTourIndex = -1;
+  const hiddenTour = (story.hiddenLandscapeTour || []).map((stop, index) => ({
+    ...stop,
+    year: stop.year || '',
+    caption: stop.caption || '',
+    era: stop.era || mapEntries[0]?.label || '2026',
+    yearNum: parseYearNum(stop.year),
+    __hiddenTourIndex: index,
+  }));
+  const hiddenTourBtn = document.getElementById('hiddenTourBtn');
+  hiddenTourBtn.style.display = hiddenTour.length ? '' : 'none';
+  const stopHiddenTour = () => {
+    if (hiddenTourTimer) clearTimeout(hiddenTourTimer);
+    hiddenTourTimer = null;
+    hiddenTourIndex = -1;
+    hiddenTourBtn.classList.remove('active');
+    hiddenTourBtn.title = 'Play hidden landscape tour';
+  };
+  const advanceHiddenTour = () => {
+    if (!hiddenTour.length) return;
+    if (hiddenTourIndex >= hiddenTour.length - 1) {
+      stopHiddenTour();
+      clearPlacePin();
+      Object.assign(tgt, restCam);
+      return;
+    }
+    hiddenTourIndex++;
+    const stop = hiddenTour[hiddenTourIndex];
+    hiddenTourBtn.classList.add('active');
+    hiddenTourBtn.title = `Stop hidden landscape tour (${hiddenTourIndex + 1}/${hiddenTour.length})`;
+    focusPlace(stop);
+    hiddenTourTimer = setTimeout(advanceHiddenTour, 6200);
+  };
+  hiddenTourBtn.onclick = () => {
+    if (hiddenTourTimer) {
+      stopHiddenTour();
+      clearPlacePin();
+      return;
+    }
+    setFilmPlaying(false);
+    closeHeritage();
+    hiddenTourIndex = -1;
+    advanceHiddenTour();
+  };
+  document.getElementById('tourBtn').onclick = () => {
+    stopHiddenTour();
+    setFilmPlaying(!filmPlaying);
+  };
   const rewindBtn = document.getElementById('rewindBtn');
   if (rewindBtn) {
     rewindBtn.onclick = () => {
@@ -1249,6 +1990,7 @@ async function init() {
   }
 
   function clearPlacePin() {
+    stopHiddenTour();
     exitFilmToExplore();
     activePlace = null; targetDim = 0; holoGroup.visible = false; setHoloOpacity(1.0);
     document.querySelectorAll('.ev-dot-hit').forEach(x => x.classList.remove('active'));
@@ -1483,6 +2225,94 @@ async function init() {
   window.addEventListener('touchend', () => { railScrubbing = false; }, { signal });
 
   const tiltToggleBtn = document.getElementById('tiltToggleBtn');
+  const lidarToggleBtn = document.getElementById('lidarToggleBtn');
+  lidarToggleBtn.onclick = () => {
+    lidarTarget = lidarTarget > 0.5 ? 0 : 1;
+    lidarToggleBtn.classList.toggle('active', lidarTarget > 0.5);
+    lidarToggleBtn.title = lidarTarget > 0.5 ? 'Return to historical map' : 'Reveal LiDAR hillshade';
+  };
+  const trailsBtn = document.getElementById('trailsBtn');
+  const trailGroup = new THREE.Group();
+  const trailPulses = [];
+  const trailPaths = [];
+  const trails = story.proceduralTrails || [];
+  const trailLegend = document.getElementById('trailLegend');
+  const trailRows = document.getElementById('trailRows');
+  trailsBtn.style.display = trails.length ? '' : 'none';
+  trailsBtn.classList.remove('active');
+  trailsBtn.title = trails.length ? `Show ${trails.length} cultural trails` : 'No cultural trails';
+  for (const [trailIndex, trail] of trails.entries()) {
+    const points = (trail.points || []).map(point => new THREE.Vector3(
+      point[0] * KM_TO_WORLD,
+      elevAtKm(point[0], point[1]) + 0.055,
+      point[1] * KM_TO_WORLD
+    ));
+    if (points.length < 2) continue;
+    const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.35);
+    const sampled = curve.getPoints(Math.max(80, points.length * 36)).map(point =>
+      new THREE.Vector3(point.x, elevAtKm(point.x / KM_TO_WORLD, point.z / KM_TO_WORLD) + 0.055, point.z)
+    );
+    const path = new THREE.CatmullRomCurve3(sampled, false, 'centripetal', 0.35);
+    trailPaths.push(path);
+    const geometry = new THREE.BufferGeometry().setFromPoints(path.getPoints(Math.max(120, sampled.length)));
+    const color = new THREE.Color(trail.color || '#E8B65C');
+    const glow = new THREE.Line(
+      geometry,
+      new THREE.LineBasicMaterial({ color: 0xFFF4D6, transparent: true, opacity: 0.24, depthWrite: false })
+    );
+    const line = new THREE.Line(
+      geometry.clone(),
+      new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.94, depthWrite: false })
+    );
+    glow.renderOrder = 6;
+    line.renderOrder = 7;
+    trailGroup.add(glow, line);
+    for (let pulseIndex = 0; pulseIndex < 2; pulseIndex++) {
+      const pulse = new THREE.Mesh(
+        new THREE.SphereGeometry(0.045, 12, 8),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.95, depthWrite: false })
+      );
+      pulse.renderOrder = 8;
+      pulse.userData = { curve: path, offset: (pulseIndex * 0.5 + trailIndex * 0.17) % 1 };
+      trailGroup.add(pulse);
+      trailPulses.push(pulse);
+    }
+  }
+  if (trailGroup.children.length) {
+    trailGroup.visible = false;
+    scene.add(trailGroup);
+    trailRows.replaceChildren();
+    trails.forEach((trail, index) => {
+      const button = document.createElement('button');
+      button.className = 'trail-row';
+      const swatch = document.createElement('span');
+      swatch.className = 'trail-row-line';
+      swatch.style.background = trail.color || '#E8B65C';
+      const label = document.createElement('span');
+      label.textContent = trail.name || `Trail ${index + 1}`;
+      button.append(swatch, label);
+      button.onclick = () => {
+        const path = trailPaths[index];
+        if (!path) return;
+        const point = path.getPointAt(0.5);
+        const clear = findClearView(point.x / KM_TO_WORLD, point.z / KM_TO_WORLD, 0, 35, 8.2, elevAtKm, KM_TO_WORLD, 0);
+        tgt.lx = point.x; tgt.lz = point.z; tgt.ly = clear.ly;
+        tgt.dist = 8.2; tgt.elev = clear.elev; tgt.azim = shortestAzim(cam.azim, clear.az);
+        activePlace = { caption: trail.name, xKm: point.x / KM_TO_WORLD, zKm: point.z / KM_TO_WORLD };
+        targetDim = 0.25;
+        renderHoloPanel(trail.description || `${trail.name}. Moving pulse shows direction.`, activePlace.xKm, activePlace.zKm, clear.az, 1);
+        trailLegend.classList.remove('open');
+      };
+      trailRows.appendChild(button);
+    });
+    trailsBtn.onclick = () => {
+      trailGroup.visible = !trailGroup.visible;
+      trailsBtn.classList.toggle('active', trailGroup.visible);
+      trailsBtn.title = `${trailGroup.visible ? 'Hide' : 'Show'} cultural trails`;
+      trailLegend.classList.toggle('open', trailGroup.visible);
+    };
+    document.getElementById('trailLegendClose').onclick = () => trailLegend.classList.remove('open');
+  }
   function syncViewSeg(isTop) {
     if (!tiltToggleBtn) return;
     tiltToggleBtn.textContent = isTop ? '3D' : '2D';
@@ -1532,6 +2362,14 @@ async function init() {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
     if (e.key === 'Escape') {
+      if (discoveryPanel?.classList.contains('open')) {
+        discoveryBtn.onclick();
+        return;
+      }
+      if (heritageInspector?.classList.contains('open')) {
+        closeHeritage();
+        return;
+      }
       const anyPopOpen = Boolean(document.querySelector('.city-menu.open, .settings-pop.open, .about-pop.open, .pace-pop.open, .ev-pop.open, .render-pop.open'));
       if (anyPopOpen) {
         document.querySelectorAll('.open').forEach(el => el.classList.remove('open'));
@@ -1568,8 +2406,8 @@ async function init() {
   let drag = null, dragHook = null, wheelHook = null, animateHook = null;
   canvas.oncontextmenu = e => e.preventDefault();
   canvas.onmousedown = e => {
+    heritageFlightOnDown = filmPlaying;
     if (dragHook && dragHook.onDown(e)) return;
-    if (filmPlaying || filmActive) exitFilmToExplore();
     drag = { x: e.clientX, y: e.clientY, moved: false, orbit: e.shiftKey || e.button === 2, lx0: tgt.lx, lz0: tgt.lz, az0: tgt.azim, el0: tgt.elev };
   };
   window.onmousemove = e => {
@@ -1577,6 +2415,7 @@ async function init() {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.hypot(dx, dy) > 4) drag.moved = true;
+    if (drag.moved && (filmPlaying || filmActive)) exitFilmToExplore();
     if (drag.orbit) { tgt.azim = drag.az0 - dx * 0.35; tgt.elev = clamp(drag.el0 + dy * 0.28, 14, 89.4); }
     else {
       const az = cam.azim * Math.PI / 180, sc = cam.dist * 0.0014;
@@ -1585,9 +2424,13 @@ async function init() {
       tgt.lz = clamp(drag.lz0 - rx * Math.sin(az) + rz * Math.cos(az), -SLAB_SIZE * 0.52, SLAB_SIZE * 0.52);
     }
   };
-  window.onmouseup = () => {
+  window.onmouseup = e => {
     if (dragHook) dragHook.onUp();
-    if (drag && !drag.moved && activePlace) clearPlacePin();
+    if (drag && !drag.moved) {
+      const picked = pickHeritageRecord(e.clientX, e.clientY);
+      if (!picked && activePlace) clearPlacePin();
+    }
+    heritageFlightOnDown = false;
     drag = null;
   };
   canvas.onwheel = e => {
@@ -1617,7 +2460,7 @@ async function init() {
   canvas.addEventListener('touchstart', e => {
     if (studioActive || !e.touches.length) return;
     e.preventDefault();
-    if (filmPlaying || filmActive) exitFilmToExplore();
+    heritageFlightOnDown = filmPlaying;
     const info = touchInfo(e.touches);
     touchState = { ...info, lx0: tgt.lx, lz0: tgt.lz, dist0: tgt.dist, az0: tgt.azim, el0: tgt.elev };
   }, { passive: false, signal });
@@ -1648,8 +2491,17 @@ async function init() {
   }, { passive: false, signal });
   canvas.addEventListener('touchend', e => {
     if (studioActive) return;
+    e.preventDefault();
     if (e.touches.length === 0) {
-      if (touchState && !touchState.moved && activePlace) clearPlacePin();
+      if (touchState && !touchState.moved) {
+        const touch = e.changedTouches[0] || touchState;
+        const picked = pickHeritageRecord(touch.clientX, touch.clientY);
+        if (!picked) {
+          if (heritageFlightOnDown) exitFilmToExplore();
+          if (activePlace) clearPlacePin();
+        }
+      }
+      heritageFlightOnDown = false;
       touchState = null;
     } else {
       const info = touchInfo(e.touches);
@@ -1812,6 +2664,10 @@ async function init() {
       studioActive = true;
       activePlace = null; targetDim = 0; holoGroup.visible = false; setHoloOpacity(1.0);
       if (studioToggleBtn) studioToggleBtn.style.display = 'none';
+      document.getElementById('mapDataCredits')?.remove();
+      const notes = document.getElementById('placeFieldNotes');
+      if (notes) notes.replaceChildren();
+      if (dataAttribution) dataAttribution.hidden = false;
       if (mapNavCtrl) mapNavCtrl.classList.remove('show');
       if (navPill) navPill.style.display = 'none';
       if (studioBackPill) studioBackPill.classList.add('show');
@@ -1916,6 +2772,12 @@ async function init() {
       cam.lx = lerp(cam.lx, tgt.lx, k); cam.lz = lerp(cam.lz, tgt.lz, k); cam.ly = lerp(cam.ly, tgt.ly, k);
       cam.dist = lerp(cam.dist, tgt.dist, k); cam.elev = lerp(cam.elev, tgt.elev, k); cam.azim = lerp(cam.azim, tgt.azim, k);
       if (eraMix < 1.0) { eraMix = Math.min(1.0, eraMix + dt * 1.25); xfadeUniforms.uMix.value = smoothstep(0, 1, eraMix); }
+      xfadeUniforms.uLidarMix.value = lerp(xfadeUniforms.uLidarMix.value, lidarTarget, 1 - Math.exp(-3.8 * dt));
+      for (const pulse of trailPulses) {
+        const t = (now * 0.000035 + pulse.userData.offset) % 1;
+        pulse.position.copy(pulse.userData.curve.getPointAt(t));
+        pulse.scale.setScalar(0.82 + 0.22 * Math.sin(now * 0.004 + pulse.userData.offset * Math.PI * 2));
+      }
     }
     dimAlpha = lerp(dimAlpha, targetDim, 1 - Math.exp(-7 * dt));
     const gDim = 1.0 - 0.62 * dimAlpha;
@@ -1959,6 +2821,9 @@ async function init() {
 
   return function cleanup() {
     cancelAnimationFrame(rafId);
+    stopHiddenTour();
+    discoveryPanel?.classList.remove('open');
+    trailLegend?.classList.remove('open');
     setFilmPlaying(false);
     if (editorCleanup) { try { editorCleanup(); } catch {} editorCleanup = null; }
     if (studioConsoleSlot) studioConsoleSlot.innerHTML = '';
@@ -1966,14 +2831,34 @@ async function init() {
     if (mapNavCtrl) mapNavCtrl.classList.remove('show');
     canvas.style.touchAction = '';
     ac.abort();
+    heritageInspector?.classList.remove('open');
     ro.disconnect();
     canvas.onmousedown = null;
     canvas.onwheel = null;
     canvas.oncontextmenu = null;
     window.onmousemove = null;
     window.onmouseup = null;
+    if (heritagePoints) heritagePoints.traverse(object => {
+      if (object.material && !disposedHeritageMaterials?.has(object.material)) {
+        disposedHeritageMaterials = disposedHeritageMaterials || new Set();
+        disposedHeritageMaterials.add(object.material);
+        object.material.map?.dispose();
+        object.material.dispose();
+      }
+    });
+    for (const boundaries of [whsBoundaries, scheduledBoundaries]) if (boundaries) {
+      boundaries.traverse(object => {
+        object.geometry?.dispose();
+        object.material?.dispose();
+      });
+    }
     if (dofRT) { dofRT.depthTexture?.dispose(); dofRT.dispose(); }
     for (const tex of mapTexByFile.values()) { try { tex.dispose(); } catch {} }
+    lidarTexture.dispose();
+    trailGroup.traverse(object => {
+      object.geometry?.dispose();
+      object.material?.dispose();
+    });
     try { holoTex.dispose(); slabGeo.dispose(); skirtGeo.dispose(); slabMat.dispose(); dofMat.dispose(); } catch {}
     scene.clear();
   };

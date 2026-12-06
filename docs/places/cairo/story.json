@@ -1,0 +1,304 @@
+{
+  "title": "Cairo",
+  "lat": 30.0444,
+  "lon": 31.2357,
+  "halfKm": 7.5,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    969,
+    1798,
+    1822,
+    1840,
+    1870,
+    1875,
+    1888,
+    1899,
+    1902,
+    1908,
+    1909,
+    1913,
+    1955,
+    1959,
+    1960,
+    1961,
+    1971,
+    1985,
+    1996,
+    1998,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/open_topo_modern.webp",
+      "fadeDur": 0
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "969:",
+      "caption": "Cairo concentrates metropolitan life.",
+      "xKm": 0.013,
+      "zKm": -0.005,
+      "panelYawDeg": -30,
+      "isAreaWide": false,
+      "tStart": 5,
+      "tEnd": 8.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1798:",
+      "caption": "Institut d'Égypte preserves scholarly and civic exchange.",
+      "xKm": 0.022,
+      "zKm": 0.249,
+      "panelYawDeg": -12,
+      "isAreaWide": false,
+      "tStart": 13.2,
+      "tEnd": 17,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1840:",
+      "caption": "Shepheard's Hotel shaped historic travel and commerce.",
+      "xKm": -0.389,
+      "zKm": 0.242,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 21.4,
+      "tEnd": 25.2,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1870:",
+      "caption": "Khairy Pasha Palace shaped the city's elite quarter.",
+      "xKm": 0.147,
+      "zKm": 0.181,
+      "panelYawDeg": 38,
+      "isAreaWide": false,
+      "tStart": 29.599999999999998,
+      "tEnd": 33.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1875:",
+      "caption": "Egyptian Geographic Society advanced geographic knowledge.",
+      "xKm": 0.03,
+      "zKm": 0.366,
+      "panelYawDeg": -20,
+      "isAreaWide": false,
+      "tStart": 37.8,
+      "tEnd": 41.599999999999994,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1888:",
+      "caption": "Collège des Frères shaped local education.",
+      "xKm": 0.332,
+      "zKm": 0.261,
+      "panelYawDeg": 12,
+      "isAreaWide": false,
+      "tStart": 46,
+      "tEnd": 49.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1899:",
+      "caption": "Sha'ar Hashamayim Synagogue preserves Jewish community history.",
+      "xKm": 0.762,
+      "zKm": -0.778,
+      "panelYawDeg": 30,
+      "isAreaWide": false,
+      "tStart": 54.199999999999996,
+      "tEnd": 58,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1902:",
+      "caption": "Egyptian Museum preserves the region's collections.",
+      "xKm": -0.228,
+      "zKm": -0.376,
+      "panelYawDeg": -8,
+      "isAreaWide": false,
+      "tStart": 62.39999999999999,
+      "tEnd": 66.19999999999999,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "969:",
+      "caption": "Cairo concentrates metropolitan life.",
+      "xKm": 0.013,
+      "zKm": -0.005,
+      "era": "2026"
+    },
+    {
+      "year": "1902:",
+      "caption": "Egyptian Museum preserves the region's collections.",
+      "xKm": -0.228,
+      "zKm": -0.376,
+      "era": "2026"
+    },
+    {
+      "year": "1961:",
+      "caption": "Cairo Tower reshapes the city skyline.",
+      "xKm": -1.085,
+      "zKm": -0.16,
+      "era": "2026"
+    },
+    {
+      "year": "1971:",
+      "caption": "House of Representatives anchors national politics.",
+      "xKm": 0.085,
+      "zKm": 0.482,
+      "era": "2026"
+    },
+    {
+      "year": "1908:",
+      "caption": "St. Andrew's United Church anchors historic local worship.",
+      "xKm": 0.223,
+      "zKm": -1.022,
+      "era": "2026"
+    },
+    {
+      "year": "1955:",
+      "caption": "The Arab League headquarters anchors its institution.",
+      "xKm": -0.094,
+      "zKm": 0.026,
+      "era": "2026"
+    },
+    {
+      "year": "1888:",
+      "caption": "Collège des Frères shaped local education.",
+      "xKm": 0.332,
+      "zKm": 0.261,
+      "era": "2026"
+    },
+    {
+      "year": "1899:",
+      "caption": "Sha'ar Hashamayim Synagogue preserves Jewish community history.",
+      "xKm": 0.762,
+      "zKm": -0.778,
+      "era": "2026"
+    },
+    {
+      "year": "1996:",
+      "caption": "6th October Bridge connects historic river districts.",
+      "xKm": -0.626,
+      "zKm": -0.534,
+      "era": "2026"
+    },
+    {
+      "year": "1913:",
+      "caption": "Ministry of Endowments anchors public administration.",
+      "xKm": -0.308,
+      "zKm": 0.273,
+      "era": "2026"
+    },
+    {
+      "year": "1840:",
+      "caption": "Shepheard's Hotel shaped historic travel and commerce.",
+      "xKm": -0.389,
+      "zKm": 0.242,
+      "era": "2026"
+    },
+    {
+      "year": "1909:",
+      "caption": "Dubara Palace shaped the city's elite quarter.",
+      "xKm": -0.201,
+      "zKm": 0.242,
+      "era": "2026"
+    },
+    {
+      "year": "1870:",
+      "caption": "Khairy Pasha Palace shaped the city's elite quarter.",
+      "xKm": 0.147,
+      "zKm": 0.181,
+      "era": "2026"
+    },
+    {
+      "year": "1875:",
+      "caption": "Egyptian Geographic Society advanced geographic knowledge.",
+      "xKm": 0.03,
+      "zKm": 0.366,
+      "era": "2026"
+    },
+    {
+      "year": "1798:",
+      "caption": "Institut d'Égypte preserves scholarly and civic exchange.",
+      "xKm": 0.022,
+      "zKm": 0.249,
+      "era": "2026"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenTopoMap",
+      "url": "https://opentopomap.org/about"
+    },
+    {
+      "name": "David Rumsey Map Collection",
+      "url": "https://thumbs.oldmapsonline.org/93/19aef1144f6f498b8fa30306ab6c64c3.thumbnail-1000.webp?token=26dW4Cu0-zY_EA7w3sliePec6gMYsHhGwErBC_wONek&expires=1796581156"
+    },
+    {
+      "name": "Wikipedia / Wikidata",
+      "url": "https://en.wikipedia.org/?curid=6293"
+    }
+  ],
+  "dataRegion": "GLOBAL",
+  "publicationMode": "authenticated-api",
+  "fieldNotes": {
+    "summary": "A coordinate-created Global fallback place. Research and source curation are generated from the selected regional providers.",
+    "facts": [
+      "Geographic provider zone: GLOBAL.",
+      "Elevation: mapzen-terrarium; modern mapping: opentopomap.",
+      "Regional heritage research still requires manual editorial verification."
+    ]
+  },
+  "research": {
+    "provider": "Wikipedia geosearch and Wikidata structured dates",
+    "licence": "Wikipedia CC BY-SA; Wikidata CC0",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content",
+    "generatedAt": "2026-12-06T18:20:46.570Z",
+    "method": "Coordinate-backed nearby articles; only explicit Wikidata date claims become milestones.",
+    "selectedRecords": 15,
+    "datedRecords": 15,
+    "historicalMaps": "No stable OHM raster export verified; modern basemap retained."
+  },
+  "importedMaps": [
+    {
+      "file": "layers/historical/imported_cairo-and-environs_1822.webp",
+      "year": 1822,
+      "label": "Cairo and environs",
+      "source": "David Rumsey Map Collection",
+      "sourceUrl": "https://thumbs.oldmapsonline.org/93/19aef1144f6f498b8fa30306ab6c64c3.thumbnail-1000.webp?token=26dW4Cu0-zY_EA7w3sliePec6gMYsHhGwErBC_wONek&expires=1796581156",
+      "credit": "David Rumsey Map Collection, David Rumsey Map Center, Stanford University Libraries",
+      "permission": "review-required",
+      "requiresGeoreferencing": true,
+      "note": "Rights and map alignment require editorial review before publication."
+    }
+  ]
+}

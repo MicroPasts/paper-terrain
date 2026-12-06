@@ -1,0 +1,46 @@
+{
+  "slug": "housesteads-roman-fort-uk",
+  "name": "Housesteads Roman Fort, UK",
+  "lat0": 55.013214,
+  "lon0": -2.330388,
+  "zoom": 12,
+  "xt": 2021,
+  "yt": 1295,
+  "pinPx": 380.2529791999841,
+  "pinPy": 331.2365922493045,
+  "mPerPx": 21.91401834897465,
+  "kmPerLat": 111.32,
+  "kmPerLon": 63.82949670692402,
+  "halfKm": 5,
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "eudem/eudem_dem_5deg_n50w005.tif",
+    "eudem/eudem_dem_5deg_n55w005.tif",
+    "uk_lidar/LIDAR-DTM-2M-NY75.tif",
+    "uk_lidar/LIDAR-DTM-2M-NY76.tif",
+    "uk_lidar/LIDAR-DTM-2M-NY77.tif",
+    "uk_lidar/LIDAR-DTM-2M-NY85.tif",
+    "uk_lidar/LIDAR-DTM-2M-NY86.tif",
+    "uk_lidar/LIDAR-DTM-2M-NY87.tif"
+  ],
+  "dataRegion": "GB-ENG",
+  "providerZone": "England",
+  "providers": {
+    "elevation": "mapzen-terrarium",
+    "modernMap": "opentopomap",
+    "historicalMaps": [
+      "osgb-1900-composite",
+      "six-inch-1900",
+      "one-inch-1900",
+      "provisional-1950",
+      "seventh-series-1955",
+      "popular-1940"
+    ],
+    "heritage": "historic-england"
+  },
+  "publicationMode": "personal-local",
+  "mapCredits": {
+    "historical": "Reproduced with the permission of the National Library of Scotland. Personal/local demo only.",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  }
+}

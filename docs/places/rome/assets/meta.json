@@ -1,0 +1,19 @@
+{
+  "slug": "rome",
+  "name": "Rome",
+  "lat0": 41.8925,
+  "lon0": 12.4853,
+  "zoom": 12,
+  "xt": 2190,
+  "yt": 1522,
+  "pinPx": 270.07203555549495,
+  "pinPy": 294.25888708460843,
+  "mPerPx": 28.44982213964007,
+  "kmPerLat": 111.32,
+  "kmPerLon": 82.86649210822154,
+  "halfKm": 7.5,
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "eudem/eudem_dem_5deg_n40e010.tif"
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "title": "Avebury & Silbury Hill, Wiltshire",
+  "lat": 51.4286,
+  "lon": -1.8544,
+  "halfKm": 5.0,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [1900, 1935, 1955, 1966, 1981, 1986, 2017, 2026],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/nls_6inch_1900_personal.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 30.0,
+      "file": "layers/historical/nls_1inch_1935_personal.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 50.0,
+      "file": "layers/historical/nls_25k_1955_personal.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/open_topo_modern.webp",
+      "fadeDur": 1.9
+    }
+  ],
+  "yearKeys": [
+    [0, 1900],
+    [17.0, 1900],
+    [26.0, 1935],
+    [48.0, 1955],
+    [39.0, 1966],
+    [50.0, 1981],
+    [58.0, 1986],
+    [67.0, 2017],
+    [71.1, 2026],
+    [77.7, 2026]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1882:",
+      "caption": "Avebury henge receives national monument protection.",
+      "xKm": 0.028,
+      "zKm": -0.002,
+      "panelYawDeg": 12,
+      "isAreaWide": false,
+      "tStart": 5.0,
+      "tEnd": 8.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1925:",
+      "caption": "Windmill Hill gains scheduled-monument protection.",
+      "xKm": -1.508,
+      "zKm": -1.497,
+      "panelYawDeg": -38,
+      "isAreaWide": false,
+      "tStart": 14.0,
+      "tEnd": 17.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1934:",
+      "caption": "Keiller begins West Kennet excavations.",
+      "xKm": 0.598,
+      "zKm": 0.927,
+      "panelYawDeg": 28,
+      "isAreaWide": false,
+      "tStart": 22.5,
+      "tEnd": 26.3,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1966:",
+      "caption": "St James church receives Grade I listing.",
+      "xKm": -0.243,
+      "zKm": -0.003,
+      "panelYawDeg": -12,
+      "isAreaWide": false,
+      "tStart": 31.5,
+      "tEnd": 35.3,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1981:",
+      "caption": "The Sanctuary gains scheduled-monument protection.",
+      "xKm": 1.608,
+      "zKm": 1.937,
+      "panelYawDeg": 45,
+      "isAreaWide": false,
+      "tStart": 40.0,
+      "tEnd": 43.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1986:",
+      "caption": "UNESCO inscribes the Avebury World Heritage landscape.",
+      "xKm": 0.028,
+      "zKm": -0.002,
+      "panelYawDeg": 4,
+      "isAreaWide": true,
+      "tStart": 49.0,
+      "tEnd": 52.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "2017:",
+      "caption": "Geophysics reveals a buried square stone setting.",
+      "xKm": 0.028,
+      "zKm": -0.002,
+      "panelYawDeg": -18,
+      "isAreaWide": false,
+      "tStart": 58.0,
+      "tEnd": 61.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "2017:",
+      "caption": "Excavations investigate occupation across Avebury Down.",
+      "xKm": 0.482,
+      "zKm": -0.078,
+      "panelYawDeg": 32,
+      "isAreaWide": false,
+      "tStart": 65.0,
+      "tEnd": 68.8,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1882:",
+      "caption": "Henge stones enclose Avebury village.",
+      "xKm": 0.028,
+      "zKm": -0.002,
+      "era": "1900"
+    },
+    {
+      "year": "1882:",
+      "caption": "Silbury Hill rises above Kennet valley.",
+      "xKm": -0.269,
+      "zKm": 1.426,
+      "era": "1900"
+    },
+    {
+      "year": "1882:",
+      "caption": "West Kennet long barrow guards its ridge.",
+      "xKm": 0.237,
+      "zKm": 2.226,
+      "era": "1900"
+    },
+    {
+      "year": "1882:",
+      "caption": "Avenue stones connect henge to Sanctuary.",
+      "xKm": 0.598,
+      "zKm": 0.927,
+      "era": "1900"
+    },
+    {
+      "year": "1925:",
+      "caption": "Windmill Hill reveals an early enclosure.",
+      "xKm": -1.508,
+      "zKm": -1.497,
+      "era": "1900"
+    },
+    {
+      "year": "1981:",
+      "caption": "The Sanctuary marks the avenue's southern end.",
+      "xKm": 1.608,
+      "zKm": 1.937,
+      "era": "2026"
+    },
+    {
+      "year": "1958:",
+      "caption": "Avebury Manor preserves centuries of alterations.",
+      "xKm": -0.33,
+      "zKm": -0.032,
+      "era": "2026"
+    },
+    {
+      "year": "1966:",
+      "caption": "St James church anchors medieval Avebury.",
+      "xKm": -0.243,
+      "zKm": -0.003,
+      "era": "2026"
+    },
+    {
+      "year": "1966:",
+      "caption": "Great Barn stores the estate's agricultural scale.",
+      "xKm": -0.185,
+      "zKm": -0.069,
+      "era": "2026"
+    },
+    {
+      "year": "1966:",
+      "caption": "Dovecote crowns the former manor farmyard.",
+      "xKm": -0.235,
+      "zKm": -0.036,
+      "era": "2026"
+    },
+    {
+      "year": "1949:",
+      "caption": "Falkner's Circle stones survive east of avenue.",
+      "xKm": 0.756,
+      "zKm": 0.652,
+      "era": "1900"
+    },
+    {
+      "year": "1994:",
+      "caption": "Waden Hill barrows crown the southern slope.",
+      "xKm": 0.123,
+      "zKm": 0.656,
+      "era": "2026"
+    },
+    {
+      "year": "1927:",
+      "caption": "Green Bank barrow overlooks henge earthwork.",
+      "xKm": 0.482,
+      "zKm": -0.078,
+      "era": "1900"
+    },
+    {
+      "year": "1925:",
+      "caption": "Overton Hill barrows line the Kennet watershed.",
+      "xKm": 1.765,
+      "zKm": 1.79,
+      "era": "1900"
+    },
+    {
+      "year": "1994:",
+      "caption": "Oval circle remnants mark western fields.",
+      "xKm": -0.345,
+      "zKm": 2.823,
+      "era": "2026"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Historic England NHLE Open Data",
+      "url": "https://historicengland.org.uk/listing/the-list/data-downloads/"
+    },
+    {
+      "name": "National Trust: History of Avebury",
+      "url": "https://www.nationaltrust.org.uk/visit/wiltshire/avebury/history-of-avebury"
+    },
+    {
+      "name": "National Library of Scotland georeferenced maps",
+      "url": "https://maps.nls.uk/guides/georeferencing/"
+    },
+    {
+      "name": "OpenTopoMap",
+      "url": "https://opentopomap.org/about"
+    }
+  ],
+  "hiddenLandscapeTour": [
+    {"caption": "Read the henge as a vast circular earthwork.", "xKm": 0.028, "zKm": -0.002, "era": "1900", "elev": 24},
+    {"caption": "Follow West Kennet Avenue southward.", "xKm": 0.598, "zKm": 0.927, "era": "1935", "elev": 22},
+    {"caption": "Silbury Hill dominates the Kennet valley.", "xKm": -0.269, "zKm": 1.426, "era": "1955", "elev": 26},
+    {"caption": "LiDAR reveals Windmill Hill's enclosure.", "xKm": -1.508, "zKm": -1.497, "era": "1955", "elev": 24},
+    {"caption": "Barrows cluster along the southern skyline.", "xKm": 1.765, "zKm": 1.79, "era": "2026", "elev": 25},
+    {"caption": "The Ridgeway ties the monuments together.", "xKm": -0.345, "zKm": 2.823, "era": "2026", "elev": 22}
+  ],
+  "proceduralTrails": [
+    {"name": "Avebury henge to Kennet Avenue", "color": "#D78B4A", "points": [[0.028,-0.002],[0.22,0.25],[0.598,0.927],[1.608,1.937]]},
+    {"name": "Silbury Hill to Sanctuary", "color": "#73BFD1", "points": [[-0.269,1.426],[0.15,1.75],[0.85,2.0],[1.608,1.937]]},
+    {"name": "Ridgeway across southern monuments", "color": "#E8B65C", "points": [[-0.345,2.823],[0.25,2.45],[0.237,2.226],[1.05,2.02],[1.765,1.79]]}
+  ],
+  "fieldNotes": {
+    "summary": "Avebury brings a 10 km Neolithic and Bronze Age landscape into one frame, from the henge and West Kennet Avenue to Silbury Hill, Windmill Hill, and barrow cemeteries.",
+    "facts": [
+      "Pins use Historic England NHLE coordinates converted from British National Grid.",
+      "Keiller began West Kennet Avenue excavations in 1934; 2017 research revealed a buried square stone setting.",
+      "The three historical layers are personal-use NLS mosaics; elevation is Mapzen Terrarium at about 23.8 m per pixel."
+    ]
+  }
+}

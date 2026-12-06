@@ -1,0 +1,35 @@
+{
+  "slug": "paris-france",
+  "name": "Paris, France",
+  "lat0": 48.8867,
+  "lon0": 2.3416,
+  "zoom": 12,
+  "xt": 2074,
+  "yt": 1408,
+  "pinPx": 420.40433777775615,
+  "pinPy": 414.634687111713,
+  "mPerPx": 25.130589777574308,
+  "kmPerLat": 111.32,
+  "kmPerLon": 73.19848290287626,
+  "halfKm": 7.5,
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "eudem/eudem_dem_5deg_n45e000.tif"
+  ],
+  "dataRegion": "GLOBAL",
+  "providerZone": "Global fallback",
+  "providers": {
+    "elevation": "mapzen-terrarium",
+    "modernMap": "opentopomap",
+    "historicalMaps": [
+      "openhistoricalmap-conditional",
+      "david-rumsey-curated"
+    ],
+    "heritage": "wikipedia-wikidata"
+  },
+  "publicationMode": "personal-local",
+  "mapCredits": {
+    "historical": "",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  }
+}

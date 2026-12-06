@@ -5,3 +5,5 @@ renders/
 html-app/
 __pycache__/
 *.pyc
+.env
+.env.*

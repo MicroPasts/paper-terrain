@@ -55,6 +55,9 @@ function findChrome() {
   const candidates = [
     process.env.CHROME_BIN,
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
     '/usr/bin/google-chrome',
     '/usr/bin/google-chrome-stable',
     '/usr/bin/chromium',
@@ -67,7 +70,7 @@ function findChrome() {
     const r = spawnSync('which', [bin], { encoding: 'utf8' });
     if (r.status === 0 && r.stdout.trim()) return r.stdout.trim();
   }
-  throw new Error('Could not find Google Chrome or Chromium. Set CHROME_BIN or install google-chrome.');
+  throw new Error('Could not find Chrome, Edge, or Chromium. Set CHROME_BIN or install Google Chrome.');
 }
 
 // Minimal zero-dependency RFC6455 WebSocket client for Chrome DevTools Protocol (CDP)

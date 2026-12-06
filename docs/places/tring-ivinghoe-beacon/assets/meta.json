@@ -1,0 +1,33 @@
+{
+  "slug": "tring-ivinghoe-beacon",
+  "name": "Tring & Ivinghoe Beacon",
+  "lat0": 51.82,
+  "lon0": -0.65,
+  "zoom": 12,
+  "xt": 2040,
+  "yt": 1356,
+  "pinPx": 410.73777777777286,
+  "pinPy": 330.3583185634343,
+  "mPerPx": 23.62416462171384,
+  "kmPerLat": 111.32,
+  "kmPerLon": 68.81068154239588,
+  "halfKm": 5,
+  "mapCredits": {
+    "historical": "Reproduced with the permission of the National Library of Scotland. Personal/local demo only; do not publish without an appropriate licence.",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  },
+  "gazetteerSource": "Historic England National Heritage List for England Open Data, Open Government Licence v3.0",
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "eudem/eudem_dem_5deg_n50w005.tif",
+    "uk_lidar/LIDAR-DTM-2M-SP80.tif",
+    "uk_lidar/LIDAR-DTM-2M-SP81.tif",
+    "uk_lidar/LIDAR-DTM-2M-SP82.tif",
+    "uk_lidar/LIDAR-DTM-2M-SP90.tif",
+    "uk_lidar/LIDAR-DTM-2M-SP91.tif",
+    "uk_lidar/LIDAR-DTM-2M-SP92.tif",
+    "uk_lidar/LIDAR-DTM-2M-TL00.tif",
+    "uk_lidar/LIDAR-DTM-2M-TL01.tif",
+    "uk_lidar/LIDAR-DTM-2M-TL02.tif"
+  ]
+}

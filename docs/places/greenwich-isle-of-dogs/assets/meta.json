@@ -1,0 +1,27 @@
+{
+  "slug": "greenwich-isle-of-dogs",
+  "name": "Greenwich & Isle of Dogs, London",
+  "lat0": 51.493,
+  "lon0": -0.011,
+  "zoom": 13,
+  "xt": 4095,
+  "yt": 2724,
+  "pinPx": 447.9203555556014,
+  "pinPy": 403.3189838186372,
+  "mPerPx": 11.897619238680605,
+  "kmPerLat": 111.32,
+  "kmPerLon": 69.30897254187363,
+  "halfKm": 2.5,
+  "mapCredits": {
+    "historical": "Reproduced with the permission of the National Library of Scotland. Personal/local demo only; do not publish without an appropriate licence.",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  },
+  "gazetteerSource": "Historic England National Heritage List for England Open Data, Open Government Licence v3.0",
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "uk_lidar/LIDAR-DTM-2M-TQ37.tif",
+    "uk_lidar/LIDAR-DTM-2M-TQ38.tif",
+    "uk_lidar/LIDAR-DTM-2M-TQ47.tif",
+    "uk_lidar/LIDAR-DTM-2M-TQ48.tif"
+  ]
+}

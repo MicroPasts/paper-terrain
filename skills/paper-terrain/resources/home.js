@@ -637,6 +637,8 @@ export async function mountHomeGallery({
   }, { passive: false, signal });
 
   window.addEventListener('keydown', e => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
     if (entering || morph) return;
     if (viewMode === 'grid') {
       const gm = getGridMetrics();

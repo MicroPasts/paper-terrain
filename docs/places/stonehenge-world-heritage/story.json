@@ -1,0 +1,733 @@
+{
+  "title": "Stonehenge World Heritage Site",
+  "lat": 51.1789,
+  "lon": -1.8262,
+  "halfKm": 5,
+  "duration": 74.88,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 66.28,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1900,
+    1935,
+    1955,
+    1964,
+    1986,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/nls_6inch_1900_personal.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 18.7,
+      "file": "layers/historical/nls_1inch_1935_personal.webp",
+      "fadeDur": 1.39
+    },
+    {
+      "t": 41.22,
+      "file": "layers/historical/nls_25k_1955_personal.webp",
+      "fadeDur": 1.39
+    },
+    {
+      "t": 66.28,
+      "file": "layers/historical/open_topo_modern.webp",
+      "fadeDur": 1.55
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      1900
+    ],
+    [
+      28.91,
+      1935
+    ],
+    [
+      48.19,
+      1955
+    ],
+    [
+      68.52,
+      2026
+    ],
+    [
+      74.88,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1900:",
+      "caption": "Falling sarsens force renewed safety action.",
+      "xKm": 0,
+      "zKm": 0,
+      "panelYawDeg": 29,
+      "isAreaWide": false,
+      "tStart": 8.08,
+      "tEnd": 11.9,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1901:",
+      "caption": "Conservators re-erect the leaning trilithon.",
+      "xKm": 0,
+      "zKm": 0,
+      "panelYawDeg": 71,
+      "isAreaWide": false,
+      "tStart": 13.1,
+      "tEnd": 16.92,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1918:",
+      "caption": "Cecil Chubb gives Stonehenge to the nation.",
+      "xKm": 0,
+      "zKm": 0,
+      "panelYawDeg": 175,
+      "isAreaWide": false,
+      "tStart": 23.52,
+      "tEnd": 27.34,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1927:",
+      "caption": "National Trust begins restoring surrounding downland.",
+      "xKm": -0.189,
+      "zKm": 0.97,
+      "panelYawDeg": 281,
+      "isAreaWide": true,
+      "tStart": 28.54,
+      "tEnd": 32.36,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1952:",
+      "caption": "The Cursus gains scheduled-monument protection.",
+      "xKm": 0.106,
+      "zKm": -0.843,
+      "panelYawDeg": 343,
+      "isAreaWide": false,
+      "tStart": 35.62,
+      "tEnd": 39.44,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1964:",
+      "caption": "Final major Stonehenge consolidation concludes.",
+      "xKm": 0,
+      "zKm": 0,
+      "panelYawDeg": 395,
+      "isAreaWide": false,
+      "tStart": 46.04,
+      "tEnd": 49.86,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1986:",
+      "caption": "UNESCO inscribes Stonehenge and Avebury.",
+      "xKm": 0,
+      "zKm": 0,
+      "panelYawDeg": 285,
+      "isAreaWide": true,
+      "tStart": 51.06,
+      "tEnd": 54.88,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "2013:",
+      "caption": "The visitor centre opens beyond the avenue.",
+      "xKm": 2.1,
+      "zKm": 0.95,
+      "panelYawDeg": 187,
+      "isAreaWide": false,
+      "tStart": 61.48,
+      "tEnd": 65.3,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1882:",
+      "caption": "Stonehenge anchors the ceremonial landscape.",
+      "xKm": 0,
+      "zKm": 0,
+      "era": "1900"
+    },
+    {
+      "year": "1952:",
+      "caption": "The Cursus stretches across northern downland.",
+      "xKm": 0.106,
+      "zKm": -0.843,
+      "era": "1900"
+    },
+    {
+      "year": "1928:",
+      "caption": "Durrington Walls and Woodhenge enclose former settlements.",
+      "xKm": 2.71,
+      "zKm": -1.398,
+      "era": "1900"
+    },
+    {
+      "year": "1965:",
+      "caption": "Robin Hood's Ball crowns the western ridge.",
+      "xKm": -2.02,
+      "zKm": -3.756,
+      "era": "2026"
+    },
+    {
+      "year": "1925:",
+      "caption": "Normanton Down gathers rich Bronze Age burials.",
+      "xKm": -0.189,
+      "zKm": 0.97,
+      "era": "1900"
+    },
+    {
+      "year": "1925:",
+      "caption": "Lesser Cursus parallels the larger earthwork.",
+      "xKm": -1.734,
+      "zKm": -1.286,
+      "era": "1900"
+    },
+    {
+      "year": "1940:",
+      "caption": "Vespasian's Camp overlooks the River Avon.",
+      "xKm": 2.402,
+      "zKm": 0.463,
+      "era": "1900"
+    },
+    {
+      "year": "1995:",
+      "caption": "Lake Barrow Group follows the southern watershed.",
+      "xKm": -1.204,
+      "zKm": 1.965,
+      "era": "2026"
+    },
+    {
+      "year": "1925:",
+      "caption": "King Barrow marks Coneybury's rising ground.",
+      "xKm": 1.303,
+      "zKm": 0.807,
+      "era": "1900"
+    },
+    {
+      "year": "1948:",
+      "caption": "Bell barrows line Stonehenge Avenue eastward.",
+      "xKm": 1.732,
+      "zKm": -0.072,
+      "era": "1900"
+    },
+    {
+      "year": "1925:",
+      "caption": "Greenland barrow guards the cursus approaches.",
+      "xKm": -2.27,
+      "zKm": -1.174,
+      "era": "1900"
+    },
+    {
+      "year": "1925:",
+      "caption": "Wilsford Shaft preserves a deep ritual feature.",
+      "xKm": -1.381,
+      "zKm": 0.725,
+      "era": "1900"
+    },
+    {
+      "year": "1925:",
+      "caption": "Old King Barrows overlook the Avenue.",
+      "xKm": 1.234,
+      "zKm": -0.43,
+      "era": "1900"
+    },
+    {
+      "year": "1995:",
+      "caption": "Middle Farm barrow marks the western landscape.",
+      "xKm": -3.285,
+      "zKm": -2.001,
+      "era": "2026"
+    },
+    {
+      "year": "1882:",
+      "caption": "Stonehenge Avenue aligns with the Avon valley.",
+      "xKm": 1.2,
+      "zKm": -0.12,
+      "era": "1900"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Historic England NHLE Open Data",
+      "url": "https://historicengland.org.uk/listing/the-list/data-downloads/"
+    },
+    {
+      "name": "English Heritage: History of Stonehenge",
+      "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/"
+    },
+    {
+      "name": "National Library of Scotland georeferenced maps",
+      "url": "https://maps.nls.uk/guides/georeferencing/"
+    }
+  ],
+  "fieldNotes": {
+    "summary": "This frame places Stonehenge within the wider ceremonial landscape: cursus earthworks, Durrington Walls, Woodhenge, barrow cemeteries, Robin Hood's Ball, and Vespasian's Camp.",
+    "facts": [
+      "The stone circle was raised around 2500 BC; nearby monuments include landscapes several centuries older.",
+      "Conservation history spans the 1901 re-erection, 1918 gift to the nation, and 1964 consolidation.",
+      "Pins are derived from NHLE scheduled-monument coordinates; NLS mosaics are personal-use only."
+    ]
+  },
+  "hiddenLandscapeTour": [
+    {
+      "caption": "Trace the Avenue toward the River Avon.",
+      "xKm": 1.2,
+      "zKm": -0.12,
+      "era": "1900",
+      "elev": 22
+    },
+    {
+      "caption": "The Greater Cursus cuts across northern chalk.",
+      "xKm": 0.106,
+      "zKm": -0.843,
+      "era": "1935",
+      "elev": 25
+    },
+    {
+      "caption": "Durrington Walls holds a buried ritual landscape.",
+      "xKm": 2.71,
+      "zKm": -1.398,
+      "era": "1955",
+      "elev": 23
+    },
+    {
+      "caption": "Robin Hood's Ball crowns the western ridge.",
+      "xKm": -2.02,
+      "zKm": -3.756,
+      "era": "1955",
+      "elev": 24
+    },
+    {
+      "caption": "Normanton Down gathers rich Bronze Age burials.",
+      "xKm": -0.189,
+      "zKm": 0.97,
+      "era": "2026",
+      "elev": 26
+    },
+    {
+      "caption": "Vespasian's Camp overlooks the Avon corridor.",
+      "xKm": 2.402,
+      "zKm": 0.463,
+      "era": "2026",
+      "elev": 23
+    }
+  ],
+  "proceduralTrails": [
+    {"name": "Stonehenge Avenue to Avon", "description": "A ceremonial approach links Stonehenge to the river valley; pulses travel toward the Avon.", "color": "#D78B4A", "points": [[0,0],[0.48,-0.06],[1.2,-0.12],[2.05,0.08],[2.402,0.463]]},
+    {"name": "Cursus to Stonehenge", "description": "An interpretive link connects the earlier cursus earthwork to the later stone circle.", "color": "#73BFD1", "points": [[0.106,-0.843],[-0.35,-0.62],[-0.15,-0.25],[0,0]]},
+    {"name": "Barrow corridor", "description": "This visual route traces the main ridge-top cemeteries surrounding the monument.", "color": "#E8B65C", "points": [[-2.02,-3.756],[-1.734,-1.286],[-0.189,0.97],[1.303,0.807],[2.71,-1.398]]}
+  ],
+  "studioSettings": {
+    "cameraSpeed": 1,
+    "captionHold": 3.55,
+    "showPlaces": true
+  },
+  "flightPath": [
+    {
+      "t": 0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 34,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.4,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 2.4,
+      "elevDeg": 85,
+      "azimDeg": 0,
+      "dist": 30.2,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.4,
+      "fov": 33.4,
+      "hold": false
+    },
+    {
+      "t": 4.27,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 15.6,
+      "lxKm": 0,
+      "ly": 0.06,
+      "lzKm": -0.3,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 5.93,
+      "elevDeg": 48,
+      "azimDeg": 14,
+      "dist": 13.8,
+      "lxKm": 0.8,
+      "ly": 0.07,
+      "lzKm": -0.9,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 8,
+      "elevDeg": 26,
+      "azimDeg": 22,
+      "dist": 4.9,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 11.55,
+      "elevDeg": 25.5,
+      "azimDeg": 36,
+      "dist": 4.8,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 13.02,
+      "elevDeg": 26,
+      "azimDeg": 78,
+      "dist": 4.9,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 16.57,
+      "elevDeg": 25.5,
+      "azimDeg": 64,
+      "dist": 4.8,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 18.17,
+      "elevDeg": 86,
+      "azimDeg": 107.7,
+      "dist": 17.6,
+      "lxKm": 0.84,
+      "ly": 0,
+      "lzKm": -0.35,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 20.3,
+      "elevDeg": 86,
+      "azimDeg": 143,
+      "dist": 17.6,
+      "lxKm": 0.35,
+      "ly": 0,
+      "lzKm": 0.84,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 21.9,
+      "elevDeg": 48,
+      "azimDeg": 159.7,
+      "dist": 10.2,
+      "lxKm": 0.175,
+      "ly": 0.12,
+      "lzKm": 0.42,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 23.44,
+      "elevDeg": 26,
+      "azimDeg": 168,
+      "dist": 4.9,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 26.99,
+      "elevDeg": 25.5,
+      "azimDeg": 182,
+      "dist": 4.8,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 28.46,
+      "elevDeg": 26,
+      "azimDeg": 288,
+      "dist": 4.9,
+      "lxKm": -0.189,
+      "ly": 0.568,
+      "lzKm": 0.97,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 32.01,
+      "elevDeg": 25.5,
+      "azimDeg": 274,
+      "dist": 4.8,
+      "lxKm": -0.189,
+      "ly": 0.568,
+      "lzKm": 0.97,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 33.68,
+      "elevDeg": 24,
+      "azimDeg": 308.1,
+      "dist": 6.4,
+      "lxKm": -0.582,
+      "ly": 0.18,
+      "lzKm": 0.379,
+      "fov": 31.4,
+      "hold": false
+    },
+    {
+      "t": 35.54,
+      "elevDeg": 26,
+      "azimDeg": 336,
+      "dist": 4.9,
+      "lxKm": 0.106,
+      "ly": 0.522,
+      "lzKm": -0.843,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 39.09,
+      "elevDeg": 25.5,
+      "azimDeg": 350,
+      "dist": 4.8,
+      "lxKm": 0.106,
+      "ly": 0.522,
+      "lzKm": -0.843,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 40.69,
+      "elevDeg": 86,
+      "azimDeg": 371.8,
+      "dist": 17.6,
+      "lxKm": -0.56,
+      "ly": 0,
+      "lzKm": -0.77,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 42.82,
+      "elevDeg": 86,
+      "azimDeg": 389.5,
+      "dist": 17.6,
+      "lxKm": 0.77,
+      "ly": 0,
+      "lzKm": 0.35,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 44.42,
+      "elevDeg": 48,
+      "azimDeg": 397.8,
+      "dist": 10.2,
+      "lxKm": 0.385,
+      "ly": 0.12,
+      "lzKm": 0.175,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 45.96,
+      "elevDeg": 26,
+      "azimDeg": 402,
+      "dist": 4.9,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 49.51,
+      "elevDeg": 25.5,
+      "azimDeg": 388,
+      "dist": 4.8,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 50.98,
+      "elevDeg": 26,
+      "azimDeg": 278,
+      "dist": 4.9,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 54.53,
+      "elevDeg": 25.5,
+      "azimDeg": 292,
+      "dist": 4.8,
+      "lxKm": 0,
+      "ly": 0.569,
+      "lzKm": 0,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 56.13,
+      "elevDeg": 86,
+      "azimDeg": 250.8,
+      "dist": 17.6,
+      "lxKm": -0.7,
+      "ly": 0,
+      "lzKm": 0.63,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 58.26,
+      "elevDeg": 86,
+      "azimDeg": 217.5,
+      "dist": 17.6,
+      "lxKm": 0.63,
+      "ly": 0,
+      "lzKm": -0.63,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 59.86,
+      "elevDeg": 48,
+      "azimDeg": 201.8,
+      "dist": 10.2,
+      "lxKm": 1.365,
+      "ly": 0.12,
+      "lzKm": 0.16,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 61.4,
+      "elevDeg": 26,
+      "azimDeg": 194,
+      "dist": 4.9,
+      "lxKm": 2.1,
+      "ly": 0.336,
+      "lzKm": 0.95,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 64.95,
+      "elevDeg": 25.5,
+      "azimDeg": 180,
+      "dist": 4.8,
+      "lxKm": 2.1,
+      "ly": 0.336,
+      "lzKm": 0.95,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 66.62,
+      "elevDeg": 52,
+      "azimDeg": 273.6,
+      "dist": 14.6,
+      "lxKm": -0.5,
+      "ly": 0.06,
+      "lzKm": 0.5,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 68.55,
+      "elevDeg": 58,
+      "azimDeg": 360,
+      "dist": 16.4,
+      "lxKm": 0,
+      "ly": 0.05,
+      "lzKm": 0,
+      "fov": 32.6,
+      "hold": false
+    },
+    {
+      "t": 70.68,
+      "elevDeg": 87,
+      "azimDeg": 360,
+      "dist": 29.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.4,
+      "fov": 33.4,
+      "hold": false
+    },
+    {
+      "t": 72.88,
+      "elevDeg": 89.4,
+      "azimDeg": 360,
+      "dist": 32,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.4,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 74.88,
+      "elevDeg": 89.4,
+      "azimDeg": 360,
+      "dist": 32,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.4,
+      "fov": 33.5,
+      "hold": true
+    }
+  ]
+}

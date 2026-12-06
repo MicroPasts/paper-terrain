@@ -1,0 +1,74 @@
+{
+  "title": "Ironbridge Gorge, Shropshire",
+  "lat": 52.6279,
+  "lon": -2.4853,
+  "halfKm": 2.5,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "captionHardCutOut": false,
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [1900, 1935, 1955, 1968, 1986, 1997, 2018, 2026],
+  "historicalMaps": [
+    {"t": 0, "file": "layers/historical/nls_6inch_1900_personal.webp", "fadeDur": 0},
+    {"t": 30, "file": "layers/historical/nls_1inch_1935_personal.webp", "fadeDur": 1.7},
+    {"t": 50, "file": "layers/historical/nls_25k_1955_personal.webp", "fadeDur": 1.7},
+    {"t": 71.1, "file": "layers/historical/open_topo_modern.webp", "fadeDur": 1.9}
+  ],
+  "proceduralTrails": [
+    {"name": "Coalbrookdale to Iron Bridge", "color": "#D78B4A", "points": [[-0.493,-1.407],[-0.42,-0.95],[-0.214,-0.852],[-0.01,0.062]]},
+    {"name": "Hay Inclined Plane", "color": "#73BFD1", "points": [[2.194,0.814],[1.98,0.42],[2.183,0.079],[2.284,-0.013]]},
+    {"name": "River industrial arc", "color": "#E8B65C", "points": [[-0.01,0.062],[0.572,0.1],[1.0,0.32],[1.389,0.482],[2.194,0.814]]}
+  ],
+  "yearKeys": [[0, 1900], [30, 1935], [50, 1955], [71.1, 2026], [77.7, 2026]],
+  "historicalEvents": [
+    {"year": "1934:", "caption": "Vehicles stop crossing the Iron Bridge.", "xKm": -0.01, "zKm": 0.062, "panelYawDeg": 8, "isAreaWide": false, "tStart": 5, "tEnd": 8.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1968:", "caption": "Bedlam Furnace gains Grade II-star listing.", "xKm": 0.572, "zKm": 0.1, "panelYawDeg": -22, "isAreaWide": false, "tStart": 14, "tEnd": 17.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1973:", "caption": "Conservation strut braces the bridge abutments.", "xKm": -0.01, "zKm": 0.062, "panelYawDeg": 20, "isAreaWide": false, "tStart": 23, "tEnd": 26.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1983:", "caption": "Old Furnace receives Grade I recognition.", "xKm": -0.493, "zKm": -1.407, "panelYawDeg": -30, "isAreaWide": false, "tStart": 32, "tEnd": 35.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1986:", "caption": "UNESCO inscribes the Ironbridge Gorge.", "xKm": 0, "zKm": 0, "panelYawDeg": 4, "isAreaWide": true, "tStart": 41, "tEnd": 44.8, "highlightWords": [], "accentKind": 0},
+    {"year": "1997:", "caption": "Bridge-building watercolour clarifies original methods.", "xKm": -0.01, "zKm": 0.062, "panelYawDeg": -12, "isAreaWide": false, "tStart": 50, "tEnd": 53.8, "highlightWords": [], "accentKind": 0},
+    {"year": "2000:", "caption": "Digital survey records every historic component.", "xKm": -0.01, "zKm": 0.062, "panelYawDeg": 16, "isAreaWide": false, "tStart": 59, "tEnd": 62.8, "highlightWords": [], "accentKind": 0},
+    {"year": "2018:", "caption": "Major conservation restores the Iron Bridge.", "xKm": -0.01, "zKm": 0.062, "panelYawDeg": -8, "isAreaWide": false, "tStart": 67, "tEnd": 70.8, "highlightWords": [], "accentKind": 0}
+  ],
+  "explorePlaces": [
+    {"year": "1953:", "caption": "Iron Bridge spans the wooded Severn gorge.", "xKm": -0.01, "zKm": 0.062, "era": "1900"},
+    {"year": "1983:", "caption": "Tontine Hotel faces the bridge square.", "xKm": 0.007, "zKm": -0.001, "era": "1900"},
+    {"year": "1983:", "caption": "Market Buildings define Ironbridge's civic centre.", "xKm": 0.047, "zKm": -0.01, "era": "1900"},
+    {"year": "1968:", "caption": "St Luke's church rises above river terraces.", "xKm": 0.005, "zKm": -0.06, "era": "1900"},
+    {"year": "1968:", "caption": "Bedlam Furnaces mark the riverbank iron industry.", "xKm": 0.572, "zKm": 0.1, "era": "1900"},
+    {"year": "1983:", "caption": "Old Furnace preserves Darby's pioneering works.", "xKm": -0.493, "zKm": -1.407, "era": "1900"},
+    {"year": "1968:", "caption": "Coalbrookdale Institute served workers and visitors.", "xKm": -0.214, "zKm": -0.852, "era": "1900"},
+    {"year": "1997:", "caption": "Darby works display surviving industrial structures.", "xKm": -0.489, "zKm": -1.403, "era": "2026"},
+    {"year": "1990:", "caption": "Jackfield Tile Museum preserves ceramic production.", "xKm": 1.389, "zKm": 0.482, "era": "2026"},
+    {"year": "1992:", "caption": "Tile workshops cluster east of Ironbridge.", "xKm": 1.444, "zKm": 0.51, "era": "2026"},
+    {"year": "1968:", "caption": "Blists Hill ironworks descend toward the gorge.", "xKm": 2.183, "zKm": 0.079, "era": "1900"},
+    {"year": "1983:", "caption": "Hay Inclined Plane links canal to river.", "xKm": 2.194, "zKm": 0.814, "era": "1900"},
+    {"year": "2016:", "caption": "Broseley memorial overlooks the industrial landscape.", "xKm": 0.214, "zKm": 1.731, "era": "2026"},
+    {"year": "1989:", "caption": "Wharf walls trace Ironbridge's river commerce.", "xKm": -0.216, "zKm": -0.061, "era": "1900"},
+    {"year": "1974:", "caption": "Former toll house controls the bridge approach.", "xKm": -0.028, "zKm": 0.112, "era": "1900"}
+  ],
+  "sources": [
+    {"name": "Historic England NHLE Open Data", "url": "https://historicengland.org.uk/listing/the-list/data-downloads/"},
+    {"name": "History of Iron Bridge", "url": "https://www.english-heritage.org.uk/visit/places/iron-bridge/history/"},
+    {"name": "NLS georeferenced maps", "url": "https://maps.nls.uk/guides/georeferencing/"}
+  ],
+  "fieldNotes": {
+    "summary": "The gorge frame follows a century of industrial innovation from Coalbrookdale furnaces and Darby's works to the Iron Bridge, Jackfield tiles, and the Hay Inclined Plane.",
+    "facts": [
+      "The world's first iron bridge was completed in 1779 and opened to traffic in 1781.",
+      "The bridge closed to vehicles in 1934, was digitally surveyed in 1999–2000, and conserved in 2018.",
+      "NHLE coordinates locate the bridge, furnaces, tileworks, wharves, and inclined transport."
+    ]
+  },
+  "hiddenLandscapeTour": [
+      {"caption": "The bridge spans the gorge at its narrowest crossing.", "xKm": -0.01, "zKm": 0.062, "era": "1900", "elev": 23},
+      {"caption": "Coalbrookdale Furnace powered a new iron industry.", "xKm": -0.493, "zKm": -1.407, "era": "1900", "elev": 24},
+      {"caption": "Bedlam Furnaces climb the opposite riverbank.", "xKm": 0.572, "zKm": 0.1, "era": "1935", "elev": 25},
+      {"caption": "Jackfield tileworks reveal a second industrial valley.", "xKm": 1.389, "zKm": 0.482, "era": "1955", "elev": 24},
+      {"caption": "The Hay Inclined Plane drops canal boats downhill.", "xKm": 2.194, "zKm": 0.814, "era": "1955", "elev": 22},
+      {"caption": "Woodland now softens the gorge's scarred slopes.", "xKm": 0.214, "zKm": 1.731, "era": "2026", "elev": 27}
+  ]
+}

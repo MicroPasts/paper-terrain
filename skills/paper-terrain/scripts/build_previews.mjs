@@ -8,7 +8,23 @@
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
-import { execFileSync } from 'child_process';
+import { execFileSync, spawnSync } from 'child_process';
+
+function commandExists(command, args = ['-version']) {
+  const result = spawnSync(command, args, { stdio: 'ignore' });
+  return result.status === 0;
+}
+
+function resizeWebp(src, dst) {
+  if (commandExists('magick')) {
+    execFileSync('magick', [src, '-resize', '512x512!', '-quality', '82', dst]);
+    return;
+  }
+  execFileSync('ffmpeg', [
+    '-v', 'error', '-y', '-i', src,
+    '-vf', 'scale=512:512:flags=lanczos', '-quality', '82', dst,
+  ]);
+}
 
 function crc32(buf) {
   let c = 0xffffffff;
@@ -61,10 +77,7 @@ export function buildPlacePreview(pdir, pid) {
   const srcMap = path.join(adir, oldest);
   const prevMap = path.join(adir, 'preview_map.webp');
   if (fs.existsSync(srcMap)) {
-    execFileSync('ffmpeg', [
-      '-v', 'error', '-y', '-i', srcMap,
-      '-vf', 'scale=512:512:flags=lanczos', '-quality', '82', prevMap,
-    ]);
+    resizeWebp(srcMap, prevMap);
   }
 
   // 2. 64x64 8-bit grayscale DEM heightmap + exact physical maxElev (at SLAB_SIZE = 10.8)
