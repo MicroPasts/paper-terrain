@@ -21,18 +21,48 @@
     601,
     800,
     1663,
+    1900,
+    1950,
+    2000,
     2026
   ],
   "historicalMaps": [
     {
       "t": 0,
-      "file": "layers/historical/open_topo_modern.webp",
+      "file": "layers/historical/ohm_1900.webp",
       "fadeDur": 0
+    },
+    {
+      "t": 15,
+      "file": "layers/historical/ohm_1950.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 41,
+      "file": "layers/historical/ohm_2000.webp",
+      "fadeDur": 1.7
+    },
+    {
+      "t": 71.1,
+      "file": "layers/historical/open_topo_modern.webp",
+      "fadeDur": 1.9
     }
   ],
   "yearKeys": [
     [
       0,
+      1900
+    ],
+    [
+      15,
+      1950
+    ],
+    [
+      41,
+      2000
+    ],
+    [
+      71.1,
       2026
     ],
     [
@@ -253,6 +283,10 @@
     {
       "name": "Wikipedia / Wikidata",
       "url": "https://en.wikipedia.org/?curid=92894"
+    },
+    {
+      "name": "OpenHistoricalMap",
+      "url": "https://www.openhistoricalmap.org/"
     }
   ],
   "dataRegion": "GLOBAL",
@@ -274,5 +308,20 @@
     "selectedRecords": 15,
     "datedRecords": 11,
     "historicalMaps": "No stable OHM raster export verified; modern basemap retained."
+  },
+  "ohm": {
+    "style": "https://www.openhistoricalmap.org/map-styles/main/main.json",
+    "dateMode": "mid-year snapshots",
+    "years": [
+      1900,
+      1950,
+      2000
+    ],
+    "attribution": "Map data courtesy of OpenHistoricalMap; public domain unless individual features state otherwise.",
+    "coverageProbe": {
+      "zoom": 13,
+      "size": 126072
+    },
+    "generatedAt": "2026-12-06T21:45:11.877Z"
   }
 }

@@ -1,0 +1,278 @@
+{
+  "title": "Kyoto",
+  "lat": 35.0117,
+  "lon": 135.7683,
+  "halfKm": 5,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1022,
+    1415,
+    1674,
+    1889,
+    1912,
+    1915,
+    1950,
+    1963,
+    1981,
+    1989,
+    1997,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/open_topo_modern.webp",
+      "fadeDur": 0
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1022:",
+      "caption": "Hōjō-ji preserves ancient religious space.",
+      "xKm": 0.008,
+      "zKm": -1.184,
+      "panelYawDeg": -30,
+      "isAreaWide": false,
+      "tStart": 5,
+      "tEnd": 8.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1415:",
+      "caption": "Honnō-ji preserves ancient religious space.",
+      "xKm": -0.002,
+      "zKm": 0.157,
+      "panelYawDeg": -12,
+      "isAreaWide": false,
+      "tStart": 13.2,
+      "tEnd": 17,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1674:",
+      "caption": "Ponto-chō reveals the local history.",
+      "xKm": 0.256,
+      "zKm": 0.415,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 21.4,
+      "tEnd": 25.2,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1889:",
+      "caption": "Kyoto reveals the local history.",
+      "xKm": -0.017,
+      "zKm": 0.01,
+      "panelYawDeg": 38,
+      "isAreaWide": false,
+      "tStart": 29.599999999999998,
+      "tEnd": 33.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1912:",
+      "caption": "Sanjō Station transformed regional passenger travel.",
+      "xKm": 0.358,
+      "zKm": 0.282,
+      "panelYawDeg": -20,
+      "isAreaWide": false,
+      "tStart": 37.8,
+      "tEnd": 41.599999999999994,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1915:",
+      "caption": "Gion-Shijō Station transformed regional passenger travel.",
+      "xKm": 0.34,
+      "zKm": 0.879,
+      "panelYawDeg": 12,
+      "isAreaWide": false,
+      "tStart": 46,
+      "tEnd": 49.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1950:",
+      "caption": "Sanjō Ōhashi connects historic river districts.",
+      "xKm": 0.313,
+      "zKm": 0.293,
+      "panelYawDeg": 30,
+      "isAreaWide": false,
+      "tStart": 54.199999999999996,
+      "tEnd": 58,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1963:",
+      "caption": "Kyoto-kawaramachi Station transformed regional passenger travel.",
+      "xKm": 0.092,
+      "zKm": 0.885,
+      "panelYawDeg": -8,
+      "isAreaWide": false,
+      "tStart": 62.39999999999999,
+      "tEnd": 66.19999999999999,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1889:",
+      "caption": "Kyoto reveals the local history.",
+      "xKm": -0.017,
+      "zKm": 0.01,
+      "era": "2026"
+    },
+    {
+      "year": "1963:",
+      "caption": "Kyoto-kawaramachi Station transformed regional passenger travel.",
+      "xKm": 0.092,
+      "zKm": 0.885,
+      "era": "2026"
+    },
+    {
+      "year": "1415:",
+      "caption": "Honnō-ji preserves ancient religious space.",
+      "xKm": -0.002,
+      "zKm": 0.157,
+      "era": "2026"
+    },
+    {
+      "year": "1912:",
+      "caption": "Sanjō Station transformed regional passenger travel.",
+      "xKm": 0.358,
+      "zKm": 0.282,
+      "era": "2026"
+    },
+    {
+      "year": "1674:",
+      "caption": "Ponto-chō reveals the local history.",
+      "xKm": 0.256,
+      "zKm": 0.415,
+      "era": "2026"
+    },
+    {
+      "year": "1997:",
+      "caption": "Kyoto Shiyakusho-mae Station transformed regional passenger travel.",
+      "xKm": 0.054,
+      "zKm": 0.066,
+      "era": "2026"
+    },
+    {
+      "year": "1997:",
+      "caption": "Sanjō Keihan Station transformed regional passenger travel.",
+      "xKm": 0.484,
+      "zKm": 0.282,
+      "era": "2026"
+    },
+    {
+      "year": "1963:",
+      "caption": "Karasuma Station transformed regional passenger travel.",
+      "xKm": -0.731,
+      "zKm": 0.9,
+      "era": "2026"
+    },
+    {
+      "year": "1022:",
+      "caption": "Hōjō-ji preserves ancient religious space.",
+      "xKm": 0.008,
+      "zKm": -1.184,
+      "era": "2026"
+    },
+    {
+      "year": "1981:",
+      "caption": "Marutamachi Station transformed regional passenger travel.",
+      "xKm": -0.784,
+      "zKm": -0.534,
+      "era": "2026"
+    },
+    {
+      "year": "1950:",
+      "caption": "Sanjō Ōhashi connects historic river districts.",
+      "xKm": 0.313,
+      "zKm": 0.293,
+      "era": "2026"
+    },
+    {
+      "year": "1989:",
+      "caption": "Jingū-Marutamachi Station transformed regional passenger travel.",
+      "xKm": 0.352,
+      "zKm": -0.665,
+      "era": "2026"
+    },
+    {
+      "year": "1981:",
+      "caption": "Karasuma Oike Station transformed regional passenger travel.",
+      "xKm": -0.775,
+      "zKm": 0.145,
+      "era": "2026"
+    },
+    {
+      "year": "1997:",
+      "caption": "Higashiyama Station transformed regional passenger travel.",
+      "xKm": 1.041,
+      "zKm": 0.251,
+      "era": "2026"
+    },
+    {
+      "year": "1915:",
+      "caption": "Gion-Shijō Station transformed regional passenger travel.",
+      "xKm": 0.34,
+      "zKm": 0.879,
+      "era": "2026"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenTopoMap",
+      "url": "https://opentopomap.org/about"
+    },
+    {
+      "name": "Wikipedia / Wikidata",
+      "url": "https://en.wikipedia.org/?curid=37652"
+    }
+  ],
+  "dataRegion": "GLOBAL",
+  "publicationMode": "authenticated-api",
+  "fieldNotes": {
+    "summary": "A coordinate-created Global fallback place. Research and source curation are generated from the selected regional providers.",
+    "facts": [
+      "Geographic provider zone: GLOBAL.",
+      "Elevation: mapzen-terrarium; modern mapping: opentopomap.",
+      "Regional heritage research still requires manual editorial verification."
+    ]
+  },
+  "research": {
+    "provider": "Wikipedia geosearch and Wikidata structured dates",
+    "licence": "Wikipedia CC BY-SA; Wikidata CC0",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content",
+    "generatedAt": "2026-12-06T21:44:03.075Z",
+    "method": "Coordinate-backed nearby articles; only explicit Wikidata date claims become milestones.",
+    "selectedRecords": 15,
+    "datedRecords": 15,
+    "historicalMaps": "No stable OHM raster export verified; modern basemap retained."
+  }
+}

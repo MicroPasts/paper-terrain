@@ -213,6 +213,12 @@
   .creator-actions .primary { color: #171614; background: #F5F2EC; }
   .creator-actions button:disabled { opacity: .45; cursor: wait; }
   .creator-error { min-height: 16px; margin-top: 8px; color: #E7A08A; font: 10px 'GSM', monospace; }
+  .creator-search-wrap { grid-column: 1 / -1; position: relative; }
+  .creator-search-results { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 3; max-height: 190px; overflow-y: auto; border: 1px solid rgba(255,255,255,.14); border-radius: 4px; background: rgba(31,29,27,.98); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .creator-search-results.open { display: block; }
+  .creator-result { width: 100%; display: block; padding: 8px 9px; border: 0; border-bottom: 1px solid rgba(255,255,255,.07); background: transparent; color: #E8E3DA; text-align: left; cursor: pointer; font: 11px/1.35 'GS', sans-serif; }
+  .creator-result span { display: block; margin-top: 2px; color: #9A958E; font: 9px 'GSM', monospace; }
+  .creator-result:hover { background: rgba(255,255,255,.08); }
   #compassNeedle { transform-origin: 12px 12px; transition: opacity 0.16s; }
 
   /* Mobile & touch refinements (desktop untouched) */
@@ -328,8 +334,12 @@
         </div>
         <aside id="creatorPop" class="glass creator-pop">
           <h2 class="creator-title">Create a place</h2>
-          <p class="creator-sub">Enter coordinates. Paper Terrain resolves the geographic data zone, providers, and publishing constraints.</p>
+          <p class="creator-sub">Search for a place, or enter coordinates directly. Results are geocoded by OpenStreetMap Nominatim.</p>
           <div class="creator-grid">
+            <div class="creator-search-wrap">
+              <label class="creator-field full"><span>Find a place</span><input id="creatorSearch" autocomplete="off" placeholder="Search Rome, Cairo, Ironbridge…" /></label>
+              <div id="creatorSearchResults" class="creator-search-results"></div>
+            </div>
             <label class="creator-field full"><span>Place name</span><input id="creatorName" autocomplete="off" placeholder="Ironbridge Gorge, Shropshire" /></label>
             <label class="creator-field"><span>Latitude</span><input id="creatorLat" inputmode="decimal" placeholder="52.6279" /></label>
             <label class="creator-field"><span>Longitude</span><input id="creatorLon" inputmode="decimal" placeholder="-2.4853" /></label>
@@ -508,6 +518,8 @@ async function init() {
   const creatorZone = document.getElementById('creatorZone');
   const creatorSubmit = document.getElementById('creatorSubmit');
   const creatorError = document.getElementById('creatorError');
+  const creatorSearch = document.getElementById('creatorSearch');
+  const creatorSearchResults = document.getElementById('creatorSearchResults');
   let creatorTimer = null;
   const closeCreator = () => creatorPop.classList.remove('open');
   if (isLocalServer) {
@@ -538,10 +550,58 @@ async function init() {
     createPlaceBtn.onclick = e => {
       e.stopPropagation();
       creatorPop.classList.toggle('open');
-      if (creatorPop.classList.contains('open')) document.getElementById('creatorName').focus();
+      if (creatorPop.classList.contains('open')) creatorSearch.focus();
     };
     creatorPop.onclick = e => e.stopPropagation();
     document.getElementById('creatorCancel').onclick = closeCreator;
+    let geocodeTimer = null, geocodeSeq = 0;
+    creatorSearch.oninput = () => {
+      clearTimeout(geocodeTimer);
+      const query = creatorSearch.value.trim();
+      if (query.length < 2) {
+        creatorSearchResults.classList.remove('open');
+        creatorSearchResults.replaceChildren();
+        return;
+      }
+      geocodeTimer = setTimeout(async () => {
+        const seq = ++geocodeSeq;
+        creatorError.textContent = 'Searching…';
+        try {
+          const response = await fetch(`./api/geocode?q=${encodeURIComponent(query)}`);
+          const results = await response.json();
+          if (!response.ok) throw new Error(results.error || 'Search failed');
+          if (seq !== geocodeSeq) return;
+          creatorSearchResults.replaceChildren();
+          for (const result of results) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'creator-result';
+            button.textContent = result.displayName;
+            const meta = document.createElement('span');
+            meta.textContent = `${result.lat.toFixed(5)}, ${result.lon.toFixed(5)} · ${result.type || 'place'}`;
+            button.appendChild(meta);
+            button.onclick = () => {
+              creatorLat.value = result.lat.toFixed(6);
+              creatorLon.value = result.lon.toFixed(6);
+              document.getElementById('creatorName').value = result.displayName.split(',')[0].trim();
+              creatorSearch.value = result.displayName;
+              creatorSearchResults.classList.remove('open');
+              detectZone();
+              document.getElementById('creatorName').focus();
+            };
+            creatorSearchResults.appendChild(button);
+          }
+          creatorSearchResults.classList.toggle('open', results.length > 0);
+          creatorError.textContent = results.length ? '' : 'No matching places found.';
+        } catch (error) {
+          creatorError.textContent = error.message;
+          creatorSearchResults.classList.remove('open');
+        }
+      }, 450);
+    };
+    creatorSearch.onkeydown = e => {
+      if (e.key === 'Escape') creatorSearchResults.classList.remove('open');
+    };
     creatorSubmit.onclick = async () => {
       creatorError.textContent = '';
       const title = document.getElementById('creatorName').value.trim();

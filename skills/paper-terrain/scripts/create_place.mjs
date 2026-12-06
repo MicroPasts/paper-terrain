@@ -9,6 +9,7 @@ import { fetchNhleOverlay } from './fetch_nhle.mjs';
 import { buildPlacePreview } from './build_previews.mjs';
 import { researchPlace } from './research_place.mjs';
 import { researchGlobalPlace } from './research_global.mjs';
+import { fetchOhmMaps } from './fetch_ohm_maps.mjs';
 
 export async function createPlace({ title, lat, lon, halfKm = 5, placesDir, personal = false }) {
   const numericLat = Number(lat);
@@ -108,6 +109,12 @@ export async function createPlace({ title, lat, lon, halfKm = 5, placesDir, pers
   } else if (zone.id === 'GLOBAL') {
     console.log('Researching nearby Wikipedia and Wikidata records…');
     await researchGlobalPlace(placeDir);
+    try {
+      console.log('Rendering OpenHistoricalMap period layers…');
+      await fetchOhmMaps(placeDir, { years: [1900, 1950, 2000] });
+    } catch (error) {
+      console.log(`OHM fallback skipped: ${error.message}`);
+    }
   }
   const metaPath = path.join(placeDir, 'assets', 'meta.json');
   const meta = JSON.parse(await fs.readFile(metaPath, 'utf8'));

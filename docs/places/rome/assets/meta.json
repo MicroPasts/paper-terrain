@@ -15,5 +15,9 @@
   "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
   "elevationSources": [
     "eudem/eudem_dem_5deg_n40e010.tif"
-  ]
+  ],
+  "mapCredits": {
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA).",
+    "ohm": "Historical map data: OpenHistoricalMap (public domain unless otherwise noted on individual features)."
+  }
 }

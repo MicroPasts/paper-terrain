@@ -10,6 +10,7 @@
   "todayLabel": false,
   "liveOverlayStart": 66.28,
   "fadeOutSec": 1.8,
+  "previewMap": "layers/historical/open_topo_modern.webp",
   "timelineYears": [
     1900,
     1935,
@@ -334,9 +335,83 @@
     }
   ],
   "proceduralTrails": [
-    {"name": "Stonehenge Avenue to Avon", "description": "A ceremonial approach links Stonehenge to the river valley; pulses travel toward the Avon.", "color": "#D78B4A", "points": [[0,0],[0.48,-0.06],[1.2,-0.12],[2.05,0.08],[2.402,0.463]]},
-    {"name": "Cursus to Stonehenge", "description": "An interpretive link connects the earlier cursus earthwork to the later stone circle.", "color": "#73BFD1", "points": [[0.106,-0.843],[-0.35,-0.62],[-0.15,-0.25],[0,0]]},
-    {"name": "Barrow corridor", "description": "This visual route traces the main ridge-top cemeteries surrounding the monument.", "color": "#E8B65C", "points": [[-2.02,-3.756],[-1.734,-1.286],[-0.189,0.97],[1.303,0.807],[2.71,-1.398]]}
+    {
+      "name": "Stonehenge Avenue to Avon",
+      "description": "A ceremonial approach links Stonehenge to the river valley; pulses travel toward the Avon.",
+      "color": "#D78B4A",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.48,
+          -0.06
+        ],
+        [
+          1.2,
+          -0.12
+        ],
+        [
+          2.05,
+          0.08
+        ],
+        [
+          2.402,
+          0.463
+        ]
+      ]
+    },
+    {
+      "name": "Cursus to Stonehenge",
+      "description": "An interpretive link connects the earlier cursus earthwork to the later stone circle.",
+      "color": "#73BFD1",
+      "points": [
+        [
+          0.106,
+          -0.843
+        ],
+        [
+          -0.35,
+          -0.62
+        ],
+        [
+          -0.15,
+          -0.25
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "Barrow corridor",
+      "description": "This visual route traces the main ridge-top cemeteries surrounding the monument.",
+      "color": "#E8B65C",
+      "points": [
+        [
+          -2.02,
+          -3.756
+        ],
+        [
+          -1.734,
+          -1.286
+        ],
+        [
+          -0.189,
+          0.97
+        ],
+        [
+          1.303,
+          0.807
+        ],
+        [
+          2.71,
+          -1.398
+        ]
+      ]
+    }
   ],
   "studioSettings": {
     "cameraSpeed": 1,

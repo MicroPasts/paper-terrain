@@ -1,0 +1,37 @@
+{
+  "slug": "sydney",
+  "name": "Sydney",
+  "lat0": -33.869844,
+  "lon0": 151.208285,
+  "zoom": 12,
+  "xt": 3768,
+  "yt": 2457,
+  "pinPx": 362.0518115555169,
+  "pinPy": 509.99499352427665,
+  "mPerPx": 31.73305103073582,
+  "kmPerLat": 111.32,
+  "kmPerLon": 92.42963312393944,
+  "halfKm": 5,
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "gmted/50S150E_20101117_gmted_mea075.tif",
+    "srtm/S34E151.tif"
+  ],
+  "dataRegion": "GLOBAL",
+  "providerZone": "Global fallback",
+  "providers": {
+    "elevation": "mapzen-terrarium",
+    "modernMap": "opentopomap",
+    "historicalMaps": [
+      "oldmapsonline-discovery",
+      "openhistoricalmap-conditional",
+      "david-rumsey-curated"
+    ],
+    "heritage": "wikipedia-wikidata"
+  },
+  "publicationMode": "personal-local",
+  "mapCredits": {
+    "historical": "",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  }
+}

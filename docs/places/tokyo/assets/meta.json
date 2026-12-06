@@ -1,0 +1,37 @@
+{
+  "slug": "tokyo",
+  "name": "Tokyo",
+  "lat0": 35.68536,
+  "lon0": 139.753372,
+  "zoom": 14,
+  "xt": 14552,
+  "yt": 6451,
+  "pinPx": 340.79775857785717,
+  "pinPy": 365.51809513685293,
+  "mPerPx": 7.760580821633928,
+  "kmPerLat": 111.32,
+  "kmPerLon": 90.41773354570144,
+  "halfKm": 2.5,
+  "elevationSource": "Mapzen Terrain Tiles (Terrarium)",
+  "elevationSources": [
+    "gmted/30N120E_20101117_gmted_mea075.tif",
+    "srtm/N35E139.tif"
+  ],
+  "dataRegion": "GLOBAL",
+  "providerZone": "Global fallback",
+  "providers": {
+    "elevation": "mapzen-terrarium",
+    "modernMap": "opentopomap",
+    "historicalMaps": [
+      "oldmapsonline-discovery",
+      "openhistoricalmap-conditional",
+      "david-rumsey-curated"
+    ],
+    "heritage": "wikipedia-wikidata"
+  },
+  "publicationMode": "personal-local",
+  "mapCredits": {
+    "historical": "",
+    "modern": "Map data © OpenStreetMap contributors, SRTM | Map rendering © OpenTopoMap (CC BY-SA)."
+  }
+}

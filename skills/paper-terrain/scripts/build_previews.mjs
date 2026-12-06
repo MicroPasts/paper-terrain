@@ -72,9 +72,12 @@ export function buildPlacePreview(pdir, pid) {
   if (st.hidden) return null;
   const meta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, 'utf8')) : {};
 
-  // 1. 512x512 WebP map thumbnail from oldest historical map
-  const oldest = (st.historicalMaps?.[0]?.file) || 'layers/historical/usgs_modern_topo.webp';
-  const srcMap = path.join(adir, oldest);
+  // 1. 512x512 WebP map thumbnail; stories can explicitly select a preview layer.
+  const selectedMap = st.previewMap
+    || 'layers/historical/usgs_modern_topo.webp';
+  const fallbackMap = (st.historicalMaps?.[0]?.file) || selectedMap;
+  const preferredMap = st.previewMap && fs.existsSync(path.join(adir, st.previewMap)) ? st.previewMap : fallbackMap;
+  const srcMap = path.join(adir, preferredMap);
   const prevMap = path.join(adir, 'preview_map.webp');
   if (fs.existsSync(srcMap)) {
     resizeWebp(srcMap, prevMap);

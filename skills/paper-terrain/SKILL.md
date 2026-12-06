@@ -64,6 +64,7 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
    - `/` — 3D Museum Gallery Home Screen (clicking any tile or card transitions seamlessly to `/?place=<slug>`).
    - `/?place=<slug>&edit=1` — Local Video Studio (`Pacing`, `Places` toggle & checklist, `3D Path` visualizer, `Save`/`Revert`, 1-click **Render MP4**).
    - `/` in local `--places-dir` mode — regional **New Place** panel with coordinate-based provider detection. It creates terrain, modern mapping, previews, registry metadata, and—where supported—personal NLS/NHLE layers.
+   - The New Place panel supports OpenStreetMap Nominatim search. Search is debounced server-side, returns five candidates with coordinates, and requires no API key. Selecting a result fills the title and coordinates while preserving manual coordinate editing.
 4. **CLI Batch Export (exact browser Export look)**:
    ```bash
    node <skillDir>/scripts/batch_export.mjs --out renders/YYYY-MM-DD --aspect 1:1 --res 1440 --places <slug>
@@ -102,6 +103,16 @@ node <skillDir>/scripts/fetch_raster_map.mjs --place-dir docs/places/<slug> --nl
 Available presets are `osgb-1900-composite`, `six-inch-1900`, `uk-osgb10k1888`, `provisional-1950`, `seventh-series-1955`, `popular-1940`, `london-five-foot-1894`, and `ireland-bartholomew-1940`. `--zoom N` and `--year N` override the preset defaults. The key is read from `MAPTILER_KEY`, is never written to story/assets, and is redacted from errors. The resulting mosaics are still subject to NLS/MapTiler account, export, attribution, caching, and licence terms; an API key alone is not permission to redistribute static map images.
 
 For global historical maps, OpenHistoricalMap is a CC0/open-licensed candidate, but a stable public raster endpoint has not been verified for the zero-dependency tile-mosaic workflow. Global places therefore remain modern-map-only until an explicit stable tile source or licensed historical image is supplied; do not silently present present-day OpenTopoMap as historical mapping.
+
+OHM-derived period maps are available as an optional renderer:
+
+```bash
+node <skillDir>/scripts/fetch_ohm_maps.mjs \
+  --place-dir docs/places/<slug> \
+  --years 1900,1950,2000
+```
+
+This verifies the production OHM vector tile endpoint, renders OHM's official date-filtered MapLibre style in headless Chrome, and produces three 2048×2048 WebP layers plus attribution and generation metadata. It runs automatically for `GLOBAL` places only as a best-effort fallback after research; a failed coverage/render check leaves the original historical layers untouched. OHM coverage varies dramatically, so inspect each generated year before publication. Current OSM/OSM coastline-derived elements and individual feature licence tags must retain applicable attribution.
 
 David Rumsey maps may be imported through their downloadable/IIIF image URL:
 

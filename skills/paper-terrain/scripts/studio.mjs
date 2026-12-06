@@ -134,6 +134,48 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === 'GET' && u.pathname === '/api/geocode') {
+    const query = String(u.searchParams.get('q') || '').trim();
+    if (query.length < 2 || query.length > 200) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Search query must contain 2–200 characters' }));
+      return;
+    }
+    const url = new URL('https://nominatim.openstreetmap.org/search');
+    url.search = new URLSearchParams({
+      q: query,
+      format: 'jsonv2',
+      limit: '5',
+      addressdetails: '1',
+    });
+    fetch(url, {
+      headers: {
+        'User-Agent': 'paper-terrain/1.0 (+https://github.com/alexanderchen/paper-terrain)',
+        'Accept-Language': String(req.headers['accept-language'] || 'en').slice(0, 100),
+      },
+      signal: AbortSignal.timeout(15000),
+    }).then(async response => {
+      if (!response.ok) throw new Error(`Nominatim request failed (${response.status})`);
+      const results = await response.json();
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'private, max-age=300',
+        'X-Attribution': 'OpenStreetMap contributors',
+      });
+      res.end(JSON.stringify(results.map(item => ({
+        displayName: item.display_name,
+        type: item.type,
+        lat: Number(item.lat),
+        lon: Number(item.lon),
+        boundingBox: (item.boundingbox || []).map(Number),
+      }))));
+    }).catch(error => {
+      res.writeHead(502, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: error.message }));
+    });
+    return;
+  }
+
   if (req.method === 'GET' && u.pathname === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
     res.end(JSON.stringify({ ok: true, createPlace: Boolean(args.placesDir), mapTilerKey: Boolean(process.env.MAPTILER_KEY) }));

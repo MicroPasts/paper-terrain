@@ -1,0 +1,282 @@
+{
+  "title": "Sydney",
+  "lat": -33.869844,
+  "lon": 151.208285,
+  "halfKm": 5,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1788,
+    1875,
+    1891,
+    1892,
+    1895,
+    1898,
+    1916,
+    1927,
+    1938,
+    1977,
+    1981,
+    1987,
+    1989,
+    1990,
+    2010,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/open_topo_modern.webp",
+      "fadeDur": 0
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1788:",
+      "caption": "Sydney concentrates metropolitan life.",
+      "xKm": 0.159,
+      "zKm": -0.23,
+      "panelYawDeg": -30,
+      "isAreaWide": false,
+      "tStart": 5,
+      "tEnd": 8.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1875:",
+      "caption": "Theatre Royal Sydney shaped the city's elite quarter.",
+      "xKm": 0.048,
+      "zKm": -0.205,
+      "panelYawDeg": -12,
+      "isAreaWide": false,
+      "tStart": 13.2,
+      "tEnd": 17,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1891:",
+      "caption": "General Post Office frames the local history.",
+      "xKm": -0.054,
+      "zKm": -0.237,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 21.4,
+      "tEnd": 25.2,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1892:",
+      "caption": "The Strand Arcade reveals the local history.",
+      "xKm": -0.063,
+      "zKm": -0.049,
+      "panelYawDeg": 38,
+      "isAreaWide": false,
+      "tStart": 29.599999999999998,
+      "tEnd": 33.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1895:",
+      "caption": "City Tattersalls Club reveals the local history.",
+      "xKm": 0.025,
+      "zKm": 0.151,
+      "panelYawDeg": -20,
+      "isAreaWide": false,
+      "tStart": 37.8,
+      "tEnd": 41.599999999999994,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1898:",
+      "caption": "Queen Victoria Building marks the local history.",
+      "xKm": -0.15,
+      "zKm": 0.213,
+      "panelYawDeg": 12,
+      "isAreaWide": false,
+      "tStart": 46,
+      "tEnd": 49.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1916:",
+      "caption": "Trust Building preserves the local history.",
+      "xKm": 0.149,
+      "zKm": -0.061,
+      "panelYawDeg": 30,
+      "isAreaWide": false,
+      "tStart": 54.199999999999996,
+      "tEnd": 58,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1927:",
+      "caption": "Sydney Cenotaph marks the local history.",
+      "xKm": -0.049,
+      "zKm": -0.26,
+      "panelYawDeg": -8,
+      "isAreaWide": false,
+      "tStart": 62.39999999999999,
+      "tEnd": 66.19999999999999,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1788:",
+      "caption": "Sydney concentrates metropolitan life.",
+      "xKm": 0.159,
+      "zKm": -0.23,
+      "era": "2026"
+    },
+    {
+      "year": "1987:",
+      "caption": "Australian Securities Exchange preserves the local history.",
+      "xKm": 0.168,
+      "zKm": -0.205,
+      "era": "2026"
+    },
+    {
+      "year": "1981:",
+      "caption": "Sydney Tower reshapes the city skyline.",
+      "xKm": 0.057,
+      "zKm": 0.062,
+      "era": "2026"
+    },
+    {
+      "year": "1977:",
+      "caption": "25 Martin Place reshapes the city skyline.",
+      "xKm": 0.096,
+      "zKm": -0.203,
+      "era": "2026"
+    },
+    {
+      "year": "1898:",
+      "caption": "Queen Victoria Building marks the local history.",
+      "xKm": -0.15,
+      "zKm": 0.213,
+      "era": "2026"
+    },
+    {
+      "year": "2010:",
+      "caption": "Westfield Sydney frames the local history.",
+      "xKm": 0.039,
+      "zKm": 0.078,
+      "era": "2026"
+    },
+    {
+      "year": "1892:",
+      "caption": "The Strand Arcade reveals the local history.",
+      "xKm": -0.063,
+      "zKm": -0.049,
+      "era": "2026"
+    },
+    {
+      "year": "1990:",
+      "caption": "Australian Institute of Company preserves scholarly and civic exchange.",
+      "xKm": 0.124,
+      "zKm": -0.095,
+      "era": "2026"
+    },
+    {
+      "year": "1927:",
+      "caption": "Sydney Cenotaph marks the local history.",
+      "xKm": -0.049,
+      "zKm": -0.26,
+      "era": "2026"
+    },
+    {
+      "year": "1891:",
+      "caption": "General Post Office frames the local history.",
+      "xKm": -0.054,
+      "zKm": -0.237,
+      "era": "2026"
+    },
+    {
+      "year": "1989:",
+      "caption": "MidCity marks the local history.",
+      "xKm": -0.068,
+      "zKm": -0.025,
+      "era": "2026"
+    },
+    {
+      "year": "1895:",
+      "caption": "City Tattersalls Club reveals the local history.",
+      "xKm": 0.025,
+      "zKm": 0.151,
+      "era": "2026"
+    },
+    {
+      "year": "1875:",
+      "caption": "Theatre Royal Sydney shaped the city's elite quarter.",
+      "xKm": 0.048,
+      "zKm": -0.205,
+      "era": "2026"
+    },
+    {
+      "year": "1938:",
+      "caption": "MLC Building frames the local history.",
+      "xKm": 0.122,
+      "zKm": -0.272,
+      "era": "2026"
+    },
+    {
+      "year": "1916:",
+      "caption": "Trust Building preserves the local history.",
+      "xKm": 0.149,
+      "zKm": -0.061,
+      "era": "2026"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenTopoMap",
+      "url": "https://opentopomap.org/about"
+    },
+    {
+      "name": "Wikipedia / Wikidata",
+      "url": "https://en.wikipedia.org/?curid=27862"
+    }
+  ],
+  "dataRegion": "GLOBAL",
+  "publicationMode": "personal-local",
+  "fieldNotes": {
+    "summary": "A coordinate-created Global fallback place. Research and source curation are generated from the selected regional providers.",
+    "facts": [
+      "Geographic provider zone: GLOBAL.",
+      "Elevation: mapzen-terrarium; modern mapping: opentopomap.",
+      "Regional heritage research still requires manual editorial verification."
+    ]
+  },
+  "research": {
+    "provider": "Wikipedia geosearch and Wikidata structured dates",
+    "licence": "Wikipedia CC BY-SA; Wikidata CC0",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content",
+    "generatedAt": "2026-12-06T22:02:55.435Z",
+    "method": "Coordinate-backed nearby articles; only explicit Wikidata date claims become milestones.",
+    "selectedRecords": 15,
+    "datedRecords": 15,
+    "historicalMaps": "No stable OHM raster export verified; modern basemap retained."
+  }
+}

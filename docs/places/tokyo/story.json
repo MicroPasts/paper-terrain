@@ -1,0 +1,279 @@
+{
+  "title": "Tokyo",
+  "lat": 35.68536,
+  "lon": 139.753372,
+  "halfKm": 2.5,
+  "duration": 77.7,
+  "showPlaceSign": false,
+  "captionStyle": "holo3d",
+  "todayLabel": false,
+  "liveOverlayStart": 71.1,
+  "fadeOutSec": 1.8,
+  "timelineYears": [
+    1457,
+    1868,
+    1945,
+    1946,
+    1949,
+    1952,
+    1959,
+    1962,
+    1966,
+    1971,
+    1974,
+    1993,
+    2026
+  ],
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/open_topo_modern.webp",
+      "fadeDur": 0
+    }
+  ],
+  "yearKeys": [
+    [
+      0,
+      2026
+    ],
+    [
+      77.7,
+      2026
+    ]
+  ],
+  "historicalEvents": [
+    {
+      "year": "1457:",
+      "caption": "Edo Castle marks the local history.",
+      "xKm": 0.092,
+      "zKm": -0.33,
+      "panelYawDeg": -30,
+      "isAreaWide": false,
+      "tStart": 5,
+      "tEnd": 8.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1868:",
+      "caption": "Empire of Japan preserves the local history.",
+      "xKm": -0.054,
+      "zKm": 0.318,
+      "panelYawDeg": -12,
+      "isAreaWide": false,
+      "tStart": 13.2,
+      "tEnd": 17,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1868:",
+      "caption": "Tokyo Imperial Palace shaped the city's elite quarter.",
+      "xKm": -0.061,
+      "zKm": 0.33,
+      "panelYawDeg": 24,
+      "isAreaWide": false,
+      "tStart": 21.4,
+      "tEnd": 25.2,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1945:",
+      "caption": "Foreign Correspondents' Club marks the local history.",
+      "xKm": 0.786,
+      "zKm": 0.593,
+      "panelYawDeg": 38,
+      "isAreaWide": false,
+      "tStart": 29.599999999999998,
+      "tEnd": 33.4,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1946:",
+      "caption": "Japan Business Federation frames the local history.",
+      "xKm": 0.916,
+      "zKm": -0.368,
+      "panelYawDeg": -20,
+      "isAreaWide": false,
+      "tStart": 37.8,
+      "tEnd": 41.599999999999994,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1949:",
+      "caption": "Imperial Household Agency anchors ancient civic life.",
+      "xKm": 0.057,
+      "zKm": 0.151,
+      "panelYawDeg": 12,
+      "isAreaWide": false,
+      "tStart": 46,
+      "tEnd": 49.8,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1952:",
+      "caption": "Ministry of Justice anchors public administration.",
+      "xKm": -0.006,
+      "zKm": 1.003,
+      "panelYawDeg": 30,
+      "isAreaWide": false,
+      "tStart": 54.199999999999996,
+      "tEnd": 58,
+      "highlightWords": [],
+      "accentKind": 0
+    },
+    {
+      "year": "1952:",
+      "caption": "National Museum of Modern preserves the region's collections.",
+      "xKm": 0.122,
+      "zKm": -0.578,
+      "panelYawDeg": -8,
+      "isAreaWide": false,
+      "tStart": 62.39999999999999,
+      "tEnd": 66.19999999999999,
+      "highlightWords": [],
+      "accentKind": 0
+    }
+  ],
+  "explorePlaces": [
+    {
+      "year": "1868:",
+      "caption": "Empire of Japan preserves the local history.",
+      "xKm": -0.054,
+      "zKm": 0.318,
+      "era": "2026"
+    },
+    {
+      "year": "1962:",
+      "caption": "Nippon Budokan frames the local history.",
+      "xKm": -0.305,
+      "zKm": -0.884,
+      "era": "2026"
+    },
+    {
+      "year": "1868:",
+      "caption": "Tokyo Imperial Palace shaped the city's elite quarter.",
+      "xKm": -0.061,
+      "zKm": 0.33,
+      "era": "2026"
+    },
+    {
+      "year": "1946:",
+      "caption": "Japan Business Federation frames the local history.",
+      "xKm": 0.916,
+      "zKm": -0.368,
+      "era": "2026"
+    },
+    {
+      "year": "1457:",
+      "caption": "Edo Castle marks the local history.",
+      "xKm": 0.092,
+      "zKm": -0.33,
+      "era": "2026"
+    },
+    {
+      "year": "1949:",
+      "caption": "Imperial Household Agency anchors ancient civic life.",
+      "xKm": 0.057,
+      "zKm": 0.151,
+      "era": "2026"
+    },
+    {
+      "year": "1952:",
+      "caption": "Ministry of Justice anchors public administration.",
+      "xKm": -0.006,
+      "zKm": 1.003,
+      "era": "2026"
+    },
+    {
+      "year": "1945:",
+      "caption": "Foreign Correspondents' Club marks the local history.",
+      "xKm": 0.786,
+      "zKm": 0.593,
+      "era": "2026"
+    },
+    {
+      "year": "1993:",
+      "caption": "Tokyo MX transformed regional passenger travel.",
+      "xKm": -0.857,
+      "zKm": 0.071,
+      "era": "2026"
+    },
+    {
+      "year": "1966:",
+      "caption": "Takebashi Station transformed regional passenger travel.",
+      "xKm": 0.312,
+      "zKm": -0.595,
+      "era": "2026"
+    },
+    {
+      "year": "1971:",
+      "caption": "Nijūbashimae Station transformed regional passenger travel.",
+      "xKm": 0.754,
+      "zKm": 0.561,
+      "era": "2026"
+    },
+    {
+      "year": "1952:",
+      "caption": "National Museum of Modern preserves the region's collections.",
+      "xKm": 0.122,
+      "zKm": -0.578,
+      "era": "2026"
+    },
+    {
+      "year": "1974:",
+      "caption": "Sakuradamon Station transformed regional passenger travel.",
+      "xKm": -0.144,
+      "zKm": 0.891,
+      "era": "2026"
+    },
+    {
+      "year": "1959:",
+      "caption": "Chidorigafuchi National Cemetery reveals the local history.",
+      "xKm": -0.581,
+      "zKm": -0.517,
+      "era": "2026"
+    },
+    {
+      "year": "1966:",
+      "caption": "National Theatre of Japan staged public spectacle and gathering.",
+      "xKm": -0.933,
+      "zKm": 0.442,
+      "era": "2026"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenTopoMap",
+      "url": "https://opentopomap.org/about"
+    },
+    {
+      "name": "Wikipedia / Wikidata",
+      "url": "https://en.wikipedia.org/?curid=183897"
+    }
+  ],
+  "dataRegion": "GLOBAL",
+  "publicationMode": "personal-local",
+  "fieldNotes": {
+    "summary": "A coordinate-created Global fallback place. Research and source curation are generated from the selected regional providers.",
+    "facts": [
+      "Geographic provider zone: GLOBAL.",
+      "Elevation: mapzen-terrarium; modern mapping: opentopomap.",
+      "Regional heritage research still requires manual editorial verification."
+    ]
+  },
+  "research": {
+    "provider": "Wikipedia geosearch and Wikidata structured dates",
+    "licence": "Wikipedia CC BY-SA; Wikidata CC0",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content",
+    "generatedAt": "2026-12-06T21:28:27.982Z",
+    "method": "Coordinate-backed nearby articles; only explicit Wikidata date claims become milestones.",
+    "selectedRecords": 15,
+    "datedRecords": 15,
+    "historicalMaps": "No stable OHM raster export verified; modern basemap retained."
+  }
+}

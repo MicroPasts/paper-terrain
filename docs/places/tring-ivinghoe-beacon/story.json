@@ -10,6 +10,7 @@
   "todayLabel": false,
   "liveOverlayStart": 71.1,
   "fadeOutSec": 1.8,
+  "previewMap": "layers/historical/open_topo_modern.webp",
   "timelineYears": [1900, 1935, 1955, 1958, 1984, 1992, 2026],
   "historicalMaps": [
     {"t": 0, "file": "layers/historical/nls_6inch_1900_personal.webp", "fadeDur": 0},

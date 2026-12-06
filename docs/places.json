@@ -218,6 +218,15 @@
       "hasPreview": true
     },
     {
+      "id": "kyoto",
+      "title": "Kyoto",
+      "halfKm": 5,
+      "lat": 35.0117,
+      "lon": 135.7683,
+      "maxElev": 1.3947,
+      "hasPreview": true
+    },
+    {
       "id": "lawai-valley-hi",
       "title": "Lawai Valley, HI",
       "halfKm": 5,
@@ -332,6 +341,24 @@
       "lat": 51.1789,
       "lon": -1.8262,
       "maxElev": 0.4672,
+      "hasPreview": true
+    },
+    {
+      "id": "sydney",
+      "title": "Sydney",
+      "halfKm": 5,
+      "lat": -33.869844,
+      "lon": 151.208285,
+      "maxElev": 0.9341,
+      "hasPreview": true
+    },
+    {
+      "id": "tokyo",
+      "title": "Tokyo",
+      "halfKm": 2.5,
+      "lat": 35.68536,
+      "lon": 139.753372,
+      "maxElev": 0.7786,
       "hasPreview": true
     },
     {
